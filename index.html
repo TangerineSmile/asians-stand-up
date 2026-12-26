@@ -786,7 +786,11 @@ const cor=[
 ["COR-20261226-05","“Children do childish things”是辩护律师在电视节目里说的，不是庭上辩护。"],
 ["COR-20261226-06","删去 15 岁女孩的居住地。"],
 ["COR-20261226-07","加州 CA vs Hate 热线 2026 年 7 月 1 日已停，改为 911、211 和州民权厅。"],
-["COR-20261226-08","1 月 12 日听证会：市议会说会听取公众意见，具体时间和报名方式待公布。"]];
+["COR-20261226-08","1 月 12 日听证会：市议会说会听取公众意见，具体时间和报名方式待公布。"],
+["COR-20261226-09","美国华人联盟称组织了 90 多场集会，包括纽约、费城和华盛顿特区；没有找到国家广场游行的来源。"],
+["COR-20261226-10","Lanza 宣布他的版本，还没有法案编号。"],
+["COR-20261226-11","改为“合法永久居民”，入境年份没有找到原始来源。"],
+["COR-20261226-12","初次安置最长 18 个月，过了 18 岁再延长须本人同意。"]];
 document.getElementById("cor").innerHTML=cor.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");
 document.getElementById("dlbtn").addEventListener("click",()=>{const out=cases.map(c=>({date:c.d,place:c.p,summary:c.t,official_status:c.s,source_grade:c.r,tags:c.f}));navigator.clipboard.writeText(JSON.stringify({dataset_version:"2026-12-26.1",records:out},null,2)).then(()=>{document.getElementById("dlnote").textContent="已复制"}).catch(()=>{document.getElementById("dlnote").textContent="复制没成功"})});
 document.getElementById("citebtn").addEventListener("click",()=>{navigator.clipboard.writeText(document.getElementById("citetxt").textContent).then(()=>{document.getElementById("citenote").textContent="已复制"}).catch(()=>{document.getElementById("citenote").textContent="复制没成功，可以手动选中复制"})});
