@@ -166,6 +166,7 @@ footer p{max-width:none}
 <div class="private">Version 1.0 · Content as of December 26, 2026 · Legal information, not legal advice · <a href="../" lang="zh-Hans">中文</a></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="./">Asians Stand Up<span class="note"> · 亚裔挺身学院</span></a>
+  <button id="theme-toggle" type="button" aria-label="Toggle dark/light theme" style="flex:none;background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:15px;cursor:pointer">Dark</button>
   <a class="sos" href="#help">Get help now</a>
 </div></header>
 <main>
@@ -281,5 +282,6 @@ footer p{max-width:none}
   <p><a href="../corrections/" style="color:inherit">Corrections</a> · <a href="../" lang="zh-Hans" style="color:inherit">中文</a></p>
 </div></footer>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
+<script>(function(){var r=document.documentElement,b=document.getElementById("theme-toggle");try{var t=localStorage.getItem("asu-theme");if(t)r.dataset.theme=t}catch(e){}function label(){var dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;b.textContent=dark?"Light":"Dark"}label();b.addEventListener("click",function(){var dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("asu-theme",r.dataset.theme)}catch(e){}label()})})();</script>
 </body>
 </html>
