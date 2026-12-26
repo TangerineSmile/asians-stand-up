@@ -159,7 +159,7 @@ footer p{max-width:none}
 .dates .card{border-top:4px solid var(--red)}
 .dates .when{font-weight:900;font-size:18px}
 .dates .left{display:inline-block;margin-top:6px;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft)}
-</style>
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.toc a{padding:10px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:700;background:var(--bg)}.band{border-bottom:1px solid var(--line)}h2{max-width:22ch}.card,.fig{line-height:1.55}.grid{gap:20px}@media(max-width:600px){body{font-size:17px}.toc a{flex:1 1 42%;text-align:center}}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -237,7 +237,7 @@ footer p{max-width:none}
   </div></div>
 
   <div class="band soft" id="today"><div class="wrap">
-    <h2>今天</h2>
+    <h2>今天</h2><nav class="toc" aria-label="本页目录"><a href="#help">紧急求助</a><a href="#first-step">2分钟第一步</a><a href="#liang">梁案</a><a href="#track">追踪</a><a href="#academy">学院课程</a><a href="#about">关于方法</a></nav>
     <div class="grid today">
       <div class="card"><h3>今天有什么新</h3><p class="note" id="td-asof">正在读取实时追踪……</p><ul id="td-news"></ul><p><a href="./tracker/">看实时追踪 →</a></p></div>
       <div class="card"><h3>今天学一课</h3><p><b id="td-lt"></b></p><p id="td-lp"></p><p class="note">练一练：<span id="td-lq"></span></p><p><a id="td-ll" href="./academy/">去上这一课 →</a></p></div>
