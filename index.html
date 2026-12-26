@@ -646,7 +646,7 @@ footer p{max-width:none}
     </div>
     <div>
       <h2>投稿暂未开放</h2>
-      <p>第一版只做教育和求助导航，不收投稿、不开评论、不收文件。遇到事件请先报警，并按“紧急求助”页面保存证据、向官方机构报告。</p>
+      <p>第一版只做教育和求助导航，不收投稿、不开评论、不收文件。遇到事件请先报警，并按“紧急求助”页面保存证据、向官方机构报告。投稿通道开通后会问什么、现在可以先做什么，见<a href="./contribute/">投稿和指出错误</a>。</p>
     </div>
   </div></div>
   <div class="band"><div class="wrap two">
@@ -776,7 +776,7 @@ const power=[
 ["代际传承","全美约 20 万学生上周末中文学校。研究显示讲文化和历史有帮助，只警告孩子被歧视反而会让他们更觉得自己不属于这里。","设计一套中文学校可用的 6 节课大纲，先在一所学校试讲"]];
 document.getElementById("power").innerHTML=power.map(([t,a,b])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(a)}</p><p style="margin-top:8px;color:var(--ink)"><b>第一步：</b>${esc(b)}</p></div>`).join("");
 const views=["home","help","track","liang","cases","reform","academy","playbook","law","research","resources","about"];
-const blocks={track:[["track","追踪中心"],["./tracker/","实时追踪"],["liang","梁杰财案"],["cases","事件档案"],["reform","修法追踪"]],learn:[["academy","三层十模块"],["playbook","应对话术"],["law","法律库"],["research","研究"],["resources","资源"]],about:[["about","方法、隐私与版本"]]};
+const blocks={track:[["track","追踪中心"],["./tracker/","实时追踪"],["liang","梁杰财案"],["cases","事件档案"],["reform","修法追踪"],["./weekly/","周报"]],learn:[["academy","三层十模块"],["playbook","应对话术"],["./videos/","视频库"],["law","法律库"],["research","研究"],["resources","资源"]],about:[["about","方法、隐私与版本"],["./verify/","我们怎么核实"],["./contribute/","投稿和指出错误"],["./corrections/","更正记录"]]};
 const blockOf=v=>Object.keys(blocks).find(k=>blocks[k].some(([x])=>x===v))||"";
 const titles={home:"首页",help:"紧急求助"};for(const k in blocks)for(const [x,t] of blocks[k])titles[x]=t;
 const crt=[
