@@ -164,6 +164,9 @@ footer p{max-width:none}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:8px}
 .crumb a{color:inherit}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.quickfacts b{color:var(--mute);font-weight:700}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -180,6 +183,7 @@ footer p{max-width:none}
   <span class="layerbadge">行动者与组织者 · M09</span>
   <h1>社区组织和倡导：把愤怒变成能改变法律的行动</h1>
   <p class="lede">游行能让人看见，但改变法律要靠一封封信、一次次作证、一个个议员的联署。这一课讲普通人怎么联系议员和检察官、怎么在听证会作证、怎么回应反方最有力的论据，以及怎么和其他社区结盟。</p>
+  <div class="quickfacts"><div><b>花不花钱</b><span>打电话、写信、作证都免费。</span></div><div><b>谁会知道</b><span>议员办公室会知道你的名字和住址；公开作证的内容会进公开记录。</span></div><div><b>接下来会怎样</b><span>议员办公室可能回复、联署或没有回应；一周后再追问一次。</span></div><div><b>上次核对</b><span>2026-12-26</span></div></div>
   <h2 id="这一课你会学到">这一课你会学到</h2>
 <ul>
 <li>从个人到组织的五级行动阶梯</li>

@@ -164,6 +164,9 @@ footer p{max-width:none}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:8px}
 .crumb a{color:inherit}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.quickfacts b{color:var(--mute);font-weight:700}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -180,6 +183,7 @@ footer p{max-width:none}
   <span class="layerbadge">情景话术 · S04</span>
   <h1>房东（押金、维修、区别对待）</h1>
   <p class="lede">同一个场景给四种说法：正式版留记录，个性版守边界，邪修版借围观、借规则、借记录把压力转回对方但不违法，旁观者版教你怎么帮别人。每句都有中英文和法律线。</p>
+  
   <h2 id="怎么说">怎么说</h2>
 <h3 id="正式版">正式版</h3>
 <blockquote>

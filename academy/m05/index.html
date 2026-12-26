@@ -164,6 +164,9 @@ footer p{max-width:none}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:8px}
 .crumb a{color:inherit}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.quickfacts b{color:var(--mute);font-weight:700}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -180,6 +183,7 @@ footer p{max-width:none}
   <span class="layerbadge">进阶 · M05</span>
   <h1>法律援助和维权：报警之外，你还能做什么</h1>
   <p class="lede">刑事案件由检方决定告不告、判多重。受害人自己手里还有三条路：向州政府投诉、自己打民事官司、申请受害人补偿。很多人不知道，其中两条不要钱、不需要律师。</p>
+  <div class="quickfacts"><div><b>花不花钱</b><span>向州政府投诉和申请受害人补偿免费；民事诉讼可能收费，有的律师按胜诉分成。</span></div><div><b>谁会知道</b><span>投诉后被投诉方会被通知；补偿申请一般保密。</span></div><div><b>接下来会怎样</b><span>机构调查或调解，可能结案、和解或转法院；每一步都有期限。</span></div><div><b>上次核对</b><span>2026-12-26</span></div></div>
   <h2 id="这一课你会学到">这一课你会学到</h2>
 <ul>
 <li>刑事案和民事案的区别，为什么两条路可以同时走</li>
@@ -320,10 +324,11 @@ footer p{max-width:none}
 <p>加州补偿是“最后付款人”：只付保险、民事赔偿等都不覆盖的部分。以后打官司拿到钱，补偿委员会有权要回已付的部分。</p>
 <h2 id="五请联邦政府介入">五、请联邦政府介入</h2>
 <ul>
-<li>紧急情况先打 <strong>911</strong>。</li>
-<li>向 FBI 报告仇恨犯罪：<strong>1-800-CALL-FBI（1-800-225-5324）</strong> 或 <strong>tips.fbi.gov</strong>，可以匿名。电话有口译：先听一分钟英语和西语录音，不要挂，告诉接线员你要普通话或粤语。司法部有简体中文的报告说明页。</li>
-<li>不到犯罪程度的偏见事件，可以报给司法部民权司 civilrights.justice.gov。</li>
-<li>联邦仇恨犯罪法（18 U.S.C. §249）有一条重要通道：如果州法院的判决让“打击偏见暴力的联邦利益明显没有得到伸张”，司法部可以认证后自己起诉。<strong>受害人不能自己提起联邦刑事诉讼</strong>，只能举报、提供证据、请求审查。</li>
+<li><p>紧急情况先打 <strong>911</strong>。</p></li>
+<li><p>向 FBI 报告仇恨犯罪：<strong>1-800-CALL-FBI（1-800-225-5324）</strong> 或 <strong>tips.fbi.gov</strong>，可以匿名。电话有口译：先听一分钟英语和西语录音，不要挂，告诉接线员你要普通话或粤语。司法部有简体中文的报告说明页。</p></li>
+<li><p>不到犯罪程度的偏见事件，可以报给司法部民权司 civilrights.justice.gov。</p></li>
+<li><p>联邦仇恨犯罪法（18 U.S.C. §249）有一条重要通道：如果州法院的判决让“打击偏见暴力的联邦利益明显没有得到伸张”，司法部可以认证后自己起诉。<strong>受害人不能自己提起联邦刑事诉讼</strong>，只能举报、提供证据、请求审查。</p></li>
+<li><p><strong>注意：</strong> 联邦司法部社区关系服务处（Community Relations Service, CRS）已于 2025 年 9 月 30 日关闭。一些旧的中文传单里还列着它，不要再找这个机构。</p></li>
 </ul>
 <h2 id="话术">话术</h2>
 <p><strong>打给州人权局或民权厅时：</strong></p>

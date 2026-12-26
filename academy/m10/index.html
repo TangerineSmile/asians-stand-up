@@ -164,6 +164,9 @@ footer p{max-width:none}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:8px}
 .crumb a{color:inherit}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.quickfacts b{color:var(--mute);font-weight:700}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -180,6 +183,7 @@ footer p{max-width:none}
   <span class="layerbadge">进阶 · M10</span>
   <h1>历史脉络：歧视在美国和加拿大一再重演</h1>
   <p class="lede">歧视、暴力、中美关系紧张，在北美都不是新话题。了解华人和亚裔在这里走过的路，才知道今天的事为什么会发生、上一代人是怎么用法律争回公道的。</p>
+  <div class="quickfacts"><div><b>花不花钱</b><span>学习免费。</span></div><div><b>谁会知道</b><span>不涉及。</span></div><div><b>接下来会怎样</b><span>把历史讲给孩子和身边的人听，见 M07 和 M09。</span></div><div><b>上次核对</b><span>2026-12-26</span></div></div>
   <h2 id="这一课你会学到">这一课你会学到</h2>
 <ul>
 <li>19 世纪的排华暴力和“有罪不罚”</li>

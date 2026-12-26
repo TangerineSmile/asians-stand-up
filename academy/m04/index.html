@@ -164,6 +164,9 @@ footer p{max-width:none}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:8px}
 .crumb a{color:inherit}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.quickfacts b{color:var(--mute);font-weight:700}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -180,7 +183,11 @@ footer p{max-width:none}
   <span class="layerbadge">入门 · M04</span>
   <h1>取证和报警：让事情留下记录，让警察写进报告</h1>
   <p class="lede">没有记录，就没有统计；没有证据，就没有起诉。这一课讲怎么打 911、警察到场说什么、怎么保存现场和网上的证据，以及警察处理不力时第二天该做什么。</p>
-  <h2 id="这一课你会学到">这一课你会学到</h2>
+  <div class="quickfacts"><div><b>花不花钱</b><span>报警免费；调监控、拿报告副本有的地方收少量费用。</span></div><div><b>谁会知道</b><span>报警后警方和检方会知道，案子怎么走由他们决定，不由你决定。报告可能被对方律师看到。</span></div><div><b>接下来会怎样</b><span>警方可能调查，也可能只做记录；记下报告编号，一周后追问进展。</span></div><div><b>上次核对</b><span>2026-12-26</span></div></div>
+  <blockquote>
+<p><strong>这一课适用于你是受害人或证人、主动报警。</strong> 如果是你或孩子被警察拦下、盘问，或可能被怀疑做了什么，请看 <a href="../m04q/">M04Q 我或孩子被警察盘问时</a>。</p>
+</blockquote>
+<h2 id="这一课你会学到">这一课你会学到</h2>
 <ul>
 <li>911 接线员要的三件事，以及怎么要普通话、粤语翻译</li>
 <li>警察到场时，受害人要做到的四件事</li>
@@ -195,6 +202,7 @@ footer p{max-width:none}
 </blockquote>
 <p>意思：请派警察到某地。一名男子刚刚推了、打了或威胁了我的家人。他还在这里，或者往某方向走了。他的样子是……。他用……骂我们。有人受伤，或没人重伤。</p>
 <p><strong>要翻译：</strong> 一开口就说 <strong>“I need a Mandarin interpreter.”</strong>（我需要普通话翻译）或 <strong>“I need a Cantonese interpreter.”</strong>（粤语翻译）。美国的 911 系统普遍可以接入电话翻译，说出语言名称就行，不用道歉，不用硬撑英文。</p>
+<p><strong>关于翻译：</strong> 联邦司法部 2025 年 4 月 15 日撤回了语言服务指引，但民权法第六章没变。所以要翻译要主动开口要，不保证每次都有。要不到，就请对方写下名字和警号，事后通过<a href="../../#resources">资源目录</a>里的机构跟进。</p>
 <p><strong>不要挂电话：</strong> 接线员可能一直问问题，这是在帮你，尽量保持通话直到警察到场。</p>
 <p><strong>不是紧急情况时：</strong> 事情已经结束、没人受伤，可以打当地警察局的非紧急电话报案，或者去警局报案。被持续骚扰时，每一次都要报，每一次都要一个报告编号。</p>
 <h2 id="二警察到场受害人要做到四件事">二、警察到场：受害人要做到四件事</h2>
@@ -324,7 +332,7 @@ footer p{max-width:none}
 <li>FBI 仇恨犯罪页：<a href="https://www.fbi.gov/investigate/civilrights/hate-crimes">fbi.gov</a></li>
 </ul>
 
-  <nav class="pager" aria-label="上一课和下一课"><a href="../m03/">← M03 遇到暴力和骚扰时怎么办</a><a href="../m06/">M06 心理创伤支持 →</a></nav>
+  <nav class="pager" aria-label="上一课和下一课"><a href="../m03/">← M03 遇到暴力和骚扰时怎么办</a><a href="../m04q/">M04Q 我或孩子被警察盘问时 →</a></nav>
 </div></article>
 </main>
 <footer class="band"><div class="wrap">

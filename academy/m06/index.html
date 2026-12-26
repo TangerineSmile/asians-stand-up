@@ -164,6 +164,9 @@ footer p{max-width:none}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:8px}
 .crumb a{color:inherit}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.quickfacts b{color:var(--mute);font-weight:700}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -180,6 +183,7 @@ footer p{max-width:none}
   <span class="layerbadge">入门 · M06</span>
   <h1>心理创伤支持：事情过去了，心里还没过去</h1>
   <p class="lede">被打、被骂之后睡不着、不敢出门、总是想起那一幕，是很常见的反应，不是软弱。这一课讲歧视对身心的影响、什么时候需要专业帮助，以及去哪里找讲中文的心理支持。</p>
+  <div class="quickfacts"><div><b>花不花钱</b><span>打 988 免费；心理咨询可能收费，受害人补偿可以报销，有些机构浮动收费。</span></div><div><b>谁会知道</b><span>咨询师一般要保密，但有自伤或伤害他人危险时可能例外。</span></div><div><b>接下来会怎样</b><span>先稳定睡眠和日常；几个星期后仍严重影响生活，就找专业帮助。</span></div><div><b>上次核对</b><span>2026-12-26</span></div></div>
   <h2 id="这一课你会学到">这一课你会学到</h2>
 <ul>
 <li>研究怎么说：歧视对华人家庭身心健康的影响</li>
@@ -310,7 +314,7 @@ footer p{max-width:none}
 </ul>
 <p>本课是一般性信息，不能代替医生或心理咨询师的诊断和治疗。</p>
 
-  <nav class="pager" aria-label="上一课和下一课"><a href="../m04/">← M04 取证和报警</a><a href="../m07/">M07 家长和青少年 →</a></nav>
+  <nav class="pager" aria-label="上一课和下一课"><a href="../m04q/">← M04Q 我或孩子被警察盘问时</a><a href="../m07/">M07 家长和青少年 →</a></nav>
 </div></article>
 </main>
 <footer class="band"><div class="wrap">
