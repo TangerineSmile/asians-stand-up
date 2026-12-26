@@ -167,6 +167,9 @@ footer p{max-width:none}
 .quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
 .quickfacts b{color:var(--mute);font-weight:700}
+.tldr{margin:16px 0;padding:14px 18px;border-radius:12px;border:2px solid var(--red);background:#fff}
+.tldr ul{margin:8px 0 4px;padding-left:20px}
+.tldr li{margin:6px 0}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -183,6 +186,7 @@ footer p{max-width:none}
   
   <h1>应对冲突视频库</h1>
   <p class="lede">23 段核对过的视频，按街头、学校、职场、邻里、警察、网络六个场景排好，每段配一页话术或课程。</p>
+  
   
   <style>.vlist{list-style:none;padding:0}.vlist li{border-top:1px solid var(--line);padding:12px 0}.vlist p{margin:4px 0}</style><p>这些视频由 Gemini 收集，学院逐条核对过：链接能打开，标题和频道对得上。大多数来自片方、电视台、大学、TED 或律所的官方频道，少数来自记者或专业人士的个人频道，频道名都写在标题下面。我们没有收录拍到普通人或写出普通人名字的视频，也没有收录来路不明的剪辑号。</p>
 <p class="note">视频里的法律说法来自外部律师，不代表学院的法律意见，各州规定不同，以<a href="../academy/">学院课程</a>和<a href="../law/">法律库</a>为准。视频在 YouTube 播放，点开会离开本站。</p>
