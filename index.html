@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>亚裔反歧视学院</title>
+<title>亚裔挺身学院 · Asians Stand Up</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="亚裔反歧视学院（暂名）：案件追踪中心和学院">
+<meta property="og:title" content="亚裔挺身学院 · Asians Stand Up">
 <meta property="og:description" content="跟进梁杰财案和北美反亚裔事件，每条更新配一课延伸学习：怎么应对、怎么取证报警、怎么推动修法。">
-<meta name="description" content="面向北美华人和亚裔家庭的反歧视学院：紧急求助导航、梁杰财案追踪、应对话术、法律常识和课程。">
+<meta name="description" content="亚裔挺身学院（Asians Stand Up）：面向北美华人和亚裔家庭的反歧视学院，紧急求助导航、梁杰财案追踪、应对话术、法律常识和课程。">
 <link rel="alternate" hreflang="zh-Hans" href="./">
 <link rel="alternate" hreflang="en" href="./en/">
 <style>
@@ -146,7 +146,7 @@ footer p{max-width:none}
 <body>
 <div class="private">第一版 · 内容截至 2026 年 12 月 26 日 · 数据版本 2026-12-26.1 · 本站提供法律常识，不构成法律意见 · <a href="./en/" lang="en">English</a></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#home">亚裔反歧视学院<span class="note">（暂名）</span></a>
+  <a class="brand" href="#home">亚裔挺身学院<span class="note"> · Asians Stand Up</span></a>
   <nav class="nav" id="nav">
     <a href="#track" data-b="track">案件追踪中心</a><a href="#academy" data-b="learn">学院</a><a href="#about" data-b="about">关于与方法</a>
   </nav>
@@ -159,7 +159,7 @@ footer p{max-width:none}
 <section class="view" id="v-home">
   <div class="hero band"><div class="wrap">
     <div>
-      <h1>亚裔反歧视学院</h1><p class="note" style="color:#c9ced5">暂名，正式名字待定</p>
+      <h1>亚裔挺身学院</h1><p class="note" style="color:#c9ced5" lang="en">Asians Stand Up</p>
       <p>每个在北美的华人，都可能是下一个 Jacky。我们把看到的事实变成别人也会认真对待的证据和研究，让每个华人家庭有知识、有勇气、有方法，为自己争取在这里好好生活的权利。</p>
       <div class="cta"><a class="btn red" href="#help">刚被欺负或正在危险中</a><a class="btn" href="#liang">梁杰财案跟进</a></div>
     </div>
@@ -670,7 +670,7 @@ footer p{max-width:none}
 </main>
 
 <footer class="band"><div class="wrap">
-  <p><b>亚裔反歧视学院（暂名）</b> · 第一版 v1.0 · 2026 年 12 月 26 日 · 数据版本 2026-12-26.1</p>
+  <p><b>亚裔挺身学院</b> · 第一版 v1.0 · 2026 年 12 月 26 日 · 数据版本 2026-12-26.1</p>
   <p>本站提供法律常识，不构成法律意见。社区定性和法律状态分开写。不公开任何未成年人和私人的身份信息。中国政府、中国政治和中国人是三回事。</p>
   <div class="cite"><span>引用本页：</span><code id="citetxt"></code><button type="button" id="citebtn">复制引用</button><span id="citenote" role="status"></span></div>
 </div></footer>
@@ -765,7 +765,7 @@ function route(){
   const b=blockOf(v);
   for(const a of document.querySelectorAll("#nav a"))a.toggleAttribute("aria-current",a.dataset.b===b);
   $("sub").innerHTML=b?`<div class="wrap">${blocks[b].map(([x,t])=>`<a href="#${x}"${x===v?" aria-current=\"page\"":""}>${esc(t)}</a>`).join("")}</div>`:"";
-  $("citetxt").textContent=`亚裔反歧视学院（暂名）.《${titles[v]||"首页"}》. 数据版本 2026-12-26.1, 更新于 2026-12-26. ${location.href.split("#")[0]}#${v}`;
+  $("citetxt").textContent=`亚裔挺身学院.《${titles[v]||"首页"}》. 数据版本 2026-12-26.1, 更新于 2026-12-26. ${location.href.split("#")[0]}#${v}`;
   if(h&&views.includes(h))window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
