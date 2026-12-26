@@ -792,7 +792,7 @@ function route(){
   const b=blockOf(v);
   for(const a of document.querySelectorAll("#nav a"))a.toggleAttribute("aria-current",a.dataset.b===b);
   $("sub").innerHTML=b?`<div class="wrap">${blocks[b].map(([x,t])=>`<a href="#${x}"${x===v?" aria-current=\"page\"":""}>${esc(t)}</a>`).join("")}</div>`:"";
-  $("citetxt").textContent=`亚裔挺身学院.《${titles[v]||"首页"}》. 数据版本 2026-12-26.1, 更新于 2026-12-26. ${location.href.split("#")[0]}#${v}`;
+  $("citetxt").textContent=`亚裔挺身学院.《${titles[v]||"首页"}》. 数据版本 2026-12-26.1, 更新于 2026-12-26. ${location.origin+location.pathname}#${v}`;
   if(h&&views.includes(h))window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
