@@ -132,3 +132,8 @@ input[type=search]{flex:1 1 200px}
 .foot{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px}
 .view[hidden]{display:none}
 @media print{.top,.statusbar,.mapctl,.filters,.pager{display:none}.view[hidden]{display:block}}
+
+.band.changes{background:light-dark(#fff8df,#2a2410);border-bottom:1px solid var(--line)}
+.band.changes h2{font-size:24px}
+.pend{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.mapctl{font-size:14px}.kpi b{font-size:24px}.tbl{font-size:13px}.cd{grid-template-columns:64px minmax(0,1fr)}.dates li{grid-template-columns:minmax(0,1fr)}}

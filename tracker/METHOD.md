@@ -11,15 +11,15 @@
    - Muse：登录平台（Facebook、Instagram、TikTok、小红书、抖音、微信、Reddit 评论层）和本地截图存档
    - Gemini：YouTube、公开网页、学术和官方数据
    - Claude：法院、检方、议会官方页面；所有条目的核实、去重、定级；发布
-3. **核实和定级**：A 官方或两家以上可信媒体；B 一家可信媒体或原视频原帖；C 单一来源、转述、AI 抓取未复核。
-   AI 助手交来的条目一律先记 C，Claude 打开原始页面核过才升 B/A。
+3. **核实和定级**（全站标准 moderation/GRADES.md）：A 官方文件；B 两个独立可靠来源，或一家可靠媒体加能看到的原视频原帖；C 单一来源（不上网页，只计数）；D 不采用。
+   AI 助手交来的条目一律先记 C，Claude 打开原始页面、找到第二个独立来源才升 B/A。
 4. **发布**：`python3 -I tracker/tools/publish.py --src <私有底稿目录> --dst tracker/data`
-   - 自动脱敏：C 级和 PH-18（对施害者族裔的整体辱骂）不公开原话；原话最长 80 字，常见辱骂词遮字；去掉 @账号。
+   - 只发 A、B 级；C 级只出待核实条数；PH-18（对施害者族裔的整体辱骂）不公开原话；原话最长 80 字，常见辱骂词遮字；去掉 @账号。
    - 自动校验：等级只能是 A/B/C，日期格式，坐标两位小数。
    - **发布闸门**：任一数据集条数比上次少，或一次多出 30% 以上，脚本停止。核对后才能加 `--force`，并在 `data/CORRECTIONS.md` 写原因。
-   - 生成 CSV 下载和 `manifest.json`（版本和条数）。
-5. **当期要点** `daily.json`：每期写 5 条今日要点，外加地图、言论、舆情、案件各 3–4 条。只写新变化，旧的删掉。期号加一。
-6. **更正**：改错不悄悄改。改动写进主站更正记录（`data/CORRECTIONS.md` → `/corrections/`）。
+   - 生成 CSV 下载、`manifest.json`（版本、已核实和待核实条数）、`home.json`（给主站首页）、`duel.json` 和对局看板页 `tracker/duel/index.html`（模板 tools/duel.tpl.html，回合和辩论台在私有底稿 duel-extra.json 里手加）。
+5. **当期要点** `daily.json`：每期先写「今天有什么变化」changes（3–5 条，普通读者看得懂）和英文 changes_en，再写 5 条今日要点，外加地图、言论、舆情、案件各 3–4 条。只写新变化，旧的删掉。期号加一。
+6. **更正**：改错不悄悄改。写进 `tracker/CHANGELOG.md`，重大更正同时交给主站线程写进 `/corrections/`。
 
 ## 每日检查清单（Claude）
 - [ ] 收 Grok、Muse、Gemini 当天交来的条目（他们交到 Drive「We_Are_Jackies_亚裔反歧视学院」对应文件夹，文件名带日期）
