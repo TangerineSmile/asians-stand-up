@@ -342,8 +342,8 @@ footer p{max-width:none}
       <div><b>12 月 14 日</b><span>法官拒绝把 17 岁被告的案子转到家事法庭。</span></div>
       <div><b>12 月 16 日</b><span>州参议员 Andrew Lanza 提出 Jacky's Law。</span></div>
       <div><b>12 月 23 日</b><span>州参议院法案 S9938A（Jacky's Law）被发回委员会并删除施行条款，2027 年要用新编号重新提出。</span></div>
-      <div class="f"><b>2027 年 1 月 11 日</b><span>家事法庭：MIN-P-20261125-02 上午 10:30（美东）本人到庭；MIN-P-20261125-03 的程序同日继续，是否本人到庭未定，钟点未公开。<a class="learn" href="#academy">延伸学习 LSN-M02-01：纽约家事法庭怎么处理 12 岁和 15 岁的案子</a></span></div>
-      <div class="f"><b>2027 年 2 月 8 日</b><span>MIN-P-20261125-01 在布鲁克林最高法院出庭，钟点未公开。<a class="learn" href="#academy">延伸学习 LSN-M02-02：少年被按成人起诉是什么意思</a></span></div>
+      <div class="f"><b>2027 年 1 月 11 日</b><span>家事法庭：MIN-P-20261125-02 上午 10:30（美东）本人到庭；MIN-P-20261125-03 的程序同日继续，是否本人到庭未定，钟点未公开。<a class="learn" href="./academy/m02/">延伸学习 LSN-M02-01：纽约家事法庭怎么处理 12 岁和 15 岁的案子</a></span></div>
+      <div class="f"><b>2027 年 2 月 8 日</b><span>MIN-P-20261125-01 在布鲁克林最高法院出庭，钟点未公开。<a class="learn" href="./academy/m02/">延伸学习 LSN-M02-02：少年被按成人起诉是什么意思</a></span></div>
     </div>
     <h3 style="margin-top:24px">三名被告现在的法律状态</h3>
     <div class="scroll"><table class="stack">
@@ -510,6 +510,7 @@ footer p{max-width:none}
     <div class="layer"><h3>入门：先保护自己和家人</h3><div class="grid" id="lay1"></div></div>
     <div class="layer"><h3>进阶：懂法、维权、看清信息</h3><div class="grid" id="lay2"></div></div>
     <div class="layer"><h3>行动者与组织者：发声、结盟、修法</h3><div class="grid" id="lay3"></div></div>
+    <p class="note"><a href="./academy/">打开学院课程目录</a>：十个模块都有完整课程页，每课含话术、法条、误区、自测和来源。</p>
     <p class="note">原来的七个学习模块（M1 至 M7）作为底座并入这十个模块。课程编号 LSN-模块-序号，例如 LSN-M02-01。</p>
     <h3 style="margin-top:28px">四条人群线</h3>
     <div class="grid">
@@ -554,7 +555,7 @@ footer p{max-width:none}
     <h2>网上怎么谈梁案：三类有害言论</h2>
     <p class="lede">按统一编码规范归类的公开帖子数。</p>
     <div id="speech"></div>
-    <p class="note">数字是截至 2026 年 12 月 25 日的台账计数，抽样复核完成前只用来看趋势，不当成定论。原帖只引用打码版本，不显示账号。B4、B5、B6 是学院编码规范的代号。<a class="learn" href="#academy">延伸学习 LSN-M08-01：怎么识别和举报网上的仇恨言论</a></p>
+    <p class="note">数字是截至 2026 年 12 月 25 日的台账计数，抽样复核完成前只用来看趋势，不当成定论。原帖只引用打码版本，不显示账号。B4、B5、B6 是学院编码规范的代号。<a class="learn" href="./academy/m08/">延伸学习 LSN-M08-01：怎么识别和举报网上的仇恨言论</a></p>
   </div></div>
   <div class="band"><div class="wrap">
     <h2>这一周的三件事</h2>
@@ -755,18 +756,18 @@ const crt=[
 ["BILL-FED-EO14443","2027-01-24","司法部示范州法的意见截止（行政令 14443）","LSN-M09-02 怎么给联邦机构提交意见"],
 ["CRT-20270208-01","2027-02-08（钟点未公开）","MIN-P-20261125-01 在布鲁克林最高法院出庭","LSN-M02-02 少年被按成人起诉是什么意思"],
 ["BILL-NY-S9938A","2026-12-23","Jacky's Law（S9938A）发回委员会并删除施行条款，2027 年要用新编号重新提出","LSN-M09-03 一个法案怎么变成法律"]];
-document.getElementById("crt").innerHTML=crt.map(r=>`<tr>${r.slice(0,3).map(c=>`<td>${esc(c)}</td>`).join("")}<td><a href="#academy">${esc(r[3])}</a></td></tr>`).join("");
+document.getElementById("crt").innerHTML=crt.map(r=>`<tr>${r.slice(0,3).map(c=>`<td>${esc(c)}</td>`).join("")}<td><a href="${(r[3].match(/LSN-M(\d\d)/)||[])[1]?"./academy/m"+r[3].match(/LSN-M(\d\d)/)[1]+"/":"#academy"}">${esc(r[3])}</a></td></tr>`).join("");
 const speech=[["B4 非人化（比作猪、狗等）",142],["B5 指责受害者、淡化暴力",158],["B6 点名威胁（含“下一个就是你”）",69]];
 document.getElementById("speech").innerHTML=speech.map(([n,c])=>`<div class="bar"><span>${esc(n)}</span><i class="${c===158?"r":""}" style="width:${c/158*100}%"></i><b>${c}</b></div>`).join("");
 const week=[
 ["梁案","1 月 11 日家事法庭庭期：MIN-P-20261125-02 本人到庭，上午 10:30。","LSN-M02-01 纽约家事法庭怎么处理少年案子"],
 ["修法","S9938A 在 12 月 23 日发回委员会，Jacky's Law 要在 2027 年用新编号重新提出。","LSN-M09-03 一个法案怎么变成法律"],
 ["同类事件","12 月 10 日 Caltrain 上有人对华人男子说“你会是下一个”，县警长办公室在调查。","LSN-M04-01 当场怎么取证和报警"]];
-document.getElementById("week").innerHTML=week.map(([t,a,l])=>`<div class="case"><div class="d">${esc(t)}</div><div><p>${esc(a)}</p><a class="learn" href="#academy">延伸学习 ${esc(l)}</a></div></div>`).join("");
+document.getElementById("week").innerHTML=week.map(([t,a,l])=>`<div class="case"><div class="d">${esc(t)}</div><div><p>${esc(a)}</p><a class="learn" href="${(l.match(/LSN-M(\d\d)/)||[])[1]?"./academy/m"+l.match(/LSN-M(\d\d)/)[1]+"/":"#academy"}">延伸学习 ${esc(l)}</a></div></div>`).join("");
 const mods=[
-[1,"M03","遇到暴力和骚扰时怎么办","当场五句话、离开、求助。","#playbook"],[1,"M04","取证和报警","拍脸、录视频、911 怎么说、谁先报警谁是报案人。","#playbook"],[1,"M06","心理创伤支持","事后的害怕和愤怒，孩子和长辈怎么照顾。","#resources"],[1,"M07","家长和青少年","怎么和孩子谈歧视，孩子被欺负找学校。","#research"],
-[2,"M01","认识歧视和仇恨犯罪","歧视、骚扰、偏见事件、仇恨犯罪的区别。","#law"],[2,"M02","法律常识","刑事和民事、各州差异、少年司法。","#law"],[2,"M05","法律援助和维权","受害人补偿、民事起诉、找律师。","#resources"],[2,"M08","媒体素养","识别谣言和仇恨言论，怎么举报。","#research"],[2,"M10","历史脉络","排华法案、日裔集中营、陈果仁案到今天。","#academy"],
-[3,"M09","社区组织和倡导","写信、听证会发言、媒体三句话、跨族裔结盟、修法路径。","#reform"]];
+[1,"M03","遇到暴力和骚扰时怎么办","当场五句话、离开、求助。","./academy/m03/"],[1,"M04","取证和报警","拍脸、录视频、911 怎么说、谁先报警谁是报案人。","./academy/m04/"],[1,"M06","心理创伤支持","事后的害怕和愤怒，孩子和长辈怎么照顾。","./academy/m06/"],[1,"M07","家长和青少年","怎么和孩子谈歧视，孩子被欺负找学校。","./academy/m07/"],
+[2,"M01","认识歧视和仇恨犯罪","歧视、骚扰、偏见事件、仇恨犯罪的区别。","./academy/m01/"],[2,"M02","法律常识","刑事和民事、各州差异、少年司法。","./academy/m02/"],[2,"M05","法律援助和维权","受害人补偿、民事起诉、找律师。","./academy/m05/"],[2,"M08","媒体素养","识别谣言和仇恨言论，怎么举报。","./academy/m08/"],[2,"M10","历史脉络","排华法案、日裔集中营、陈果仁案到今天。","./academy/m10/"],
+[3,"M09","社区组织和倡导","写信、听证会发言、媒体三句话、跨族裔结盟、修法路径。","./academy/m09/"]];
 for(const n of [1,2,3])document.getElementById("lay"+n).innerHTML=mods.filter(m=>m[0]===n).map(([,c,t,d,h])=>`<a class="card" href="${h}" style="text-decoration:none;display:block"><b>${c}</b><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join("");
 const cor=[
 ["COR-20261226-01","未成年人代号统一用数据包的 A 套：-01 是 17 岁，-02 是案发时 12 岁的男孩，-03 是 15 岁女孩。"],
