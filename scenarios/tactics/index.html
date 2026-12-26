@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S99 套路拆解和社会经验 · 亚裔挺身学院</title>
+<meta name="description" content="对方常用的十二个套路，怎么认出来、怎么接；再加上读人、降级还是站住等七个社会经验模块。">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://tangerinesmile.github.io/asians-stand-up/scenarios/tactics/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="S99 套路拆解和社会经验 · 亚裔挺身学院">
+<meta property="og:description" content="对方常用的十二个套路，怎么认出来、怎么接；再加上读人、降级还是站住等七个社会经验模块。">
+<meta property="og:url" content="https://tangerinesmile.github.io/asians-stand-up/scenarios/tactics/">
+<meta property="og:image" content="https://tangerinesmile.github.io/asians-stand-up/assets/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#111418,#eef0f2);--mute:light-dark(#545b64,#a7aeb6);
+--line:light-dark(#dfe2e6,#2a2f36);--soft:light-dark(#f3f4f6,#181b20);--red:light-dark(#c8231a,#ff5a4d);
+--yel:#f2c230;--night:#101318;--night2:#1c2129}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:900}
+h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+/* top */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:12px;align-items:center;padding:8px max(5vw,16px)}
+.brand{font-weight:900;white-space:nowrap;text-decoration:none}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--mute)}
+.nav a[aria-current]{color:var(--ink);background:var(--soft);font-weight:700}
+.sos{flex:none;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:8px;font-size:15px}
+.private{background:var(--soft);color:var(--mute);font-size:13px;text-align:center;padding:6px 16px}
+/* hero */
+.hero{background:var(--night);color:#f4f5f7;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.01em}
+.hero p{color:#c9ced5;font-size:17px}
+.hero svg{width:100%;height:auto;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* grids */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+.card h3{margin-bottom:.35em}
+.card p{color:var(--mute);margin:0}
+.stance{border:0;border-top:4px solid var(--ink);border-radius:0;padding:16px 0 0}
+.stance b{display:block;font-size:22px;font-weight:900;margin-bottom:6px;line-height:1.25}
+.stance p{color:var(--ink)}
+.stance small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.soft{background:var(--soft)}
+.big{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1;color:var(--red)}
+.fig p{margin:.4em 0 0;color:var(--mute);font-size:15px}
+.rule{background:var(--red);color:#fff}
+.rule h2{color:#fff}
+.rule p{color:#fff;font-size:17px}
+.sec{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.sec a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:110px}
+.sec a:hover,.sec a:focus-visible{border-color:var(--ink)}
+.sec a b{display:block;font-size:18px;margin-bottom:4px}
+.sec a span{color:var(--mute);font-size:15px}
+/* blocks */
+.sub{border-bottom:1px solid var(--line);background:var(--bg)}
+.sub .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;padding-block:8px;font-size:15px}
+.sub a{text-decoration:none;color:var(--mute)}
+.sub a[aria-current]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.sub:empty{display:none}
+.learn{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.learn a{font-weight:700}
+.cite{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}
+.cite code{background:#232832;color:#e9edf1;border-radius:8px;padding:8px 10px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.cite button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid #5b626c;background:transparent;color:inherit;cursor:pointer}
+.layer{border-top:4px solid var(--ink);padding-top:14px;margin-top:22px}
+.layer h3{margin:0 0 4px}
+/* views */
+.view{display:none}.view.on{display:block}
+.lede{font-size:18px;color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900}
+.steps b{display:block}
+.say{background:var(--soft);border-radius:10px;padding:12px 14px;margin:8px 0 0;font-size:15px}
+.say i{font-style:normal;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--soft)}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);margin:2px 4px 2px 0;white-space:nowrap}
+.tag.r{background:var(--red);color:#fff}
+.note{font-size:13px;color:var(--mute)}
+.warn{border-left:4px solid var(--red);padding:12px 16px;background:var(--soft);border-radius:0 10px 10px 0;margin:16px 0}
+.warn p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.case{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.case .d{font-weight:700}
+.case .d small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.case h3{font-size:18px;margin:0 0 4px}
+.case p{margin:4px 0;color:var(--ink);font-size:15px}
+@media(max-width:600px){.case{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tl{display:grid;gap:0;margin:12px 0}
+.tl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:10px 0;border-left:3px solid var(--line);padding-left:14px;position:relative}
+.tl div::before{content:"";position:absolute;left:-8px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--ink)}
+.tl div.f::before{background:var(--red)}
+.tl b{font-weight:700}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--ink);border-radius:4px}
+.bar i.r{background:var(--red)}
+.lv{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.lv .card b{font-size:15px;color:var(--red)}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.chat{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
+.msg{padding:10px 14px;border-radius:12px;max-width:85%;font-size:15px}
+.msg.u{justify-self:end;background:var(--ink);color:var(--bg)}
+.msg.a{background:var(--soft)}
+.form{display:grid;gap:18px;max-width:760px}
+.form label{display:block;font-weight:700;margin-bottom:6px}
+.form small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.form input[type=text],.form input[type=date],.form input[type=time],.form select,.form textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.form textarea{min-height:110px;resize:vertical}
+.row2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:6px;font-weight:400;border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;margin:0;cursor:pointer}
+.form button{font:inherit;font-weight:700;min-height:48px;padding:10px 22px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer;justify-self:start}
+pre{background:var(--soft);padding:14px;border-radius:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.story{border-top:4px solid var(--ink);padding-top:16px}
+.story dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;margin:0}
+.story dt{font-weight:700}.story dd{margin:0}
+@media(max-width:600px){.story dl{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--night);color:#c9ced5;font-size:14px}
+footer p{max-width:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}.bar{grid-template-columns:90px minmax(0,1fr) 40px}}
+@media(prefers-reduced-motion:no-preference){.flame{animation:fl 2.4s ease-in-out infinite alternate}@keyframes fl{to{opacity:.7}}}
+
+@media(max-width:720px){.top .wrap{flex-wrap:wrap;row-gap:4px}.brand{flex:1}.nav{order:3;flex-basis:100%}}
+.sub .wrap{padding-inline:max(5vw,16px);overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.sub a{flex:none}
+.dates{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:14px}
+.dates .card{border-top:4px solid var(--red)}
+.dates .when{font-weight:900;font-size:18px}
+.dates .left{display:inline-block;margin-top:6px;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft)}
+</style>
+<style>
+.lesson{max-width:860px}
+.lesson h2{margin-top:36px;padding-top:12px;border-top:1px solid var(--line)}
+.lesson h3{margin-top:22px}
+.lesson table{margin:12px 0}
+.lesson blockquote{margin:12px 0;padding:12px 16px;background:var(--soft);border-left:4px solid var(--red);border-radius:8px}
+.lesson blockquote p{margin:4px 0}
+.lesson details{margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:10px}
+.lesson summary{cursor:pointer;font-weight:700}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:8px}
+.crumb a{color:inherit}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../">亚裔挺身学院<span class="note"> · Asians Stand Up</span></a>
+  <nav class="nav"><a href="../../#track">案件追踪中心</a><a href="../../academy/">学院</a><a href="../../#about">关于与方法</a></nav>
+  <a class="sos" href="../../#help">紧急求助</a>
+</div></header>
+<main>
+<article class="band"><div class="wrap lesson">
+  <p class="crumb"><a href="../../">首页</a> / <a href="../">情景话术</a> / S99</p>
+  <span class="layerbadge">情景话术 · S99</span>
+  <h1>套路拆解和社会经验</h1>
+  <p class="lede">对方常用的十二个套路，怎么认出来、怎么接；再加上读人、降级还是站住等七个社会经验模块。</p>
+  <h2 id="十二个常见套路">十二个常见套路</h2>
+<h3 id="恶人先告状">恶人先告状</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 对方先动手或先骂，却第一个喊“他打我”</li>
+<li><strong>怎么应对：</strong> 马上录像，请目击者留联系方式，自己也报警、做笔录</li>
+</ul>
+<blockquote>
+<p>我也要报案。这位先生看到了经过，请您留一下电话。</p>
+<p>I want to file a report too. Sir, you saw what happened. Can I have your number?</p>
+</blockquote>
+<h3 id="darvo-反咬否认攻击颠倒受害者和加害者">DARVO 反咬（否认、攻击、颠倒受害者和加害者）</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 先否认，再攻击你的人品，最后把自己说成受害者</li>
+<li><strong>怎么应对：</strong> 说出套路，把话题拉回事实；不自证人品</li>
+</ul>
+<blockquote>
+<p>你在把事情颠倒过来说。我们只谈视频里发生了什么。</p>
+<p>You're flipping this around. Let's stick to what the video shows.</p>
+</blockquote>
+<h3 id="对方家属反咬">对方家属反咬</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 事后加害者家人说你歧视他们、欺负孩子、要求道歉，甚至反投诉</li>
+<li><strong>怎么应对：</strong> 不当面争辩，不签任何东西，所有沟通转书面，走学校或律师程序</li>
+</ul>
+<blockquote>
+<p>我理解你们想保护家人。这件事我只通过学校（或律师）书面处理。</p>
+<p>I understand you want to protect your family. I'll handle this only in writing, through the school.</p>
+</blockquote>
+<h3 id="卖惨装弱">卖惨装弱</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 加害者哭诉“我好害怕他”，争取围观者同情</li>
+<li><strong>怎么应对：</strong> 不跟着情绪走，站远一点，对围观者说事实</li>
+</ul>
+<blockquote>
+<p>大家可以看录像。是他先过来的。</p>
+<p>Anyone can see the video. He came at me first.</p>
+</blockquote>
+<h3 id="设套激怒">设套激怒</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 连续挑衅，同伴在拍，等你先动手</li>
+<li><strong>怎么应对：</strong> 镜头对着你就是警报；手放口袋或两侧，往后退</li>
+</ul>
+<blockquote>
+<p>我不会碰你。你在挑衅。</p>
+<p>I'm not touching you. You're provoking me.</p>
+</blockquote>
+<h3 id="只是开玩笑你太敏感">“只是开玩笑”“你太敏感”</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 被指出后把问题转成你的性格问题</li>
+<li><strong>怎么应对：</strong> 不自我怀疑，把焦点放回那句话本身</li>
+</ul>
+<blockquote>
+<p>是不是玩笑不由你一个人决定。这句话就是冒犯人。</p>
+<p>Whether it's a joke isn't up to you alone. That line was offensive.</p>
+</blockquote>
+<h3 id="假道歉">假道歉</h3>
+<ul>
+<li><strong>怎么认出来：</strong> “如果你不舒服，我很抱歉”</li>
+<li><strong>怎么应对：</strong> 指出差别，说清你要什么</li>
+</ul>
+<blockquote>
+<p>我不需要你为我的感受道歉。我需要你不再这样说。</p>
+<p>I don't need you to be sorry I feel this way. I need you to stop saying it.</p>
+</blockquote>
+<h3 id="抢功">抢功</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 你的想法被别人换个说法在老板面前讲</li>
+<li><strong>怎么应对：</strong> 事前留书面痕迹；当场接话补细节</li>
+</ul>
+<blockquote>
+<p>谢谢你接着我周一邮件里的想法说。我补充一下数据。</p>
+<p>Thanks for picking up my idea from Monday's email. Let me add the numbers.</p>
+</blockquote>
+<h3 id="起哄围攻">起哄围攻</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 一群人一起笑、一起起哄，让你孤立</li>
+<li><strong>怎么应对：</strong> 不跟一群人吵；离开，事后书面上报</li>
+</ul>
+<blockquote>
+<p>我不跟一群人吵。这件事我会写下来交给经理。</p>
+<p>I'm not arguing with a crowd. I'll put this in writing to the manager.</p>
+</blockquote>
+<h3 id="抢先报警">抢先报警</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 对方边打电话边编故事</li>
+<li><strong>怎么应对：</strong> 你也马上打 911；警察到了说短句，提视频和证人，细节等律师</li>
+</ul>
+<blockquote>
+<p>我有视频，还有证人。我是受害的一方。</p>
+<p>I have video and a witness. I'm the one who was attacked.</p>
+</blockquote>
+<h3 id="剪辑视频带节奏">剪辑视频带节奏</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 网上只放你发火的十秒</li>
+<li><strong>怎么应对：</strong> 保存完整视频和时间线；只发一次事实说明；必要时找律师</li>
+</ul>
+<blockquote>
+<p>完整视频在这里，前 20 分钟发生了什么，大家自己看。</p>
+<p>Here's the full video, including the 20 minutes before that clip.</p>
+</blockquote>
+<h3 id="各打五十大板">各打五十大板</h3>
+<ul>
+<li><strong>怎么认出来：</strong> 管事的人说“双方都有问题”</li>
+<li><strong>怎么应对：</strong> 要求对方说出你具体做错了什么；要书面结果和上诉途径</li>
+</ul>
+<blockquote>
+<p>请告诉我我具体做错了什么。请把处理结果写给我。</p>
+<p>Please tell me exactly what I did wrong, and put your decision in writing.</p>
+</blockquote>
+<h2 id="社会经验">社会经验</h2>
+<h3 id="读人">读人</h3>
+<ul>
+<li>情绪型：降温、说清、守住利益</li>
+<li>挑人型：不被挑中、离开、报案</li>
+<li>表演型：不给画面、后退、自己也拍</li>
+<li>规则型：书面、期限、抄送上级</li>
+<li>快动手信号：四处看、侧身、手藏起来、缩短距离、突然沉默；两个以上就离开</li>
+</ul>
+<h3 id="降级还是站住">降级还是站住</h3>
+<ul>
+<li>有武器、多人、带孩子或老人：离开</li>
+<li>只是嘴上骂、有距离、周围有人：说一句再走</li>
+<li>熟人同事邻居：当场短句，事后书面</li>
+<li>机构人员：要名字、书面答复、上诉途径</li>
+<li>网上：存证、举报、一次事实说明</li>
+</ul>
+<h3 id="现场找盟友">现场找盟友</h3>
+<ul>
+<li>点名具体的人</li>
+<li>找有身份的人：店员、保安、司机</li>
+<li>看向人群、站到人多的一边</li>
+<li>请目击者留电话或视频</li>
+<li>自己也当别人的盟友：五步法</li>
+</ul>
+<h3 id="留证">留证</h3>
+<ul>
+<li>5 秒内打开录像</li>
+<li>照片云端备份</li>
+<li>30 分钟内写下时间、地点、原话、外貌、在场的人</li>
+<li>电话后发邮件确认；加州不偷录私下电话</li>
+<li>每件事一个文件夹，日期开头</li>
+</ul>
+<h3 id="职场政治">职场政治</h3>
+<ul>
+<li>每周三行进度邮件</li>
+<li>会前开小会</li>
+<li>区分导师和推荐人</li>
+<li>HR 先保护公司：书面、副本、期限</li>
+<li>和同事互相放大发言</li>
+</ul>
+<h3 id="邻居房东学校">邻居、房东、学校</h3>
+<ul>
+<li>平时存人情</li>
+<li>先读规则：物业规约、租约、学区政策</li>
+<li>升级阶梯：当面短句、书面、抄送上级、外部机构</li>
+</ul>
+<h3 id="华人最该改的三个习惯">华人最该改的三个习惯</h3>
+<ul>
+<li>当场不说、事后憋气 → 当场一句、事后一封邮件</li>
+<li>怕麻烦不报案 → 报案是在提高攻击者的成本</li>
+<li>只说不写 → 重要的事都落在文字上</li>
+</ul>
+<h2 id="不能越过的线">不能越过的线</h2>
+<ul>
+<li>不威胁（可能构成加州刑法第 422 条刑事威胁罪）</li>
+<li>不动手</li>
+<li>不造谣（诽谤风险）</li>
+<li>不人肉（不公开住址、电话、单位、孩子信息）</li>
+<li>不骗人（不冒充警察律师记者，不伪造证据）</li>
+</ul>
+<h2 id="来源">来源</h2>
+<ul>
+<li>学院《话术与社会经验库》v1 2026-12-26。</li>
+</ul>
+
+  <nav class="pager" aria-label="上一页和下一页"><a href="../online/">← S11 网络骚扰</a><span></span></nav>
+</div></article>
+</main>
+<footer class="band"><div class="wrap">
+  <p><b>亚裔挺身学院</b> · 情景话术 S99 · 更新于 2026-12-26</p>
+  <p>本站提供法律常识，不构成法律意见。法律内容还没有经执业律师审阅，以法条原文和官方页面为准。不公开任何未成年人和私人的身份信息。</p>
+  <p><a href="../../corrections/" style="color:inherit">更正记录</a> · <a href="../../en/" lang="en" style="color:inherit">English</a></p>
+  <div class="cite"><span>引用本页：</span><code>亚裔挺身学院.《S99 套路拆解和社会经验》. 更新于 2026-12-26. https://tangerinesmile.github.io/asians-stand-up/scenarios/tactics/</code></div>
+</div></footer>
+</body>
+</html>
