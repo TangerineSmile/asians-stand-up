@@ -219,7 +219,8 @@
       var p = pmap[id], vals = wk.map(function (w) { return (grid[id] || {})[w] || 0; });
       return '<div class="card"><h4>' + esc(p.phrase) + '</h4><div class="meta">' + esc(id) + " · 首见 " + esc(p.first_seen || "不详") + " · " + vb(p.verification) + " · 共 " + vals.reduce(function (a, b) { return a + b; }, 0) + " 条</div>" + spark(vals, 180, 30) + "<p><b>意思：</b>" + esc(p.meaning_zh) + "</p>" + (p.origin_zh ? "<p><b>来源：</b>" + esc(p.origin_zh) + "</p>" : "") + (p.risk_zh ? "<p><b>为什么危险：</b>" + esc(p.risk_zh) + "</p>" : "") + (p.variants && p.variants.length ? '<p class="meta">变体：' + esc(p.variants.slice(0, 8).join(" / ")) + "</p>" : "") + "</div>";
     }).join("");
-    var offE = E.filter(function (e) { return e.channel === "offline"; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+    var THREAT = { "PH-01": 1, "PH-03": 1, "PH-04": 1, "PH-05": 1, "PH-06": 1, "PH-13": 1, "PH-15": 1, "PH-19": 1, "PH-11": 1, "PH-12": 1 };
+    var offE = E.filter(function (e) { return e.channel === "offline" && (THREAT[e.phrase_id] || e.act_level >= 1) && e.phrase_id !== "PH-02" && e.phrase_id !== "PH-18"; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
     $("#rhOffline").innerHTML = offE.map(function (e) {
       return '<li><span class="d">' + esc(e.date) + "</span> " + vb(e.verification) + ' <span class="lvbadge l' + (e.act_level || 0) + '">行为 ' + (e.act_level || 0) + "</span> " + esc(e.city || "") + (e.date < START ? "（梁案前基线）" : "") + "<br>" + (e.excerpt ? "「" + esc(e.excerpt) + "」" : '<span class="mute">（原话不公开）</span>') + " · " + esc(pmap[e.phrase_id] ? pmap[e.phrase_id].phrase : e.phrase_id) + " · 说话人：" + esc(SPK[e.speaker] || e.speaker) + (e.speaker_code ? "（" + esc(e.speaker_code) + "）" : "") + (e.linked_act ? "<br>伴随行为：" + esc(e.linked_act) : "") + '<div class="src">' + srcList(e.sources, 3) + "</div></li>";
     }).join("");
