@@ -94,8 +94,8 @@ code{overflow-wrap:anywhere}
 .view{display:none}.view.on{display:block}
 .lede{font-size:18px;color:var(--mute)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px}
+.steps>li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900}
 .steps b{display:block}
 .say{background:var(--soft);border-radius:10px;padding:12px 14px;margin:8px 0 0;font-size:15px}
 .say i{font-style:normal;font-weight:700}
