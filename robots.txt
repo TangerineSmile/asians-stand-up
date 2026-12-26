@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tangerinesmile.github.io/asians-stand-up/sitemap.xml
