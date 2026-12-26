@@ -9,7 +9,7 @@ const btn=document.createElement('button');btn.id='asu-chat-btn';btn.textContent
 const box=document.createElement('section');box.id='asu-chat';box.setAttribute('aria-label','Asians Stand Up support chatbot');
 box.innerHTML=`<header><b>Support assistant · 支持助手</b><small>Answers from this website. Legal guidance and support; not your lawyer. Danger now: call 911. Self-harm: call/text 988.</small></header><div id="asu-msgs"></div><form id="asu-form"><input id="asu-input" autocomplete="off" placeholder="Ask about help, school, law… 提问…"><button id="asu-send">Send</button></form>`;
 document.body.append(btn,box);const msgs=box.querySelector('#asu-msgs'),input=box.querySelector('#asu-input');
-btn.onclick=()=>{box.classList.toggle('open');if(box.classList.contains('open'))input.focus()};
+btn.onclick=()=>{box.classList.toggle('open');if(box.classList.contains('open')){input.focus();loadSite()}};
 function add(text,who='a',src=''){const d=document.createElement('div');d.className='asu-m asu-'+who;d.textContent=text;if(src){const s=document.createElement('div');s.className='asu-src';s.textContent=src;d.append(s)}msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d}
 add('Hi. Ask me about getting help, school bullying, reporting, laws, or what to do next. I search this website first, then answer with sources. 你好，可以问求助、学校欺凌、报案、法律和下一步。');
 let chunksPromise=null,enginePromise=null;
