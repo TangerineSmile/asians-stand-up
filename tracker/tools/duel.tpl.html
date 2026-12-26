@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两军对垒看板</title>
+<meta name="claude:search" content="一块像牌桌和棋盘的对局看板：挺身一方对仇恨与暴力一方。北美各州省是棋盘上的格子，有人站出来就落一颗金子；每个关键日期是一墩牌，记下诉求推进还是受挫；对弈区把常见的仇恨说法和有出处的回答放在一起。读者可以选一件事落自己的一子。也叫对局看板、记分卡、棋盘地图。">
+
+<style>
+:root{color-scheme:dark;
+--bg:#16382c;--felt2:#1c4436;--felt3:#123026;--wood:#4a2f1c;--wood2:#6b4529;
+--ink:#f1e9d6;--mute:#bfb8a3;--line:rgba(241,233,214,.16);--panel:#1c4436;
+--gold:#d4ac5a;--gold2:rgba(212,172,90,.32);--goldink:#2a1d0e;
+--ox:#8e2f37;--ox2:rgba(142,47,55,.5);--char:#25272b;--ivory:#f4ecd8;--cardink:#2a2520}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1d4a3a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,h4{font-family:"Noto Serif SC","Songti SC",serif}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.25;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:66ch}
+.sub{color:var(--mute);font-size:17px}
+.num{font-family:"Noto Serif SC",serif;font-weight:700;font-variant-numeric:tabular-nums lining-nums;line-height:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:28px}
+.top b{color:var(--ink);font-family:"Noto Serif SC",serif}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.nav a{flex:none;text-decoration:none;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--ink)}
+.nav a:focus-visible,button:focus-visible,input:focus-visible,.rounds:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* score pad */
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);margin-top:28px;background:var(--ivory);color:var(--cardink);border-radius:6px;border:10px solid var(--wood);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.35)}
+.side{padding:clamp(18px,3vw,30px)}
+.side h3{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px}
+.side h3::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.side.b{--c:var(--gold)}.side.r{--c:var(--ox)}
+.side .who{font-size:13px;color:#6b6252;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.st{border-top:1px solid rgba(42,37,32,.18);padding-top:10px}
+.st .num{font-size:clamp(34px,4.8vw,54px)}
+.side.b .st .num{color:#8a6420}.side.r .st .num{color:var(--ox)}
+.st small{display:block;font-size:14px;line-height:1.4;margin-top:6px}
+.st em{font-style:normal;font-size:13px;color:#6b6252}
+.vs{border-inline:1px solid rgba(42,37,32,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px clamp(12px,2vw,24px);text-align:center;font-family:"Noto Serif SC",serif;color:#6b6252}
+.vs .num{font-size:46px;color:var(--cardink)}
+.vs span{font-size:14px;line-height:1.4}
+@media(max-width:720px){.card{grid-template-columns:1fr}.vs{flex-direction:row;gap:10px;padding:10px;border-inline:0;border-block:1px solid rgba(42,37,32,.2)}.vs .num{font-size:28px}}
+.note{font-size:14px;color:var(--mute);margin-top:12px;max-width:none}
+
+/* board */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+@media(max-width:900px){.mapgrid{grid-template-columns:1fr}}
+.meter{height:10px;background:var(--felt3);border-radius:99px;overflow:hidden;display:flex;margin:10px 0 6px;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.meter i{display:block;height:100%;transition:width .8s ease}
+.meterlab{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);gap:8px;flex-wrap:wrap}
+.boardframe{background:var(--wood);padding:10px;border-radius:6px;margin-top:16px;box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06)}
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;background:var(--felt3)}
+.tl{aspect-ratio:1;border:0;border-radius:0;background:var(--sq);color:rgba(241,233,214,.5);font:600 clamp(9px,1.25vw,13px)/1 "Noto Sans SC",sans-serif;position:relative;cursor:pointer;padding:0;display:grid;place-items:center}
+.l{--sq:#2b5644}.d{--sq:#214837}.sq{aspect-ratio:1;background:var(--sq);opacity:.55}
+.tl::before{content:"";position:absolute;inset:16%;border-radius:50%;transition:background .7s ease,box-shadow .7s ease,transform .7s ease;transform:scale(.6)}
+.tl.v::before{background:radial-gradient(circle at 35% 30%,#f0d48d,var(--gold) 55%,#9c7630);box-shadow:0 3px 6px rgba(0,0,0,.45);transform:scale(1)}
+.tl.p::before{box-shadow:inset 0 0 0 2px var(--gold);transform:scale(.9)}
+.tl.v{color:var(--goldink)}.tl.p{color:var(--gold)}
+.tl span{position:relative;z-index:1}
+.tl.sel{box-shadow:inset 0 0 0 2px var(--ivory)}
+.tl b{position:absolute;right:3%;top:3%;z-index:2;min-width:16px;height:16px;border-radius:50%;background:var(--ox);color:var(--ivory);font:700 10px/16px "Noto Sans SC",sans-serif;text-align:center;box-shadow:0 0 0 1.5px var(--felt3)}
+.gap{grid-column:1/-1;font-size:12px;color:var(--mute);padding:6px 8px;background:var(--wood2);text-align:center}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c);box-shadow:var(--s,none)}
+.replay{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.replay input{flex:1;min-width:180px;accent-color:var(--gold);height:44px}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:500}
+.btn.blue{background:var(--gold);color:var(--goldink);font-weight:700}
+.date{font-family:"Noto Serif SC",serif;min-width:7em}
+.detail{background:var(--ivory);color:var(--cardink);border-radius:6px;padding:20px;max-height:660px;overflow:auto;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.detail a{color:#7a5518}
+.detail h3{margin:0 0 4px;font-size:22px}
+.detail .note{color:#6b6252}
+.ev{border-top:1px solid rgba(42,37,32,.15);padding:10px 0;font-size:15px;line-height:1.55}
+.ev .k{font-size:13px;color:#6b6252;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.g{font-size:12px;border:1px solid rgba(42,37,32,.25);border-radius:4px;padding:0 5px}
+
+/* tempo */
+.chart{width:100%;height:300px;display:block;margin-top:16px}
+.chart text{font:13px "Noto Sans SC",sans-serif;fill:var(--mute)}
+.chart .ann{fill:var(--ink);font-family:"Noto Serif SC",serif}
+
+/* tricks */
+.rounds{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 18px;margin-top:16px}
+.rd{flex:0 0 min(240px,74vw);aspect-ratio:5/7;scroll-snap-align:start;border-radius:12px;padding:16px 16px 14px;background:var(--ivory);color:var(--cardink);display:flex;flex-direction:column;gap:8px;position:relative;box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.06)}
+.rd .k{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6b6252}
+.rd .idx{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:700;color:var(--cardink);line-height:1}
+.rd .res{font-size:13px;padding:2px 10px;border-radius:99px;color:var(--goldink);background:var(--gold)}
+.rd .res.lo{background:var(--ox);color:var(--ivory)}.rd .res.up{background:var(--char);color:var(--ivory)}
+.rd h4{margin:4px 0 0;font-size:17px;line-height:1.45}
+.rd .ask{font-size:13px;color:#6b6252}
+.rd .cd{font-size:30px;color:#8a6420}
+.rd a{font-size:13px;margin-top:auto;color:#7a5518}
+.rd.next{background:var(--felt3);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 18px rgba(0,0,0,.3)}
+.rd.next .k,.rd.next .ask{color:var(--mute)}.rd.next .idx{color:var(--gold)}.rd.next a{color:var(--gold)}.rd.next .cd{color:var(--gold)}
+.rnav{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+
+/* exchange */
+.deb{display:grid;gap:16px;margin-top:18px}
+.dr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) auto;border-radius:8px;overflow:hidden;background:var(--ivory);color:var(--cardink);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+@media(max-width:760px){.dr{grid-template-columns:1fr}}
+.dr .c{padding:18px;background:var(--char);color:var(--ivory)}
+.dr .c q{display:block;font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;quotes:none}
+.dr .c small{font-size:13px;color:#d9a3a8}
+.dr .c .mv{font-size:12px;color:#a9a39a;display:block;margin-bottom:6px}
+.dr .a{padding:18px;font-size:16px}
+.dr .a .mv{font-size:12px;color:#8a6420;display:block;margin-bottom:6px}
+.dr .a small{display:block;margin-top:8px;font-size:13px;color:#6b6252}
+.dr .a a{color:#7a5518}
+.dr .v{padding:12px 16px;display:flex;flex-direction:column;gap:8px;justify-content:center;border-left:1px solid rgba(42,37,32,.12)}
+@media(max-width:760px){.dr .v{border-left:0;border-top:1px solid rgba(42,37,32,.12);flex-direction:row;flex-wrap:wrap;align-items:center}}
+.vb{min-height:44px;border-radius:99px;border:1px solid rgba(42,37,32,.3);background:transparent;color:var(--cardink);padding:0 14px;font-size:14px}
+.vb[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--goldink);font-weight:700}
+.vb.r[aria-pressed=true]{background:var(--char);border-color:var(--char);color:var(--ivory)}
+
+/* discipline */
+.disc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;border:1px solid var(--gold2);border-radius:8px;padding:clamp(18px,3vw,30px);margin-top:20px}
+.disc .num{font-size:60px;color:var(--gold)}
+.disc ul{margin:8px 0 0;padding-left:20px}
+@media(max-width:600px){.disc{grid-template-columns:1fr}}
+
+/* your move */
+.join{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:18px}
+@media(max-width:860px){.join{grid-template-columns:1fr}}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.act{text-align:left;border:1px solid var(--line);background:var(--felt2);color:var(--ink);border-radius:8px;padding:14px 14px 14px 48px;min-height:92px;display:flex;flex-direction:column;gap:4px;position:relative}
+.act::before{content:"";position:absolute;left:14px;top:16px;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--gold);transition:background .4s}
+.act b{font-size:16px;font-weight:500}.act span{font-size:14px;color:var(--mute)}
+.act[aria-pressed=true]{border-color:var(--gold2)}
+.act[aria-pressed=true]::before{background:radial-gradient(circle at 35% 30%,#f0d48d,var(--gold) 55%,#9c7630)}
+.share{background:var(--ivory);color:var(--cardink);border-radius:8px;border:10px solid var(--wood);padding:22px;display:flex;flex-direction:column;gap:10px}
+.share .num{font-size:68px;color:#8a6420}
+.share .btn{border-color:#8a6420;color:#7a5518;align-self:start}
+.mock{font-size:13px;color:#6b6252}
+footer{font-size:14px;color:var(--mute);background:var(--felt3)}
+footer p{max-width:90ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+<div class="wrap">
+ <div class="top"><span><b>亚裔挺身学院</b> · 追踪中心 · 对局看板</span> <a href="../" style="margin-left:10px">← 回到追踪中心</a>
+ <nav class="nav" aria-label="看板分区"><a href="#map">棋盘</a><a href="#momentum">局势</a><a href="#rounds">每一墩</a><a href="#debate">对弈</a><a href="#join">轮到你</a></nav></div>
+ <h1 id="headline">梁杰财遇害后，北美已有 16 个州省落子</h1>
+ <p class="sub" id="lede">这是一盘长棋。对方出手快，我们一步一步走：集会、听证、修法、教育，每一步都记在这张记分卡上。实心金子是官方文件或两个独立来源；空心金圈是主办方预告或单一来源，还在核实。</p>
+ <div class="card" aria-label="记分卡">
+  <div class="side b"><h3>我方 · 挺身</h3><p class="who">站出来的人和他们走的每一步</p><div class="stats" id="sb"></div></div>
+  <div class="vs"><span>开局第</span><span class="num" id="days">31</span><span>天</span></div>
+  <div class="side r"><h3>对方 · 仇恨与暴力</h3><p class="who">行为和言论，不指任何族裔</p><div class="stats" id="sr"></div></div>
+ </div>
+ <p class="note">两栏的数不能相减，所以这张卡不写总分：仇恨一方严重少报，话术是定向检索收录的样本，不是全网总量。</p>
+</div>
+</header>
+
+<section class="band" id="map"><div class="wrap">
+ <h2 id="maph">棋盘：65 格，每有人站出来就落一子</h2>
+ <div class="meter" aria-hidden="true"><i id="m1" style="background:var(--gold)"></i><i id="m2" style="background:var(--gold2)"></i></div>
+ <div class="meterlab"><span id="ml1"></span><span id="ml2"></span></div>
+ <div class="mapgrid">
+  <div>
+   <div class="boardframe"><div class="tiles" id="tiles" role="group" aria-label="州省棋盘，点一格看详情"></div></div>
+   <div class="legend"><span style="--c:var(--gold)">金子：已核实有人站出来</span><span style="--c:transparent;--s:inset 0 0 0 2px var(--gold)">金圈：只有预告</span><span style="--c:var(--ox)">暗红角标：已核实的仇恨事件数</span></div>
+   <div class="replay"><button class="btn blue" id="play" type="button">复盘 31 天</button><input type="range" id="slider" min="0" max="31" value="31" aria-label="选择日期"><span class="date" id="dlab"></span></div>
+  </div>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+ </div>
+</div></section>
+
+<section class="band" id="momentum" style="background:var(--panel)"><div class="wrap">
+ <h2>局势：12-12 我方一天落子最多；12-14 以后，对方话术变密</h2>
+ <p class="sub">线上方的金色是每天的挺身行动（实色已核实，淡色只有预告）；线下方是每天收录的仇恨话术条数（多数是待核实线索，只计数），暗红圆点是当天已核实的仇恨事件。</p>
+ <svg class="chart" id="chart" role="img" aria-label="每日挺身行动与仇恨话术对比图"></svg>
+</div></section>
+
+<section class="band" id="rounds"><div class="wrap">
+ <h2 id="roundh">每一墩</h2>
+ <p class="sub">像桥牌一样一墩一墩地记：每张牌看的是社区诉求有没有往前走，不是谁打败了谁。法院对未成年人的裁定只写事实。最右边是还没出的牌。</p>
+ <div class="rounds" id="rlist" tabindex="0" aria-label="回合列表，可左右滑动"></div>
+ <div class="rnav"><button class="btn" id="rp" type="button" aria-label="往前翻牌">往前翻</button><button class="btn" id="rn" type="button" aria-label="往后翻牌">往后翻</button><button class="btn blue" id="rnext" type="button">看下一墩</button></div>
+</div></section>
+
+<section class="band" id="debate" style="background:var(--panel)"><div class="wrap">
+ <h2>对弈：对方出这一手，我们这样应</h2>
+ <p class="sub">左边是对方出得最多的说法，按收录条数排；右边是我们的应手和出处。你可以判一判哪边更有说服力，判断只存在你自己的浏览器里，不改变任何计数。纯辱骂不上棋盘，只计数。</p>
+ <div class="deb" id="deb"></div>
+ <div class="disc">
+  <div><div class="num" id="discn">15</div><div>条收录</div></div>
+  <div><b style="font-size:20px">这不是我们的分</b>
+  <p style="margin:6px 0 0">评论区里也有人对涉案未成年人或黑人群体整体辱骂、喊打喊杀。我们单列统计，不转载，也不算作挺身。我方纪律：</p>
+  <ul><li>不辱骂任何族裔，不给任何种族定罪</li><li>不点名、不骚扰任何未成年人和他们的家人</li><li>不转载仇恨原文</li><li>中国政府、中国政治、华人分开说</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="join"><div class="wrap">
+ <h2>轮到你落子</h2>
+ <p class="sub">不用一次做很多。选一件这周能做到的事，做完点一下，就是你落下的一子。</p>
+ <div class="join">
+  <div class="acts" id="acts"></div>
+  <div class="share" id="share">
+   <span>我为梁杰财落下了</span><span class="num" id="mine">0</span><span id="minel">子</span>
+   <p id="sharetext" style="margin:0"></p>
+   <button class="btn" id="copy" type="button">复制这段话去分享</button>
+   <span class="mock">演示版：现在只记在你自己的浏览器里。接上后台后，这里会显示全站一共有多少人站出来。</span>
+  </div>
+ </div>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+ <p>数据截至 <span id="asof"></span>，来自追踪中心：地图点 <span id="evn"></span> 个（只算 11-25 以后），话术收录 <span id="rht"></span> 条。核实等级按全站标准：A 官方文件；B 两个互相独立的可靠来源；C 单一来源或 AI 抓取未复核。C 级仇恨事件只计数、不展示标题；C 级话术不展示原话。地点只到城市。涉案未成年人只用代号。梁案按反亚裔暴力全面报道；截至 12-24，三名被告都未被以仇恨罪起诉，法律定性以官方为准。</p>
+</div></footer>
+
+<script>
+const DATA=__DATA__;
+const EXTRA=__EXTRA__;
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:null;
+const AB=g=>g==='A'||g==='B';
+const NAMES={AK:'阿拉斯加',ME:'缅因',WI:'威斯康星',VT:'佛蒙特',NH:'新罕布什尔',WA:'华盛顿州',ID:'爱达荷',MT:'蒙大拿',ND:'北达科他',MN:'明尼苏达',IL:'伊利诺伊',MI:'密歇根',NY:'纽约州',MA:'马萨诸塞',OR:'俄勒冈',NV:'内华达',WY:'怀俄明',SD:'南达科他',IA:'艾奥瓦',IN:'印第安纳',OH:'俄亥俄',PA:'宾夕法尼亚',NJ:'新泽西',CT:'康涅狄格',RI:'罗得岛',CA:'加利福尼亚',UT:'犹他',CO:'科罗拉多',NE:'内布拉斯加',MO:'密苏里',KY:'肯塔基',WV:'西弗吉尼亚',VA:'弗吉尼亚',MD:'马里兰',DE:'特拉华',AZ:'亚利桑那',NM:'新墨西哥',KS:'堪萨斯',AR:'阿肯色',TN:'田纳西',NC:'北卡罗来纳',SC:'南卡罗来纳',DC:'华盛顿特区',OK:'俄克拉何马',LA:'路易斯安那',MS:'密西西比',AL:'阿拉巴马',GA:'佐治亚',HI:'夏威夷',TX:'得克萨斯',FL:'佛罗里达',PR:'波多黎各',YT:'育空',NT:'西北地区',NU:'努纳武特',BC:'不列颠哥伦比亚',AB:'艾伯塔',SK:'萨斯喀彻温',MB:'马尼托巴',ON:'安大略',QC:'魁北克',NB:'新不伦瑞克',NS:'新斯科舍',PE:'爱德华王子岛',NL:'纽芬兰与拉布拉多'};
+const ROWS=[
+ [['AK',1],['ME',12]],
+ [['WI',7],['VT',11],['NH',12]],
+ [['WA',2],['ID',3],['MT',4],['ND',5],['MN',6],['IL',7],['MI',8],['NY',10],['MA',11]],
+ [['OR',2],['NV',3],['WY',4],['SD',5],['IA',6],['IN',7],['OH',8],['PA',9],['NJ',10],['CT',11],['RI',12]],
+ [['CA',2],['UT',3],['CO',4],['NE',5],['MO',6],['KY',7],['WV',8],['VA',9],['MD',10],['DE',11]],
+ [['AZ',3],['NM',4],['KS',5],['AR',6],['TN',7],['NC',8],['SC',9],['DC',10]],
+ [['OK',5],['LA',6],['MS',7],['AL',8],['GA',9]],
+ [['HI',1],['TX',5],['FL',10],['PR',12]]];
+const CAROWS=[[['YT',1],['NT',2],['NU',3],['NL',11]],[['BC',1],['AB',2],['SK',3],['MB',4],['ON',6],['QC',8],['NB',10],['NS',11],['PE',12]]];
+const ALL=[...CAROWS.flat(),...ROWS.flat()].map(x=>x[0]);
+const EV=DATA.events.slice().sort((a,b)=>a.d.localeCompare(b.d));
+const START=new Date(2026,10,25);
+const dayStr=i=>{const d=new Date(START);d.setDate(d.getDate()+i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const short=s=>(+s.slice(5,7))+'-'+(+s.slice(8,10));
+const DAYS=Math.max(1,Math.round((new Date(DATA.asof+'T12:00:00')-START)/864e5));
+$('days').textContent=DAYS;$('slider').max=DAYS;$('slider').value=DAYS;$('play').textContent='复盘 '+DAYS+' 天';
+
+// scoreboard
+const act=EV.filter(e=>e.s==='a'),hate=EV.filter(e=>e.s==='h');
+const aV=act.filter(e=>AB(e.g)),hV=hate.filter(e=>AB(e.g));
+const cities=a=>new Set(a.map(e=>e.city+'|'+e.r)).size;
+const lit=(arr)=>new Set(arr.map(e=>e.r));
+const rhHost=Object.values(DATA.rh_grp).reduce((a,b)=>a+b,0);
+const stat=(n,label,sub)=>`<div class="st"><div class="num">${n}</div><small>${label}${sub?`<br><em>${sub}</em>`:''}</small></div>`;
+$('sb').innerHTML=stat(aV.length,'场已核实的行动',`另有 ${act.length-aV.length} 场预告待核实`)+stat(lit(act).size,'个州省有人站出来',`其中 ${lit(aV).size} 个已核实`)+stat(cities(act),'座城市',`其中 ${cities(aV)} 座已核实`)+stat('14.3万+','笔捐款（12-10）','超过 1,000 万美元');
+$('sr').innerHTML=stat(hV.length,'起已核实的仇恨事件',`另有 ${hate.length-hV.length} 起待核实`)+stat(cities(hV),'座城市发生',[...new Set(hV.map(e=>e.city))].join('、'))+stat(DATA.rh_ab,'条已核实的仇恨话术',`另有 ${DATA.rh_total-DATA.rh_ab} 条待核实线索；当面说出的已核实 ${DATA.offline} 条`)+stat(DATA.rh_grp_ab['威胁'],'条已核实的威胁或叫好',`另有 ${DATA.rh_grp['威胁']-DATA.rh_grp_ab['威胁']} 条待核实；“next Jacky”“踩头”“活该”`);
+$('headline').textContent=`梁杰财遇害后，北美已有 ${lit(aV).size} 个州省落子`;$('lede').insertAdjacentHTML('afterbegin',`已核实的 ${lit(aV).size} 个之外，还有 ${lit(act).size-lit(aV).size} 个州省有主办方预告的活动，加起来 ${lit(act).size} 个。`);$('asof').textContent=DATA.asof;$('rht').textContent=DATA.rh_total;$('evn').textContent=EV.length;
+
+// tiles
+const tiles=$('tiles');let sel='NY';
+const cell=(code,col,row)=>`<button type="button" class="tl ${(col+row)%2?'d':'l'}" data-sq="${(col+row)%2?'d':'l'}" data-c="${code}" style="grid-column:${col};grid-row:${row}" aria-label="${NAMES[code]}">${code}</button>`;
+let html='';CAROWS.forEach((r,i)=>r.forEach(([c,col])=>html+=cell(c,col,i+1)));
+html+=`<div class="gap" style="grid-row:3">加拿大在上，美国在下；格子按大致地理排列，不按面积</div>`;
+ROWS.forEach((r,i)=>r.forEach(([c,col])=>html+=cell(c,col,i+4)));
+const used=new Set();CAROWS.forEach((r,i)=>r.forEach(([,col])=>used.add(col+'/'+(i+1))));ROWS.forEach((r,i)=>r.forEach(([,col])=>used.add(col+'/'+(i+4))));
+for(const row of [1,2,4,5,6,7,8,9,10,11])for(let col=1;col<=12;col++)if(!used.has(col+'/'+row))html+=`<i class="sq ${(col+row)%2?'d':'l'}" style="grid-column:${col};grid-row:${row}" aria-hidden="true"></i>`;
+tiles.innerHTML=html;
+function paint(upto){
+ const evs=EV.filter(e=>e.d<=upto);
+ const st={};
+ for(const e of evs){const s=st[e.r]||(st[e.r]={v:0,p:0,h:0});if(e.s==='a')AB(e.g)?s.v++:s.p++;else if(AB(e.g))s.h++;}
+ let nv=0,np=0;
+ tiles.querySelectorAll('.tl').forEach(t=>{const s=st[t.dataset.c];t.className='tl '+t.dataset.sq+(s?.v?' v':s?.p?' p':'')+(t.dataset.c===sel?' sel':'');
+  if(s?.v)nv++;else if(s?.p)np++;
+  t.innerHTML='<span>'+esc(t.dataset.c)+'</span>'+(s?.h?`<b>${s.h}</b>`:'');
+  t.setAttribute('aria-label',NAMES[t.dataset.c]+(s?`：已核实行动 ${s.v}，预告 ${s.p}，仇恨事件 ${s.h}`:'：还没有记录'));});
+ const T=ALL.length;
+ $('m1').style.width=nv/T*100+'%';$('m2').style.width=np/T*100+'%';
+ $('ml1').textContent=`已核实落子 ${nv} 格`;$('ml2').textContent=`加上预告共 ${nv+np} / ${T} 格`;
+ $('dlab').textContent='截至 '+short(upto);
+ showDetail(upto);
+}
+function showDetail(upto){
+ const evs=EV.filter(e=>e.r===sel&&e.d<=upto).sort((a,b)=>b.d.localeCompare(a.d));
+ const hc=evs.filter(e=>e.s==='h'&&!AB(e.g)).length;
+ const list=evs.filter(e=>e.ti).map(e=>{const u=safeUrl(e.u);
+  return `<div class="ev"><div class="k"><span><i class="dot" style="background:${e.s==='h'?'var(--ox)':AB(e.g)?'var(--gold)':'transparent'};box-shadow:inset 0 0 0 1.5px var(--gold)"></i>${e.s==='h'?(AB(e.g)?'对方':'对方（待核实）'):AB(e.g)?'我方':'我方（待核实）'}</span><span>${short(e.d)}</span><span>${esc(e.city)}</span><span class="g">${esc(e.g)} 级</span></div>${esc(e.ti)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">来源</a>`:''}</div>`}).join('');
+ $('detail').innerHTML=`<h3>${esc(NAMES[sel]||sel)}</h3><p class="note" style="margin:0 0 8px">${evs.length?`截至 ${short(upto)}：${evs.filter(e=>e.s==='a').length} 场挺身，${evs.filter(e=>e.s==='h').length} 起仇恨事件`:'这里还没有记录。你所在的城市有活动，可以告诉我们。'}</p>${list}${hc?`<div class="ev">另有 ${hc} 起仇恨事件只有单一来源，正在核实，暂不展示。</div>`:''}`;
+}
+tiles.addEventListener('click',e=>{const t=e.target.closest('.tl');if(!t)return;sel=t.dataset.c;paint(dayStr(+$('slider').value))});
+$('slider').addEventListener('input',e=>paint(dayStr(+e.target.value)));
+let timer=null;
+$('play').addEventListener('click',()=>{
+ if(timer){clearInterval(timer);timer=null;$('play').textContent='复盘 '+DAYS+' 天';return}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let i=reduce?DAYS:0;$('slider').value=i;paint(dayStr(i));$('play').textContent='暂停';
+ timer=setInterval(()=>{i++;$('slider').value=i;paint(dayStr(i));if(i>=DAYS){clearInterval(timer);timer=null;$('play').textContent='再复盘一次'}},650);
+});
+paint(dayStr(DAYS));
+
+// momentum chart
+const svg=$('chart');
+function draw(){
+ const W=svg.clientWidth||800,H=300,pl=34,pr=10,top=18,mid=150,bot=268;
+ const days=[...Array(DAYS+1)].map((_,i)=>dayStr(i));
+ const per=days.map(d=>{const a=EV.filter(e=>e.d===d&&e.s==='a');return{d,v:a.filter(e=>AB(e.g)).length,p:a.filter(e=>!AB(e.g)).length,h:EV.filter(e=>e.d===d&&e.s==='h'&&AB(e.g)).length,r:DATA.rh_daily[d]||0}});
+ const maxA=Math.max(...per.map(x=>x.v+x.p)),maxR=Math.max(...per.map(x=>x.r));
+ const bw=(W-pl-pr)/per.length,ya=v=>(mid-top-4)*Math.sqrt(v/maxA),yr=v=>(bot-mid-22)*v/maxR;
+ let s=`<line x1="${pl}" x2="${W-pr}" y1="${mid}" y2="${mid}" stroke="var(--ivory)" stroke-width="1" opacity=".7"/>`;
+ per.forEach((x,i)=>{const X=pl+i*bw+1,w=Math.max(bw-2,1);
+  const hv=ya(x.v+x.p)*(x.v/(x.v+x.p||1)),hp=ya(x.v+x.p)-hv;
+  if(hv)s+=`<rect x="${X}" y="${mid-hv}" width="${w}" height="${hv}" fill="var(--gold)"><title>${short(x.d)} 已核实行动 ${x.v}</title></rect>`;
+  if(hp)s+=`<rect x="${X}" y="${mid-hv-hp}" width="${w}" height="${hp}" fill="var(--gold2)"><title>${short(x.d)} 预告 ${x.p}</title></rect>`;
+  if(x.r)s+=`<rect x="${X}" y="${mid}" width="${w}" height="${yr(x.r)}" fill="rgba(37,39,43,.85)" stroke="var(--ox)" stroke-width=".6"><title>${short(x.d)} 话术收录 ${x.r}</title></rect>`;
+  for(let k=0;k<x.h;k++)s+=`<circle cx="${X+w/2}" cy="${mid+6+k*9}" r="3.6" fill="var(--ox)" stroke="var(--ivory)" stroke-width=".8"><title>${short(x.d)} 已核实仇恨事件 ${x.h}</title></circle>`;
+  if(i%7===0||i===DAYS)s+=`<text x="${X+w/2}" y="${H-8}" text-anchor="middle">${short(x.d)}</text>`;});
+ const ann=[[17,'全美梁杰财日，一天 104 子',-1],[19,'检方公开录像后，“他先动手”变多',1],[28,'S9938A 被搁置',1]];
+ ann.forEach(([i,t,dir])=>{const X=pl+i*bw+bw/2;const p=per[i];const y=dir<0?mid-ya(p.v+p.p)-6:mid+yr(p.r)+16;
+  const anchor=X>W*.7?'end':'start';s+=`<text class="ann" x="${X+(anchor==='end'?-4:4)}" y="${Math.max(14,Math.min(y,bot))}" text-anchor="${anchor}">${t}</text>`});
+ s+=`<text x="0" y="${top+10}">我方</text><text x="0" y="${bot-4}">对方</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+// rounds
+const today=new Date();today.setHours(0,0,0,0);
+const parse=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const R=EXTRA.rounds.filter(r=>!r.skip);
+const up=R.filter(r=>r.res==='推进').length,lo=R.filter(r=>r.res==='受挫').length;
+$('roundh').textContent=`每一墩：诉求推进 ${up} 墩，受挫 ${lo} 墩，下一墩在 ${short(EXTRA.next.find(n=>parse(n.d)>=today)?.d||EXTRA.next[0].d)}`;
+$('rlist').innerHTML=R.map((r,ri)=>{const u=safeUrl(r.u);return `<article class="rd"><div class="k"><span class="idx">${ri+1}</span><span>${short(r.d)}</span><span class="res ${r.res==='受挫'?'lo':''}">${esc(r.res)}</span></div><h4>${esc(r.ti)}</h4><div class="ask">诉求：${esc(r.ask)} · ${esc(r.g)} 级</div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.un)}</a>`:''}</article>`}).join('')+
+ EXTRA.next.map((n,i)=>{const dd=Math.round((parse(n.d)-today)/864e5);const u=safeUrl(n.u);return `<article class="rd next" id="nx${i}"><div class="k"><span class="idx">${R.length+i+1}</span><span>${short(n.d)}</span><span class="res up">${dd>0?'还没出':dd===0?'今天出':'已过'}</span></div><div class="num cd">${dd>0?dd+' 天后':dd===0?'今天':''}</div><h4>${esc(n.ti)}</h4><div class="ask">你能做：${esc(n.can)}</div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">出处</a>`:''}</article>`}).join('');
+const rl=$('rlist');
+$('rp').addEventListener('click',()=>rl.scrollBy({left:-rl.clientWidth*.8,behavior:'smooth'}));
+$('rn').addEventListener('click',()=>rl.scrollBy({left:rl.clientWidth*.8,behavior:'smooth'}));
+$('rnext').addEventListener('click',()=>{const i=EXTRA.next.findIndex(n=>parse(n.d)>=today);$('nx'+Math.max(i,0))?.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})});
+rl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('rn').click();if(e.key==='ArrowLeft')$('rp').click()});
+requestAnimationFrame(()=>{const i=EXTRA.next.findIndex(n=>parse(n.d)>=today);const el=$('nx'+Math.max(i,0));if(el)rl.scrollLeft=el.offsetLeft-rl.offsetLeft-rl.clientWidth*.55});
+
+// storage
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+// debate
+const votes=store.get('duel-votes',{});
+const D=EXTRA.debate.slice().sort((a,b)=>b.n-a.n);
+$('deb').innerHTML=D.map(x=>{const u=safeUrl(x.u);return `<div class="dr"><div class="c"><span class="mv">对方这一手</span><q>${esc(x.claim)}</q><small>收录 ${x.n} 条（多数待核实，只计数不公开原话）</small></div><div class="a"><span class="mv">我们的应手</span>${esc(x.reb)}<small>出处：${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.un)}</a>`:esc(x.un)} · ${esc(x.g)} 级</small></div><div class="v" role="group" aria-label="哪边更有说服力"><button type="button" class="vb" data-p="${x.ph}" data-v="us" aria-pressed="${votes[x.ph]==='us'}">这一手应得好</button><button type="button" class="vb r" data-p="${x.ph}" data-v="them" aria-pressed="${votes[x.ph]==='them'}">我还没被说服</button></div></div>`}).join('');
+$('deb').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;votes[b.dataset.p]=votes[b.dataset.p]===b.dataset.v?null:b.dataset.v;store.set('duel-votes',votes);
+ $('deb').querySelectorAll(`.vb[data-p="${b.dataset.p}"]`).forEach(x=>x.setAttribute('aria-pressed',String(votes[b.dataset.p]===x.dataset.v)))});
+$('discn').textContent=DATA.disc;
+
+// join
+const ACTS=[
+ {id:'testify',t:'1-12 去市议会作证',s:'现场或书面都可以，报名方式公布后我们会更新'},
+ {id:'letter',t:'给州议员写信',s:'要求 2027 年会期重提 Jacky\'s Law'},
+ {id:'lesson',t:'学完一节学院课程',s:'从“遇到仇恨暴力怎么办”开始'},
+ {id:'share',t:'把一节课发给一个人',s:'家人、同事或孩子的家长群'},
+ {id:'bystander',t:'学一次旁观者出手',s:'分散、记录、陪伴、报警'},
+ {id:'tip',t:'告诉我们你所在城市的活动',s:'帮地图点亮一个灰色的州'},
+ {id:'vigil',t:'参加一次本地悼念或集会',s:'带上朋友，和平、不对立'},
+ {id:'report',t:'遇到仇恨就报警并记录',s:'时间、地点、录像，事后报给社区组织'}];
+let done=store.get('duel-acts',[]);
+function renderActs(){
+ $('acts').innerHTML=ACTS.map(a=>`<button type="button" class="act" data-id="${a.id}" aria-pressed="${done.includes(a.id)}"><b>${esc(a.t)}</b><span>${esc(a.s)}</span></button>`).join('');
+ $('mine').textContent=done.length;$('minel').textContent=done.length?'子':'子，从一件小事开始';
+ const names=ACTS.filter(a=>done.includes(a.id)).map(a=>a.t);
+ $('sharetext').textContent=done.length?`我为梁杰财站出来了：${names.join('、')}。我们不让仇恨成为下一个先例。#WeAreJacky`:'选一件事，这里会生成一段可以发给朋友的话。';
+}
+$('acts').addEventListener('click',e=>{const b=e.target.closest('.act');if(!b)return;const id=b.dataset.id;done=done.includes(id)?done.filter(x=>x!==id):[...done,id];store.set('duel-acts',done);renderActs()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sharetext').textContent);$('copy').textContent='已复制'}catch{$('copy').textContent='复制没成功，请长按文字手动复制'}});
+renderActs();
+}
+</script>
+</body>
+</html>

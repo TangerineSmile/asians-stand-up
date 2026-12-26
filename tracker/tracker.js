@@ -61,10 +61,11 @@
     var asOf = m.as_of, wk = numDay(dayNum(asOf) - 6);
     var nR = D.rhetoric.entries.filter(function (e) { return e.date >= wk; }).length;
     var nM = D["map-events"].events.filter(function (e) { return e.date >= wk && !e.baseline; }).length;
-    var parts = ["数据截至 " + asOf + "（" + esc(D.daily.edition || "") + "）", "最近 7 天新收录：言论 " + nR + " 条，地图事件 " + nM + " 个"];
+    var P = m.pending || {};
+    var parts = ["数据截至 " + asOf + "（" + esc(D.daily.edition || "") + "）", "已核实：言论 " + m.counts.rhetoric + " 条，地图 " + m.counts.map + " 点", "待核实线索 " + ((P.rhetoric || 0) + (P.map_hate || 0) + (P.map_action || 0)) + " 条（只计数）"];
     if (next) parts.push("下一个庭期：" + next.date + (next.time ? " " + next.time + " 美东" : "") + "，还有 " + daysUntil(next.date) + " 天");
     $("#statusbar").innerHTML = parts.map(function (p) { return "<span>" + p + "</span>"; }).join("");
-    $("#footStamp").textContent = "数据发布时间 " + m.published_at + "（UTC）。条数：言论 " + m.counts.rhetoric + "、地图 " + m.counts.map + "、案件时间线 " + m.counts.timeline + "。";
+    $("#footStamp").textContent = "数据发布时间 " + m.published_at + "（UTC）。已核实条数：言论 " + m.counts.rhetoric + "、地图 " + m.counts.map + "、案件时间线 " + m.counts.timeline + "、公众表态 " + m.counts.voices + "。";
     $("#edition").textContent = (D.daily.edition || "") + " · " + D.daily.as_of;
   }
 
@@ -74,8 +75,10 @@
     var ev = D["map-events"].events.filter(function (e) { return !e.baseline; });
     var hate = ev.filter(function (e) { return e.side === "hate"; }).length;
     var cities = {}; ev.forEach(function (e) { cities[e.city + e.region] = 1; });
-    var off = D.rhetoric.entries.filter(function (e) { return e.channel === "offline" && e.date >= START; }).length;
-    $("#kpis").innerHTML = kpi(D.rhetoric.entries.length, "条借案言论记录") + kpi(off, "条当面说出口") + kpi(hate, "起仇恨事件（11-25 后）") + kpi(ev.length - hate, "场社区行动") + kpi(Object.keys(cities).length, "个城市") + kpi(D.sentiment.voices.length, "位公众人物和机构表态");
+    var P = D.manifest.pending || {};
+    var off = D.rhetoric.entries.filter(function (e) { return e.channel === "offline" && e.date >= START && e.phrase_id !== "PH-02" && e.phrase_id !== "PH-18"; }).length;
+    $("#kpis").innerHTML = kpi(hate, "起已核实的仇恨事件（11-25 后）") + kpi(ev.length - hate, "场已核实的社区行动") + kpi(Object.keys(cities).length, "个城市") + kpi(off, "起已核实的当面仇恨言论") + kpi(P.rhetoric || 0, "条借案言论线索（待核实，只计数）") + kpi(D.sentiment.voices.length, "位公众人物和机构表态（已核实）");
+    $("#changes").innerHTML = (D.daily.changes || []).map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
     $("#headline").innerHTML = D.daily.headline.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
     $("#countdown").innerHTML = upcoming().slice(0, 6).map(function (d) {
       var n = daysUntil(d.date);
@@ -104,7 +107,7 @@
     // 同城多点用向日葵排布散开
     var slot = {};
     all.forEach(function (e) {
-      e._ann = /预告|未确认|已排期/.test((e.notes || "") + (e.title_zh || ""));
+      e._ann = !!e.announced_only;
       var xy = proj([e.lon, e.lat]);
       if (!xy || xy[0] < 0 || xy[0] > bm.w || xy[1] < 0 || xy[1] > bm.h) { off.push(e); e._xy = null; return; }
       var k = e.lat + "," + e.lon; var i = slot[k] = (slot[k] || 0) + 1; i -= 1;
@@ -113,6 +116,8 @@
     });
     $("#offmap").textContent = off.length ? "地图范围外 " + off.length + " 个：" + off.map(function (e) { return e.date + " " + e.city + "（" + (TYPE[e.type] || e.type) + "）"; }).join("；") + "。" : "";
     $("#mapNotes").innerHTML = (D.daily.map || []).map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
+    var PM = D.manifest.pending || {};
+    $("#offmap").insertAdjacentHTML("beforebegin", '<p class="pend">另有待核实：行动 ' + (PM.map_action || 0) + " 场（其中 " + (PM.map_action_announced || 0) + " 场只有主办方预告），仇恨事件 " + (PM.map_hate || 0) + " 起。核实后上图。</p>");
 
     var last = D["map-events"].as_of, d0 = dayNum(START), d1 = dayNum(last);
     var r = $("#fDay"); r.max = d1 - d0; r.value = d1 - d0;
@@ -127,7 +132,7 @@
       return all.filter(function (e) {
         if (e.side === "hate" && !$("#fHate").checked) return false;
         if (e.side === "action" && !$("#fAct").checked) return false;
-        if ($("#fVer").checked && e.verification === "C") return false;
+        if ($("#fVer").checked && e.verification !== "A") return false;
         if (e.baseline) return $("#fBase").checked;
         var n = dayNum(e.date);
         if (mode === "cum") return n <= day;
@@ -174,7 +179,7 @@
       s += '<text x="' + (x + 4) + '" y="' + (H - 32 - hh) + '">' + weeks[w].h + '</text><text x="' + (x + bw / 2) + '" y="' + (H - 32 - ah) + '">' + weeks[w].a + "</text>";
       s += '<text x="' + (x + 4) + '" y="' + (H - 12) + '">' + md(w) + " 起</text>";
     });
-    $("#weekChart").innerHTML = '<div class="chart"><svg viewBox="0 0 ' + W + " " + H + '">' + s + '</svg></div><p class="small mute">红：仇恨一方；蓝：行动一方（含主办方预告）。按周一起算。</p>';
+    $("#weekChart").innerHTML = '<div class="chart"><svg viewBox="0 0 ' + W + " " + H + '">' + s + '</svg></div><p class="small mute">红：已核实的仇恨事件；蓝：已核实的社区行动。按周一起算。</p>';
     var cities = {};
     cur.forEach(function (e) { var k = e.city + (e.region ? "，" + e.region : ""); cities[k] = cities[k] || { h: 0, a: 0 }; cities[k][e.side === "hate" ? "h" : "a"]++; });
     var ck = Object.keys(cities).sort(function (a, b) { return (cities[b].h * 3 + cities[b].a) - (cities[a].h * 3 + cities[a].a); }).slice(0, 15);
@@ -203,21 +208,23 @@
     $("#rhNotes").innerHTML = (D.daily.rhetoric || []).map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
     var cur = E.filter(function (e) { return e.date >= START; });
     var cnt = function (f) { return cur.filter(f).length; };
-    $("#rhKpis").innerHTML = kpi(cur.length, "条（11-25 之后）") + kpi(P.length, "种说法") + kpi(cnt(function (e) { return e.channel === "offline"; }), "条线下当面") + kpi(cnt(function (e) { return e.act_level >= 2; }), "条伴随动手") + kpi(cnt(function (e) { return e.speaker === "adult"; }), "条确认是成年人") + kpi(cnt(function (e) { return e.speaker === "minor"; }), "条确认是未成年人") + kpi(cnt(function (e) { return e.verification !== "C"; }), "条 A、B 级");
+    var PEND = R.pending_by_phrase_week || {}, ptot = function (id) { var t = 0; for (var k in PEND[id] || {}) t += PEND[id][k]; return t; };
+    var pall = 0; P.forEach(function (p) { pall += ptot(p.id); });
+    $("#rhKpis").innerHTML = kpi(cur.length, "条已核实（11-25 之后）") + kpi(pall, "条待核实线索（只计数）") + kpi(P.length, "种说法") + kpi(cnt(function (e) { return e.channel === "offline"; }), "条已核实的线下当面") + kpi(cnt(function (e) { return e.act_level >= 2; }), "条伴随动手") + kpi(cnt(function (e) { return e.speaker === "adult"; }), "条确认是成年人") + kpi(cnt(function (e) { return e.speaker === "minor"; }), "条确认是未成年人");
     var weeks = {}; cur.forEach(function (e) { weeks[weekStart(e.date.length === 7 ? e.date + "-01" : e.date)] = 1; });
     var wk = Object.keys(weeks).sort();
     var grid = {}; cur.forEach(function (e) { var w = weekStart(e.date.length === 7 ? e.date + "-01" : e.date); grid[e.phrase_id] = grid[e.phrase_id] || {}; grid[e.phrase_id][w] = (grid[e.phrase_id][w] || 0) + 1; });
     var base = E.filter(function (e) { return e.date < START; });
-    var pids = P.map(function (p) { return p.id; }).sort(function (a, b) { var s = function (id) { var t = 0; for (var k in grid[id] || {}) t += grid[id][k]; return t; }; return s(b) - s(a); });
+    var pids = P.map(function (p) { return p.id; }).sort(function (a, b) { var s = function (id) { var t = 0; for (var k in grid[id] || {}) t += grid[id][k]; return t * 1000 + ptot(id); }; return s(b) - s(a); });
     var maxc = 1; pids.forEach(function (id) { wk.forEach(function (w) { maxc = Math.max(maxc, (grid[id] || {})[w] || 0); }); });
-    $("#rhHeat").innerHTML = "<tr><th>说法</th>" + wk.map(function (w) { return '<th class="num">' + md(w) + " 周</th>"; }).join("") + '<th class="num">合计</th><th class="num">梁案前基线</th></tr>' + pids.map(function (id) {
+    $("#rhHeat").innerHTML = "<tr><th>说法</th>" + wk.map(function (w) { return '<th class="num">' + md(w) + " 周</th>"; }).join("") + '<th class="num">已核实合计</th><th class="num">待核实线索</th><th class="num">梁案前基线</th></tr>' + pids.map(function (id) {
       var tot = 0, cells = wk.map(function (w) { var v = (grid[id] || {})[w] || 0; tot += v; var a = v / maxc; return '<td class="num' + (v ? "" : " c0") + '" style="background:rgba(200,35,26,' + (a * 0.55).toFixed(2) + ')">' + v + "</td>"; }).join("");
       var b = base.filter(function (e) { return e.phrase_id === id; }).length;
-      return "<tr><td>" + esc(id) + " " + esc(pmap[id].phrase) + "</td>" + cells + '<td class="num"><b>' + tot + '</b></td><td class="num">' + (b || "") + "</td></tr>";
+      return "<tr><td>" + esc(id) + " " + esc(pmap[id].phrase) + "</td>" + cells + '<td class="num"><b>' + tot + '</b></td><td class="num mute">' + (ptot(id) || "") + '</td><td class="num">' + (b || "") + "</td></tr>";
     }).join("");
     $("#rhPhrases").innerHTML = pids.map(function (id) {
       var p = pmap[id], vals = wk.map(function (w) { return (grid[id] || {})[w] || 0; });
-      return '<div class="card"><h4>' + esc(p.phrase) + '</h4><div class="meta">' + esc(id) + " · 首见 " + esc(p.first_seen || "不详") + " · " + vb(p.verification) + " · 共 " + vals.reduce(function (a, b) { return a + b; }, 0) + " 条</div>" + spark(vals, 180, 30) + "<p><b>意思：</b>" + esc(p.meaning_zh) + "</p>" + (p.origin_zh ? "<p><b>来源：</b>" + esc(p.origin_zh) + "</p>" : "") + (p.risk_zh ? "<p><b>为什么危险：</b>" + esc(p.risk_zh) + "</p>" : "") + (p.variants && p.variants.length ? '<p class="meta">变体：' + esc(p.variants.slice(0, 8).join(" / ")) + "</p>" : "") + "</div>";
+      return '<div class="card"><h4>' + esc(p.phrase) + '</h4><div class="meta">' + esc(id) + " · 首见 " + esc(p.first_seen || "不详") + " · " + vb(p.verification) + " · 已核实 " + vals.reduce(function (a, b) { return a + b; }, 0) + " 条 · 待核实线索 " + ptot(id) + " 条</div>" + spark(vals, 180, 30) + "<p><b>意思：</b>" + esc(p.meaning_zh) + "</p>" + (p.origin_zh ? "<p><b>来源：</b>" + esc(p.origin_zh) + "</p>" : "") + (p.risk_zh ? "<p><b>为什么危险：</b>" + esc(p.risk_zh) + "</p>" : "") + (p.variants && p.variants.length ? '<p class="meta">变体：' + esc(p.variants.slice(0, 8).join(" / ")) + "</p>" : "") + "</div>";
     }).join("");
     var THREAT = { "PH-01": 1, "PH-03": 1, "PH-04": 1, "PH-05": 1, "PH-06": 1, "PH-13": 1, "PH-15": 1, "PH-19": 1, "PH-11": 1, "PH-12": 1 };
     var offE = E.filter(function (e) { return e.channel === "offline" && (THREAT[e.phrase_id] || e.act_level >= 1) && e.phrase_id !== "PH-02" && e.phrase_id !== "PH-18"; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
@@ -232,7 +239,7 @@
       var fp = $("#rhP").value, fl = $("#rhPlat").value, fc = $("#rhCh").value, fs = $("#rhSp").value, fv = $("#rhV").value, q = $("#rhQ").value.trim().toLowerCase();
       var rows = E.filter(function (e) {
         if (fp && e.phrase_id !== fp) return false; if (fl && e.platform !== fl) return false; if (fc && e.channel !== fc) return false; if (fs && e.speaker !== fs) return false;
-        if (fv === "AB" && e.verification === "C") return false; if (fv && fv !== "AB" && e.verification !== fv) return false;
+        if (fv && e.verification !== fv) return false;
         if (q && ((e.excerpt || "") + (e.city || "") + (e.linked_act || "") + (e.notes || "")).toLowerCase().indexOf(q) < 0) return false;
         return true;
       }).sort(function (a, b) { return b.date.localeCompare(a.date); });
@@ -321,6 +328,7 @@
     var m = D.manifest;
     var dl = [["rhetoric.json", "言论扩散（JSON）"], ["csv/rhetoric.csv", "言论扩散（CSV）"], ["map-events.json", "两军对垒地图事件（JSON）"], ["csv/map-events.csv", "地图事件（CSV）"], ["sentiment.json", "舆情抽样（JSON）"], ["csv/sentiment-series.csv", "舆情每周抽样（CSV）"], ["liang.json", "梁案追踪（JSON）"], ["csv/liang-timeline.csv", "梁案时间线（CSV）"], ["csv/liang-dates.csv", "庭期和关键日期（CSV）"], ["manifest.json", "版本清单"]];
     $("#downloads").innerHTML = dl.map(function (x) { return '<li><a href="data/' + x[0] + '" download>' + x[1] + "</a></li>"; }).join("");
+    $("#lic").textContent = m.license ? " 许可：" + m.license + "。" : " 数据许可方式还在确定，在此之前请注明出处和数据日期后引用。";
     $("#cite").textContent = "亚裔挺身学院（Asians Stand Up）追踪中心，数据截至 " + m.as_of + "。https://tangerinesmile.github.io/asians-stand-up/tracker/\nAsians Stand Up Tracker, data as of " + m.as_of + ". https://tangerinesmile.github.io/asians-stand-up/tracker/";
   }
 })();

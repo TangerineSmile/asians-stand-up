@@ -20,7 +20,7 @@
  <div class="wrap">
   <a class="brand" href="../">亚裔挺身学院</a>
   <nav class="nav" aria-label="追踪中心栏目">
-   <a href="#today">今日</a><a href="#map">两军对垒地图</a><a href="#rhetoric">言论扩散</a><a href="#opinion">舆情</a><a href="#case">梁案追踪</a><a href="#data">方法与数据</a>
+   <a href="#today">今日</a><a href="#map">两军对垒地图</a><a href="#rhetoric">言论扩散</a><a href="#opinion">舆情</a><a href="#case">梁案追踪</a><a href="#data">方法与数据</a><a href="duel/">对局看板</a><a href="en/" lang="en">English</a>
   </nav>
   <a class="sos" href="../#help">紧急求助</a>
  </div>
@@ -33,8 +33,11 @@
  <div class="band dark"><div class="wrap">
   <p class="kicker">追踪中心 · <span id="edition"></span></p>
   <h1>不用翻遍社交平台，<br>这里看清事情发展到哪一步。</h1>
-  <p class="lede">梁杰财案之后，借案的威胁话术、网上的舆论、各地的仇恨事件和社区行动，本站每天汇总一次。每一条都写来源和核实等级：A 是官方文件或两家以上可信媒体，B 是一家可信媒体或原视频原帖，C 是单一来源或未复核。</p>
+  <p class="lede">梁杰财案之后，借案的威胁话术、网上的舆论、各地的仇恨事件和社区行动，本站每天汇总一次。网页上只放核实过的：A 是官方文件，B 是两个独立可靠来源（或一家可靠媒体加原视频原帖）。只有一个来源的线索标「待核实」，只计数。</p>
   <div class="kpis" id="kpis"></div>
+ </div></div>
+ <div class="band changes"><div class="wrap">
+  <h2>今天有什么变化</h2><ul class="points" id="changes"></ul>
  </div></div>
  <div class="band"><div class="wrap two">
   <div><h2>今日要点</h2><ol class="points" id="headline"></ol></div>
@@ -51,13 +54,13 @@
 <section class="view" id="v-map" data-view="map" hidden>
  <div class="band"><div class="wrap">
   <h2>两军对垒地图</h2>
-  <p>红点是仇恨一方：攻击、骚扰、威胁、借案言论。蓝点是行动一方：悼念、集会、抗议、听证、请愿、立法、护送巡逻、筹款。空心点是只有主办方预告、还没有媒体确认举行的活动。拖动时间条看事情怎么一天天展开；点一个点看来源。</p>
+  <p>红点是仇恨一方：攻击、骚扰、威胁、借案言论。蓝点是行动一方：悼念、集会、抗议、听证、请愿、立法、护送巡逻、筹款。地图只放已核实的点；只有主办方预告或只有一个来源的活动不上图，在下面写待核实的数量。拖动时间条看事情怎么一天天展开；点一个点看来源。</p>
   <ul class="points small" id="mapNotes"></ul>
   <div class="mapctl">
    <label><input type="checkbox" id="fHate" checked> <span class="dot hate"></span>仇恨一方</label>
    <label><input type="checkbox" id="fAct" checked> <span class="dot act"></span>行动一方</label>
    <label><input type="checkbox" id="fBase"> 显示 2020–2025 基线事件</label>
-   <label><input type="checkbox" id="fVer"> 只看 A、B 级</label>
+   <label><input type="checkbox" id="fVer"> 只看 A 级（官方文件）</label>
    <label class="grow">日期 <input type="range" id="fDay" min="0" max="0" value="0"> <output id="fDayOut"></output></label>
    <select id="fMode" aria-label="时间范围"><option value="cum">截至这一天累计</option><option value="day">只看这一天</option><option value="week">这一天及前 6 天</option></select>
    <button type="button" id="play" class="btn small">播放</button>
@@ -82,13 +85,13 @@
 <section class="view" id="v-rhetoric" data-view="rhetoric" hidden>
  <div class="band"><div class="wrap">
   <h2>言论扩散专题</h2>
-  <p>我们追踪借梁案的说法：哪些话、从哪天开始、在哪个平台、是成年人还是未成年人说的、有没有从网上走到线下。原话只摘几个词并遮掉脏字；C 级（单一来源或未复核）条目不公开原话，只计入统计。列出这些说法，是为了让大家一眼认出它们、知道它们传到了哪里，不代表本站认同；其中关于案情的说法（比如「他先动手」「他带了刀」）请对照<a href="#case">梁案追踪</a>里的法庭和检方记录。</p>
+  <p>我们追踪借梁案的说法：哪些话、从哪天开始、在哪个平台、是成年人还是未成年人说的、有没有从网上走到线下。原话只摘几个词并遮掉脏字。网页上只放已核实（A、B 级）的条目；只有一个来源的线索（大多是 X 关键词检索抓到、原帖我们打不开的帖子）只计数，不放原话和来源。列出这些说法，是为了让大家一眼认出它们、知道它们传到了哪里，不代表本站认同；其中关于案情的说法（比如「他先动手」「他带了刀」）请对照<a href="#case">梁案追踪</a>里的法庭和检方记录。</p>
   <ul class="points" id="rhNotes"></ul>
   <div class="kpis light" id="rhKpis"></div>
  </div></div>
  <div class="band soft"><div class="wrap">
   <h3>说法 × 每周条数</h3>
-  <p class="small mute">数字是本站收录条数，不是全网总量。X 的条目来自关键词检索，偏向带「Jacky」名字的回复帖。</p>
+  <p class="small mute">每周格子里是已核实条数；「待核实线索」一栏只计数，不算进已核实统计。都是本站收录条数，不是全网总量。</p>
   <div class="scroll"><table class="tbl heat" id="rhHeat"></table></div>
  </div></div>
  <div class="band"><div class="wrap">
@@ -107,7 +110,7 @@
    <select id="rhPlat"><option value="">全部平台</option></select>
    <select id="rhCh"><option value="">线上和线下</option><option value="online">线上</option><option value="offline">线下</option></select>
    <select id="rhSp"><option value="">全部说话人</option><option value="adult">成年人</option><option value="minor">未成年人</option><option value="unknown">不明</option></select>
-   <select id="rhV"><option value="AB">A、B 级</option><option value="">全部等级</option><option value="A">只看 A</option><option value="C">只看 C</option></select>
+   <select id="rhV"><option value="">A、B 级</option><option value="A">只看 A</option><option value="B">只看 B</option></select>
    <input type="search" id="rhQ" placeholder="搜关键词">
    <span id="rhCount" class="mute small"></span>
   </div>
@@ -177,9 +180,10 @@
    <h2>方法</h2>
    <h3>核实等级</h3>
    <ul class="points">
-    <li><b class="vb A">A</b> 官方文件（警方、检方、法院、议会），或两家以上独立可信媒体。</li>
-    <li><b class="vb B">B</b> 一家可信媒体，或能看到原视频、原帖。</li>
-    <li><b class="vb C">C</b> 单一来源、转述、传闻，或 AI 助手抓取后还没人工复核。C 级只计入统计，不公开原话。</li>
+    <li><b class="vb A">A</b> 官方文件：警方、检方、法院、政府机构的文件或公告。</li>
+    <li><b class="vb B">B</b> 两个互相独立的可靠来源互相印证；或一家可靠媒体，加上能看到的原视频、原帖。同一视频被多个账号转发不算第二来源。</li>
+    <li><b class="vb C">C</b> 只有一个来源，包括一家媒体、一个帖子、AI 抓取未复核。不上网页，只以「待核实」条数出现。</li>
+    <li><b class="vb">D</b> 无法核实、和可靠来源矛盾、或触犯红线。不采用。</li>
    </ul>
    <h3>证据层级（言论）</h3>
    <ul class="points"><li>T1 有录像、录音、截图或原帖原文。</li><li>T2 受害者本人讲述。</li><li>T3 转述、记者庭内记录或评论员概括。</li></ul>
@@ -195,7 +199,7 @@
   </div>
   <div>
    <h2>数据下载</h2>
-   <p>欢迎媒体、研究者和社区组织引用和转用，请注明出处和数据日期。</p>
+   <p>欢迎媒体、研究者和社区组织引用和转用，请注明出处和数据日期。<span id="lic"></span></p>
    <ul class="dl" id="downloads"></ul>
    <h3>引用格式</h3>
    <pre class="cite" id="cite"></pre>
