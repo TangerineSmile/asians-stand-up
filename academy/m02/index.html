@@ -167,6 +167,9 @@ footer p{max-width:none}
 .quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
 .quickfacts b{color:var(--mute);font-weight:700}
+.tldr{margin:16px 0;padding:14px 18px;border-radius:12px;border:2px solid var(--red);background:var(--bg)}
+.tldr ul{margin:8px 0 4px;padding-left:20px}
+.tldr li{margin:6px 0}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -184,6 +187,7 @@ footer p{max-width:none}
   <h1>法律常识：刑事、民事和少年司法</h1>
   <p class="lede">同一件事可以同时是刑事案和民事案。未成年人打人，又走另一套少年法庭。看懂这三条线，才知道新闻里的“不准保释”“家事法庭”“按成人起诉”是什么意思。</p>
   <div class="quickfacts"><div><b>花不花钱</b><span>学习免费。</span></div><div><b>谁会知道</b><span>不涉及。</span></div><div><b>接下来会怎样</b><span>看懂新闻里的程序，再决定要不要旁听庭期、写信。</span></div><div><b>上次核对</b><span>2026-12-26</span></div></div>
+  <div class="tldr"><b>2 分钟版</b><ul><li>刑事案是政府告被告，民事案是你自己告对方要赔偿，两条路可以同时走。</li><li>刑事要“排除合理怀疑”，民事只要“更可能是这样”，所以刑事判无罪，民事照样可能赢。</li><li>受害人在刑事案里是证人，可以在量刑前提交受害影响陈述。</li><li>未成年人另有一套法院，各州差别很大，纽约 12 岁涉谋杀只能进家事法庭。</li></ul><p class="note">下面是详细版，可以按小标题跳着看。</p></div>
   <h2 id="这一课你会学到">这一课你会学到</h2>
 <ul>
 <li>刑事案和民事案的区别：谁起诉、要证明到什么程度、结果是什么</li>
@@ -308,6 +312,17 @@ footer p{max-width:none}
 </ol>
 </details>
 
+<h2 id="练一练">练一练</h2>
+<blockquote>
+<p>检察官决定不起诉打你的人。你还能做什么？（提示：想想民事那条路。）</p>
+</blockquote>
+<p>照着话术页练一遍：<a href="../../scenarios/police/">和警察打交道</a>、<a href="../../scenarios/parent-calls-police-first/">对方家长抢先报警</a>。</p>
+<h2 id="下一步">下一步</h2>
+<ul>
+<li>民事和行政途径，看 <a href="../m05/">M05</a></li>
+<li>梁案为什么三个人走不同的法院，看 <a href="../../#liang">梁案专页</a></li>
+<li>想推动修法，看 <a href="../m09/">M09</a></li>
+</ul>
 <h2 id="来源">来源</h2>
 <ul>
 <li>学院少年司法研究报告（各州法条逐条核对）：纽约刑法 §30.00、§70.05，刑事诉讼法 §722.23，家事法院法 §355.3；加州福利与机构法典 §707、§875；得州家庭法 §54.02、§54.04</li>
