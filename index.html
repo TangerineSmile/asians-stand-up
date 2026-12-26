@@ -96,7 +96,7 @@ code{overflow-wrap:anywhere}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900}
-.steps b{display:block}
+.steps b{display:block}.steps .steps{margin-top:12px}.steps li>div{min-width:0}.steps li .note{display:block;margin-top:4px}.theme{flex:none;font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .say{background:var(--soft);border-radius:10px;padding:12px 14px;margin:8px 0 0;font-size:15px}
 .say i{font-style:normal;font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -169,7 +169,7 @@ footer p{max-width:none}
   <nav class="nav" id="nav">
     <a href="#track" data-b="track">案件追踪中心</a><a href="./tracker/">实时追踪</a><a href="#academy" data-b="learn">学院</a><a href="#about" data-b="about">关于与方法</a>
   </nav>
-  <a class="sos" href="#help">紧急求助</a>
+  <button class="theme" id="theme" type="button" aria-label="Toggle dark theme">◐</button><a class="sos" href="#help">紧急求助</a>
 </div></header>
 <nav class="sub" id="sub" aria-label="本栏目页面"></nav>
 
@@ -278,9 +278,9 @@ footer p{max-width:none}
       <li><div><b>你现在安全吗？不安全，请拨 911。</b><span class="note" lang="en">Are you safe right now? If not, call 911.</span></div></li>
       <li><div><b>今天不用决定要不要报警。先做三件事，给自己留好选择。</b><span class="note" lang="en">You don't have to decide today whether to report. These steps keep your options open.</span>
         <ul style="margin:8px 0 0;padding-left:20px">
-          <li>照片、聊天记录、衣物都留着，不要删，不要洗。<span class="note" lang="en"> Save photos, messages and clothing. Don't delete or wash anything.</span></li>
-          <li>记下时间、地点、对方原话、谁看见了，用什么语言写都可以。<span class="note" lang="en"> Write down the time, the place, the exact words and who saw it, in any language.</span></li>
-          <li>告诉一个你信任的人。<span class="note" lang="en"> Tell one person you trust.</span></li>
+          <li><div>照片、聊天记录、衣物都留着，不要删，不要洗。<span class="note" lang="en"> Save photos, messages and clothing. Don't delete or wash anything.</span></div></li>
+          <li><div>记下时间、地点、对方原话、谁看见了，用什么语言写都可以。<span class="note" lang="en"> Write down the time, the place, the exact words and who saw it, in any language.</span></div></li>
+          <li><div>告诉一个你信任的人。<span class="note" lang="en"> Tell one person you trust.</span></div></li>
         </ul></div></li>
       <li><div><b>有些途径的期限很短，请尽早看下一步。</b><span class="note" lang="en">Some options have short deadlines, so look at the next step soon.</span> <a href="./academy/m04/">取证和报警</a> · <a href="./academy/m05/">报警之外的三条路</a> · <a href="./facts/">各项期限</a></div></li>
     </ol>
@@ -883,5 +883,5 @@ addEventListener("hashchange",route);route();
 }
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
-</body>
+<script>const t=document.getElementById("theme"),r=document.documentElement;try{const v=localStorage.getItem("theme");if(v)r.dataset.theme=v}catch(e){}t.onclick=()=>{const d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}}</script></body>
 </html>
