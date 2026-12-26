@@ -167,6 +167,9 @@ footer p{max-width:none}
 .quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
 .quickfacts b{color:var(--mute);font-weight:700}
+.tldr{margin:16px 0;padding:14px 18px;border-radius:12px;border:2px solid var(--red);background:var(--bg)}
+.tldr ul{margin:8px 0 4px;padding-left:20px}
+.tldr li{margin:6px 0}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -183,6 +186,7 @@ footer p{max-width:none}
   
   <h1>事实表：期限、电话和金额</h1>
   <p class="lede">所有会变的事实集中在一张表里，写清来源和核对日期，过期自动隐藏。</p>
+  
   
   <p>期限、电话、金额这类会变的事实都放在这张表里，每条写来源、核对日期和下次核对日期。<b>过了下次核对日期还没复核的，会自动隐藏，改显示“请向官方确认”。</b>课程和法律库里的数字以这张表为准。</p>
 <p><label>按地区看：<select id="fx-area"><option value="">全部</option></select></label></p>
