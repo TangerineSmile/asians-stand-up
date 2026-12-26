@@ -1,0 +1,227 @@
+{
+ "dataset": "亚裔挺身学院 事实表",
+ "checked": "2026-12-26",
+ "rule": "过了下次核对日期的条目自动隐藏，显示“请向官方确认”。",
+ "facts": [
+  {
+   "id": "EMG-US-911",
+   "jurisdiction": "全美",
+   "zh": "紧急情况打 911，说 “I need a Mandarin (or Cantonese) interpreter”。",
+   "en": "Call 911 in an emergency and ask for an interpreter.",
+   "source": "学院整理",
+   "url": "",
+   "checked": "2026-12-26",
+   "next_check": "2027-12-26",
+   "risk": "稳定"
+  },
+  {
+   "id": "CRISIS-US-988",
+   "jurisdiction": "全美",
+   "zh": "心理危机打 988，接通后说 “Mandarin” 或 “Cantonese” 可请求电话口译；短信和网聊不保证有中文。",
+   "en": "988: say \"Mandarin\" or \"Cantonese\" to request phone interpretation.",
+   "source": "988 Lifeline",
+   "url": "https://988lifeline.org/faq/calling-the-988-lifeline/faq-is-the-988-lifeline-available-in-other-languages-for-non-english-speakers/",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "FBI-US-TIP",
+   "jurisdiction": "全美",
+   "zh": "向 FBI 报告仇恨犯罪：1-800-CALL-FBI（1-800-225-5324）或 tips.fbi.gov。",
+   "en": "Report hate crimes to the FBI: 1-800-CALL-FBI or tips.fbi.gov.",
+   "source": "司法部",
+   "url": "https://www.justice.gov/zh-hans/hatecrimes/report-a-hate-crime",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "FED-US-CRS",
+   "jurisdiction": "全美",
+   "zh": "联邦司法部社区关系服务处（CRS）已于 2025 年 9 月 30 日关闭，不再是求助渠道。旧资料里还列着它。",
+   "en": "DOJ Community Relations Service closed Sept 30, 2025; not a help channel.",
+   "source": "Wikipedia（引政府和媒体报道）",
+   "url": "https://en.wikipedia.org/wiki/Community_Relations_Service",
+   "checked": "2026-12-26",
+   "next_check": "2027-06-26",
+   "risk": "中"
+  },
+  {
+   "id": "FED-US-LEP",
+   "jurisdiction": "全美",
+   "zh": "联邦司法部 2025 年 4 月 15 日撤回语言服务（LEP）指引；民权法第六章本身没变。要翻译要主动提出，不保证一定有。",
+   "en": "DOJ rescinded its LEP guidance on Apr 15, 2025; Title VI itself is unchanged.",
+   "source": "哈佛环境与能源法项目",
+   "url": "https://eelp.law.harvard.edu/tracker/rollback-doj-rescinded-longstanding-limited-english-proficiency-lep-guidance-following-executive-order-14224",
+   "checked": "2026-12-26",
+   "next_check": "2027-06-26",
+   "risk": "中"
+  },
+  {
+   "id": "SCH-US-OCR",
+   "jurisdiction": "全美",
+   "zh": "向联邦教育部民权办公室投诉学校歧视：最后一次歧视行为后 180 天内。办公室 12 个地区处关了 7 个，2025 年 3–9 月约 90% 投诉被驳回。",
+   "en": "OCR complaints: 180 days. 7 of 12 regional offices closed.",
+   "source": "教育部；GAO-26-108320",
+   "url": "https://www.ed.gov/laws-and-policy/civil-rights-laws/file-complaint/how-file-discrimination-complaint-ocr",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "NY-DHR",
+   "jurisdiction": "纽约州",
+   "zh": "纽约州人权局投诉：(844) 697-3471，免费，不需要律师；2024 年 2 月 15 日以后的事，3 年内。",
+   "en": "NY Division of Human Rights: (844) 697-3471; 3 years.",
+   "source": "dhr.ny.gov",
+   "url": "https://dhr.ny.gov/report",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "NYC-CCHR",
+   "jurisdiction": "纽约市",
+   "zh": "纽约市人权委员会：311 或 (212) 416-0197，最后一次歧视行为后 1 年内。",
+   "en": "NYC Commission on Human Rights: 311; 1 year.",
+   "source": "nyc.gov",
+   "url": "https://www.nyc.gov/site/cchr/enforcement/complaint-process.page",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "NY-OVS",
+   "jurisdiction": "纽约州",
+   "zh": "纽约受害人补偿（OVS）：1-800-247-8035；3 年内申请；2025 年 12 月 31 日起不一定要警察报告；不看移民身份。",
+   "en": "NY OVS: 1-800-247-8035; 3 years; police report no longer always required.",
+   "source": "ovs.ny.gov",
+   "url": "https://ovs.ny.gov/news/new-law-expands-access-compensation-effective-dec-31-2025",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "NY-JUV-12",
+   "jurisdiction": "纽约州",
+   "zh": "12 岁涉嫌谋杀只能进家事法庭；初次安置最长 18 个月，可逐年延长，过了 18 岁再延长须本人同意。",
+   "en": "In NY a 12-year-old charged with murder goes to Family Court; initial placement up to 18 months.",
+   "source": "学院少年法研究",
+   "url": "",
+   "checked": "2026-12-26",
+   "next_check": "2027-06-26",
+   "risk": "中"
+  },
+  {
+   "id": "NY-S9938A",
+   "jurisdiction": "纽约州",
+   "zh": "S9938A（Jacky's Law）2026 年 12 月 23 日发回委员会并删除施行条款，2027 年须用新编号重新提出。",
+   "en": "S9938A recommitted, enacting clause stricken, Dec 23, 2026.",
+   "source": "nysenate.gov",
+   "url": "https://www.nysenate.gov/legislation/bills/2025/S9938/amendment/A",
+   "checked": "2026-12-26",
+   "next_check": "2027-01-15",
+   "risk": "高"
+  },
+  {
+   "id": "CA-CRD",
+   "jurisdiction": "加州",
+   "zh": "加州民权厅：800-884-1684，仇恨暴力投诉一般 1 年内。",
+   "en": "California Civil Rights Department: 800-884-1684; generally 1 year.",
+   "source": "calcivilrights.ca.gov",
+   "url": "https://calcivilrights.ca.gov/HateViolence/",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "CA-CAVSHATE",
+   "jurisdiction": "加州",
+   "zh": "CA vs Hate 热线和网上举报已于 2026 年 7 月 1 日停止，请改用 911、211 和加州民权厅。",
+   "en": "CA vs Hate stopped July 1, 2026.",
+   "source": "学院核对",
+   "url": "",
+   "checked": "2026-12-26",
+   "next_check": "2027-06-26",
+   "risk": "中"
+  },
+  {
+   "id": "CA-CALVCB",
+   "jurisdiction": "加州",
+   "zh": "加州受害人补偿（CalVCB）：一般 7 年内申请；总额最高 70,000 美元；不需要公民身份。",
+   "en": "CalVCB: generally 7 years; up to $70,000.",
+   "source": "victims.ca.gov",
+   "url": "https://victims.ca.gov/for-victims/frequently-asked-questions",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "CA-1714",
+   "jurisdiction": "加州",
+   "zh": "未成年人故意伤人，父母每宗最多赔 56,400 美元（2025 年 7 月 1 日起），人身伤害只赔医疗费。",
+   "en": "CA Civ. Code 1714.1: up to $56,400; injury limited to medical costs.",
+   "source": "Justia",
+   "url": "https://law.justia.com/codes/california/code-civ/division-3/part-3/section-1714-1",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "CA-527.6",
+   "jurisdiction": "加州",
+   "zh": "民事限制令：临时令当天批或不批，最长 21 天；正式令最长 5 年。",
+   "en": "Civil harassment restraining order: TRO up to 21 days; order up to 5 years.",
+   "source": "california.public.law",
+   "url": "https://california.public.law/codes/ca_civ_proc_code_section_527.6",
+   "checked": "2026-12-26",
+   "next_check": "2027-06-26",
+   "risk": "中"
+  },
+  {
+   "id": "TX-CVC",
+   "jurisdiction": "德州",
+   "zh": "德州受害人补偿：(800) 983-9933；罪行发生后 3 年内申请。",
+   "en": "Texas Crime Victims' Compensation: (800) 983-9933; 3 years.",
+   "source": "texasattorneygeneral.gov",
+   "url": "https://www.texasattorneygeneral.gov/crime-victims/crime-victims-compensation-program/crime-victims-compensation-eligibility-find-out-if-you-qualify",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "TX-SB17",
+   "jurisdiction": "德州",
+   "zh": "SB 17 限制中国等“指定国家”的个人和实体取得德州不动产，美国公民和绿卡持有人豁免；挑战诉讼以原告资格被驳回，已上诉。",
+   "en": "Texas SB 17; citizens and green card holders exempt; appeal pending.",
+   "source": "国家农业法中心",
+   "url": "https://nationalaglawcenter.org/federal-court-dismisses-challenge-to-texas-newly-enacted-foreign-ownership-law/",
+   "checked": "2026-12-26",
+   "next_check": "2027-02-26",
+   "risk": "高"
+  },
+  {
+   "id": "WA-HRC",
+   "jurisdiction": "华盛顿州",
+   "zh": "华盛顿州人权委员会：1-800-233-3247；公共场所歧视一般事发 6 个月内投诉。",
+   "en": "WA Human Rights Commission: 1-800-233-3247; generally 6 months.",
+   "source": "hum.wa.gov",
+   "url": "https://www.hum.wa.gov/sites/default/files/public/publications/GeneralPABrochure/PA%20Brochure_English_Current.pdf",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  },
+  {
+   "id": "WA-CVC",
+   "jurisdiction": "华盛顿州",
+   "zh": "华盛顿受害人补偿（L&I）：1-800-762-3716；罪行发生 1 年内报警，报警后 3 年内申请；每宗最高 190,000 美元。",
+   "en": "WA Crime Victims Compensation: report within 1 year, apply within 3 years.",
+   "source": "lni.wa.gov",
+   "url": "https://lni.wa.gov/claims/crime-victim-claims/who-can-file-and-what-is-covered",
+   "checked": "2026-12-26",
+   "next_check": "2027-03-26",
+   "risk": "高"
+  }
+ ]
+}

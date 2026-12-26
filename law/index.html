@@ -164,6 +164,9 @@ footer p{max-width:none}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:8px}
 .crumb a{color:inherit}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.quickfacts{display:grid;gap:8px;margin:16px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.quickfacts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.quickfacts b{color:var(--mute);font-weight:700}
 .layerbadge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff;margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -180,6 +183,7 @@ footer p{max-width:none}
   
   <h1>各州法律库</h1>
   <p class="lede">按州整理与反亚裔暴力、骚扰有关的刑事、民事、少年司法、受害人补偿和学校法律。</p>
+  
   <div class="grid"><a class="card" href="./ny/" style="text-decoration:none;display:block"><b>LAW-NY</b><h3>纽约州：遇到歧视和暴力，法律怎么说</h3><p>把纽约州和纽约市跟反亚裔暴力、骚扰有关的法律放在一页：哪些行为是犯罪、仇恨犯罪怎么加重、未成年人怎么处理、受害人自己能走哪些路、各条路的期限。</p></a><a class="card" href="./ca/" style="text-decoration:none;display:block"><b>LAW-CA</b><h3>加州：遇到歧视和暴力，法律怎么说</h3><p>把加州跟反亚裔暴力、骚扰有关的法律放在一页：哪些行为是犯罪、仇恨犯罪怎么加重、未成年人怎么处理、怎么申请民事限制令，以及受害人自己能走的路和期限。</p></a><a class="card" href="./tx/" style="text-decoration:none;display:block"><b>LAW-TX</b><h3>德州：遇到歧视和暴力，法律怎么说，以及买地法</h3><p>德州是华人增长最快的州之一，也是 2025 年通过 SB 17、限制中国公民买房买地的州。这一页讲德州的仇恨犯罪加重、未成年人怎么转到成人法院、受害人补偿，以及 SB 17 对华人家庭的影响。</p></a><a class="card" href="./wa/" style="text-decoration:none;display:block"><b>LAW-WA</b><h3>华盛顿州：遇到歧视和暴力，法律怎么说</h3><p>西雅图和大西雅图地区有大量华人和科技从业者。华盛顿州有独立的仇恨犯罪罪名，受害人还可以直接告施害人，惩罚性赔偿最高 10 万美元。</p></a></div><p class="note">已有纽约、加州、德州、华盛顿州。其他州按读者需要陆续加入。</p>
   
 </div></article>
