@@ -1,0 +1,4773 @@
+{
+"as_of": "2026-12-26",
+"events": [
+{
+"id": "MAP-H-20261125-01",
+"date": "2026-11-25",
+"side": "hate",
+"type": "assault",
+"title_zh": "梁杰财在布鲁克林北行 D 线及 Fort Hamilton Pkwy 站遭三名未成年人殴打，12-04 去世",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "布鲁克林地检署新闻稿：17 岁被告按成人起诉谋杀等罪",
+"url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/",
+"date": "2026-12-14"
+},
+{
+"title": "AsAmNews：梁案少年获释",
+"url": "https://asamnews.com/2026/12/21/liang-jiecai-nyc-subway-attack-teen-released/",
+"date": "2026-12-21"
+}
+],
+"rhetoric_id": null,
+"notes": "全事件锚点。涉案未成年人只用 MIN-P-20261125-01/-02/-03。截至 2026-12-24 布鲁克林检方称未发现偏见动机、未加控仇恨罪（Amsterdam News 12-24）；本站按反亚裔暴力全面报道，法律定性以官方为准。总表 M-010。"
+},
+{
+"id": "MAP-H-20261128-01",
+"date": "2026-11-28",
+"side": "hate",
+"type": "assault",
+"title_zh": "洛杉矶韩国城购物中心 85 岁韩裔保安被一拳打倒，约两周后死亡",
+"city": "洛杉矶",
+"region": "CA",
+"country": "US",
+"lat": 34.05,
+"lon": -118.24,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "CBS LA：韩国城 85 岁保安被打后死亡",
+"url": "https://www.cbsnews.com/losangeles/news/85-year-old-koreatown-security-guard-dies-punch/",
+"date": "2026-12"
+},
+{
+"title": "京乡新闻 12-17",
+"url": "https://khan.co.kr/article/202612172139001",
+"date": "2026-12-17"
+}
+],
+"rhetoric_id": null,
+"notes": "LAPD 称不按仇恨犯罪调查；洛杉矶韩人会怀疑是报复性/仇恨犯罪。嫌犯改控谋杀，下次庭期 2027-01-13（仅 CBS 原稿）。总表 M-009。"
+},
+{
+"id": "MAP-A-20261130-01",
+"date": "2026-11-30",
+"side": "action",
+"type": "fundraiser",
+"title_zh": "梁杰财表弟发起家属 GoFundMe，截至 12-24 约 16.6 万笔、约 1,296 万美元",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "约 16.6 万笔捐款，约 1,296 万美元（截至 12-24，家属口径）",
+"verification": "B",
+"sources": [
+{
+"title": "NY Post：家属平安夜声明",
+"url": "https://nypost.com/2026/12/24/us-news/jacky-liangs-family-vows-to-continue-fighting-for-justice-in-christmas-eve-message/",
+"date": "2026-12-24"
+},
+{
+"title": "世界日报 12-25：家属筹设基金会",
+"url": "https://www.worldjournal.com/wj/story/121382/9961848",
+"date": "2026-12-25"
+}
+],
+"rhetoric_id": null,
+"notes": "发起日按 Gemini 全记录写 11-30/12-01，待核。12-12 晚约 1,233 万时一度暂停，12-15 重开。只记公开金额，不给募款链接。"
+},
+{
+"id": "MAP-H-20261130-01",
+"date": "2026-11-30",
+"side": "hate",
+"type": "assault",
+"title_zh": "洛杉矶南部 66 岁韩裔网约车司机还外卖后遭多人围殴，金属手电筒击头",
+"city": "洛杉矶",
+"region": "CA",
+"country": "US",
+"lat": 34.05,
+"lon": -118.24,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Korea Daily 报道",
+"url": "https://www.koreadaily.com/article/20261213215519627",
+"date": "2026-12-13"
+},
+{
+"title": "三立新闻转引 KTLA/NY Post",
+"url": "https://www.setn.com/news/1959324",
+"date": "2026-12-21"
+}
+],
+"rhetoric_id": null,
+"notes": "LAPD 初步称无仇恨迹象；一名 35 岁女子被捕，据家属另有两名未成年人参与未被起诉（只写'未成年人'）。KTLA 原稿未能打开。总表 M-143。"
+},
+{
+"id": "MAP-A-20261204-01",
+"date": "2026-12-04",
+"side": "action",
+"type": "fundraiser",
+"title_zh": "纽约恩平同乡团体召开记者会并为梁家募款",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "超过 3 万（币种未写）",
+"verification": "C",
+"sources": [
+{
+"title": "世界日报 12-04",
+"url": "https://www.worldjournal.com/wj/story/121381/9928842",
+"date": "2026-12-04"
+}
+],
+"rhetoric_id": null,
+"notes": "华文媒体单一来源。"
+},
+{
+"id": "MAP-A-20261204-02",
+"date": "2026-12-04",
+"side": "action",
+"type": "petition",
+"title_zh": "Change.org「ENOUGH IS ENOUGH」总请愿：彻查种族动机、改革少年司法、举行公开听证",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "12-11 晚 179,568 人签名（时点快照）",
+"verification": "B",
+"sources": [
+{
+"title": "Change.org 请愿页",
+"url": "https://www.change.org/p/enough-is-enough-justice-for-jie-cai-liang-stop-the-violence-against-asian-americans",
+"date": "2026-12-04"
+},
+{
+"title": "GSM：请愿签名快照",
+"url": "https://gsmglobalnews.com/article/d20261209-liangpetition1.html",
+"date": "2026-12-09"
+}
+],
+"rhetoric_id": null,
+"notes": "线上请愿，按诉求对象（州长、市长、布鲁克林地检）所在地标点。来源取自 Drive 19 号文件。"
+},
+{
+"id": "MAP-A-20261205-01",
+"date": "2026-12-05",
+"side": "action",
+"type": "petition",
+"title_zh": "Change.org 请愿要求修改纽约刑法第 30.00 条（不满 13 岁不负刑责）",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "12-12 时逾 6,200 人",
+"verification": "B",
+"sources": [
+{
+"title": "NY Post：要求修改少年犯法律的请愿获支持",
+"url": "https://nypost.com/2026/12/12/us-news/petition-against-nys-lax-laws-for-youth-offenders-gets-support-after-nyc-chef-jacky-liangs-murder/",
+"date": "2026-12-12"
+}
+],
+"rhetoric_id": null,
+"notes": "线上请愿，按诉求对象所在地标点。"
+},
+{
+"id": "MAP-A-20261205-02",
+"date": "2026-12-05",
+"side": "action",
+"type": "protest",
+"title_zh": "布鲁克林大桥大游行：从 Cadman Plaza 经大桥到曼哈顿市政厅",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "逾万人（世界日报估计；关键评论网写近万人）",
+"verification": "A",
+"sources": [
+{
+"title": "世界日报：布鲁克林大桥游行",
+"url": "https://www.worldjournal.com/wj/amp/story/121470/9922750",
+"date": "2026-12-06"
+},
+{
+"title": "关键评论网",
+"url": "https://www.thenewslens.com/article/271691",
+"date": "2026-12-06"
+},
+{
+"title": "NY1/CNN 报道经 GSM 汇总",
+"url": "https://gsmglobalnews.com/article/d20261206-liangvoices1.html",
+"date": "2026-12-06"
+}
+],
+"rhetoric_id": null,
+"notes": "发起人市议员莊文怡等；孟昭文、议长 Menin、主计长 Levine、公益维护人 Williams 等出席。诉求：严惩、增加巡逻、审视仇恨罪法与少年司法、不把愤怒转向某个族裔。同日下东区美甲店店主遇袭（见仇恨侧）。"
+},
+{
+"id": "MAP-A-20261205-03",
+"date": "2026-12-05",
+"side": "action",
+"type": "vigil",
+"title_zh": "旧金山社区成员和民选官员为梁杰财守夜",
+"city": "旧金山",
+"region": "CA",
+"country": "US",
+"lat": 37.77,
+"lon": -122.42,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "KTVU 视频：旧金山守夜要求为梁杰财伸张正义",
+"url": "https://www.ktvu.com/video/fmc-gk2q6yekjlgis0tr",
+"date": "2026-12-05"
+}
+],
+"rhetoric_id": null,
+"notes": "KTVU 视频 12-05 晚发布，守夜在当天或之前；Gemini 全记录也写 12-05 旧金山守夜。"
+},
+{
+"id": "MAP-A-20261205-04",
+"date": "2026-12-05",
+"side": "action",
+"type": "vigil",
+"title_zh": "芝加哥为梁杰财守夜（Gemini 记录）",
+"city": "芝加哥",
+"region": "IL",
+"country": "US",
+"lat": 41.88,
+"lon": -87.63,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "Gemini 全记录（本地文件 gemini-desktop-2026-12-25/A_梁杰财案全记录.md）",
+"url": null,
+"date": "2026-12-25"
+}
+],
+"rhetoric_id": null,
+"notes": "只有 Gemini 一句'旧金山、芝加哥守夜'，未找到芝加哥原报道。"
+},
+{
+"id": "MAP-H-20261205-01",
+"date": "2026-12-05",
+"side": "hate",
+"type": "assault",
+"title_zh": "梁案大游行当天，下东区华裔美甲店主被骂'Chinese get out'后遭拖出店外殴打",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "ABC7 NY：NYPD 确认美甲店袭击为仇恨犯罪",
+"url": "https://abc7ny.com/post/nypd-confirms-hate-crime-lower-east-side-nail-salon-assault/20139809/",
+"date": "2026-12-09"
+},
+{
+"title": "州参议员陈学理新闻稿：要求曼哈顿检方以仇恨罪起诉",
+"url": "https://www.nysenate.gov/newsroom/press-releases/2026/stephen-t-chan/senator-stephen-t-chan-calls-manhattan-da-bring-hate",
+"date": "2026-12-09"
+}
+],
+"rhetoric_id": null,
+"notes": "反弹型：施暴者边骂梁案集会边动手。NYPD 定性仇恨犯罪，但截至 12-25 罪名仍为伤害和刑事毁损，未见加控仇恨罪；预计 2027-01 提审。受害者称怕成'第二个梁杰财'。总表 M-008。"
+},
+{
+"id": "MAP-A-20261206-01",
+"date": "2026-12-06",
+"side": "action",
+"type": "petition",
+"title_zh": "Change.org 请愿要求更换梁案主审法官",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "12-11 晚 192,181 人（时点快照）",
+"verification": "B",
+"sources": [
+{
+"title": "Fox News：法官面临要求回避的呼声",
+"url": "https://foxnews.com/us/judge-faces-mounting-calls-step-reportedly-comforting-teen-suspect-fatal-jacky-liang-beating",
+"date": "2026-12"
+},
+{
+"title": "SVCAF 行动清单",
+"url": "https://svcaf.org/posts/justice-for-jacky-liang/",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "线上请愿，按法院所在地标点。个别中文转载称'白宫请愿网站'，平台以 Change.org 为准。截至 12-25 未见法院更换法官。"
+},
+{
+"id": "MAP-A-20261206-02",
+"date": "2026-12-06",
+"side": "action",
+"type": "vigil",
+"title_zh": "山景城为梁杰财举行悼念（ABC7 晚间新闻报道）",
+"city": "山景城",
+"region": "CA",
+"country": "US",
+"lat": 37.39,
+"lon": -122.08,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Internet Archive：ABC7 KGO 2026-12-06 23:00 新闻逐字稿",
+"url": "https://archive.org/details/KGO_20261207_070000_ABC7_Eyewitness_News_1100PM",
+"date": "2026-12-06"
+}
+],
+"rhetoric_id": null,
+"notes": "来源取自 Drive 14 号文件（Muse 线）。具体地点、人数未核。"
+},
+{
+"id": "MAP-H-20261206-01",
+"date": "2026-12-06",
+"side": "hate",
+"type": "threat",
+"title_zh": "地铁 6 号线（帖称 Bleecker St 站）持棍男子追打两名亚裔乘客，喊'滚出去'",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Fox News：网传地铁视频",
+"url": "https://foxnews.com/us/michael-ruiz-viral-subway-video-undercuts-nyc-crime-victory-lap-days-after-chefs-beating-death",
+"date": "2026-12"
+},
+{
+"title": "光明网转环球时报",
+"url": "https://m.gmw.cn/2026-12/09/content_1304593227.htm",
+"date": "2026-12-09"
+}
+],
+"rhetoric_id": null,
+"notes": "日期约 12-06 晚（帖子 12-04 至 07 发布）。中文报道称她们正在谈论梁案，英文报道未提；NYPD 未确认，未见逮捕；种族动机未确认。总表 M-007。"
+},
+{
+"id": "MAP-A-20261207-01",
+"date": "2026-12-07",
+"side": "action",
+"type": "petition",
+"title_zh": "Change.org 请愿「Change the Law to Charge Minors as Adults for Violent Crimes」",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "Change.org 请愿页",
+"url": "https://www.change.org/p/change-the-law-to-charge-minors-as-adults-for-violent-crimes",
+"date": "2026-12-07"
+}
+],
+"rhetoric_id": null,
+"notes": "签名数未公开。线上请愿，按诉求对象所在地标点。"
+},
+{
+"id": "MAP-H-20261207-01",
+"date": "2026-12-07",
+"side": "hate",
+"type": "assault",
+"title_zh": "波士顿 MBTA Ruggles 站亚裔国民警卫队员被骂'go back to your country'后被打倒",
+"city": "波士顿",
+"region": "MA",
+"country": "US",
+"lat": 42.36,
+"lon": -71.06,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Boston.com：Ruggles 站袭击",
+"url": "https://www.boston.com/news/crime/2026/12/17/mbta-ruggles-assault-asian-american-jacky-liang-boston/",
+"date": "2026-12-17"
+},
+{
+"title": "世界日报波士顿报道",
+"url": "https://www.worldjournal.com/wj/story/121469/9942448",
+"date": "2026-12-15"
+}
+],
+"rhetoric_id": null,
+"notes": "受害者本人公开受访（公众已具名，本站不必写名）。MBTA 交通警察已认出嫌犯、向 Roxbury 市法院申请刑事起诉，未见逮捕。视频 IG 播放超 340 万（据 Muse/CNN 转引）。总表 M-006。"
+},
+{
+"id": "MAP-A-20261208-01",
+"date": "2026-12-08",
+"side": "action",
+"type": "rally",
+"title_zh": "纽约华埠'不再沉默'记者会：东华协会与民主党区领袖提出'梁杰财法'诉求",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "世界日报 12-08",
+"url": "https://www.worldjournal.com/wj/story/121381/9928842",
+"date": "2026-12-08"
+}
+],
+"rhetoric_id": null,
+"notes": "社区记者会归入 rally。诉求：累犯和未成年人严重暴力犯罪修法、合理保释改革、按仇恨犯罪调查。"
+},
+{
+"id": "MAP-H-20261208-01",
+"date": "2026-12-08",
+"side": "hate",
+"type": "assault",
+"title_zh": "曼哈顿 14 街站（2 号线）楼梯，32 岁亚裔女子被装钝器的包砸头",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "amNY：女子在地铁站被包砸头",
+"url": "https://www.amny.com/news/woman-walloped-bag-manhattan-subway-attack/",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "警方称'目前不认为是仇恨犯罪'；嫌犯在逃。单一来源。总表 M-005。"
+},
+{
+"id": "MAP-A-20261209-01",
+"date": "2026-12-09",
+"side": "action",
+"type": "town_hall",
+"title_zh": "市长马姆达尼在市政厅与 30 多个亚裔组织闭门开会，承诺每季度会面",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "30 多个组织",
+"verification": "B",
+"sources": [
+{
+"title": "QNS：马姆达尼称已告诉特朗普纽约地铁不需要联邦部队",
+"url": "https://qns.com/2026/12/mamdani-says-he-told-trump-nyc-doesnt-need-federal-troops-in-subways-as-he-meets-with-asian-american-leaders-after-jacky-liang-killing/",
+"date": "2026-12-09"
+},
+{
+"title": "NY1：Borough Park 市政厅会议",
+"url": "https://ny1.com/nyc/brooklyn/news/2026/12/10/borough-park-town-hall-focuses-on-safety-after-jacky-liangs-death",
+"date": "2026-12-10"
+}
+],
+"rhetoric_id": null,
+"notes": "同场宣布 NYPD 每天增派 100 名警员进地铁、州国民警卫队扩至 200 多个站（见下条）。"
+},
+{
+"id": "MAP-A-20261209-02",
+"date": "2026-12-09",
+"side": "action",
+"type": "safety_patrol",
+"title_zh": "官方增援：NYPD 每天增派 100 名警员进地铁，州国民警卫队扩至 200 多个车站",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "+100 警员/天；国民警卫队 160→200+ 站",
+"verification": "C",
+"sources": [
+{
+"title": "QNS 12-09",
+"url": "https://qns.com/2026/12/mamdani-says-he-told-trump-nyc-doesnt-need-federal-troops-in-subways-as-he-meets-with-asian-american-leaders-after-jacky-liang-killing/",
+"date": "2026-12-09"
+}
+],
+"rhetoric_id": null,
+"notes": "官方部署归入 safety_patrol，与社区巡逻区分看 notes。"
+},
+{
+"id": "MAP-A-20261209-03",
+"date": "2026-12-09",
+"side": "action",
+"type": "town_hall",
+"title_zh": "Borough Park 社区安全市政厅会议（市议员莊文怡主办，议长 Menin 出席）",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "纽约市议会新闻稿 12-09",
+"url": "https://council.nyc.gov/press/2026/12/09/3419/",
+"date": "2026-12-09"
+},
+{
+"title": "NY1：Borough Park 市政厅会议聚焦安全",
+"url": "https://ny1.com/nyc/brooklyn/news/2026/12/10/borough-park-town-hall-focuses-on-safety-after-jacky-liangs-death",
+"date": "2026-12-10"
+}
+],
+"rhetoric_id": null,
+"notes": "诉求：地铁增加 NYPD 资源、市府加快回应、处理累犯；议会再提预算增 580 名警员，并以梁杰财之名资助亚太裔社区服务。"
+},
+{
+"id": "MAP-A-20261210-01",
+"date": "2026-12-10",
+"side": "action",
+"type": "legislation",
+"title_zh": "特朗普签署 EO 14443，要求司法部 45 天内拟出含'严重暴力未成年人按成人处理'的示范州法",
+"city": "华盛顿",
+"region": "DC",
+"country": "US",
+"lat": 38.91,
+"lon": -77.04,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "白宫：Establishing the National Compact to Defeat Violent Crime",
+"url": "https://www.whitehouse.gov/presidential-actions/2026/12/establishing-the-national-compact-to-defeat-violent-crime/",
+"date": "2026-12-10"
+},
+{
+"title": "Stateline：特朗普推动各州加重刑罚、更多按成人起诉未成年人",
+"url": "https://stateline.org/2026/12/11/trump-pushes-states-to-adopt-tougher-criminal-penalties-prosecute-more-minors-as-adults/",
+"date": "2026-12-11"
+}
+],
+"rhetoric_id": null,
+"notes": "示范州法期限约 2027-01-24。行政令不直接改变纽约州法；截至 12-15 有 11 州加入'契约'，纽约不在其中（WSMV，C）。"
+},
+{
+"id": "MAP-A-20261210-02",
+"date": "2026-12-10",
+"side": "action",
+"type": "protest",
+"title_zh": "纽约社区组织者举行抗议集会，为梁杰财伸张正义",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "NPR 经 Delaware Public Media：全美集会纪念梁杰财",
+"url": "https://www.delawarepublic.org/npr-headlines/2026-12-12/nationwide-rallies-to-honor-jacky-liang-chinese-chef-killed-in-the-new-york-subway",
+"date": "2026-12-12"
+}
+],
+"rhetoric_id": null,
+"notes": "来源取自 Drive 10 号文件（Gemini 库），人数未披露，本线程未打开原文。"
+},
+{
+"id": "MAP-A-20261210-03",
+"date": "2026-12-10",
+"side": "action",
+"type": "vigil",
+"title_zh": "UC Berkeley 师生在 Sather Gate 举行烛光悼念",
+"city": "伯克利",
+"region": "CA",
+"country": "US",
+"lat": 37.87,
+"lon": -122.27,
+"scale": "150 多人",
+"verification": "B",
+"sources": [
+{
+"title": "Daily Californian：UC Berkeley 悼念梁杰财",
+"url": "https://www.dailycal.org/news/campus/student-life/vigil-at-uc-berkeley-honors-life-of-jacky-liang-jie-cai-man-killed-in-new/article_510a050b-f085-4b48-9ca3-d85926a91930.html",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "来源取自 Drive 14 号文件和 batch8（Muse 线），本线程未打开校报原文。悼念邀请帖曾被 r/berkeley 版主移除后恢复（平台删帖记录 PR-01）。"
+},
+{
+"id": "MAP-A-20261210-04",
+"date": "2026-12-10",
+"side": "action",
+"type": "safety_patrol",
+"title_zh": "Guardian Angels 在 Fort Hamilton Pkwy 站等地铁站夜间巡逻",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "Curtis Sliwa Instagram 帖",
+"url": "https://www.instagram.com/p/Dg0ei4ulip2/",
+"date": "2026-12-11"
+}
+],
+"rhetoric_id": null,
+"notes": "Sliwa 为公众人物；帖子 12-11 发、称前一晚巡逻。来源取自 Drive 19 号文件。"
+},
+{
+"id": "MAP-H-20261210-01",
+"date": "2026-12-10",
+"side": "hate",
+"type": "assault",
+"title_zh": "Caltrain 列车上女子踢亚裔男乘客三次、嘲笑口音，并说'You're going to be the next one'",
+"city": "圣马特奥",
+"region": "CA",
+"country": "US",
+"lat": 37.56,
+"lon": -122.32,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "NBC Bay Area：Caltrain 乘客遭反亚裔骚扰",
+"url": "https://www.nbcbayarea.com/news/local/caltrain-rider-anti-asian-harassment/4195414/",
+"date": "2026-12-24"
+},
+{
+"title": "AsAmNews 旧金山：Caltrain 反亚裔骚扰",
+"url": "https://sanfrancisco.asamnews.com/2026/12/17/anti-asian-harassment-caltrain-attack",
+"date": "2026-12-17"
+}
+],
+"rhetoric_id": null,
+"notes": "列车在山景城/Milpitas 至旧金山区间（两说），坐标取管辖案件的圣马特奥县。录像可证原话是'You're going to be the next one'；'pig''next Jacky'只见受害者事后转述，须分开写。警长办公室锁定一名关系人、拟送地检，按 battery 调查（Mercury News 12-25），截至 12-25 未起诉。借梁案威胁（甲类）样本。总表 M-004。"
+},
+{
+"id": "MAP-H-20261210-02",
+"date": "2026-12-10",
+"side": "hate",
+"type": "assault",
+"title_zh": "曼哈顿 L 线 1 大道站三名 14–15 岁未成年人把 23 岁男子踢倒在地，手法被比作梁案",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "AP 稿经 Hastings Tribune：三名少年在另一起地铁袭击中被捕",
+"url": "https://www.hastingstribune.com/ap/national/three-teens-arrested-in-another-nyc-subway-attack-similar-to-murder-of-jacky-liang/article_e04e2636-7382-55ba-80d9-73ccaba633e1.html",
+"date": "2026-12"
+},
+{
+"title": "世界日报 12-13",
+"url": "https://www.worldjournal.com/wj/story/121618/9938374",
+"date": "2026-12-13"
+}
+],
+"rhetoric_id": null,
+"notes": "【不计入反亚裔统计】受害者族裔未公开，警方未认定模仿或仇恨；只因手法相似（乙类'手法相似型'）收入。涉案者代号 MIN-P-20261210-01/-02/-03，被控轻罪伤害。总表 M-189。"
+},
+{
+"id": "MAP-A-20261211-01",
+"date": "2026-12-11",
+"side": "action",
+"type": "town_hall",
+"title_zh": "费城华埠安全会议：华埠发展会、费城警察第 9 区、SEPTA 警方与商户对话",
+"city": "费城",
+"region": "PA",
+"country": "US",
+"lat": 39.95,
+"lon": -75.17,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "FOX 29：费城华埠领袖就安全问题发声",
+"url": "https://www.fox29.com/news/jacky-liang-philadelphia-chinatown-leaders-addresses-safety-after-fatal-nyc-subway-beating",
+"date": "2026-12-11"
+}
+],
+"rhetoric_id": null,
+"notes": "华埠现有两名专属巡警；SEPTA App 可多语言报案。"
+},
+{
+"id": "MAP-A-20261211-02",
+"date": "2026-12-11",
+"side": "action",
+"type": "vigil",
+"title_zh": "费城华埠为梁杰财举行烛光悼念",
+"city": "费城",
+"region": "PA",
+"country": "US",
+"lat": 39.95,
+"lon": -75.17,
+"scale": "150 多人",
+"verification": "B",
+"sources": [
+{
+"title": "FOX 29 12-11",
+"url": "https://www.fox29.com/news/jacky-liang-philadelphia-chinatown-leaders-addresses-safety-after-fatal-nyc-subway-beating",
+"date": "2026-12-11"
+}
+],
+"rhetoric_id": null,
+"notes": "Asian Americans United 发言。"
+},
+{
+"id": "MAP-A-20261211-03",
+"date": "2026-12-11",
+"side": "action",
+"type": "protest",
+"title_zh": "布鲁克林法院外华人声援梁家（看看新闻视频约 32.6 万赞）",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "Muse 抖音/微信线（本地 archive/batch8/muse-forums-reddit-douyin-wechat.md）",
+"url": null,
+"date": "2026-12-25"
+}
+],
+"rhetoric_id": null,
+"notes": "只有平台视频线索，未打开原视频。当天为 15 岁涉案者家事法庭庭期。"
+},
+{
+"id": "MAP-A-20261212-01",
+"date": "2026-12-12",
+"side": "action",
+"type": "protest",
+"title_zh": "全国梁杰财日·曼哈顿：游行至市政厅，高喊'Justice for Jacky''Change the law'",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "数千人",
+"verification": "A",
+"sources": [
+{
+"title": "Al Jazeera：全美数千人集会纪念梁杰财",
+"url": "https://aljazeera.com/news/2026/12/13/thousands-rally-across-us-in-honor-of-slain-chinese-immigrant-jacky-liang",
+"date": "2026-12-13"
+},
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 列表另有 ICEC 主办的市政厅公园集会。州参议员当选人 Grace Lee 发言。"
+},
+{
+"id": "MAP-A-20261212-02",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·布鲁克林 Fort Hamilton Pkwy 站烛光悼念",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "数千人（世界日报）",
+"verification": "B",
+"sources": [
+{
+"title": "世界日报：布鲁克林悼念会",
+"url": "https://www.worldjournal.com/wj/story/121470/9936942",
+"date": "2026-12-12"
+},
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "州参议员陈学理合办；Malliotakis、郑永佳、Joyce Xie、莊文怡、Avilés 出席；郑永佳宣布'Jacky's Safety Bill'意向。约 300 人游行至梁去世的医院（NY Post 经 Drive 19 号文件）。"
+},
+{
+"id": "MAP-A-20261212-03",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·法拉盛（缅街与 Kissena Blvd 图书馆）集会",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+},
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "Newsweek 只写'皇后区有活动'；具体以 UCA 日程为准。"
+},
+{
+"id": "MAP-A-20261212-04",
+"date": "2026-12-12",
+"side": "action",
+"type": "protest",
+"title_zh": "全国梁杰财日·波士顿：州议会大厦附近集会后游行至华埠",
+"city": "波士顿",
+"region": "MA",
+"country": "US",
+"lat": 42.36,
+"lon": -71.06,
+"scale": "数千人",
+"verification": "A",
+"sources": [
+{
+"title": "Al Jazeera：全美数千人集会纪念梁杰财",
+"url": "https://aljazeera.com/news/2026/12/13/thousands-rally-across-us-in-honor-of-slain-chinese-immigrant-jacky-liang",
+"date": "2026-12-13"
+},
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+},
+{
+"title": "Datelinewire：各地集会",
+"url": "https://www.datelinewire.com/news/jacky-liang-nyc-subway-attack-rallies/",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "市长吴弭称'senseless act of dehumanizing violence'，呼吁别让仇恨遮蔽哀悼。当天散会后有参加者在红线地铁遭威胁（见仇恨侧）。"
+},
+{
+"id": "MAP-A-20261212-05",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·洛杉矶市政厅/Grand Park 集会，默哀 42 秒",
+"city": "洛杉矶",
+"region": "CA",
+"country": "US",
+"lat": 34.05,
+"lon": -118.24,
+"scale": "主办方称至少 1 万人",
+"verification": "A",
+"sources": [
+{
+"title": "NBC LA：洛杉矶梁杰财集会",
+"url": "https://www.nbclosangeles.com/news/local/jacky-liang-los-angeles-rally/3982231/",
+"date": "2026-12-12"
+},
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "联邦众议员赵美心、县议员 Durazo、县地检官 Hochman 发言；大洛杉矶 JACL 会长参加（跨族裔联盟）。UCA 列表中 Grand Park 两条为同一活动，已合并。"
+},
+{
+"id": "MAP-A-20261212-06",
+"date": "2026-12-12",
+"side": "action",
+"type": "protest",
+"title_zh": "全国梁杰财日·旧金山市政厅集会，游行至 Embarcadero",
+"city": "旧金山",
+"region": "CA",
+"country": "US",
+"lat": 37.77,
+"lon": -122.42,
+"scale": "数千人（China Daily 称逾万，未独立核实）",
+"verification": "A",
+"sources": [
+{
+"title": "NBC Bay Area：湾区集会",
+"url": "https://nbcbayarea.com/news/local/bay-area-rallies-jacky-liang-anti-asian-violence/4190639",
+"date": "2026-12-12"
+},
+{
+"title": "MA Chronicle：旧金山数千人游行",
+"url": "https://machronicle.com/thousands-honor-jacky-liang-in-san-francisco-march-for-justice/",
+"date": "2026-12-15"
+}
+],
+"rhetoric_id": null,
+"notes": "市长 Lurie、市参事 Chyanne Chen、Alan Wong、Scott Wiener 发言。Caltrain 受害者在现场举牌'She said: YOU WILL BE the NEXT Jacky'。"
+},
+{
+"id": "MAP-A-20261212-07",
+"date": "2026-12-12",
+"side": "action",
+"type": "protest",
+"title_zh": "全国梁杰财日·旧金山华埠：中华总会馆主办，从士德顿街游行到联合广场",
+"city": "旧金山",
+"region": "CA",
+"country": "US",
+"lat": 37.77,
+"lon": -122.42,
+"scale": "图片说明写'千人'",
+"verification": "B",
+"sources": [
+{
+"title": "世界日报旧金山",
+"url": "https://www.worldjournal.com/wj/story/121519/9937258",
+"date": "2026-12-12"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "与市政厅集会是两场不同活动（不同主办方、不同起点）。"
+},
+{
+"id": "MAP-A-20261212-08",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·圣何塞市政厅广场集会",
+"city": "圣何塞",
+"region": "CA",
+"country": "US",
+"lat": 37.34,
+"lon": -121.89,
+"scale": "500 多人",
+"verification": "A",
+"sources": [
+{
+"title": "NBC Bay Area 12-12",
+"url": "https://nbcbayarea.com/news/local/bay-area-rallies-jacky-liang-anti-asian-violence/4190639",
+"date": "2026-12-12"
+},
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "市长 Mahan 出席。"
+},
+{
+"id": "MAP-A-20261212-09",
+"date": "2026-12-12",
+"side": "action",
+"type": "protest",
+"title_zh": "全国梁杰财日·华盛顿：华盛顿纪念碑附近集会并在国家广场游行",
+"city": "华盛顿",
+"region": "DC",
+"country": "US",
+"lat": 38.91,
+"lon": -77.04,
+"scale": "数百人",
+"verification": "B",
+"sources": [
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "诉求少年司法改革。"
+},
+{
+"id": "MAP-A-20261212-10",
+"date": "2026-12-12",
+"side": "action",
+"type": "protest",
+"title_zh": "全国梁杰财日·休斯顿：从华埠到 Galleria 一带集会",
+"city": "休斯顿",
+"region": "TX",
+"country": "US",
+"lat": 29.76,
+"lon": -95.37,
+"scale": "2,000 多人（Newsweek）",
+"verification": "A",
+"sources": [
+{
+"title": "FOX 26 Houston：休斯顿抗议者为梁杰财集会",
+"url": "https://fox26houston.com/news/new-york-attack-houston-protest-liang-subway",
+"date": "2026-12-12"
+},
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "市长 Whitmire、联邦众议员 Al Green 出席；当地 NAACP 主席 Dixon 牧师讲话。另有携枪参加者发言引发争议（Atlanta Black Star 等，未核）。"
+},
+{
+"id": "MAP-A-20261212-11",
+"date": "2026-12-12",
+"side": "action",
+"type": "protest",
+"title_zh": "全国梁杰财日·芝加哥：沿 Wentworth Ave 游行至华埠广场",
+"city": "芝加哥",
+"region": "IL",
+"country": "US",
+"lat": 41.88,
+"lon": -87.63,
+"scale": "数千人",
+"verification": "A",
+"sources": [
+{
+"title": "Chicago Sun-Times：华埠集会",
+"url": "https://chicago.suntimes.com/chinatown/2026/12/12/chicagoans-rally-in-honor-of-jacky-liang-demand-justice-and-safety-for-asian-americans",
+"date": "2026-12-12"
+},
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 伊州、华咨处 CASL、华埠商会等主办；市议员 Nicole Lee 推广旁观者干预培训，州众议员 Theresa Mah 发言。"
+},
+{
+"id": "MAP-A-20261212-12",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·芝加哥联邦广场集会",
+"city": "芝加哥",
+"region": "IL",
+"country": "US",
+"lat": 41.88,
+"lon": -87.63,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程，未见媒体确认。"
+},
+{
+"id": "MAP-A-20261212-13",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·奥斯汀 Wooldridge Square 悼念",
+"city": "奥斯汀",
+"region": "TX",
+"country": "US",
+"lat": 30.27,
+"lon": -97.74,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "KUT：奥斯汀亚裔社区悼念梁杰财",
+"url": "https://www.kut.org/text/crime-justice/2026-12-12/austin-tx-jacky-liang-asian-american-community-remembrance",
+"date": "2026-12-12"
+},
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "人数未报道。KUT 页面本线程未打开，只见搜索标题。"
+},
+{
+"id": "MAP-A-20261212-14",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·塔拉哈西佛州议会大厦前集会",
+"city": "塔拉哈西",
+"region": "FL",
+"country": "US",
+"lat": 30.44,
+"lon": -84.28,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": null
+},
+{
+"id": "MAP-A-20261212-15",
+"date": "2026-12-12",
+"side": "action",
+"type": "protest",
+"title_zh": "全国梁杰财日·费城：从华埠 10 街与 Arch 街游行到市政厅",
+"city": "费城",
+"region": "PA",
+"country": "US",
+"lat": 39.95,
+"lon": -75.17,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+},
+{
+"title": "FOX 29 12-11（活动预告）",
+"url": "https://www.fox29.com/news/jacky-liang-philadelphia-chinatown-leaders-addresses-safety-after-fatal-nyc-subway-beating",
+"date": "2026-12-11"
+}
+],
+"rhetoric_id": null,
+"notes": null
+},
+{
+"id": "MAP-A-20261212-16",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·普林斯顿战役纪念碑集会",
+"city": "普林斯顿",
+"region": "NJ",
+"country": "US",
+"lat": 40.36,
+"lon": -74.67,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": null
+},
+{
+"id": "MAP-A-20261212-17",
+"date": "2026-12-12",
+"side": "action",
+"type": "protest",
+"title_zh": "全国梁杰财日·贝尔维尤 Downtown Park 大游行（大西雅图主场）",
+"city": "贝尔维尤",
+"region": "WA",
+"country": "US",
+"lat": 47.61,
+"lon": -122.2,
+"scale": "近 1 万人（KOMO）",
+"verification": "A",
+"sources": [
+{
+"title": "KOMO：西雅图和贝尔维尤数千人纪念梁杰财",
+"url": "https://komonews.com/news/local/thousands-gather-across-seattle-and-bellevue-to-honor-jacky-liangs-life-demand-justice-new-york-city-attack-asian-community-justice-crime",
+"date": "2026-12-14"
+},
+{
+"title": "FOX 13 Seattle",
+"url": "https://www.fox13seattle.com/news/rally-bellevue-seattle-jacky-liang",
+"date": "2026-12-12"
+}
+],
+"rhetoric_id": null,
+"notes": "约 100 个本地团体参加；市议员 Nieuwenhuis、县议员 Saldaña 发言。"
+},
+{
+"id": "MAP-A-20261212-18",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·西雅图华埠–国际区 Hing Hay Park 悼念（加设粤语场）",
+"city": "西雅图",
+"region": "WA",
+"country": "US",
+"lat": 47.61,
+"lon": -122.33,
+"scale": "数百人",
+"verification": "B",
+"sources": [
+{
+"title": "KOMO 12-14",
+"url": "https://komonews.com/news/local/thousands-gather-across-seattle-and-bellevue-to-honor-jacky-liangs-life-demand-justice-new-york-city-attack-asian-community-justice-crime",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "应华埠长者要求加设粤语悼念。Tanya Woo 参与组织（KOMO）。"
+},
+{
+"id": "MAP-A-20261212-19",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·盐湖城公共图书馆外悼念",
+"city": "盐湖城",
+"region": "UT",
+"country": "US",
+"lat": 40.76,
+"lon": -111.89,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": null
+},
+{
+"id": "MAP-A-20261212-20",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·安克雷奇 E. Benson 与 Seward Hwy 路口集会",
+"city": "安克雷奇",
+"region": "AK",
+"country": "US",
+"lat": 61.22,
+"lon": -149.9,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "Newsweek：地图和照片显示全美梁杰财集会",
+"url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346",
+"date": "2026-12-14"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "Newsweek 只写'已排期'，未确认举行。"
+},
+{
+"id": "MAP-A-20261212-21",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·波特兰集会",
+"city": "波特兰",
+"region": "OR",
+"country": "US",
+"lat": 45.52,
+"lon": -122.68,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "KPTV：波特兰为梁杰财集会",
+"url": "https://www.kptv.com/2026/12/13/portland-rallies-jacky-liang-slain-new-york-city-chef/",
+"date": "2026-12-13"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "KPTV 页面本线程只见搜索标题；地点按 UCA 为 Tom McCall Waterfront Park。"
+},
+{
+"id": "MAP-A-20261212-22",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·圣安东尼奥悼念",
+"city": "圣安东尼奥",
+"region": "TX",
+"country": "US",
+"lat": 29.42,
+"lon": -98.49,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "News 4 San Antonio：圣安东尼奥悼念梁杰财",
+"url": "https://news4sanantonio.com/newsletter-daily/san-antonio-vigil-remembers-jacky-liang",
+"date": "2026-12"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "只见搜索标题；UCA 写 Travis Park。"
+},
+{
+"id": "MAP-A-20261212-23",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·萨克拉门托州议会西阶梯集会",
+"city": "萨克拉门托",
+"region": "CA",
+"country": "US",
+"lat": 38.58,
+"lon": -121.49,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "KQED：周六旧金山游行及圣何塞、萨克拉门托、都柏林活动预告",
+"url": "https://www.kqed.org/news/12113667/we-are-all-jacky-liangs-killing-reopens-wounds-of-anti-asian-violence-in-bay-area",
+"date": "2026-12-11"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "KQED 为预告，未确认举行。OCA 萨克拉门托等主办。"
+},
+{
+"id": "MAP-A-20261212-24",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·多伦多市政厅（Nathan Phillips 广场）集会与守夜",
+"city": "多伦多",
+"region": "ON",
+"country": "CA",
+"lat": 43.65,
+"lon": -79.38,
+"scale": "数千人（Global News）",
+"verification": "A",
+"sources": [
+{
+"title": "Global News：加拿大各地为梁杰财守夜",
+"url": "https://globalnews.ca/news/12190474/jacky-liang-death-canada-vigils/",
+"date": "2026-12-13"
+},
+{
+"title": "世界日报：温哥华列治文高贵林约千人悼念梁杰财",
+"url": "https://www.worldjournal.com/wj/story/121488/9938178",
+"date": "2026-12-13"
+},
+{
+"title": "Humber Et Cetera：多伦多演员悼念",
+"url": "https://www.humberetc.ca/news/local-news/we-just-wanna-go-home-toronto-performers-honour-slain-nyc-chef-17315",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "市长邹至蕙出席并讲话。北约克 Mel Lastman 广场另有烛光会（世界日报 L-21，C）。"
+},
+{
+"id": "MAP-A-20261212-25",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·北约克 Mel Lastman 广场烛光会",
+"city": "多伦多",
+"region": "ON",
+"country": "CA",
+"lat": 43.65,
+"lon": -79.38,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "世界日报加东",
+"url": "https://www.worldjournal.com/wj/story/121488/9938178",
+"date": "2026-12-12"
+}
+],
+"rhetoric_id": null,
+"notes": "北约克属多伦多，坐标取多伦多市中心。来源为本地档案 batch2 L-21 转引。"
+},
+{
+"id": "MAP-A-20261212-26",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·万锦（7 号公路与 Warden）集会",
+"city": "万锦",
+"region": "ON",
+"country": "CA",
+"lat": 43.86,
+"lon": -79.34,
+"scale": "一百多人",
+"verification": "C",
+"sources": [
+{
+"title": "世界日报加东",
+"url": "https://www.worldjournal.com/wj/story/121488/9938178",
+"date": "2026-12-12"
+}
+],
+"rhetoric_id": null,
+"notes": "来源为本地档案 batch2 L-21。"
+},
+{
+"id": "MAP-A-20261212-27",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·温哥华悼念集会",
+"city": "温哥华",
+"region": "BC",
+"country": "CA",
+"lat": 49.28,
+"lon": -123.12,
+"scale": "温哥华、列治文、高贵林合计约千人",
+"verification": "A",
+"sources": [
+{
+"title": "世界日报：温哥华列治文高贵林约千人悼念梁杰财",
+"url": "https://www.worldjournal.com/wj/story/121488/9938178",
+"date": "2026-12-13"
+},
+{
+"title": "Global News：加拿大各地为梁杰财守夜",
+"url": "https://globalnews.ca/news/12190474/jacky-liang-death-canada-vigils/",
+"date": "2026-12-13"
+}
+],
+"rhetoric_id": null,
+"notes": "主题'拒绝暴力、守护社区安全'。"
+},
+{
+"id": "MAP-A-20261212-28",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·列治文悼念集会",
+"city": "列治文(BC)",
+"region": "BC",
+"country": "CA",
+"lat": 49.17,
+"lon": -123.14,
+"scale": "三城合计约千人",
+"verification": "B",
+"sources": [
+{
+"title": "世界日报：温哥华列治文高贵林约千人悼念梁杰财",
+"url": "https://www.worldjournal.com/wj/story/121488/9938178",
+"date": "2026-12-13"
+}
+],
+"rhetoric_id": null,
+"notes": "联邦众议员区泽光出席（城市未明确）。据报现场一名志愿者被打（见仇恨侧，C）。"
+},
+{
+"id": "MAP-A-20261212-29",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·高贵林悼念集会",
+"city": "高贵林",
+"region": "BC",
+"country": "CA",
+"lat": 49.28,
+"lon": -122.79,
+"scale": "三城合计约千人",
+"verification": "B",
+"sources": [
+{
+"title": "世界日报：温哥华列治文高贵林约千人悼念梁杰财",
+"url": "https://www.worldjournal.com/wj/story/121488/9938178",
+"date": "2026-12-13"
+}
+],
+"rhetoric_id": null,
+"notes": null
+},
+{
+"id": "MAP-A-20261212-30",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·基洛纳 Ben Lee Park 悼念",
+"city": "基洛纳",
+"region": "BC",
+"country": "CA",
+"lat": 49.89,
+"lon": -119.5,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "Castanet：邀请 Okanagan 居民参加基洛纳悼念",
+"url": "https://www.castanet.net/news/Kelowna/640570/Okanagan-invited-to-Kelowna-vigil-for-Jacky-Liang",
+"date": "2026-12-09"
+}
+],
+"rhetoric_id": null,
+"notes": "活动预告，Okanagan 华人协会主办，未确认举行。"
+},
+{
+"id": "MAP-A-20261212-31",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·蒙特利尔市中心 Concordia 大学附近集会，华埠另有宗教悼念",
+"city": "蒙特利尔",
+"region": "QC",
+"country": "CA",
+"lat": 45.5,
+"lon": -73.57,
+"scale": "数百人",
+"verification": "A",
+"sources": [
+{
+"title": "Global News：加拿大各地为梁杰财守夜",
+"url": "https://globalnews.ca/news/12190474/jacky-liang-death-canada-vigils/",
+"date": "2026-12-13"
+},
+{
+"title": "Noovo：蒙特利尔亚裔社区加入纪念日",
+"url": "https://www.noovo.info/nouvelles/societe/article/la-communaute-asiatique-de-montreal-se-joint-a-la-journee-mondiale-de-commemoration-pour-jacky-liant/",
+"date": "2026-12-12"
+}
+],
+"rhetoric_id": null,
+"notes": "加拿大亚裔全国委员会发言；组织者要求地铁和唐人街加警力。"
+},
+{
+"id": "MAP-A-20261212-32",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·卡尔加里悼念",
+"city": "卡尔加里",
+"region": "AB",
+"country": "CA",
+"lat": 51.05,
+"lon": -114.07,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Global News：加拿大各地为梁杰财守夜",
+"url": "https://globalnews.ca/news/12190474/jacky-liang-death-canada-vigils/",
+"date": "2026-12-13"
+}
+],
+"rhetoric_id": null,
+"notes": "Global News 只列城市名，无细节。"
+},
+{
+"id": "MAP-A-20261212-33",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·里贾纳悼念",
+"city": "里贾纳",
+"region": "SK",
+"country": "CA",
+"lat": 50.45,
+"lon": -104.62,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Global News：加拿大各地为梁杰财守夜",
+"url": "https://globalnews.ca/news/12190474/jacky-liang-death-canada-vigils/",
+"date": "2026-12-13"
+}
+],
+"rhetoric_id": null,
+"notes": "Global News 只列城市名，无细节。"
+},
+{
+"id": "MAP-A-20261212-34",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·温尼伯悼念",
+"city": "温尼伯",
+"region": "MB",
+"country": "CA",
+"lat": 49.9,
+"lon": -97.14,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Global News：加拿大各地为梁杰财守夜",
+"url": "https://globalnews.ca/news/12190474/jacky-liang-death-canada-vigils/",
+"date": "2026-12-13"
+}
+],
+"rhetoric_id": null,
+"notes": "曼尼托巴华人青年委员会等参与。"
+},
+{
+"id": "MAP-A-20261212-35",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·哈利法克斯悼念（新斯科舍中华会馆）",
+"city": "哈利法克斯",
+"region": "NS",
+"country": "CA",
+"lat": 44.65,
+"lon": -63.58,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Global News：加拿大各地为梁杰财守夜",
+"url": "https://globalnews.ca/news/12190474/jacky-liang-death-canada-vigils/",
+"date": "2026-12-13"
+}
+],
+"rhetoric_id": null,
+"notes": "居民来自整个滨海诸省。"
+},
+{
+"id": "MAP-A-20261212-36",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·费尔班克斯（Hamilton Acres 浸信会教堂）",
+"city": "费尔班克斯",
+"region": "AK",
+"country": "US",
+"lat": 64.84,
+"lon": -147.72,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-37",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·亨茨维尔（Madison 县法院广场）",
+"city": "亨茨维尔",
+"region": "AL",
+"country": "US",
+"lat": 34.73,
+"lon": -86.59,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-38",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·蒙哥马利（Union Station）",
+"city": "蒙哥马利",
+"region": "AL",
+"country": "US",
+"lat": 32.38,
+"lon": -86.3,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-39",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·费耶特维尔（公共图书馆）",
+"city": "费耶特维尔",
+"region": "AR",
+"country": "US",
+"lat": 36.06,
+"lon": -94.16,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-40",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·钱德勒（市政厅（游行））",
+"city": "钱德勒",
+"region": "AZ",
+"country": "US",
+"lat": 33.31,
+"lon": -111.84,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-41",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·图森（图森中华文化中心）",
+"city": "图森",
+"region": "AZ",
+"country": "US",
+"lat": 32.22,
+"lon": -110.97,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-42",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·库比蒂诺（图书馆）",
+"city": "库比蒂诺",
+"region": "CA",
+"country": "US",
+"lat": 37.32,
+"lon": -122.03,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-43",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·弗里蒙特（Paseo Padre Pkwy 与 Walnut Ave 路口）",
+"city": "弗里蒙特",
+"region": "CA",
+"country": "US",
+"lat": 37.55,
+"lon": -121.99,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-44",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·奥克兰（华埠 Pacific Renaissance Plaza）",
+"city": "奥克兰",
+"region": "CA",
+"country": "US",
+"lat": 37.8,
+"lon": -122.27,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-45",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·皮诺尔（San Pablo Ave 社区角）",
+"city": "皮诺尔",
+"region": "CA",
+"country": "US",
+"lat": 38.0,
+"lon": -122.3,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-46",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·圣地亚哥（Waterfront Park）",
+"city": "圣地亚哥",
+"region": "CA",
+"country": "US",
+"lat": 32.72,
+"lon": -117.16,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-47",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·索诺马（市政广场）",
+"city": "索诺马",
+"region": "CA",
+"country": "US",
+"lat": 38.29,
+"lon": -122.46,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-48",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·丹佛（科罗拉多州议会西阶梯）",
+"city": "丹佛",
+"region": "CO",
+"country": "US",
+"lat": 39.74,
+"lon": -104.99,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-49",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·纽黑文（New Haven Green）",
+"city": "纽黑文",
+"region": "CT",
+"country": "US",
+"lat": 41.31,
+"lon": -72.92,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-50",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·盖恩斯维尔（Westside Park）",
+"city": "盖恩斯维尔",
+"region": "FL",
+"country": "US",
+"lat": 29.65,
+"lon": -82.32,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-51",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·迈阿密（Torch of Friendship（场地待许可））",
+"city": "迈阿密",
+"region": "FL",
+"country": "US",
+"lat": 25.76,
+"lon": -80.19,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-52",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·奥兰多（市政厅）",
+"city": "奥兰多",
+"region": "FL",
+"country": "US",
+"lat": 28.54,
+"lon": -81.38,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-53",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·坦帕（会展中心外）",
+"city": "坦帕",
+"region": "FL",
+"country": "US",
+"lat": 27.95,
+"lon": -82.46,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-54",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·亚特兰大（Liberty Plaza）",
+"city": "亚特兰大",
+"region": "GA",
+"country": "US",
+"lat": 33.75,
+"lon": -84.39,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-55",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·多拉维尔（Asian Square）",
+"city": "多拉维尔",
+"region": "GA",
+"country": "US",
+"lat": 33.9,
+"lon": -84.28,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-56",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·檀香山（夏威夷州议会大厦）",
+"city": "檀香山",
+"region": "HI",
+"country": "US",
+"lat": 21.31,
+"lon": -157.86,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-57",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·艾姆斯（Bandshell Park）",
+"city": "艾姆斯",
+"region": "IA",
+"country": "US",
+"lat": 42.03,
+"lon": -93.62,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-58",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·得梅因（爱荷华州议会大厦西侧）",
+"city": "得梅因",
+"region": "IA",
+"country": "US",
+"lat": 41.59,
+"lon": -93.62,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-59",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·爱荷华城（Pedestrian Mall）",
+"city": "爱荷华城",
+"region": "IA",
+"country": "US",
+"lat": 41.66,
+"lon": -91.53,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-60",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·韦恩堡（Allen 县法院）",
+"city": "韦恩堡",
+"region": "IN",
+"country": "US",
+"lat": 41.08,
+"lon": -85.14,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-61",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·印第安纳波利斯（Lugar Plaza）",
+"city": "印第安纳波利斯",
+"region": "IN",
+"country": "US",
+"lat": 39.77,
+"lon": -86.16,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-62",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·奥拉西（Johnson 县广场）",
+"city": "奥拉西",
+"region": "KS",
+"country": "US",
+"lat": 38.88,
+"lon": -94.82,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-63",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·欧弗兰帕克（W 119th St 与 US-69 草地）",
+"city": "欧弗兰帕克",
+"region": "KS",
+"country": "US",
+"lat": 38.98,
+"lon": -94.67,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-64",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·威奇托（Naftzger Park）",
+"city": "威奇托",
+"region": "KS",
+"country": "US",
+"lat": 37.69,
+"lon": -97.34,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-65",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·新奥尔良（市政厅）",
+"city": "新奥尔良",
+"region": "LA",
+"country": "US",
+"lat": 29.95,
+"lon": -90.07,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-66",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·底特律（Spirit Plaza）",
+"city": "底特律",
+"region": "MI",
+"country": "US",
+"lat": 42.33,
+"lon": -83.05,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-67",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·大急流城（Calder Plaza（悼念并步行））",
+"city": "大急流城",
+"region": "MI",
+"country": "US",
+"lat": 42.96,
+"lon": -85.67,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-68",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·圣保罗（明尼苏达州议会上广场）",
+"city": "圣保罗",
+"region": "MN",
+"country": "US",
+"lat": 44.95,
+"lon": -93.09,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-69",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·里士满高地（圣路易斯中华文化教育中心一带）",
+"city": "里士满高地",
+"region": "MO",
+"country": "US",
+"lat": 38.63,
+"lon": -90.32,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-70",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·卡里（Cary Arts Center）",
+"city": "卡里",
+"region": "NC",
+"country": "US",
+"lat": 35.79,
+"lon": -78.78,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-71",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·夏洛特（Charlotte-Mecklenburg 政府中心）",
+"city": "夏洛特",
+"region": "NC",
+"country": "US",
+"lat": 35.23,
+"lon": -80.84,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-72",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·罗利（北卡州议会大厦）",
+"city": "罗利",
+"region": "NC",
+"country": "US",
+"lat": 35.78,
+"lon": -78.64,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-73",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·法戈（East Dike Park）",
+"city": "法戈",
+"region": "ND",
+"country": "US",
+"lat": 46.88,
+"lon": -96.79,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-74",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·林肯（内布拉斯加州议会大厦）",
+"city": "林肯",
+"region": "NE",
+"country": "US",
+"lat": 40.81,
+"lon": -96.7,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-75",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·奥马哈（72 街与 Dodge 街路口）",
+"city": "奥马哈",
+"region": "NE",
+"country": "US",
+"lat": 41.26,
+"lon": -95.93,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-76",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·伯灵顿（市政厅（列表中 Hanover 条目也指向此处，已合并））",
+"city": "伯灵顿",
+"region": "VT",
+"country": "US",
+"lat": 44.48,
+"lon": -73.21,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-77",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·利文斯顿（镇政厅）",
+"city": "利文斯顿",
+"region": "NJ",
+"country": "US",
+"lat": 40.8,
+"lon": -74.32,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-78",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·米尔本（Taylor Park）",
+"city": "米尔本",
+"region": "NJ",
+"country": "US",
+"lat": 40.72,
+"lon": -74.3,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-79",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·特纳弗莱（Huyler Park）",
+"city": "特纳弗莱",
+"region": "NJ",
+"country": "US",
+"lat": 40.93,
+"lon": -73.96,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-80",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·沃伦(新泽西)（市立公园）",
+"city": "沃伦(新泽西)",
+"region": "NJ",
+"country": "US",
+"lat": 40.63,
+"lon": -74.5,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-81",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·韦斯特菲尔德（Mindowaskin Park）",
+"city": "韦斯特菲尔德",
+"region": "NJ",
+"country": "US",
+"lat": 40.66,
+"lon": -74.35,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-82",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·阿尔伯克基（Civic Plaza）",
+"city": "阿尔伯克基",
+"region": "NM",
+"country": "US",
+"lat": 35.08,
+"lon": -106.65,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-83",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·拉斯维加斯（Spring Mountain Rd 空地）",
+"city": "拉斯维加斯",
+"region": "NV",
+"country": "US",
+"lat": 36.17,
+"lon": -115.14,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-84",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·阿默斯特(纽约州)（亚洲食品超市外）",
+"city": "阿默斯特(纽约州)",
+"region": "NY",
+"country": "US",
+"lat": 42.98,
+"lon": -78.8,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-85",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·大颈（Firefighters Park）",
+"city": "大颈",
+"region": "NY",
+"country": "US",
+"lat": 40.8,
+"lon": -73.73,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-86",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·伊萨卡（Dewitt Park）",
+"city": "伊萨卡",
+"region": "NY",
+"country": "US",
+"lat": 42.44,
+"lon": -76.5,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-87",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·米尼奥拉（拿骚县行政与立法大楼（县长 Blakeman 主办））",
+"city": "米尼奥拉",
+"region": "NY",
+"country": "US",
+"lat": 40.75,
+"lon": -73.64,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-88",
+"date": "2026-12-12",
+"side": "action",
+"type": "vigil",
+"title_zh": "全国梁杰财日·斯卡斯代尔（Chase Park（威彻斯特县悼念））",
+"city": "斯卡斯代尔",
+"region": "NY",
+"country": "US",
+"lat": 40.99,
+"lon": -73.78,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-89",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·辛辛那提（Ziegler Park）",
+"city": "辛辛那提",
+"region": "OH",
+"country": "US",
+"lat": 39.1,
+"lon": -84.51,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-90",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·克利夫兰（AsiaTown）",
+"city": "克利夫兰",
+"region": "OH",
+"country": "US",
+"lat": 41.5,
+"lon": -81.69,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-91",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·哥伦布（俄亥俄州议会西广场）",
+"city": "哥伦布",
+"region": "OH",
+"country": "US",
+"lat": 39.96,
+"lon": -83.0,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-92",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·科瓦利斯（Benton 县法院）",
+"city": "科瓦利斯",
+"region": "OR",
+"country": "US",
+"lat": 44.56,
+"lon": -123.26,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-93",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·匹兹堡（市县大楼前）",
+"city": "匹兹堡",
+"region": "PA",
+"country": "US",
+"lat": 40.44,
+"lon": -80.0,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-94",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·圣胡安（老城 Plaza de Armas）",
+"city": "圣胡安",
+"region": "PR",
+"country": "US",
+"lat": 18.47,
+"lon": -66.11,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-95",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·纳什维尔（一家川菜火锅餐厅）",
+"city": "纳什维尔",
+"region": "TN",
+"country": "US",
+"lat": 36.16,
+"lon": -86.78,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-96",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·普莱诺（Z Tao Marketplace 广场）",
+"city": "普莱诺",
+"region": "TX",
+"country": "US",
+"lat": 33.02,
+"lon": -96.7,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-97",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·布莱克斯堡（地点未列）",
+"city": "布莱克斯堡",
+"region": "VA",
+"country": "US",
+"lat": 37.23,
+"lon": -80.41,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-98",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·纽波特纽斯（Woodside 高中）",
+"city": "纽波特纽斯",
+"region": "VA",
+"country": "US",
+"lat": 36.98,
+"lon": -76.43,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-99",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·斯波坎（Riverfront Park 扶轮社喷泉）",
+"city": "斯波坎",
+"region": "WA",
+"country": "US",
+"lat": 47.66,
+"lon": -117.43,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-100",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·麦迪逊（King Street Walkway）",
+"city": "麦迪逊",
+"region": "WI",
+"country": "US",
+"lat": 43.07,
+"lon": -89.4,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-101",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·史蒂文斯角（一家咖啡馆）",
+"city": "史蒂文斯角",
+"region": "WI",
+"country": "US",
+"lat": 44.52,
+"lon": -89.57,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-A-20261212-102",
+"date": "2026-12-12",
+"side": "action",
+"type": "rally",
+"title_zh": "全国梁杰财日·查尔斯顿(西弗吉尼亚)（西弗吉尼亚州议会大厦）",
+"city": "查尔斯顿(西弗吉尼亚)",
+"region": "WV",
+"country": "US",
+"lat": 38.35,
+"lon": -81.63,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。"
+},
+{
+"id": "MAP-H-20261212-01",
+"date": "2026-12-12",
+"side": "hate",
+"type": "threat",
+"title_zh": "波士顿红线地铁：刚参加悼念的两名华人女性被威胁'活该被踩'、'I'll stomp you'",
+"city": "波士顿",
+"region": "MA",
+"country": "US",
+"lat": 42.36,
+"lon": -71.06,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "NY Post：举梁杰财标语的亚裔抗议者在波士顿地铁站遭威胁",
+"url": "https://nypost.com/2026/12/14/us-news/asian-protester-with-jacky-liang-sign-threatened-inside-boston-subway-station/",
+"date": "2026-12-14"
+},
+{
+"title": "Globe 经 Yahoo：梁杰财支持者在波士顿遭威胁",
+"url": "https://www.yahoo.com/news/us/articles/jacky-liang-supporter-threatened-boston-160657064.html",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "借案恐吓 + 集会反弹（甲+丙类）。威胁者为成年女性；X 首发片段据 Mass Daily News 观看超 150 万。MBTA Transit Police 立案调查，截至 12-25 未见逮捕。同人后续视频和直播自辩（不算新事件）。总表 M-186。"
+},
+{
+"id": "MAP-H-20261212-02",
+"date": "2026-12-12",
+"side": "hate",
+"type": "assault",
+"title_zh": "加拿大列治文梁杰财反暴力悼念现场一名志愿者据报被打，RCMP 逮捕一人",
+"city": "列治文(BC)",
+"region": "BC",
+"country": "CA",
+"lat": 49.17,
+"lon": -123.14,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "Richmond News（标题经搜索结果可见，原文未能打开）",
+"url": "https://www.richmond-news.com/local-news/arrest-made-after-volunteer-allegedly-punched-at-richmond-bc-anti-violence-vigil-13143888",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "只有搜索标题和 Gemini 台账（b_social_hate_ledger WAJ-20261225-008）；原文两次被网站拒绝，世界日报和 Global News 汇总未提。日期按 Gemini 写 12-12，待核；动机不明。志愿者私人身份不录。"
+},
+{
+"id": "MAP-A-20261213-01",
+"date": "2026-12-13",
+"side": "action",
+"type": "rally",
+"title_zh": "梁杰财悼念·都柏林(加州)（Emerald Glen Park）",
+"city": "都柏林(加州)",
+"region": "CA",
+"country": "US",
+"lat": 37.7,
+"lon": -121.94,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。UCA 列在 12-12 栏下但写明另一日期。"
+},
+{
+"id": "MAP-A-20261213-02",
+"date": "2026-12-13",
+"side": "action",
+"type": "rally",
+"title_zh": "梁杰财悼念·纳舒厄（市政厅）",
+"city": "纳舒厄",
+"region": "NH",
+"country": "US",
+"lat": 42.77,
+"lon": -71.47,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。UCA 列在 12-12 栏下但写明另一日期。"
+},
+{
+"id": "MAP-A-20261213-03",
+"date": "2026-12-13",
+"side": "action",
+"type": "rally",
+"title_zh": "尔湾市政厅前集会游行",
+"city": "尔湾",
+"region": "CA",
+"country": "US",
+"lat": 33.68,
+"lon": -117.83,
+"scale": "数百人",
+"verification": "B",
+"sources": [
+{
+"title": "NBC LA 12-12/13",
+"url": "https://www.nbclosangeles.com/news/local/jacky-liang-los-angeles-rally/3982231/",
+"date": "2026-12-13"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "NBC 写周日上午（12-13）；UCA 列表写 12-12 10:30，两说并列，取媒体。市议员 William Go 发言。"
+},
+{
+"id": "MAP-A-20261213-04",
+"date": "2026-12-13",
+"side": "action",
+"type": "rally",
+"title_zh": "河滨市'Justice for Jacky'集会，日裔众议员 Mark Takano 出席",
+"city": "河滨",
+"region": "CA",
+"country": "US",
+"lat": 33.95,
+"lon": -117.4,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "NewsBreak：Takano 在 Justice for Jacky 集会发言",
+"url": "https://www.newsbreak.com/news/5081992250941-takano-speaks-at-justice-for-jacky-rally",
+"date": "2026-12-13"
+},
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "只确认出席，发言内容未核。跨族裔（日裔）支持样本。"
+},
+{
+"id": "MAP-A-20261213-05",
+"date": "2026-12-13",
+"side": "action",
+"type": "vigil",
+"title_zh": "渥太华为梁杰财守夜：'Let our voice be heard'",
+"city": "渥太华",
+"region": "ON",
+"country": "CA",
+"lat": 45.42,
+"lon": -75.7,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "CTV Ottawa：渥太华守夜悼念梁杰财",
+"url": "https://www.ctvnews.ca/ottawa/article/let-our-voice-be-heard-ottawa-vigil-mourns-chinese-chef-killed-in-nyc-subway-attack/",
+"date": "2026-12-13"
+}
+],
+"rhetoric_id": null,
+"notes": "人数、主办方未报道。"
+},
+{
+"id": "MAP-A-20261213-06",
+"date": "2026-12-13",
+"side": "action",
+"type": "rally",
+"title_zh": "皇后区 Kew Gardens 区政府大楼外集会（IMPACT 主办）",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程。"
+},
+{
+"id": "MAP-H-20261213-01",
+"date": "2026-12-13",
+"side": "hate",
+"type": "assault",
+"title_zh": "联合市 Burger King 76 岁男子遭种族贬损言语后被打脸、吐口水，嫌犯被捕",
+"city": "联合市",
+"region": "CA",
+"country": "US",
+"lat": 37.59,
+"lon": -122.02,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "KTVU：联合市 Burger King 斗殴，男子或面临仇恨犯罪和虐待长者罪名",
+"url": "https://www.ktvu.com/news/man-faces-possible-hate-crime-elder-abuse-charges-following-fight-union-city-burger-king",
+"date": "2026-12-16"
+},
+{
+"title": "Patch Fremont：东湾 Burger King 疑似仇恨犯罪",
+"url": "https://patch.com/california/fremont/man-accused-possible-hate-crime-attack-east-bay-burger-king",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "KTVU 写周日下午，按 12-16 发稿推为 12-13。KTVU 未写受害者族裔，'亚裔'见 Muse 线（Drive 44 号文件）引 IG 帖，族裔 C。48 岁男子 12-14 被捕，案件送 Alameda 县地检审查仇恨罪与虐待长者罪。"
+},
+{
+"id": "MAP-A-20261214-01",
+"date": "2026-12-14",
+"side": "action",
+"type": "protest",
+"title_zh": "布鲁克林州最高法院外，LED 广告车打出'Justice for Jacky'",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Fox News 评论版：亚裔的转折点",
+"url": "https://foxnews.com/opinion/asian-inflection-point-finally-here-after-jacky-liang-killing",
+"date": "2026-12-14"
+}
+],
+"rhetoric_id": null,
+"notes": "当天 17 岁被告在成人法院提讯；组织者未署名。"
+},
+{
+"id": "MAP-H-20261214-01",
+"date": "2026-12-14",
+"side": "hate",
+"type": "assault",
+"title_zh": "下东区 Henry St 78 岁女子被抓住摔倒，起初以仇恨罪起诉后改为伤害长者罪",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "ABC7 NY：女子被摔倒在地，涉嫌仇恨犯罪",
+"url": "https://abc7ny.com/post/brooklyn-bias-attack-woman-thrown-ground-alleged-hate-crime/20163700/",
+"date": "2026-12-15"
+}
+],
+"rhetoric_id": null,
+"notes": "ABC7 页面摘要称受害者是亚裔，正文未写；警方后来撤销偏见定性。是否计入反亚裔统计待受害者族裔确认。总表 M-003。"
+},
+{
+"id": "MAP-A-20261215-01",
+"date": "2026-12-15",
+"side": "action",
+"type": "rally",
+"title_zh": "梁杰财悼念·蒙特克莱尔（市中心（需登记获地址））",
+"city": "蒙特克莱尔",
+"region": "NJ",
+"country": "US",
+"lat": 40.83,
+"lon": -74.21,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。UCA 列在 12-12 栏下但写明另一日期。"
+},
+{
+"id": "MAP-A-20261215-02",
+"date": "2026-12-15",
+"side": "action",
+"type": "vigil",
+"title_zh": "梁杰财悼念·俄克拉何马城（Wesley 联合卫理公会教堂）",
+"city": "俄克拉何马城",
+"region": "OK",
+"country": "US",
+"lat": 35.47,
+"lon": -97.52,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。UCA 列在 12-12 栏下但写明另一日期。"
+},
+{
+"id": "MAP-A-20261215-03",
+"date": "2026-12-15",
+"side": "action",
+"type": "legislation",
+"title_zh": "旧金山市参事会 11:0 通过决议：谴责针对亚裔的暴力、纪念梁杰财",
+"city": "旧金山",
+"region": "CA",
+"country": "US",
+"lat": 37.77,
+"lon": -122.42,
+"scale": "11 票赞成 0 票反对",
+"verification": "A",
+"sources": [
+{
+"title": "旧金山市参事会议程附件 File No. 261368",
+"url": "https://media.api.sf.gov/documents/bag_121526_item88_261368.pdf",
+"date": "2026-12-11"
+},
+{
+"title": "旧金山市参事会 12-15 会议纪要（草稿）",
+"url": "https://media.api.sf.gov/documents/bag121526_minutes.pdf",
+"date": "2026-12-16"
+}
+],
+"rhetoric_id": null,
+"notes": "由市参事 Alan Wong、Sherrill 提出；决议声援 12-12 行动日，未正式设立纪念日（KQED 先前报道的'设立梁杰财日'说法不准确）。"
+},
+{
+"id": "MAP-A-20261215-04",
+"date": "2026-12-15",
+"side": "action",
+"type": "safety_patrol",
+"title_zh": "SafeWalks NYC 志愿者陪走网络（中文表单）；官网称 2027-01-03 起暂停陪走",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "Secret NYC：SafeWalks NYC 志愿者安全网络",
+"url": "https://secretnyc.co/safewalks-nyc-volunteer-run-community-safety-network/",
+"date": "2026-12-15"
+}
+],
+"rhetoric_id": null,
+"notes": "日期为报道日。暂停一说来自 Gemini 10 号库，待核。来源取自 Drive 10/20 号文件。"
+},
+{
+"id": "MAP-A-20261216-01",
+"date": "2026-12-16",
+"side": "action",
+"type": "legislation",
+"title_zh": "州长霍楚宣布 3.5 亿美元在 200 个地铁站换装防逃票闸机；NYPD 增派 200 名地铁警员",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "3.5 亿美元；+200 警员",
+"verification": "B",
+"sources": [
+{
+"title": "ABC News：梁案后增派 200 名警员进地铁",
+"url": "https://abcnews.com/US/200-extra-officers-deployed-nyc-subway-system-wake/story?id=138969745",
+"date": "2026-12-16"
+},
+{
+"title": "Fox News：民主党人就仇恨罪定性意见分歧（提及闸机）",
+"url": "https://foxnews.com/politics/fatal-subway-beating-jacky-liang-hate-crime-dems-weigh",
+"date": "2026-12-24"
+}
+],
+"rhetoric_id": null,
+"notes": "行政措施（非立法）归入 legislation；Gemini 写 12-15/16。"
+},
+{
+"id": "MAP-A-20261216-02",
+"date": "2026-12-16",
+"side": "action",
+"type": "legislation",
+"title_zh": "州参议员 Lanza 宣布另一版'Jacky's Law'：12 岁以上被控杀人等暴力罪一律进成人法院",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "IBTimes UK：纽约法案拟让 12 岁凶杀案嫌犯进成人法院",
+"url": "https://www.ibtimes.co.uk/new-york-bill-adult-court-12-year-olds-homicide-1839764",
+"date": "2026-12-19"
+},
+{
+"title": "AsAmNews：梁案与纽约少年犯罪改革",
+"url": "https://asamnews.com/2026/12/23/jacky-liang-killing-new-york-juvenile-crime-reform-2/",
+"date": "2026-12-23"
+}
+],
+"rhetoric_id": null,
+"notes": "只是宣布，截至 12-25 未见法案编号；须 2027 新会期提交。Lanza 选区在史坦顿岛，坐标取纽约市。与陈学理 S9938A 同名不同案。"
+},
+{
+"id": "MAP-A-20261216-03",
+"date": "2026-12-16",
+"side": "action",
+"type": "legislation",
+"title_zh": "陈学理 S9938 修正为 S9938A，正式写入'Jacky's law'名称（公交犯罪加重）",
+"city": "奥尔巴尼",
+"region": "NY",
+"country": "US",
+"lat": 42.65,
+"lon": -73.75,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "纽约州参议院法案页 S9938A",
+"url": "https://www.nysenate.gov/legislation/bills/2025/S9938/amendment/A",
+"date": "2026-12-16"
+}
+],
+"rhetoric_id": null,
+"notes": "内容为公交系统犯罪加重、交通场所 B 级以上重罪不适用青年犯待遇，不改 12 岁年龄门槛。12-23 被撤回（见下）。"
+},
+{
+"id": "MAP-A-20261216-04",
+"date": "2026-12-16",
+"side": "action",
+"type": "rally",
+"title_zh": "纽约亚裔联合会（AAF）领衔 82 个跨族裔组织发表联合声明《Our Safety Is Interconnected》",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "82 个组织",
+"verification": "A",
+"sources": [
+{
+"title": "AAF 官网联合声明",
+"url": "https://www.aafederation.org/multiracial-coalition-issues-joint-statement-of-solidarity-following-the-death-of-jacky-liang",
+"date": "2026-12-16"
+}
+],
+"rhetoric_id": null,
+"notes": "声明而非线下集会，按组织所在地标点；类型借用 rally，网站可另设'联合声明'图标。来源取自 Drive 19 号文件。"
+},
+{
+"id": "MAP-H-20261216-01",
+"date": "2026-12-16",
+"side": "hate",
+"type": "harassment",
+"title_zh": "波士顿 Orange Line 近华埠，四名未成年少女反复打掉一名华裔女性帽子并打制止者",
+"city": "波士顿",
+"region": "MA",
+"country": "US",
+"lat": 42.36,
+"lon": -71.06,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Mass Daily News：Orange Line 少女骚扰乘客",
+"url": "https://www.massdailynews.com/2026/12/20/mbta-orange-line-teens-asian-riders-downtown-crossing",
+"date": "2026-12-20"
+},
+{
+"title": "GSM 汇总",
+"url": "https://gsmglobalnews.com/article/d20261222-bostonorange1.html",
+"date": "2026-12-22"
+}
+],
+"rhetoric_id": null,
+"notes": "来自 Drive 20 号文件（Muse 线）。Transit Police 已确认一人身份并寻求指控，其余未识别；报道更正称并非只针对亚裔，动机未公开。施暴者只写'未成年人'。"
+},
+{
+"id": "MAP-A-20261217-01",
+"date": "2026-12-17",
+"side": "action",
+"type": "education",
+"title_zh": "布鲁克林免费自卫课：市议员莊文怡办公室与 Dragon Combat Club 合办",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "满场（报道称）",
+"verification": "B",
+"sources": [
+{
+"title": "GSM 转 CBS/ABC7：布鲁克林自卫课",
+"url": "https://gsmglobalnews.com/article/d20261217-zhuangselfdefense1.html",
+"date": "2026-12-17"
+},
+{
+"title": "市议员莊文怡 Instagram（转 CBS 报道）",
+"url": "https://www.instagram.com/reel/DhB7tGMRqFg/",
+"date": "2026-12-17"
+}
+],
+"rhetoric_id": null,
+"notes": "在 CASS 举行；办公室称还会再办，下一期日期未公布。"
+},
+{
+"id": "MAP-H-20261217-01",
+"date": "2026-12-17",
+"side": "hate",
+"type": "copycat_rhetoric",
+"title_zh": "布鲁克林家事法庭外，成年男子当众号召'抵制亚裔商家'",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "The Atlantic：梁杰财的葬礼与纽约",
+"url": "https://www.theatlantic.com/ideas/2026/12/jacky-liang-funeral-new-york/689892/",
+"date": "2026-12-21"
+},
+{
+"title": "FNTV 现场视频（YouTube）",
+"url": "https://www.youtube.com/watch?v=abO-twEal4Y",
+"date": "2026-12-17"
+}
+],
+"rhetoric_id": null,
+"notes": "在梁案庭期场外的集体驱逐型言论（'Take your businesses out of our communities'），无肢体冲突。来源取自 Drive 44 号文件（Muse 线），本线程未逐一打开。线上同类抵制号召无地点，不上图，交言论线。"
+},
+{
+"id": "MAP-A-20261218-01",
+"date": "2026-12-18",
+"side": "action",
+"type": "vigil",
+"title_zh": "梁杰财葬礼在布鲁克林举行，州长、市长出席，数百人排队吊唁；家属宣布筹建非营利机构'WE ARE JACKY'",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "数百人",
+"verification": "A",
+"sources": [
+{
+"title": "Al Jazeera：数百人在纽约悼念梁杰财",
+"url": "https://www.aljazeera.com/news/2026/12/18/we-are-one-hundreds-gather-in-nyc-to-mourn-chinese-immigrant-jacky-liang",
+"date": "2026-12-18"
+},
+{
+"title": "NY Post：梁杰财告别式",
+"url": "https://nypost.com/2026/12/18/us-news/jacky-liang-remembered-as-devoted-hardworking-family-man-during-tearful-goodbye/",
+"date": "2026-12-18"
+}
+],
+"rhetoric_id": null,
+"notes": "公祭归入 vigil。人群高喊'Change the law'；有犹太社区居民举牌、非裔居民举牌表示黑人与亚太裔站在一起。安葬于史坦顿岛。"
+},
+{
+"id": "MAP-H-20261218-01",
+"date": "2026-12-18",
+"side": "hate",
+"type": "assault",
+"title_zh": "梁杰财出殡当天，日落公园华裔外卖员遭四名蒙面男子围殴并被抢电单车",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "世界日报 12-20",
+"url": "https://www.worldjournal.com/wj/story/121382/9951390",
+"date": "2026-12-20"
+},
+{
+"title": "世界日报 12-23",
+"url": "https://www.worldjournal.com/wj/story/124183/9957058",
+"date": "2026-12-23"
+}
+],
+"rhetoric_id": null,
+"notes": "抢劫附带殴打，警方无偏见指控；次日捕 2 人、2 人在逃。社区巡逻队称当月几乎每天有类似事件报案。总表 M-002。"
+},
+{
+"id": "MAP-A-20261219-01",
+"date": "2026-12-19",
+"side": "action",
+"type": "rally",
+"title_zh": "梁杰财悼念·樱桃山（Marlton Plaza）",
+"city": "樱桃山",
+"region": "NJ",
+"country": "US",
+"lat": 39.93,
+"lon": -75.03,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "UCA「全国梁杰财日」活动总表（主办方日程）",
+"url": "https://ucausa.org/national-rally",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "UCA 主办方日程（预告），本线程未见媒体确认实际举行，人数不明。UCA 列在 12-12 栏下但写明另一日期。"
+},
+{
+"id": "MAP-A-20261219-02",
+"date": "2026-12-19",
+"side": "action",
+"type": "education",
+"title_zh": "法拉盛免费防身公益课，NYPD 警员现场答疑地铁自保",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "YouTube 现场实录",
+"url": "https://www.youtube.com/watch?v=kt24rpCIGSA",
+"date": "2026-12-19"
+}
+],
+"rhetoric_id": null,
+"notes": "纽约亚洲健身协会主办（据视频）。来源取自 Drive 20 号文件，本线程未打开视频。"
+},
+{
+"id": "MAP-A-20261220-01",
+"date": "2026-12-20",
+"side": "action",
+"type": "rally",
+"title_zh": "皇后区区长 Richards、州参议员刘醇逸与多族裔团体集会悼念，呼吁勿让悲愤变成族裔对立",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "C",
+"sources": [
+{
+"title": "星岛：呼吁勿分化族裔",
+"url": "https://www.singtaousa.com/2026/12/21/news/usa/call-against-ethnic-divide/",
+"date": "2026-12-21"
+}
+],
+"rhetoric_id": null,
+"notes": "Gemini 写'12-20 再办守夜'，可能是同一活动。"
+},
+{
+"id": "MAP-A-20261221-01",
+"date": "2026-12-21",
+"side": "action",
+"type": "hearing",
+"title_zh": "纽约市议会宣布 2027-01-12 交通与公共安全委员会联合监督听证，质询 NYPD，接受公众作证",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "纽约市议会新闻稿 12-21",
+"url": "https://council.nyc.gov/press/2026/12/21/3460/",
+"date": "2026-12-21"
+},
+{
+"title": "市议会作证说明",
+"url": "https://council.nyc.gov/testify/",
+"date": "2026-12"
+}
+],
+"rhetoric_id": null,
+"notes": "日期为宣布日；听证本身在 2027-01-12，时间地点截至 12-25 未公布（Gemini 的'上午 10:00'无来源）。现场作证无须预先登记，书面证词听证后 72 小时内可交。"
+},
+{
+"id": "MAP-A-20261221-02",
+"date": "2026-12-21",
+"side": "action",
+"type": "petition",
+"title_zh": "纽约 DSA 发起联署，要求州市停止与联邦执法合作",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "12-22 有 1,391 人签名",
+"verification": "C",
+"sources": [
+{
+"title": "世界日报 12-23",
+"url": "https://www.worldjournal.com/wj/story/121382/9957770",
+"date": "2026-12-23"
+}
+],
+"rhetoric_id": null,
+"notes": "反对借梁案扩大联邦执法的一方，同属'行动'侧但诉求方向不同，网站应注明。"
+},
+{
+"id": "MAP-H-20261221-01",
+"date": "2026-12-21",
+"side": "hate",
+"type": "assault",
+"title_zh": "曼哈顿切尔西街头，孕妇（地产经纪 Jade Chan）被泼漂白粉致左眼失明；同人当晚在哈莱姆再袭一人",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "ABC7 NY：泼粉嫌犯涉两起曼哈顿袭击",
+"url": "https://abc7ny.com/post/nyc-powder-attack-suspect-linked-2-incidents-manhattan/20189504/",
+"date": "2026-12-23"
+},
+{
+"title": "NY Post：被泼粉孕妇左眼仍看不见",
+"url": "https://nypost.com/2026/12/23/us-news/white-powder-tossed-by-serial-nyc-psycho-revealed-as-heavily-pregnant-vic-still-cant-see-out-of-eye/",
+"date": "2026-12-23"
+}
+],
+"rhetoric_id": null,
+"notes": "受害者是公众人物；族裔只见华文媒体（侨报称华裔），英文主流未写，族裔 C。嫌犯被大陪审团以一级伤害等五项起诉、羁押，无仇恨罪。第二名受害者说'我不想成为另一个 Jacky'（恐惧参照，不是施暴者原话）。总表 M-001。"
+},
+{
+"id": "MAP-A-20261222-01",
+"date": "2026-12-22",
+"side": "action",
+"type": "fundraiser",
+"title_zh": "亚美基金会（TAAF）宣布首期 2,500 万美元'亚裔安全基金'，用于纽约受害者援助、巡逻和青少年暴力预防",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "2,500 万美元初始承诺",
+"verification": "A",
+"sources": [
+{
+"title": "TAAF 新闻稿",
+"url": "https://www.taaf.org/news/the-asian-american-foundation-launches-the-asian-american-safety-fund-to-protect-new-yorkers",
+"date": "2026-12-22"
+},
+{
+"title": "NY Post：TAAF 推出 2,500 万美元安全基金",
+"url": "https://nypost.com/2026/12/23/us-news/asian-american-foundation-launches-25m-safety-fund-after-jacky-liang-murder/",
+"date": "2026-12-23"
+}
+],
+"rhetoric_id": null,
+"notes": "未公布公开申请入口（邀请制，二手说法）。星岛写 12-23 宣布，日期有出入。"
+},
+{
+"id": "MAP-A-20261222-02",
+"date": "2026-12-22",
+"side": "action",
+"type": "fundraiser",
+"title_zh": "华裔医师组织 CAIPA/ACAP 募得近 8 万美元，交梁家 73,500 美元",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "约 7.35 万美元",
+"verification": "C",
+"sources": [
+{
+"title": "GSM：医师组织捐款",
+"url": "https://gsment.com/article/d20261222-liangcaipa1.html",
+"date": "2026-12-22"
+}
+],
+"rhetoric_id": null,
+"notes": "来源取自 Drive 31 号文件。"
+},
+{
+"id": "MAP-A-20261223-01",
+"date": "2026-12-23",
+"side": "action",
+"type": "legislation",
+"title_zh": "孟昭文与市长马姆达尼在法拉盛宣布联邦'平安回家'（Get Home Safe）议程",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "孟昭文国会办公室新闻稿",
+"url": "https://meng.house.gov/media-center/press-releases/meng-joined-mayor-mamdani-and-local-community-organizations-announce",
+"date": "2026-12-23"
+},
+{
+"title": "AsAmNews 转 AP",
+"url": "https://asamnews.com/2026/12/23/grace-meng-public-safety-plan-liang-jiecai/",
+"date": "2026-12-23"
+}
+],
+"rhetoric_id": null,
+"notes": "四个方向：青少年暴力预防、仇恨犯罪调查起诉经费、交通安全现代化、社区警务与语言服务；未给法案编号，2027 新国会推动。"
+},
+{
+"id": "MAP-A-20261223-02",
+"date": "2026-12-23",
+"side": "action",
+"type": "legislation",
+"title_zh": "S9938A 被撤回原委员会并删去立法条款，本届会期实际搁置",
+"city": "奥尔巴尼",
+"region": "NY",
+"country": "US",
+"lat": 42.65,
+"lon": -73.75,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "纽约州参议院法案页 S9938A",
+"url": "https://www.nysenate.gov/legislation/bills/2025/S9938/amendment/A",
+"date": "2026-12-23"
+},
+{
+"title": "纽约州众议院法案页（动作记录）",
+"url": "https://assembly.state.ny.us/leg/?default_fld=&bn=S09938&term=2025&Summary=Y&Actions=Y&Text=Y",
+"date": "2026-12-23"
+}
+],
+"rhetoric_id": null,
+"notes": "负向进展也上图，方便看'行动的结果'。2027 年须换人以新编号重提；众院配套 A11222 仍停在 5 月文本。"
+},
+{
+"id": "MAP-A-20261223-03",
+"date": "2026-12-23",
+"side": "action",
+"type": "education",
+"title_zh": "纽约市府拨 200 万美元做反仇恨宣传并招标统一求助网站（12-23 截标）",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "200 万美元",
+"verification": "B",
+"sources": [
+{
+"title": "星岛：马姆达尼反仇恨宣传",
+"url": "https://singtaousa.com/2026/12/23/news/usa/mamdani-anti-hate-campaign",
+"date": "2026-12-23"
+},
+{
+"title": "世界日报 12-23",
+"url": "https://www.worldjournal.com/wj/story/121172/9957145",
+"date": "2026-12-23"
+}
+],
+"rhetoric_id": null,
+"notes": null
+},
+{
+"id": "MAP-A-20261224-01",
+"date": "2026-12-24",
+"side": "action",
+"type": "fundraiser",
+"title_zh": "家属平安夜声明：筹设'We Are Jacky Foundation'，换莫虎律所评估民事与联邦途径",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "NY Post：家属平安夜声明",
+"url": "https://nypost.com/2026/12/24/us-news/jacky-liangs-family-vows-to-continue-fighting-for-justice-in-christmas-eve-message/",
+"date": "2026-12-24"
+},
+{
+"title": "世界日报 12-25",
+"url": "https://www.worldjournal.com/wj/story/121382/9961848",
+"date": "2026-12-25"
+}
+],
+"rhetoric_id": null,
+"notes": "家属称善款不付律师费；基金会宗旨日后公布。"
+},
+{
+"id": "MAP-A-20261224-02",
+"date": "2026-12-24",
+"side": "action",
+"type": "fundraiser",
+"title_zh": "美国华人联盟社区基金会设'社区安全与街头暴力预防专项基金'，每笔 500–5,000 元，首轮约 2027-01-01 开放",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "每笔 500–5,000 美元",
+"verification": "C",
+"sources": [
+{
+"title": "星岛 12-24",
+"url": "https://singtaousa.com/2026/12/24/news/usa/uca-community-safety-fund",
+"date": "2026-12-24"
+}
+],
+"rhetoric_id": null,
+"notes": "基金会所在城市未确认，暂按纽约标点。"
+},
+{
+"id": "MAP-H-20200313-01",
+"date": "2020-03-13",
+"side": "hate",
+"type": "assault",
+"title_zh": "东温哥华便利店 92 岁失智华裔长者被推出店门撞头",
+"city": "温哥华",
+"region": "BC",
+"country": "CA",
+"lat": 49.28,
+"lon": -123.12,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "温哥华警方新闻稿",
+"url": "https://vpd.ca/news/2020/04/22/vpd-seeks-help-in-identifying-suspect-in-racially-motivated-east-van-attack/",
+"date": "2020-04-22"
+}
+],
+"rhetoric_id": null,
+"notes": "疫情初期加拿大代表案。总表 M-132。",
+"baseline": true
+},
+{
+"id": "MAP-H-20210128-01",
+"date": "2021-01-28",
+"side": "hate",
+"type": "assault",
+"title_zh": "旧金山 84 岁泰裔长者 Vicha Ratanapakdee 晨练时被撞倒致死",
+"city": "旧金山",
+"region": "CA",
+"country": "US",
+"lat": 37.77,
+"lon": -122.42,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "Rafu Shimpo：Vicha 案过失杀人裁决",
+"url": "https://rafu.com/2026/01/involuntary-manslaughter-verdict-in-case-of-grandpa-vicha/",
+"date": "2026-01"
+}
+],
+"rhetoric_id": null,
+"notes": "2026-01 陪审团判非自愿过失杀人。总表 M-110。",
+"baseline": true
+},
+{
+"id": "MAP-H-20210225-01",
+"date": "2021-02-25",
+"side": "hate",
+"type": "assault",
+"title_zh": "西雅图华埠–国际区日裔女子 Noriko Nasu 被装石袜子击头致昏迷",
+"city": "西雅图",
+"region": "WA",
+"country": "US",
+"lat": 47.61,
+"lon": -122.33,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "KIRO 7",
+"url": "https://www.kiro7.com/news/local/frustrations-over-lack-hate-crime-charges-seattles-chinatown-international-district-attack/ZL55BKRIGJGKFIQ4PWDGLVTXRA",
+"date": "2021"
+}
+],
+"rhetoric_id": null,
+"notes": "未控仇恨罪。总表 M-144。",
+"baseline": true
+},
+{
+"id": "MAP-H-20210309-01",
+"date": "2021-03-09",
+"side": "hate",
+"type": "assault",
+"title_zh": "奥克兰 75 岁亚裔男子晨练时遭抢劫殴打致死",
+"city": "奥克兰",
+"region": "CA",
+"country": "US",
+"lat": 37.8,
+"lon": -122.27,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "Alameda 县地检署",
+"url": "https://da.alamedacountyca.gov/?p=2070",
+"date": "2023-08"
+}
+],
+"rhetoric_id": null,
+"notes": "判重罪谋杀，无仇恨罪。总表 M-103。",
+"baseline": true
+},
+{
+"id": "MAP-H-20210316-01",
+"date": "2021-03-16",
+"side": "hate",
+"type": "assault",
+"title_zh": "亚特兰大三家按摩店枪击，8 人遇难，其中 6 人是亚裔女性",
+"city": "亚特兰大",
+"region": "GA",
+"country": "US",
+"lat": 33.75,
+"lon": -84.39,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "WALB：Fulton 县检方寻求死刑",
+"url": "https://www.walb.com/2026/06/29/judge-get-update-atlanta-spa-shooting-case-fulton-da-seeks-death-penalty/",
+"date": "2026-06-29"
+}
+],
+"rhetoric_id": null,
+"notes": "触发全美 Stop Asian Hate 运动。总表 M-099。",
+"baseline": true
+},
+{
+"id": "MAP-H-20210317-01",
+"date": "2021-03-17",
+"side": "hate",
+"type": "assault",
+"title_zh": "旧金山 Market St 75 岁华裔谢小珍遇袭后持木板反击",
+"city": "旧金山",
+"region": "CA",
+"country": "US",
+"lat": 37.77,
+"lon": -122.42,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "旧金山警方新闻稿",
+"url": "https://www.sanfranciscopolice.org/node/36221",
+"date": "2021-03-18"
+}
+],
+"rhetoric_id": null,
+"notes": "同一早上 83 岁越裔长者也被打；后转精神健康处理。总表 M-098。",
+"baseline": true
+},
+{
+"id": "MAP-H-20210321-01",
+"date": "2021-03-21",
+"side": "hate",
+"type": "assault",
+"title_zh": "钻石吧 Stop Asian Hate 集会现场，男子开车冲过游行者并辱骂",
+"city": "钻石吧",
+"region": "CA",
+"country": "US",
+"lat": 34.03,
+"lon": -117.81,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "美国司法部加州中区",
+"url": "https://www.justice.gov/usao-cdca/pr/diamond-bar-man-sentenced-one-year-federal-prison-driving-his-car-through",
+"date": "2024-05"
+}
+],
+"rhetoric_id": null,
+"notes": "集会反弹型的历史先例（对照 2026-12 波士顿、美甲店）。联邦判 1 年。总表 M-097。",
+"baseline": true
+},
+{
+"id": "MAP-A-20210327-01",
+"date": "2021-03-27",
+"side": "action",
+"type": "rally",
+"title_zh": "Stop Asian Hate 全国行动日·法拉盛集会",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": "数百人",
+"verification": "B",
+"sources": [
+{
+"title": "人民网英文版转新华社",
+"url": "https://en.people.cn/n3/2021/0328/c90000-9833271.html",
+"date": "2021-03-28"
+}
+],
+"rhetoric_id": null,
+"notes": "亚特兰大枪击后的全国行动日，与 2026-12-12 全国梁杰财日对照。",
+"baseline": true
+},
+{
+"id": "MAP-A-20210327-02",
+"date": "2021-03-27",
+"side": "action",
+"type": "protest",
+"title_zh": "Stop Asian Hate 全国行动日·芝加哥：从 Grant Park 游行至华埠集会",
+"city": "芝加哥",
+"region": "IL",
+"country": "US",
+"lat": 41.88,
+"lon": -87.63,
+"scale": "数百人",
+"verification": "B",
+"sources": [
+{
+"title": "ABC7 Chicago",
+"url": "https://abc7chicago.com/post/asian-americans-hate-stop-national-day-of-action/10453121/",
+"date": "2021-03-27"
+}
+],
+"rhetoric_id": null,
+"notes": "州众议员 Theresa Mah 两次都发言（2021、2026）。",
+"baseline": true
+},
+{
+"id": "MAP-A-20210327-03",
+"date": "2021-03-27",
+"side": "action",
+"type": "protest",
+"title_zh": "Stop Asian Hate 全国行动日·洛杉矶韩国城团结游行及市政厅集会",
+"city": "洛杉矶",
+"region": "CA",
+"country": "US",
+"lat": 34.05,
+"lon": -118.24,
+"scale": "数百人",
+"verification": "B",
+"sources": [
+{
+"title": "ABC7 LA",
+"url": "https://abc7.com/10453272/",
+"date": "2021-03-28"
+}
+],
+"rhetoric_id": null,
+"notes": "同日西好莱坞、蒙特利公园等另有活动。",
+"baseline": true
+},
+{
+"id": "MAP-H-20210329-01",
+"date": "2021-03-29",
+"side": "hate",
+"type": "assault",
+"title_zh": "时报广场附近 65 岁菲律宾裔 Vilma Kari 被踢倒踩踏，施暴者称'you don't belong here'",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "NBC News：Vilma Kari 案",
+"url": "https://www.nbcnews.com/news/asian-america/vilma-kari-times-square-attack-rcna139260",
+"date": "2024-02"
+}
+],
+"rhetoric_id": null,
+"notes": "以仇恨罪认罪，判 15 年。年龄档案作 68 岁（INDEX 更正），两说。总表 M-090。",
+"baseline": true
+},
+{
+"id": "MAP-H-20210423-01",
+"date": "2021-04-23",
+"side": "hate",
+"type": "assault",
+"title_zh": "东哈林 61 岁华人马耀攀被打倒踩头，年底去世",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "曼哈顿地检署：判刑公告",
+"url": "https://manhattanda.org/d-a-bragg-announces-sentencing-of-jarrod-powell-for-hate-crime-killing-of-yao-pan-ma/",
+"date": "2023"
+}
+],
+"rhetoric_id": null,
+"notes": "以仇恨犯罪过失杀人认罪，判 22 年（网址含被告姓名，上站时可隐藏）。与梁案'踩头'手法同型。总表 M-079。",
+"baseline": true
+},
+{
+"id": "MAP-A-20210520-01",
+"date": "2021-05-20",
+"side": "action",
+"type": "legislation",
+"title_zh": "拜登签署《新冠仇恨犯罪法》（COVID-19 Hate Crimes Act）",
+"city": "华盛顿",
+"region": "DC",
+"country": "US",
+"lat": 38.91,
+"lon": -77.04,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "NPR：拜登将签署新冠仇恨犯罪法",
+"url": "https://www.npr.org/2021/05/20/998599775/biden-to-sign-the-covid-19-hate-crimes-bill-as-anti-asian-american-attacks-rise",
+"date": "2021-05-20"
+}
+],
+"rhetoric_id": null,
+"notes": "疫情期反亚裔仇恨的立法结果，对照 2026 年梁案后的立法进度。",
+"baseline": true
+},
+{
+"id": "MAP-H-20211126-01",
+"date": "2021-11-26",
+"side": "hate",
+"type": "assault",
+"title_zh": "皇后区 Corona 61 岁亚裔祖母被石块击头致死",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "皇后区地检署",
+"url": "https://queensda.org/brooklyn-man-sentenced-to-prison-for-fatal-assault-with-a-rock-on-a-woman-in-corona",
+"date": "2023-01"
+}
+],
+"rhetoric_id": null,
+"notes": "判过失杀人 20 年，无仇恨罪。总表 M-066。",
+"baseline": true
+},
+{
+"id": "MAP-H-20220115-01",
+"date": "2022-01-15",
+"side": "hate",
+"type": "assault",
+"title_zh": "时报广场站华裔 Michelle Go 被推下轨道身亡",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "ABC7 NY",
+"url": "https://abc7ny.com/post/subway-crime-manhattan-da-working-prosecute-michelle-gos-alleged-killer-3-years-fatal-push/15801846/",
+"date": "2025"
+}
+],
+"rhetoric_id": null,
+"notes": "嫌犯被认定无受审能力（'抓了又放'类 L5）。总表 M-064。",
+"baseline": true
+},
+{
+"id": "MAP-H-20220213-01",
+"date": "2022-02-13",
+"side": "hate",
+"type": "assault",
+"title_zh": "华埠韩裔 Christina Yuna Lee 被尾随进家刺死",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "NBC News：判 30 年至终身",
+"url": "https://www.nbcnews.com/news/asian-america/man-followed-woman-nyc-apartment-stabbed-death-sentenced-30-years-life-rcna164365",
+"date": "2024-07"
+}
+],
+"rhetoric_id": null,
+"notes": "未以仇恨罪定罪。总表 M-062。",
+"baseline": true
+},
+{
+"id": "MAP-H-20220511-01",
+"date": "2022-05-11",
+"side": "hate",
+"type": "assault",
+"title_zh": "达拉斯韩国城发廊枪击，三名韩裔女性受伤",
+"city": "达拉斯",
+"region": "TX",
+"country": "US",
+"lat": 32.78,
+"lon": -96.8,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "KERA News：枪手承认反亚裔偏见",
+"url": "https://www.keranews.org/news/2026-07-09/dallas-man-sentenced-after-admitting-anti-asian-bias-motivated-2022-salon-shooting",
+"date": "2026-07-09"
+}
+],
+"rhetoric_id": null,
+"notes": "2026-06 认罪，按仇恨犯罪处理，判 15 年。总表 M-058。",
+"baseline": true
+},
+{
+"id": "MAP-H-20220515-01",
+"date": "2022-05-15",
+"side": "hate",
+"type": "assault",
+"title_zh": "拉古纳伍兹台湾长老教会午餐会枪击，1 死 5 伤",
+"city": "拉古纳伍兹",
+"region": "CA",
+"country": "US",
+"lat": 33.61,
+"lon": -117.73,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "CBS LA：枪手被控 98 项联邦仇恨罪",
+"url": "https://www.cbsnews.com/losangeles/news/laguna-woods-church-shooter-charged-with-98-federal-hate-crimes",
+"date": "2023-05"
+}
+],
+"rhetoric_id": null,
+"notes": "总表 M-232。",
+"baseline": true
+},
+{
+"id": "MAP-H-20221218-01",
+"date": "2022-12-18",
+"side": "hate",
+"type": "assault",
+"title_zh": "多伦多 8 名少女围攻 59 岁 Kenneth Lee 致死",
+"city": "多伦多",
+"region": "ON",
+"country": "CA",
+"lat": 43.65,
+"lon": -79.38,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "CP24：一名少女被判过失杀人",
+"url": "https://www.cp24.com/local/toronto/2025/08/01/girl-found-guilty-of-manslaughter-in-deadly-toronto-swarming-gets-16-months-of-probation/",
+"date": "2025-08-01"
+}
+],
+"rhetoric_id": null,
+"notes": "日期常引为 12-18，档案未确认（2022-12 下旬）。加害者均为未成年人，多为缓刑——少年司法对照案。受害者族裔档案未确认为亚裔，计入时注明。总表 M-049。",
+"baseline": true
+},
+{
+"id": "MAP-H-20230130-01",
+"date": "2023-01-30",
+"side": "hate",
+"type": "assault",
+"title_zh": "旧金山 Dolores 公园男子向三名亚裔掷砖并喊'Go back to China'",
+"city": "旧金山",
+"region": "CA",
+"country": "US",
+"lat": 37.77,
+"lon": -122.42,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "旧金山地检署新闻稿",
+"url": "https://sfdistrictattorney.org/?p=47675",
+"date": "2023-02-04"
+}
+],
+"rhetoric_id": null,
+"notes": "以仇恨犯罪加重起诉。总表 M-047。",
+"baseline": true
+},
+{
+"id": "MAP-H-20230506-01",
+"date": "2023-05-06",
+"side": "hate",
+"type": "assault",
+"title_zh": "得州艾伦购物中心枪击，8 人遇难，多为韩裔、印度裔",
+"city": "艾伦(得州)",
+"region": "TX",
+"country": "US",
+"lat": 33.1,
+"lon": -96.67,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "NPR：艾伦枪击我们知道的",
+"url": "https://www.npr.org/2023/05/08/1174885273/allen-texas-shooting-what-we-know-victims-far-right-gunman",
+"date": "2023-05-08"
+}
+],
+"rhetoric_id": null,
+"notes": "枪手持新纳粹观点，警方未下针对族群的结论。总表 M-045。",
+"baseline": true
+},
+{
+"id": "MAP-H-20230703-01",
+"date": "2023-07-03",
+"side": "hate",
+"type": "assault",
+"title_zh": "旧金山 Bayview 63 岁中国移民女子被推倒致死",
+"city": "旧金山",
+"region": "CA",
+"country": "US",
+"lat": 37.77,
+"lon": -122.42,
+"scale": null,
+"verification": "B",
+"sources": [
+{
+"title": "SF Standard",
+"url": "https://sfstandard.com/2024/12/11/thea-hopkins-yanfang-wu-da-charges",
+"date": "2024-12-11"
+}
+],
+"rhetoric_id": null,
+"notes": "网址含姓名，上站时可隐藏。总表 M-042。",
+"baseline": true
+},
+{
+"id": "MAP-H-20231019-01",
+"date": "2023-10-19",
+"side": "hate",
+"type": "assault",
+"title_zh": "皇后区 Kew Gardens 66 岁锡克教徒被打致死",
+"city": "纽约市",
+"region": "NY",
+"country": "US",
+"lat": 40.71,
+"lon": -74.01,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "皇后区地检署",
+"url": "https://queensda.org/jamaica-man-sentenced-to-10-years-in-prison-for-hate-crime-2/",
+"date": "2025-06"
+}
+],
+"rhetoric_id": null,
+"notes": "以仇恨罪认罪。南亚与锡克受害者代表案。总表 M-037。",
+"baseline": true
+},
+{
+"id": "MAP-H-20240718-01",
+"date": "2024-07-18",
+"side": "hate",
+"type": "assault",
+"title_zh": "洛杉矶韩国城 19 岁韩裔青年被殴打后死亡",
+"city": "洛杉矶",
+"region": "CA",
+"country": "US",
+"lat": 34.05,
+"lon": -118.24,
+"scale": null,
+"verification": "A",
+"sources": [
+{
+"title": "LAPD 新闻稿 NR24234ma",
+"url": "https://lapdonline.org/newsroom/detectives-seek-additional-information-related-to-death-investigation-nr24234ma",
+"date": "2024"
+}
+],
+"rhetoric_id": null,
+"notes": "无逮捕。总表 M-034。",
+"baseline": true
+}
+]
+}
