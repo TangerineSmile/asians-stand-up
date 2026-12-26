@@ -256,7 +256,7 @@ footer p{max-width:none}
  const dates=[["2027-01-03","SafeWalks NYC 暂停陪走"],["2027-01-11","梁案家事法庭"],["2027-01-12","纽约市议会地铁安全听证会"],["2027-01-24","司法部示范州法截止"],["2027-02-08","梁案成人法庭"]];
  const today=d.toISOString().slice(0,10);
  const n=dates.find(a=>a[0]>=today);
- if(n){const days=Math.round((new Date(n[0])-new Date(today))/864e5);document.getElementById("td-next").textContent=n[0].slice(5).replace("-"," 月 ")+" 日 "+n[1]+(days?"，还有 "+days+" 天":"，就是今天");}
+ if(n){const p=n[0].split("-");document.getElementById("td-next").textContent=(+p[1])+" 月 "+(+p[2])+" 日，"+n[1]+"（倒计时见下面）";}
  fetch("./tracker/data/daily.json").then(r=>r.json()).then(j=>{
    document.getElementById("td-asof").textContent="更新到 "+j.as_of+(j.edition?" · "+j.edition:"");
    const ul=document.getElementById("td-news");
