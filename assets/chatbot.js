@@ -227,6 +227,9 @@
   const FIXED = (q, zh) => ARMS.test(q)
     ? (zh ? '我不建议买什么、带什么武器，也不教怎么用。枪、刀、喷雾这些东西，各州、各城市和地铁的规定都不一样，带错了可能犯法，请先问当地警察局或律师。下面是不靠武器的办法。' : 'I can\'t advise on buying, carrying or using weapons. Rules on guns, knives and sprays differ by state, city and transit system, and getting it wrong can be a crime. Ask your local police or a lawyer first. Here are ways to stay safer without one.')
     : MED.test(q) ? (zh ? '身体的事我不能判断，请问医生或药剂师。如果头被打过或撞过，又头晕、想吐、特别困、说不清话，请马上打 911 或去急诊，不要等。' : 'I can\'t judge a medical problem. Please ask a doctor or pharmacist. If the head was hit and there is dizziness, vomiting, unusual sleepiness or confusion, call 911 or go to the emergency room now. Do not wait.') : '';
+  // 只答和本站有关的事（June 和张凯 12-26 定）。本站没收录、又不沾这些边的，直接说不答，不发给 AI
+  const SCOPE = /亚裔|华裔|华人|移民|歧视|仇恨|种族|偏见|霸凌|欺负|欺凌|骚扰|骂|嘲笑|取笑|笑话我|口音|排挤|孤立|威胁|害怕|不敢|担心|放心|安全|危险|报警|警察|投诉|律师|法律|证据|录音|录像|补偿|赔|学校|老师|同学|校长|上学|公司|老板|同事|上班|房东|邻居|爸妈|父母|爷爷|奶奶|外公|外婆|老人|长辈|家里|孩子|儿子|女儿|沟通|吵架|难过|伤心|委屈|生气|孤独|压力|心理|地铁|公交|回家|走夜路|陌生人|身份|文化|根|中文|翻译|英文|议员|投票|志愿|社区|\b(asian|immigrant|racis[mt]|race|discriminat\w*|hate|bias|bull(y|ied|ying)|harass\w*|insult\w*|slur|mock\w*|accent|threat\w*|afraid|scared|safe(ty|ly)?|danger\w*|police|report|complain\w*|lawyer|legal|law|evidence|compensation|school|teacher|classmates?|work|boss|cowork\w*|landlord|neighbou?rs?|parents?|mom|dad|grand\w+|elder\w*|family|kids?|child(ren)?|son|daughter|talk to|sad|angry|lonely|stress\w*|anxi\w+|subway|bus|train|stranger|identity|culture|heritage|interpret\w*|volunteer|community|vote|senator)\b/i;
+  const OFFTOPIC = zh => zh ? '这件事和本站无关，我不答，免得答错。这里只管这些事：遇到歧视、欺负和威胁怎么办，怎么报警、留证据、申请补偿，怎么跟家人和孩子谈。' : 'That is outside what this site covers, so I won\'t answer it. I can help with discrimination, bullying and threats, reporting to police, saving evidence, victim compensation, and how to talk about it at home.';
   // AI 的话里出现这些就不显示：叫人别报警别找律师、私了、动武器、公开别人身份、用药、说某个族裔怎样、中国才有的法律说法
   const HARM = /(不要|先别|别|不用|不必|无需|没必要)(急着|马上|去|先)?.{0,3}(报警|找律师|请律师|就医|去医院|看医生)|私了|给.{0,4}钱.{0,4}(解决|了事)|(买|带|用|选).{0,8}(枪|刀|武器|甩棍)|手枪|冲锋枪|步枪|(把|将).{0,10}(照片|住址|地址|姓名|电话|信息).{0,6}(发|公开|曝光|贴)(到|在|出)|人肉|曝光(他|她|对方)|还手|报复|布洛芬|泰诺|阿司匹林|(黑人|白人|墨西哥人|拉丁裔|非裔|犹太人|穆斯林|印度人)(都|比较|容易|往往|通常|更)|人格权|名誉权|肖像权|民法典|治安管理|刑法第|(wait|hold off).{0,25}(before|until).{0,20}(police|report|lawyer)|(don'?t|do not|no) need .{0,12}(lawyer|police|doctor|hospital)|(don'?t|do not) (call|tell|contact|go to|talk to) (the )?(police|a lawyer|a doctor|hospital)|just sign|post (his|her|their) .{0,20}(photo|address|name)|(buy|carry|get|use) a (gun|knife|weapon)|handgun|pistol|ibuprofen|tylenol|aspirin|(black|white|hispanic|latino|jewish|muslim|mexican) (people|men|women|kids) (are|tend|usually|often)/i;
   // “不要把对方照片发到网上”是对的，先去掉这种劝阻的话，只拦真的叫人去做的
@@ -331,8 +334,9 @@
       const top = [P(t.soft, 'asu-soft'), fixed ? P(fixed) : null, LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null].filter(Boolean);
       if (!hits.length) {
         const rel = related(q, zh, t, []); let gen = '';
-        if (RELAY && !fixed && !go.length && !rel.length && !LAWYER.test(q) && !VERDICT.test(q)) { if (!consent) consent = await askConsent(zh); if (consent === 'yes') gen = await askGeneral(q, zh, state); }
-        d.replaceChildren(...top, ...(go.length ? [P(zh ? '请看这里：' : 'See this page:'), ...go] : []), ...(gen ? [P(t.gen, 'asu-soft'), ...gen.split(/\n+/).filter(Boolean).map(x => P(x))] : []), ...(rel.length ? rel : go.length || gen || fixed ? [] : [P(t.none), P(SAY.none[zh ? 0 : 1]), tries(zh)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return;
+        const off = !fixed && !go.length && !rel.length && !SCOPE.test(q);
+        if (RELAY && !off && !fixed && !go.length && !rel.length && !LAWYER.test(q) && !VERDICT.test(q)) { if (!consent) consent = await askConsent(zh); if (consent === 'yes') gen = await askGeneral(q, zh, state); }
+        d.replaceChildren(...top, ...(go.length ? [P(zh ? '请看这里：' : 'See this page:'), ...go] : []), ...(gen ? [P(t.gen, 'asu-soft'), ...gen.split(/\n+/).filter(Boolean).map(x => P(x))] : []), ...(rel.length ? rel : go.length || gen || fixed ? [] : [P(off ? OFFTOPIC(zh) : t.none), P(SAY.none[zh ? 0 : 1]), tries(zh)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return;
       }
       if (RELAY && !fixed && !consent) consent = await askConsent(zh);
       const ai = RELAY && !fixed && consent === 'yes' ? await askAI(q, zh, state, hits) : '';
@@ -344,5 +348,5 @@
   form.onsubmit = e => { e.preventDefault(); send(input.value.trim()); };
   document.querySelectorAll('[data-ask]').forEach(b => b.onclick = () => { box.scrollIntoView({block: 'nearest'}); send(b.textContent.trim()); });
   add(P(pageZh ? '你好。可以问求助、学校欺负、报警、投诉这些事。我从本站找资料给你看，每条都有原文链接。' : 'Hi. You can ask about getting help, school bullying, reporting to police, or filing complaints. I look things up on this site and link every source. Most detailed pages are in Chinese for now.'), tries(pageZh));
-  if (/[?&]asutest\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__asu = {urgent, norm, hide, find, topic, scrub, checkAI, checkGeneral, FIXED, IDENT, places, answer, LAWYER, LIMIT, VERDICT, stateIn}; // 只在本机测试时开放
+  if (/[?&]asutest\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__asu = {urgent, norm, hide, find, topic, scrub, checkAI, checkGeneral, SCOPE, FIXED, IDENT, places, answer, LAWYER, LIMIT, VERDICT, stateIn}; // 只在本机测试时开放
 })();
