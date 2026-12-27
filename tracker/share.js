@@ -29,7 +29,13 @@
     [["请三个人", "Ask three people"], () => L(`我为梁杰财落了 ${done.length} 子。我想请你们三位各落一子，做一件五分钟的小事就行：\n1. @\n2. @\n3. @\n从这里开始：`, `I've made ${done.length} ${done.length === 1 ? "move" : "moves"} for Jacky Liang. I'm asking three of you to make one each. Five minutes is enough:\n1. @\n2. @\n3. @\nStart here:`)],
     [["英文版", "Chinese version"], () => zh ? `For Jacky Liang, I ${done.map(i => by[i][3][1]).join(", ")}.\nSmall things add up when people can see them. Your move:` : `为梁杰财，我${done.map(i => by[i][3][0]).join("，")}。\n一个人的力气很小，但每一子都看得见。请你接着落一子：`]
   ];
-  const text = () => TONES[tone][1]() + "\n" + link() + "\n#WeAreJacky";
+  const START = [
+    () => L(`${region ? "我在" + place(region) + "。" : ""}梁杰财遇害以后，北美很多地方有人站出来，这张棋盘一格一格记着。\n请你也看一眼，落下你的一子：`, `${region ? "I'm in " + place(region) + ". " : ""}Since Jacky Liang was killed, people across North America have been standing up. This board keeps track.\nTake a look and make your move:`),
+    () => L(`各位家长，这个网站记着北美哪里有人站出来，也教孩子和老人遇到歧视和暴力时怎么说、怎么留证据。免费，不用登录：`, `Parents: this site tracks where people are standing up, and teaches kids and elders what to say and how to keep evidence. Free, no sign-up:`),
+    () => L(`为梁杰财，我想请你们三位各落一子，做一件五分钟的小事就行：\n1. @\n2. @\n3. @\n从这里开始：`, `For Jacky Liang, I'm asking three of you to make one five-minute move:\n1. @\n2. @\n3. @\nStart here:`),
+    () => zh ? "Since Jacky Liang was killed, people across North America have been standing up. This board keeps track. Your move:" : "梁杰财遇害以后，北美很多地方有人站出来。请你也落下一子："
+  ];
+  const text = () => (done.length ? TONES[tone][1]() : START[tone]()) + "\n" + link() + "\n#WeAreJacky";
 
   /* 图片：把自己的一子画在棋盘上 */
   function card() {
@@ -40,7 +46,7 @@
     g.textAlign = "center"; g.textBaseline = "middle";
     for (const k in pos) { const [col, row] = pos[k], X = x0 + (col - .5) * s, Y = y0 + (row - .5) * s * .86, me = k === region; if (me) { g.beginPath(); g.arc(X, Y, 62, 0, 7); g.fillStyle = "rgba(255,232,170,.55)"; g.fill(); }
       g.beginPath(); g.arc(X, Y, me ? 42 : 22, 0, 7); const gr = g.createRadialGradient(X - 9, Y - 11, 3, X, Y, me ? 42 : 24); gr.addColorStop(0, me ? "#fff3cf" : "#fbf5e6"); gr.addColorStop(1, me ? "#c9983a" : "#cfc3a6"); g.fillStyle = gr; g.fill(); g.fillStyle = "#2a2118"; g.font = `700 ${me ? 27 : 16}px ${sans}`; g.fillText(k, X, Y + 1); }
-    let y = y0 + 12 * s * .86 + 66; g.fillStyle = "#e8c877"; g.font = `700 54px ${serif}`; g.fillText(L(`我为梁杰财落下 ${done.length} 子`, `${done.length} ${done.length === 1 ? "move" : "moves"} for Jacky Liang`), W / 2, y);
+    let y = y0 + 12 * s * .86 + 66; g.fillStyle = "#e8c877"; g.font = `700 54px ${serif}`; g.fillText(done.length ? L(`我为梁杰财落下 ${done.length} 子`, `${done.length} ${done.length === 1 ? "move" : "moves"} for Jacky Liang`) : L("请你为梁杰财落下一子", "Make a move for Jacky Liang"), W / 2, y);
     g.fillStyle = "#f4ecd8"; g.font = `400 33px ${sans}`; y += 66;
     const items = done.slice(-3).map(i => L(...by[i][1])); if (region) items.unshift(L("我在", "From ") + place(region));
     for (const t of items) { g.fillText(t, W / 2, y); y += 47; }
@@ -61,13 +67,13 @@
     <div id="shall" hidden><button class="btn" id="shlit" type="button"></button><p class="note">${L("只加一个数字：哪个州省、做了哪一类事、哪一天。不记是谁。", "This adds one number: which state or province, what kind of act, which day. Nothing about who you are.")}</p></div>
     <p class="sh-m" id="shm" role="status"></p>
    </div>
-   <p id="shoff">${L("做完一件，点一下，这里会出现你的那颗子，还有可以发给朋友的图片和话。", "Do one thing and tap it. Your stone appears here, with a picture and words you can send.")}</p>
+   <p id="shoff">${L("左边做完一件点一下，图片上就写上你落的子。现在也可以先发给朋友。", "Tap something you've done and it goes on the picture. You can also send it right now.")}</p>
    <p class="note">${L("你做过什么只记在你自己的浏览器里，我们看不到。", "What you've done stays in your own browser. We can't see it.")}</p>`;
   const say = t => { $("shm").textContent = t; };
   let url;
   async function draw() {
     $("acts").innerHTML = ACTS.map(a => `<div class="act${done.includes(a[0]) ? " on" : ""}"><button type="button" data-id="${a[0]}" aria-pressed="${done.includes(a[0])}"><b>${esc(L(...a[1]))}</b><span>${esc(L(...a[2]))}</span></button><a href="${page(a[4])}">${L("去做", "Do it")}</a></div>`).join("");
-    const n = done.length; $("mine").textContent = n; $("minel").textContent = zh ? "子" : n === 1 ? "move" : "moves"; $("shon").hidden = !n; $("shoff").hidden = !!n; $("shr").value = region; if (!n) return;
+    const n = done.length; $("mine").textContent = n; $("minel").textContent = zh ? "子" : n === 1 ? "move" : "moves"; $("shon").hidden = false; $("shoff").hidden = !!n; $("shr").value = region;
     $("sht").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone)));
     const t = text(), e = encodeURIComponent; $("sharetext").textContent = t;
     $("shwa").href = "https://wa.me/?text=" + e(t); $("shx").href = "https://x.com/intent/post?text=" + e(t); $("shfb").href = "https://www.facebook.com/sharer/sharer.php?u=" + e(link()); $("shem").href = "mailto:?subject=" + e(L("轮到你落子", "Your move")) + "&body=" + e(t);

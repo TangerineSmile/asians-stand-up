@@ -1,0 +1,20 @@
+# 用命令行部署时才需要。网页后台部署只要把 site.js 整个贴进去，再加三样绑定。
+name = "asu-chat-proxy"
+main = "site.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "asu-site"
+database_id = "建好数据库以后填在这里"
+
+[[unsafe.bindings]]
+name = "LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 6, period = 60 }
+
+# ADMIN_KEY 是密钥，不写在文件里：wrangler secret put ADMIN_KEY

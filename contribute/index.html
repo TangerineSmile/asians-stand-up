@@ -3,81 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>写下你的经历 · 亚裔挺身学院</title>
+<title>写给我们 · 亚裔挺身学院</title>
 <meta name="description" content="三句话也可以。你写下来的，会帮到下一个遇到同样事情的人。">
 <link rel="icon" href="../assets/seal.svg">
-<link rel="canonical" href="https://tangerinesmile.github.io/asians-stand-up/contribute/">
+<link rel="canonical" href="https://asiansstandup.org/contribute/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="写下你的经历 · 亚裔挺身学院">
 <meta property="og:description" content="三句话也可以。你写下来的，会帮到下一个遇到同样事情的人。">
-<meta property="og:url" content="https://tangerinesmile.github.io/asians-stand-up/contribute/">
-<meta property="og:image" content="https://tangerinesmile.github.io/asians-stand-up/assets/share-card.png">
+<meta property="og:url" content="https://asiansstandup.org/contribute/">
+<meta property="og:image" content="https://asiansstandup.org/assets/share-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=1226n">
 </head>
-<body>
+<body data-sec="write">
 <header class="top"><div class="wrap">
   <a class="brand" href="../">亚裔挺身学院</a>
-  <nav class="nav" aria-label="主菜单"><a href="../tracker/">追踪</a><a href="../academy/">学院</a><a href="../law/">法律</a><a href="../ask/">问一问</a><a href="../#support">支持</a><a href="../#about" aria-current="page">关于</a></nav>
-  <a class="sos" href="../#help">紧急求助</a>
+  <nav class="nav" aria-label="主菜单"><a href="../tracker/">追踪</a><a href="../academy/">学院</a><a href="../law/">法律</a><a href="../ask/">问助手</a><a href="../contribute/" aria-current="page">投稿</a><a href="../#support">支持</a><a href="../#about">关于</a></nav>
+  <button class="shr" type="button" data-share>分享</button><a class="sos" href="../#help">紧急求助</a>
 </div></header>
-<nav class="sub" aria-label="本栏目页面"><div class="wrap"><a href="../#about">方法、隐私与版本</a><a href="../verify/">我们怎么核实</a><a href="../contribute/" aria-current="page">写下你的经历</a><a href="../corrections/">更正记录</a></div></nav>
+<nav class="sub" aria-label="本栏目页面"><div class="wrap"><a href="../contribute/" aria-current="page">写给我们</a><a href="../stories/">亲历案例</a><a href="../discuss/">大家讨论</a></div></nav>
 <main>
-<article class="band"><div class="wrap lesson">
-  <p class="crumb"><a href="../">首页</a> / 写下你的经历</p>
-  <h1>写下你的经历</h1>
-  <p class="lede">三句话也可以。你写下来的，会帮到下一个遇到同样事情的人。</p>
-  <p><b>正在危险中，请先打 911。</b>想知道现在该怎么办，先去<a href="../ask/">问一问</a>。</p>
-  <p>很多人遇到了不说，因为觉得丢脸，或者觉得说了也没用。可是仇恨犯罪一直严重少报，没人说，就没人知道有多少。你不用写得好，也不用全都记得。</p>
-  <p id="off" class="tk-empty">投稿通道等网站后台接上才开通。你现在就可以写，内容只存在你自己的浏览器里，开通后回到这一页就能发。</p>
-  <form class="form" id="form">
-   <label>发生了什么<textarea name="body" rows="6" maxlength="6000" required placeholder="比如：上周二在地铁上，一个人冲我喊……"></textarea></label>
-   <label>你当时怎么做的，后来怎么样（可以不填）<textarea name="did" rows="3" maxlength="3000"></textarea></label>
-   <label>你最想让别人知道的一句话（可以不填）<textarea name="wish" rows="2" maxlength="1500"></textarea></label>
-   <div class="row">
+<div class="band"><div class="wrap letterwrap">
+  <h1>写给我们</h1>
+  <p class="lede">三句话也可以。你写下来的，会帮到下一个遇到同样事情的人。不用写真名。</p>
+  <p class="note">正在危险中，请先打 911。想知道现在该怎么办，先去<a href="../ask/">问助手</a>。</p>
+  <div class="kinds" id="kinds" role="group" aria-label="你想写哪一种">
+   <button type="button" data-k="story"><span class="ki" data-ic="pen"></span><b>我的经历</b><small>发生在你或家人身上的事</small></button>
+   <button type="button" data-k="lead"><span class="ki" data-ic="online"></span><b>一条线索或新闻</b><small>你看到的事件、视频、报道</small></button>
+   <button type="button" data-k="help"><span class="ki" data-ic="shield"></span><b>我能出力</b><small>专业、时间、学习资料</small></button>
+   <button type="button" data-k="fix"><span class="ki" data-ic="scale"></span><b>指出一处错误</b><small>哪一页，哪一句</small></button>
+  </div>
+  <form class="form letter" id="form">
+   <p id="off" class="tk-empty">投稿通道还没开通，现在写的只存在你自己的浏览器里，开通后回到这一页就能发。</p>
+   <label data-for="help">你是哪一种<select name="role"><option value="">选一个</option><option value="law">律师和法律学生</option><option value="care">心理咨询师和社工</option><option value="teach">老师和研究者</option><option value="material">有学习资料的人</option><option value="ally">每一个亚裔社区的朋友</option><option value="lang">会两种语言的人</option><option value="media">记者和自媒体</option><option value="tech">工程师和设计师</option><option value="org">社区组织、学校和商家</option><option value="other">别的</option></select></label>
+   <label><span id="lb">发生了什么</span><textarea name="body" rows="7" maxlength="6000" required></textarea></label>
+   <label data-for="lead help fix">链接（可以不填）<input name="url" inputmode="url" maxlength="600" autocomplete="off" placeholder="https://"></label>
+   <label data-for="story">你当时怎么做的，后来怎么样（可以不填）<textarea name="did" rows="3" maxlength="3000"></textarea></label>
+   <label data-for="story">你最想让别人知道的一句话（可以不填）<textarea name="wish" rows="2" maxlength="1500"></textarea></label>
+   <div class="row" data-for="story lead">
     <label>哪年哪月<input type="month" name="month"></label>
     <label>哪个州或省<input name="region" maxlength="40" autocomplete="off"></label>
-    <label>什么地方<select name="place"><option value="">不写</option><option>地铁或公交</option><option>街上</option><option>学校</option><option>公司</option><option>商店或餐厅</option><option>住的地方</option><option>网上</option><option>别的地方</option></select></label>
+    <label>什么地方<select name="place"><option value="">不写</option><option value="transit">地铁或公交</option><option value="street">街上</option><option value="school">学校</option><option value="work">公司</option><option value="shop">商店或餐厅</option><option value="home">住的地方</option><option value="online">网上</option><option value="other">别的地方</option></select></label>
    </div>
-   <fieldset><legend>你的年龄</legend>
+   <fieldset data-for="story"><legend>你的年龄</legend>
     <label class="ck"><input type="radio" name="age" value="18+" required>18 岁或以上</label>
     <label class="ck"><input type="radio" name="age" value="13-17">13 到 17 岁</label>
     <label class="ck"><input type="radio" name="age" value="under13">13 岁以下</label>
     <p id="u13" class="note" hidden>请让爸爸妈妈或信得过的大人来写，这样能保护你。现在很难受，可以打电话或发短信给 988。</p>
     <p id="teen" class="note" hidden>你可以写。请不要留联系方式，也不要写学校名字。最好让一个信得过的大人知道这件事。</p>
    </fieldset>
-   <fieldset><legend>可以公开到什么程度</legend>
+   <fieldset data-for="story"><legend>可以公开到什么程度</legend>
     <label class="ck"><input type="radio" name="consent" value="stats" required>只算进数字，不公开内容</label>
     <label class="ck"><input type="radio" name="consent" value="anon">去掉身份信息后可以公开</label>
     <label class="ck"><input type="radio" name="consent" value="contact">公开之前先联系我</label>
    </fieldset>
-   <label id="ct" hidden>怎么联系你（可以不填，不会公开）<input name="contact" maxlength="120" autocomplete="off"></label>
-   <label class="ck"><input type="checkbox" name="agree" required>我没有写任何人的真名、学校、住址，也没有写未成年人的身份信息。</label>
-   <p class="tk-act"><button class="btn gold" type="submit">存成草稿</button><button class="btn" type="button" id="look">看看别人会看到什么</button><button class="btn" type="button" id="wipe">删掉草稿</button><span role="status"></span></p>
+   <label class="ck" data-for="help"><input type="checkbox" name="adult" value="yes" required>我满 18 岁</label>
+   <label id="ct" hidden>怎么联系你（不会公开）<input name="contact" maxlength="120" autocomplete="off"></label>
+   <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+   <label class="ck"><input type="checkbox" name="agree" required>我没有写任何人的真名、学校、住址，也没有写未成年人的身份信息。新闻里已经公开的成年人除外。</label>
+   <p class="tk-act"><button class="btn gold" type="submit">存成草稿</button><button class="btn" type="button" id="look">先看一眼</button><button class="btn" type="button" id="cp">复制全文</button><button class="btn" type="button" id="wipe">删掉草稿</button><span role="status"></span></p>
    <div class="prev" id="prev" hidden></div>
   </form>
-  <h2>写完以后会怎样</h2>
-  <ol>
-  <li>有人读你写的，去掉能认出你或对方的细节。</li>
-  <li>选了“公开之前先联系我”的，我们先问你，你点头才公开。</li>
-  <li>公开后放在<a href="../stories/">亲历案例</a>，标明“据当事人说”，不算进核实过的事件数字。</li>
-  <li>随时可以凭编号要求修改或撤下。</li>
+ </div></div>
+ <div class="band soft"><div class="wrap">
+  <h2>寄出以后会怎样</h2>
+  <ol class="steps after">
+   <li><div><b>有人读</b>去掉能认出你或对方的细节。</div></li>
+   <li><div><b>问你</b>选了“先联系我”的，你点头才公开。</div></li>
+   <li><div><b>放上来</b>经历放在<a href="../stories/">亲历案例</a>，标明“据当事人说”，不算进核实过的事件数字。</div></li>
+   <li><div><b>随时能撤</b>凭编号要求修改或撤下。</div></li>
   </ol>
-  <h2>先把证据存好</h2>
-  <p>视频和照片存两份。写下时间、地点、对方的原话、谁在场。做法见<a href="../academy/m04/">取证和报警</a>，投诉的期限见<a href="../facts/">事实表</a>。</p>
-  <h2>发现我们写错了</h2>
-  <p>请记下网址和错在哪里。联系邮箱公布前，可以在<a href="../discuss/">大家讨论</a>里告诉我们。每次改正都记进<a href="../corrections/">更正记录</a>。</p>
-</div></article>
+  <p class="note">先把证据存好：视频和照片存两份，写下时间、地点、原话、谁在场。做法见<a href="../academy/m04/">取证和报警</a>，期限见<a href="../facts/">期限和电话</a>。</p>
+ </div></div>
 </main>
 <footer class="band"><div class="wrap">
   <p><b>亚裔挺身学院</b>，写下你的经历，更新于 2026-12-26</p>
   <p>本站提供法律常识，不构成法律意见。法律内容还没有经执业律师审阅，以法条原文和官方页面为准。不公开任何未成年人和私人的身份信息。</p>
   <p><a href="../corrections/" style="color:inherit">更正记录</a>　<a href="../en/" lang="en" style="color:inherit">English</a></p>
-  <div class="cite"><span>引用本页：</span><code>亚裔挺身学院.《写下你的经历》. 更新于 2026-12-26. https://tangerinesmile.github.io/asians-stand-up/contribute/</code></div>
+  <div class="cite"><span>引用本页：</span><code>亚裔挺身学院.《写下你的经历》. 更新于 2026-12-26. https://asiansstandup.org/contribute/</code></div>
 </div></footer>
-<script src="../assets/api.js"></script>
-<script src="../assets/story.js"></script>
-<script src="../assets/ui.js" defer></script>
+<script src="../assets/pic.js?v=1226n"></script>
+<script src="../assets/api.js?v=1226n"></script>
+<script src="../assets/story.js?v=1226n"></script>
+<script src="../assets/share.js?v=1226n" defer></script>
+<script src="../assets/ui.js?v=1226n" defer></script>
+<script>for(const s of document.querySelectorAll("[data-ic]"))s.innerHTML=Pic.icon(s.dataset.ic);</script>
 </body>
 </html>

@@ -9,11 +9,27 @@
   var esc = function (s) { return s == null ? "" : String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var safeUrl = function (u) { return u && /^https?:\/\//i.test(u) ? u : null; };
   var vb = function (v) { return v ? '<b class="vb ' + esc(v) + '" title="' + say("核实等级 ", "Evidence grade ") + esc(v) + '">' + esc(v) + "</b>" : ""; };
+  // 数据是给研究者用的，里面有内部文件名和 AI 助手的代号。显示时换成读者看得懂的话；下载的数据保持原样。
+  var OURS = say("本站整理的记录，还没有公开链接", "our own notes, no public link yet");
+  function tidy(o, key) {
+    if (typeof o === "string") {
+      if (/^https?:/i.test(o)) return o;
+      if (key === "title" && /本地文件|项目 Drive|Drive：|\.md\b|本线程|Grok X/.test(o)) return OURS;
+      if (!ZH) return o;
+      return o.replace(/（?lane[\w_]*[^）；，。]*）/g, "").replace(/[\w\-\/]*(archive|research|notes)\/[\w\-]+\.md/g, "内部记录").replace(/（?(来源取自|来自) ?Drive[^）。；，]*(（[^）]*）)?(和 batch8（[^）]*）)?[，。；]?/g, "").replace(/Drive ?\d+ ?号文件/g, "内部记录").replace(/(Ethan's )?(Muse|Grok|Gemini|憨憨|Claude)( ?线 ?\d?)? ?/g, "AI 助手").replace(/AI 助手(\/| 和 ?|、)AI 助手/g, "AI 助手").replace(/lane[\w]+( ?[与和、] ?lane[\w]+)*/g, "内部记录").replace(/本线程/g, "我们").replace(/本库/g, "本站");
+    }
+    if (Array.isArray(o)) return o.map(function (v) { return tidy(v, key); });
+    if (o && typeof o === "object") { Object.keys(o).forEach(function (k) { o[k] = tidy(o[k], k); }); }
+    return o;
+  }
   var srcList = function (arr, max) {
     if (!arr || !arr.length) return "";
-    return arr.slice(0, max || 8).map(function (s) {
+    // 有公开链接的时候，不列读者打不开的内部记录
+    var pub = arr.filter(function (s) { return safeUrl(s.url); });
+    return (pub.length ? pub : arr.slice(0, 1)).slice(0, max || 8).map(function (s) {
+      if (!pub.length && s.title === OURS) return esc(OURS);
       var u = safeUrl(s.url), t = esc(s.title || say("来源", "Source")) + (s.date ? paren(esc(s.date)) : "");
-      return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + "</a>" : t + paren(say("本站内部资料", "our own files"));
+      return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + "</a>" : t;
     }).join(SEP);
   };
   var TLTYPE = !ZH ? { incident: "Attack", police: "Police", court: "Court", official: "Officials", community: "Community", media: "Media", legislation: "Legislation" } : { incident: "案发", police: "警方", court: "法院", official: "官方", community: "社区", media: "媒体", legislation: "立法" };
@@ -37,12 +53,12 @@
   var D = {};
   var files = ["daily", "liang", "map-events", "rhetoric", "sentiment", "basemap", "manifest", "duel", "duel-extra", "official", "landmarks"];
   Promise.all(files.map(function (f) { return fetch("data/" + f + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }))
-    .then(function (a) { files.forEach(function (f, i) { D[f] = a[i]; }); init(); })
+    .then(function (a) { files.forEach(function (f, i) { D[f] = /^(liang|map-events|rhetoric|sentiment)$/.test(f) ? tidy(a[i]) : a[i]; }); init(); })
     .catch(function (e) { $("#statusbar").textContent = say("数据载入失败（" + e.message + "），请稍后刷新。", "The data did not load (" + e.message + "). Please refresh in a moment."); });
 
   var BOARD, VIEWS = ["board", "case", "talk", "data"];
   // 老链接还能用：#map、#today、#rhetoric 等都转到合并后的栏目
-  var OLD = { today: ["board", "today"], map: ["board", "map"], liang: ["case"], opinion: ["talk"], rhetoric: ["talk"], debate: ["talk"], track: ["board"], cases: ["board", "cases"], momentum: ["board", "momentum"], rounds: ["board", "rounds"], join: ["board", "join"], discuss: ["talk", "discuss"] };
+  var OLD = { today: ["board", "today"], map: ["board", "map"], liang: ["case"], opinion: ["talk"], rhetoric: ["talk"], debate: ["talk"], track: ["board"], cases: ["board", "cases"], momentum: ["board", "momentum"], rounds: ["board", "rounds"], join: ["board", "join"], discuss: ["talk", "discuss"], soonb: ["board", "soonb"] };
 
   function init() {
     status(); BOARD = window.Board(D, { esc: esc, upcoming: upcoming, daysUntil: daysUntil });
@@ -57,7 +73,21 @@
     document.querySelectorAll("#tabs a").forEach(function (a) { if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (v === "board") BOARD.show(h === "map" ? "map" : null, h === "cases" ? null : null);
     var el = to && to[1] && document.getElementById(to[1]);
-    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+    if (v === "board") phoneStep(el);
+    if (el && !(phone.matches && el.matches("[data-step]"))) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+
+  // 手机上一次只看一步：棋盘和局势、今天、接下来、落子、档案。电脑上整页铺开。
+  var phone = window.matchMedia("(max-width:720px)"), STEPS = ZH ? [["map", "棋盘"], ["today", "今天"], ["soonb", "接下来"], ["join", "落子"], ["cases", "档案"]] : [["map", "Board"], ["today", "Today"], ["soonb", "Next"], ["join", "Act"], ["cases", "Record"]];
+  var NEXT = ZH ? ["棋盘看完了，看今天的五件事", "今天的事懂了，看接下来的日子", "记住日子了，轮到我落子", "落好子了，翻翻事件档案", "回到棋盘"] : ["Next: five things to know today", "Next: dates coming up", "Next: what I can do", "Next: the full record", "Back to the board"];
+  var DONE = {};
+  function phoneStep(el) {
+    var nav = $("#pstep"); if (!nav) return;
+    var host = el && el.closest("[data-step]"), s = host ? host.dataset.step : "map", i = STEPS.map(function (x) { return x[0]; }).indexOf(s);
+    DONE[s] = 1; document.body.dataset.step = s;
+    document.querySelectorAll("[data-step]").forEach(function (x) { if (x !== document.body) x.classList.toggle("off", x.dataset.step !== s); });
+    nav.innerHTML = STEPS.map(function (x, k) { return '<a href="#' + (x[0] === "map" ? "board" : x[0]) + '" class="' + (DONE[x[0]] ? "ok" : "") + '"' + (k === i ? ' aria-current="step"' : "") + "><i>" + (k + 1) + "</i>" + x[1] + "</a>"; }).join("");
+    var n = STEPS[(i + 1) % STEPS.length][0]; $("#pnext").innerHTML = '<a class="btn gold" href="#' + (n === "map" ? "board" : n) + '">' + NEXT[i] + "</a>";
   }
 
   function upcoming() {
@@ -191,9 +221,12 @@
   function caseView() {
     var L = D.liang;
     $("#caseSummary").textContent = L.summary_zh;
+    // 三个人三张牌：先看年龄、走哪条法律路、人在哪、下次哪天；罪名和来源点开再看
     $("#defs").innerHTML = L.defendants.map(function (d) {
-      var n = d.next_date ? daysUntil(d.next_date) : null;
-      return '<div class="card"><h4>' + esc(d.code) + '</h4><div class="meta">' + esc(d.age_zh) + "</div><p><b>" + say("法院：", "Court: ") + "</b>" + esc(d.court_zh) + "</p><p><b>" + say("罪名：", "Charges: ") + "</b>" + esc(d.charges_zh) + "</p><p><b>" + say("仇恨罪：", "Hate crime: ") + "</b>" + esc(d.hate_crime_status_zh) + "</p><p><b>" + say("羁押或安置：", "Custody or placement: ") + "</b>" + esc(d.custody_zh) + "</p>" + (d.next_date ? "<p><b>" + say("下次：", "Next date: ") + "</b>" + esc(d.next_date) + (d.next_time ? " " + esc(d.next_time) + say(" 美东", " ET") : paren(say("钟点未公布", "time not published"))) + (n != null && n >= 0 ? say("，还有 " + n + " 天", ", in " + plural(n, "day")) : "") + (d.next_time_note ? '<br><span class="meta">' + esc(d.next_time_note) + "</span>" : "") + "</p>" : "") + '<p class="meta">' + srcList(d.sources, 4) + "</p></div>";
+      var n = d.next_date ? daysUntil(d.next_date) : null, adult = /最高法院|Supreme/i.test(d.court_zh), age = (String(d.age_zh).match(/\d+/) || [""])[0], then = /案发时|at the time/i.test(d.age_zh);
+      var place = String(d.custody_zh).replace(/^[\d-]+ 起/, "").split(/[；：（;:(]/)[0];
+      return '<article class="dcard"><div class="dfig ' + (adult ? "ad" : "fa") + '"><div class="num">' + esc(age) + say(" 岁", "") + "</div><span>" + (then ? say("案发时", "at the time") : "") + '</span><div class="roads"><i' + (adult ? ' class="on"' : "") + ">" + say("成人法院", "Adult court") + "</i><i" + (adult ? "" : ' class="on"') + ">" + say("家事法庭", "Family Court") + '</i></div></div><div class="tb"><dl><dt>' + say("现在", "Now") + "</dt><dd>" + esc(place) + "</dd><dt>" + say("下次开庭", "Next date") + "</dt><dd>" + (d.next_date ? esc(d.next_date) + (n != null && n >= 0 ? say("，还有 " + n + " 天", ", in " + plural(n, "day")) : "") : say("未公布", "Not announced")) + "</dd></dl>" +
+        "<details><summary>" + say("罪名、仇恨罪和来源", "Charges, hate-crime status, sources") + '</summary><p class="meta">' + esc(d.code) + say("，", ", ") + esc(d.age_zh) + "</p><p><b>" + say("法院：", "Court: ") + "</b>" + esc(d.court_zh) + "</p><p><b>" + say("罪名：", "Charges: ") + "</b>" + esc(d.charges_zh) + "</p><p><b>" + say("仇恨罪：", "Hate crime: ") + "</b>" + esc(d.hate_crime_status_zh) + "</p><p><b>" + say("羁押或安置：", "Custody or placement: ") + "</b>" + esc(d.custody_zh) + "</p>" + (d.next_time || d.next_time_note ? "<p><b>" + say("下次的钟点：", "Next time: ") + "</b>" + (d.next_time ? esc(d.next_time) + say(" 美东。", " ET. ") : "") + esc(d.next_time_note || "") + "</p>" : "") + '<p class="meta">' + srcList(d.sources, 4) + "</p></details></div></article>";
     }).join("");
     $("#dates").innerHTML = upcoming().map(function (d) {
       var n = daysUntil(d.date);
@@ -207,7 +240,7 @@
     function tl() {
       var f = $("#tlType").value;
       $("#timeline").innerHTML = L.timeline.filter(function (t) { return !f || t.type === f; }).sort(function (a, b) { return (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")); }).map(function (t) {
-        return '<li class="' + esc(t.type) + '"><span class="d">' + esc(t.date) + (t.time ? " " + esc(t.time) : "") + "</span> " + vb(t.verification) + ' <span class="tag">' + esc(TLTYPE[t.type] || t.type) + "</span><br>" + esc(t.event_zh) + (t.notes ? '<div class="small mute">' + esc(t.notes) + "</div>" : "") + '<div class="src">' + srcList(t.sources, 3) + "</div></li>";
+        return '<li class="' + esc(t.type) + '"><span class="d">' + esc(t.date) + (t.time ? " " + esc(t.time) : "") + "</span> " + vb(t.verification) + ' <span class="tag">' + esc(TLTYPE[t.type] || t.type) + "</span><br>" + esc(t.event_zh) + '<details class="src1"><summary>' + say("说明和来源", "Notes and sources") + "</summary>" + (t.notes ? '<div class="small mute">' + esc(t.notes) + "</div>" : "") + '<div class="src">' + srcList(t.sources, 3) + "</div></details></li>";
       }).join("");
     }
     $("#tlType").addEventListener("change", tl); tl();
@@ -218,6 +251,6 @@
     var dl = [["rhetoric.json", say("言论扩散（JSON）", "Rhetoric (JSON)")], ["csv/rhetoric.csv", say("言论扩散（CSV）", "Rhetoric (CSV)")], ["map-events.json", say("11-25 以来的事件（JSON）", "Events since Nov 25 (JSON)")], ["landmarks.json", say("2020 年以来的大案（JSON）", "Major cases since 2020 (JSON)")], ["official.json", say("FBI 和纽约市警察局官方记录汇总（JSON）", "FBI and NYPD records, summarized (JSON)")], ["csv/map-events.csv", say("地图事件（CSV）", "Map events (CSV)")], ["sentiment.json", say("舆情抽样（JSON）", "Public reaction samples (JSON)")], ["csv/sentiment-series.csv", say("舆情每周抽样（CSV）", "Public reaction by week (CSV)")], ["liang.json", say("梁案追踪（JSON）", "Jacky Liang case (JSON)")], ["csv/liang-timeline.csv", say("梁案时间线（CSV）", "Case timeline (CSV)")], ["csv/liang-dates.csv", say("庭期和关键日期（CSV）", "Court dates and key dates (CSV)")], ["manifest.json", say("版本清单", "Version list")]];
     $("#downloads").innerHTML = dl.map(function (x) { return '<li><a href="' + say("", "../../tracker/") + "data/" + x[0] + '" download>' + x[1] + "</a></li>"; }).join("");
     $("#lic").textContent = m.license ? say(" 许可：" + m.license + "。", " License: " + m.license + ".") : say(" 数据许可方式还在确定，在此之前请注明出处和数据日期后引用。", " The data license is still being decided. Until then, please credit us and give the data date when you use it.");
-    $("#cite").textContent = say("亚裔挺身学院（Asians Stand Up）追踪中心，数据截至 " + m.as_of + "。https://tangerinesmile.github.io/asians-stand-up/tracker/\n", "") + "Asians Stand Up Tracker, data as of " + m.as_of + ". https://tangerinesmile.github.io/asians-stand-up/" + say("", "en/") + "tracker/";
+    $("#cite").textContent = say("亚裔挺身学院（Asians Stand Up）追踪中心，数据截至 " + m.as_of + "。https://asiansstandup.org/tracker/\n", "") + "Asians Stand Up Tracker, data as of " + m.as_of + ". https://asiansstandup.org/" + say("", "en/") + "tracker/";
   }
 })();
