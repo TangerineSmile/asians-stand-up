@@ -167,7 +167,7 @@ footer p{max-width:none}
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">亚裔挺身学院<span class="note"> · Asians Stand Up</span></a>
   <nav class="nav" id="nav">
-    <a href="#track" data-b="track">案件追踪中心</a><a href="./tracker/">实时追踪</a><a href="#academy" data-b="learn">学院</a><a href="#about" data-b="about">关于与方法</a>
+    <a href="#track" data-b="track">案件追踪中心</a><a href="./tracker/">实时追踪</a><a href="#academy" data-b="learn">学院</a><a href="#support" data-b="support">支持我们</a><a href="#about" data-b="about">关于与方法</a>
   </nav>
   <button id="theme-toggle" type="button" aria-label="切换深色/浅色" style="flex:none;background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:15px;cursor:pointer">深色</button>
   <a class="sos" href="#help">紧急求助</a>
@@ -237,7 +237,7 @@ footer p{max-width:none}
   </div></div>
 
   <div class="band soft" id="today"><div class="wrap">
-    <h2>今天</h2><nav class="toc" aria-label="本页目录"><a href="#help">紧急求助</a><a href="#first-step">2分钟第一步</a><a href="#liang">梁案</a><a href="#track">追踪</a><a href="#academy">学院课程</a><a href="#about">关于方法</a></nav>
+    <h2>今天</h2><nav class="toc" aria-label="本页目录"><a href="#help">紧急求助</a><a href="#first-step">2分钟第一步</a><a href="#liang">梁案</a><a href="#track">追踪</a><a href="#academy">学院课程</a><a href="#support">支持我们</a><a href="#about">关于方法</a></nav>
     <div class="grid today">
       <div class="card"><h3>今天有什么新</h3><p class="note" id="td-asof">正在读取实时追踪……</p><ul id="td-news"></ul><p><a href="./tracker/">看实时追踪 →</a></p></div>
       <div class="card"><h3>今天学一课</h3><p><b id="td-lt"></b></p><p id="td-lp"></p><p class="note">练一练：<span id="td-lq"></span></p><p><a id="td-ll" href="./academy/">去上这一课 →</a></p></div>
@@ -774,6 +774,21 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
 
 <!-- AI -->
 
+<!-- SUPPORT -->
+<section class="view" id="v-support">
+  <div class="band"><div class="wrap">
+    <h2>支持我们 <span class="note" lang="en">· Support us</span></h2>
+    <p class="lede">亚裔挺身学院免费开放。你的支持，帮助我们继续核实事实、整理证据、做课程，让每个华人家庭在需要的时候有知识、有方法。</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:24px">
+      <div class="card"><h3>$3</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn red" href="https://buy.stripe.com/8x26oJ2N8a2x9pv4UE7g403" target="_blank" rel="noopener">支持 $3</a></p></div>
+      <div class="card"><h3>$5</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn red" href="https://buy.stripe.com/6oUcN72N8caFeJPfzi7g404" target="_blank" rel="noopener">支持 $5</a></p></div>
+      <div class="card"><h3>$10</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn red" href="https://buy.stripe.com/bJeaEZfzU5Mh317aeY7g405" target="_blank" rel="noopener">支持 $10</a></p></div>
+      <div class="card"><h3>$20</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn red" href="https://buy.stripe.com/aFafZj0F0gqV45bcn67g406" target="_blank" rel="noopener">支持 $20</a></p></div>
+    </div>
+    <p class="note" style="margin-top:18px">点击金额后会打开 Stripe 安全结账页面。谢谢你和我们一起站出来。</p>
+  </div></div>
+</section>
+
 </main>
 
 <footer class="band"><div class="wrap">
@@ -825,8 +840,8 @@ const power=[
 ["安全科技","社区预警、一键取证、监测网上仇恨。犹太社区安全网络 2024 年收到 5,409 份报告。","先走正规报告渠道，绝不公开嫌疑人；设计学院自己的投稿流程"],
 ["代际传承","全美约 20 万学生上周末中文学校。研究显示讲文化和历史有帮助，只警告孩子被歧视反而会让他们更觉得自己不属于这里。","设计一套中文学校可用的 6 节课大纲，先在一所学校试讲"]];
 document.getElementById("power").innerHTML=power.map(([t,a,b])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(a)}</p><p style="margin-top:8px;color:var(--ink)"><b>第一步：</b>${esc(b)}</p></div>`).join("");
-const views=["home","help","track","liang","cases","reform","academy","playbook","law","research","resources","about"];
-const blocks={track:[["track","追踪中心"],["./tracker/","实时追踪"],["liang","梁杰财案"],["cases","事件档案"],["reform","修法追踪"],["./weekly/","周报"],["./stories/","亲历案例"]],learn:[["academy","三层十模块"],["playbook","应对话术"],["./videos/","视频库"],["law","法律库"],["research","研究"],["./research/","研究简报"],["resources","资源"]],about:[["about","方法、隐私与版本"],["./verify/","我们怎么核实"],["./contribute/","投稿和指出错误"],["./corrections/","更正记录"]]};
+const views=["home","help","track","liang","cases","reform","academy","playbook","law","research","resources","support","about"];
+const blocks={track:[["track","追踪中心"],["./tracker/","实时追踪"],["liang","梁杰财案"],["cases","事件档案"],["reform","修法追踪"],["./weekly/","周报"],["./stories/","亲历案例"]],learn:[["academy","三层十模块"],["playbook","应对话术"],["./videos/","视频库"],["law","法律库"],["research","研究"],["./research/","研究简报"],["resources","资源"]],support:[["support","支持我们"]],about:[["about","方法、隐私与版本"],["./verify/","我们怎么核实"],["./contribute/","投稿和指出错误"],["./corrections/","更正记录"]]};
 const blockOf=v=>Object.keys(blocks).find(k=>blocks[k].some(([x])=>x===v))||"";
 const titles={home:"首页",help:"紧急求助"};for(const k in blocks)for(const [x,t] of blocks[k])titles[x]=t;
 const crt=[
