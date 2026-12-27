@@ -85,6 +85,29 @@
     return null;
   }
 
+  /* ---------- 打招呼、道谢、问网站本身：不去搜资料，也不说“没找到” ----------
+     整句话只有招呼时才算。带了别的内容，照常走上面的危险判断和下面的查资料。 */
+  const HI = /^(hi+|hey+|hello+|yo|good (morning|afternoon|evening)|你好+|您好|哈[喽啰罗]|嗨+|早上好|下午好|晚上好|早|在吗|有人吗|在不在|test(ing)?|测试|试试)([ ,，]*(there|呀|啊|吗))?$/i;
+  const THANKS = /^(thanks?( you)?( so much| a lot)?|thx|ty|ok(ay)?|got it|bye|谢谢(你|您|啦|了)?|多谢|感谢|好的?|知道了|明白了|再见|拜拜)$/i;
+  const ABOUT = /^(你|您)?(能|会|可以)(做|帮)(我)?(什么|些什么|啥)|^(你|您)是(谁|什么|ai|机器人|真人|律师)|^(怎么用|使用说明|帮助|菜单)$|^(what can (you|i) (do|ask)|who are you|what are you|are you (an? )?(ai|bot|robot|human|real|lawyer)|help|menu)\b/i;
+  const bare = q => q.trim().replace(/[\s!！.。?？~～,，、]+$/g, '').trim();
+  const chat = q => { const b = bare(q); return HI.test(b) || !b ? 'hi' : THANKS.test(b) ? 'thanks' : ABOUT.test(b) ? 'about' : ''; };
+  const SAY = {
+    hi: ['你好，我在。你遇到了什么事？可以直接打字，也可以点下面的例子。写上你在哪个州，结果会更准。', 'Hi, I\'m here. What happened? Type it in your own words, or tap an example below. Adding your state helps.'],
+    thanks: ['不客气。还有别的事，随时再问。', 'You\'re welcome. Ask again any time.'],
+    about: ['我是网站助手，不是真人，也不是律师。我可以从本站找资料，比如学校欺负、报警、留证据、受害人补偿、该怎么开口。查不到的，我会直说。', 'I\'m a website assistant, not a person and not a lawyer. I can look things up on this site: school bullying, reporting to police, saving evidence, victim compensation, and what to say. If I can\'t find something, I will tell you.'],
+    none: ['也可以点下面的例子试试：', 'Or try one of these:']
+  };
+  const TRY = [['孩子在学校被欺负怎么办', '在地铁上被人骂了', '怎么报警和留证据', '受害人补偿怎么申请'], ['My child is bullied at school', 'Someone insulted me on the subway', 'How do I report a hate crime', 'How does victim compensation work']];
+  // 问的是网站上的某个地方：直接给链接
+  const PLACES = [
+    [/捐款|捐钱|赞助|支持你们|donat|support (you|the site)/i, '#support', '支持我们', 'Support us (in Chinese)'],
+    [/投稿|讲我的故事|分享经历|submit|share my story/i, 'contribute/', '投稿和纠错', 'Contribute (in Chinese)'],
+    [/视频|\bvideos?\b/i, 'videos/', '视频库', 'Video library (in Chinese)'],
+    [/梁杰财|梁案|\bliang\b/i, 'tracker/', '案件追踪', 'Case tracker', 'tracker/en/']
+  ];
+  const places = (q, zh) => PLACES.filter(x => x[0].test(q)).map(x => [zh ? x[1] : x[4] || x[1], x[zh ? 2 : 3]]);
+
   /* ---------- 查本站内容 ---------- */
   const STOP = new Set('the a an and or but of to in on at for with is are was were be been it this that i my me you your he she they we do did does have has had what how can could should would if so as from by not no about when who which there their them our us am will'.split(' '));
   const STOPZH = new Set(['什么', '怎么', '怎样', '可以', '我们', '他们', '你们', '这个', '那个', '一个', '没有', '不是', '就是', '还是', '应该', '如果', '因为', '所以', '自己', '现在', '时候', '么办', '了怎', '我在', '我被', '被人', '了我', '我的', '有人']);
@@ -189,7 +212,7 @@
 #asu-chat.open{display:flex}#asu-chat *{box-sizing:border-box}#asu-chat header{position:relative;padding:12px 48px 12px 16px;background:#143328;color:#f1e9d6}#asu-chat header b{font:700 18px/1.35 var(--serif,serif)}#asu-chat header p{margin:4px 0 0;font-size:13px;line-height:1.55;color:#c3bca7;max-width:none}
 #asu-close{position:absolute;top:6px;right:6px;width:42px;height:42px;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:inherit}
 #asu-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}#asu-msgs p,#asu-msgs ul{max-width:none}.asu-u{align-self:flex-end;max-width:86%;padding:9px 14px;border-radius:12px;background:#1c4436;color:#f1e9d6;white-space:pre-wrap;overflow-wrap:anywhere}.asu-a{align-self:stretch;overflow-wrap:anywhere}.asu-a p{margin:0 0 8px}.asu-a ul{margin:0 0 8px;padding-left:20px}.asu-a a{color:var(--k);text-underline-offset:3px}.asu-q{margin:0 0 10px;padding:11px 14px;border-radius:8px;background:var(--s)}.asu-q a{font:700 16px/1.45 var(--serif,serif)}.asu-q p{margin:5px 0 0;font-size:14.5px;white-space:pre-line}.asu-end{font-size:13px;line-height:1.6;color:var(--m);border-top:1px solid var(--l);padding-top:8px}.asu-hot{padding:14px 16px;background:#8e2f37;color:#f8efe0;border-radius:8px}.asu-hot p:first-child{font-weight:700;font-size:17px}.asu-hot p:last-child{margin:0}
-.asu-f{display:grid;gap:10px;margin:0 0 10px;max-width:420px}.asu-f label{display:grid;gap:3px;font-size:14px;color:var(--m)}#asu-chat :is(input,select){width:100%;min-height:44px;padding:8px 12px;border:1px solid #8b7f69;border-radius:8px;font:inherit;font-size:16px;background:#fbf6e9;color:var(--i)}#asu-chat :is(.asu-f button,#asu-send,.asu-ok button){min-height:44px;border:0;border-radius:4px;padding:0 20px;background:#d4ac5a;color:#2a1d0e;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer}.asu-ok{display:flex;flex-wrap:wrap;gap:8px}
+.asu-f{display:grid;gap:10px;margin:0 0 10px;max-width:420px}.asu-f label{display:grid;gap:3px;font-size:14px;color:var(--m)}#asu-chat :is(input,select){width:100%;min-height:44px;padding:8px 12px;border:1px solid #8b7f69;border-radius:8px;font:inherit;font-size:16px;background:#fbf6e9;color:var(--i)}#asu-chat :is(.asu-f button,#asu-send,.asu-ok button){min-height:44px;border:0;border-radius:4px;padding:0 20px;background:#d4ac5a;color:#2a1d0e;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer}.asu-ok,.asu-try{display:flex;flex-wrap:wrap;gap:8px}.asu-try{margin:0 0 10px}#asu-chat .asu-try button{min-height:44px;padding:8px 14px;border:1px solid #8b7f69;border-radius:8px;background:#fbf6e9;color:var(--i);font:15px/1.4 var(--sans,system-ui,sans-serif);text-align:left;cursor:pointer}
 #asu-form{display:flex;gap:8px;padding:12px;background:var(--s)}#asu-form input{flex:1;min-width:0;width:auto!important}#asu-chat :focus-visible,#asu-chat-btn:focus-visible{outline:3px solid #8e2f37;outline-offset:2px}#asu-chat header :focus-visible{outline-color:#d4ac5a}
 #asu-chat.here{position:static;width:100%;height:min(700px,calc(100dvh - 120px));min-height:440px;box-shadow:0 0 0 1px #523521,0 10px 26px rgba(0,0,0,.35)}.here #asu-close{display:none}@media(max-width:560px){#asu-chat{border-width:5px;right:12px}}`;
   document.head.append(css);
@@ -215,6 +238,7 @@
   const help = (zh, t) => el('p', {}, link(zh ? '#help' : 'en/#help', t.help));
   const related = (q, zh, t, hits) => { const a = topic(q).filter(x => !hits.some(h => h.p === x[0])); return a.length ? [P(t.rel), el('ul', {}, ...a.map(x => el('li', {}, link(x[0], x[zh ? 1 : 2]))))] : []; };
   const seen = d => { const e = (d.previousElementSibling?.classList.contains('asu-u') ? d.previousElementSibling : d); msgs.scrollTop += e.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 12; };
+  const tries = zh => el('div', {className: 'asu-try'}, ...TRY[zh ? 0 : 1].map(x => el('button', {type: 'button', textContent: x, onclick: () => send(x)})));
   let state = '', consent = '', busy = false;
 
   function limitForm(q, zh, t) {
@@ -244,22 +268,25 @@
     const zh = isZh(q), t = T(zh); msgs.append(el('div', {className: 'asu-u', textContent: q}));
     const hot = urgent(q, zh);
     if (hot) { const d = add(el('div', {className: 'asu-hot'}, ...hot.map(x => P(x)))); seen(d); return; }   // 危险时只给安全步骤，不讲法律
+    const c = chat(q);
+    if (c) { const z = zh || (pageZh && c === 'hi'); seen(add(...[P(SAY[c][z ? 0 : 1]), z && !zh ? P('You can also ask in English.') : null, c === 'thanks' ? null : tries(z)].filter(Boolean))); return; }
+    const go = places(q, zh).map(x => el('p', {}, link(x[0], x[1])));
     state = stateIn(q) || state;
     if (LIMIT.test(q)) { const d = add(...[LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null, P(t.askLimit), limitForm(q, zh, t), P(t.end, 'asu-end')].filter(Boolean)); seen(d); return; }
     const d = add(P(t.busy)); seen(d);
     try {
       const hits = await find(q, state, zh);
       const top = [LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null].filter(Boolean);
-      if (!hits.length) { const rel = related(q, zh, t, []); d.replaceChildren(...top, ...(rel.length ? rel : [P(t.none)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return; }
+      if (!hits.length) { const rel = related(q, zh, t, []); d.replaceChildren(...top, ...(go.length ? [P(zh ? '请看这里：' : 'See this page:'), ...go] : []), ...(rel.length ? rel : go.length ? [] : [P(t.none), P(SAY.none[zh ? 0 : 1]), tries(zh)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return; }
       if (RELAY && !consent) consent = await askConsent(zh);
       const ai = RELAY && consent === 'yes' ? await askAI(q, zh, state, hits) : '';
-      d.replaceChildren(...top, ...(ai ? [...ai.split(/\n+/).filter(Boolean).map(x => P(x)), P(t.aiTag, 'asu-end')] : []), P(ai ? t.src : t.near), ...hits.slice(0, ai ? 4 : 3).map(h => quote(h, zh)), ...related(q, zh, t, hits.slice(0, 3)), help(zh, t), P(t.end, 'asu-end'));
+      d.replaceChildren(...top, ...go, ...(ai ? [...ai.split(/\n+/).filter(Boolean).map(x => P(x)), P(t.aiTag, 'asu-end')] : []), ...(ai ? [] : related(q, zh, t, [])), P(ai ? t.src : t.near), ...hits.slice(0, ai ? 4 : 3).map(h => quote(h, zh)), ...(ai ? related(q, zh, t, hits) : []), help(zh, t), P(t.end, 'asu-end'));
     } catch { d.replaceChildren(P(t.fail)); }
     seen(d);
   }
   const send = async q => { if (!q || busy) return; busy = true; input.value = ''; try { await answer(q); } finally { busy = false; } };
   form.onsubmit = e => { e.preventDefault(); send(input.value.trim()); };
   document.querySelectorAll('[data-ask]').forEach(b => b.onclick = () => { box.scrollIntoView({block: 'nearest'}); send(b.textContent.trim()); });
-  add(P(pageZh ? '你好。可以问求助、学校欺负、报警、投诉这些事。我从本站找资料给你看，每条都有原文链接。' : 'Hi. You can ask about getting help, school bullying, reporting to police, or filing complaints. I look things up on this site and link every source. Most detailed pages are in Chinese for now.'));
+  add(P(pageZh ? '你好。可以问求助、学校欺负、报警、投诉这些事。我从本站找资料给你看，每条都有原文链接。' : 'Hi. You can ask about getting help, school bullying, reporting to police, or filing complaints. I look things up on this site and link every source. Most detailed pages are in Chinese for now.'), tries(pageZh));
   if (/[?&]asutest\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__asu = {urgent, find, topic, scrub, checkAI, answer, LAWYER, LIMIT, VERDICT, stateIn}; // 只在本机测试时开放
 })();
