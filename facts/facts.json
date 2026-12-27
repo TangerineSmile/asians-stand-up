@@ -61,7 +61,7 @@
   {
    "id": "SCH-US-OCR",
    "jurisdiction": "全美",
-   "zh": "向联邦教育部民权办公室投诉学校歧视：最后一次歧视行为后 180 天内。办公室 12 个地区处关了 7 个，2025 年 3–9 月约 90% 投诉被驳回。",
+   "zh": "向联邦教育部民权办公室投诉学校歧视：歧视发生之日起 180 天内。办公室 12 个地区处关了 7 个，2025 年 3–9 月约 90% 投诉被驳回。",
    "en": "OCR complaints: 180 days. 7 of 12 regional offices closed.",
    "source": "教育部；GAO-26-108320",
    "url": "https://www.ed.gov/laws-and-policy/civil-rights-laws/file-complaint/how-file-discrimination-complaint-ocr",
@@ -127,8 +127,8 @@
   {
    "id": "CA-CRD",
    "jurisdiction": "加州",
-   "zh": "加州民权厅：800-884-1684，仇恨暴力投诉一般 1 年内。",
-   "en": "California Civil Rights Department: 800-884-1684; generally 1 year.",
+   "zh": "加州民权厅：800-884-1684；仇恨暴力、商家和住房歧视投诉一般 1 年内，就业歧视 3 年内。",
+   "en": "California Civil Rights Department: 800-884-1684; generally 1 year, 3 years for employment.",
    "source": "calcivilrights.ca.gov",
    "url": "https://calcivilrights.ca.gov/HateViolence/",
    "checked": "2026-12-26",

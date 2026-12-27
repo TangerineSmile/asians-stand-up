@@ -1,0 +1,541 @@
+{
+ "as_of": "2026-12-26",
+ "note": "2020 年以来有官方文件或两个可靠来源的大案。是不是仇恨犯罪以检方和法院为准，每一条都写明。",
+ "events": [
+  {
+   "id": "LM-20200314-01",
+   "d": "2020-03-14",
+   "city": "米德兰",
+   "r": "TX",
+   "c": "US",
+   "lat": 32.0,
+   "lon": -102.08,
+   "ti": "超市里，一名男子持刀袭击一个亚裔家庭，受害者里有 6 岁和 2 岁的孩子",
+   "st": "联邦仇恨犯罪认罪，2022-08 判 25 年",
+   "tags": [
+    "hate",
+    "child"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "美国司法部",
+     "url": "https://www.justice.gov/archives/opa/pr/texas-man-sentenced-hate-crime-charges-attacking-asian-family"
+    }
+   ]
+  },
+  {
+   "id": "LM-20200714-02",
+   "d": "2020-07-14",
+   "city": "纽约市",
+   "r": "NY",
+   "c": "US",
+   "lat": 40.71,
+   "lon": -74.01,
+   "ti": "布鲁克林本森赫斯特，两名男孩扇一名 89 岁华人老太耳光，点燃她的衣服",
+   "st": "两名 13 岁男孩被捕，控三级伤害，由家事法庭处理；没有按仇恨罪起诉",
+   "tags": [
+    "minor"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "ABC7 纽约",
+     "url": "https://abc7ny.com/13-year-old-boys-arrested-in-case-of-89-year-old-woman-set-on-fire/6414330/"
+    },
+    {
+     "title": "Brooklyn Paper",
+     "url": "https://www.brooklynpaper.com/arrest-teenagers-89-woman-fire-bensonhurst"
+    }
+   ]
+  },
+  {
+   "id": "LM-20210128-03",
+   "d": "2021-01-28",
+   "city": "旧金山",
+   "r": "CA",
+   "c": "US",
+   "lat": 37.77,
+   "lon": -122.42,
+   "ti": "84 岁泰裔老人 Vicha Ratanapakdee 晨练时被撞倒，两天后去世，引发全国 #StopAsianHate",
+   "st": "陪审团裁定过失杀人；2026-03-26 判 8 年但暂缓执行，改为缓刑；从未按仇恨罪起诉",
+   "tags": [
+    "fatal"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "ABC7 旧金山",
+     "url": "https://abc7news.com/18781405/"
+    },
+    {
+     "title": "KTVU",
+     "url": "https://www.ktvu.com/news/grandpa-vicha-sentencing-san-francisco"
+    }
+   ]
+  },
+  {
+   "id": "LM-20210309-04",
+   "d": "2021-03-09",
+   "city": "奥克兰",
+   "r": "CA",
+   "c": "US",
+   "lat": 37.8,
+   "lon": -122.27,
+   "ti": "75 岁亚裔男子晨练时遭抢劫殴打致死",
+   "st": "判重罪谋杀，没有仇恨罪",
+   "tags": [
+    "fatal"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "阿拉米达县地检署",
+     "url": "https://da.alamedacountyca.gov/?p=2070"
+    }
+   ]
+  },
+  {
+   "id": "LM-20210316-05",
+   "d": "2021-03-16",
+   "city": "亚特兰大",
+   "r": "GA",
+   "c": "US",
+   "lat": 33.75,
+   "lon": -84.39,
+   "ti": "三家按摩店枪击，8 人遇难，其中 6 人是亚裔女性",
+   "st": "切罗基县认罪，终身监禁不得假释；富尔顿县求处死刑，截至 2026-06 还没开庭审理",
+   "tags": [
+    "fatal"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "WHYY / 美联社",
+     "url": "https://whyy.org/articles/man-pleads-guilty-to-4-asian-spa-killings-sentenced-to-life/"
+    },
+    {
+     "title": "Atlanta News First",
+     "url": "https://www.atlantanewsfirst.com/2026/06/29/judge-get-update-atlanta-spa-shooting-case-fulton-da-seeks-death-penalty/"
+    }
+   ]
+  },
+  {
+   "id": "LM-20210321-06",
+   "d": "2021-03-21",
+   "city": "钻石吧",
+   "r": "CA",
+   "c": "US",
+   "lat": 34.03,
+   "lon": -117.81,
+   "ti": "“停止仇恨亚裔”集会上，一名男子闯红灯开车穿过人群，边开边骂",
+   "st": "联邦偏见动机妨碍受保护活动罪认罪，2024-05 判 12 个月",
+   "tags": [
+    "hate"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "联邦检察官，加州中区",
+     "url": "https://www.justice.gov/usao-cdca/pr/diamond-bar-man-sentenced-one-year-federal-prison-driving-his-car-through"
+    }
+   ]
+  },
+  {
+   "id": "LM-202104-07",
+   "d": "2021-04",
+   "city": "华盛顿特区",
+   "r": "DC",
+   "c": "US",
+   "lat": 38.91,
+   "lon": -77.04,
+   "ti": "一名女子持刀威胁亚裔，喊“滚回中国去”",
+   "st": "以偏见加重的威胁罪判 270 天，其中 180 天缓刑",
+   "tags": [
+    "hate"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "联邦检察官，华盛顿特区",
+     "url": "https://www.justice.gov/usao-dc/pr/district-woman-sentenced-prison-hate-crime-targeting-member-asian-community"
+    }
+   ]
+  },
+  {
+   "id": "LM-20210423-08",
+   "d": "2021-04-23",
+   "city": "纽约市",
+   "r": "NY",
+   "c": "US",
+   "lat": 40.71,
+   "lon": -74.01,
+   "ti": "东哈林，61 岁华人马耀攀（Yao Pan Ma）捡罐子时被打倒、反复踩头，8 个月后去世",
+   "st": "以仇恨犯罪一级过失杀人认罪，2023-03 判 22 年",
+   "tags": [
+    "fatal",
+    "hate"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "曼哈顿地检署",
+     "url": "https://manhattanda.org/d-a-bragg-announces-sentencing-of-jarrod-powell-for-hate-crime-killing-of-yao-pan-ma/"
+    }
+   ]
+  },
+  {
+   "id": "LM-20210614-09",
+   "d": "2021-06-14",
+   "city": "卡尔弗城",
+   "r": "CA",
+   "c": "US",
+   "lat": 34.02,
+   "lon": -118.4,
+   "ti": "一名亚裔女性在街上被边骂边打",
+   "st": "联邦仇恨犯罪，2025-03 判 51 个月",
+   "tags": [
+    "hate"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "联邦检察官，加州中区",
+     "url": "https://www.justice.gov/usao-cdca/pr/violent-recidivist-sentenced-more-4-years-federal-prison-racially-motivated-attack"
+    }
+   ]
+  },
+  {
+   "id": "LM-20210807-10",
+   "d": "2021-08-07",
+   "city": "华盛顿特区",
+   "r": "DC",
+   "c": "US",
+   "lat": 38.91,
+   "lon": -77.04,
+   "ti": "一家三口走在街上说中文，被一名男子追打推倒，喊“你不是美国人”“滚回你的国家”",
+   "st": "伤害罪认罪，其中一项加仇恨偏见；判 630 天，实际服 210 天",
+   "tags": [
+    "hate"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "联邦检察官，华盛顿特区",
+     "url": "https://www.justice.gov/usao-dc/pr/district-man-pleads-guilty-bias-related-attack-family-northwest-washington"
+    }
+   ]
+  },
+  {
+   "id": "LM-20210817-11",
+   "d": "2021-08-17",
+   "city": "辛辛那提",
+   "r": "OH",
+   "c": "US",
+   "lat": 39.1,
+   "lon": -84.51,
+   "ti": "辛辛那提大学旁，一名亚裔学生被骂“功夫流感”，头部被打倒地",
+   "st": "联邦仇恨犯罪，2024-02 认罪；此前州法院判过 360 天",
+   "tags": [
+    "hate"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "联邦检察官，俄亥俄南区",
+     "url": "https://www.justice.gov/usao-sdoh/pr/cincinnati-man-pleads-guilty-committing-federal-hate-crime-physically-assaulting-asian"
+    }
+   ]
+  },
+  {
+   "id": "LM-20211117-12",
+   "d": "2021-11-17",
+   "city": "费城",
+   "r": "PA",
+   "c": "US",
+   "lat": 39.95,
+   "lon": -75.17,
+   "ti": "地铁上，四名亚裔高中生被一群青少年围攻",
+   "st": "四名 13 至 16 岁的青少年被控族裔恐吓等罪，走少年司法程序",
+   "tags": [
+    "transit",
+    "hate",
+    "minor",
+    "child"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "WHYY",
+     "url": "https://whyy.org/articles/philly-da-files-charges-against-teens-for-attack-of-asian-classmates-on-septa-train"
+    },
+    {
+     "title": "6ABC",
+     "url": "https://6abc.com/septa-police-philly-train-assault-video-broad-street-line-race-relations/11250209/"
+    }
+   ]
+  },
+  {
+   "id": "LM-20211126-13",
+   "d": "2021-11-26",
+   "city": "纽约市",
+   "r": "NY",
+   "c": "US",
+   "lat": 40.71,
+   "lon": -74.01,
+   "ti": "皇后区科罗纳，61 岁华人马桂英（GuiYing Ma）扫人行道时被石头砸头，后来去世",
+   "st": "一级过失杀人，判 20 年；新闻稿没有提仇恨罪",
+   "tags": [
+    "fatal"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "皇后区地检署",
+     "url": "https://queensda.org/brooklyn-man-sentenced-to-prison-for-fatal-assault-with-a-rock-on-a-woman-in-corona"
+    }
+   ]
+  },
+  {
+   "id": "LM-20220115-14",
+   "d": "2022-01-15",
+   "city": "纽约市",
+   "r": "NY",
+   "c": "US",
+   "lat": 40.71,
+   "lon": -74.01,
+   "ti": "时代广场站，华裔女性 Michelle Go 被从背后推下轨道，被进站列车撞死",
+   "st": "控二级谋杀；2022 年被认定无受审能力，送精神病院",
+   "tags": [
+    "transit",
+    "fatal"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "ABC7 纽约",
+     "url": "https://abc7ny.com/woman-pushed-in-front-of-subway-times-square-murder-michelle-go-simon-martial/11770725/"
+    },
+    {
+     "title": "CBS 纽约",
+     "url": "https://www.cbsnews.com/amp/newyork/news/deadly-subway-shove-suspect-simon-martial-placed-indefinitely-in-psychiatric-facility"
+    }
+   ]
+  },
+  {
+   "id": "LM-20220213-15",
+   "d": "2022-02-13",
+   "city": "纽约市",
+   "r": "NY",
+   "c": "US",
+   "lat": 40.71,
+   "lon": -74.01,
+   "ti": "曼哈顿华埠，35 岁韩裔女性 Christina Yuna Lee 被尾随进家杀害",
+   "st": "判 30 年至终身；没有按仇恨罪定罪",
+   "tags": [
+    "fatal"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "曼哈顿地检署",
+     "url": "https://manhattanda.org/d-a-bragg-announces-sentencing-of-assamad-nash-for-murder-of-christina-yuna-lee/"
+    }
+   ]
+  },
+  {
+   "id": "LM-20220311-16",
+   "d": "2022-03-11",
+   "city": "扬克斯",
+   "r": "NY",
+   "c": "US",
+   "lat": 40.93,
+   "lon": -73.9,
+   "ti": "公寓门厅里，67 岁菲律宾裔女性被打 100 多拳",
+   "st": "以仇恨犯罪一级伤害定罪，判 17 年半",
+   "tags": [
+    "hate"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "CBS 纽约",
+     "url": "https://www.cbsnews.com/newyork/news/tammel-esco-convicted-in-savage-attack-on-filipino-woman-in-yonkers-apartment-building-sentenced-to-17-12-years/"
+    },
+    {
+     "title": "ABC7 纽约",
+     "url": "https://abc7ny.com/post/hate-crime-yonkers-asian-woman-punched/12506532/"
+    }
+   ]
+  },
+  {
+   "id": "LM-20220511-17",
+   "d": "2022-05-11",
+   "city": "达拉斯",
+   "r": "TX",
+   "c": "US",
+   "lat": 32.78,
+   "lon": -96.8,
+   "ti": "韩裔美发店枪击，三名女性受伤",
+   "st": "2026-06-30 认罪，认定为仇恨犯罪，判 15 年",
+   "tags": [
+    "hate"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "FOX 4",
+     "url": "https://www.fox4news.com/news/dallas-man-receives-lengthy-prison-sentence-2022-hate-crime-shooting"
+    },
+    {
+     "title": "KERA",
+     "url": "https://www.keranews.org/news/2026-07-09/dallas-man-sentenced-after-admitting-anti-asian-bias-motivated-2022-salon-shooting"
+    }
+   ]
+  },
+  {
+   "id": "LM-20221119-18",
+   "d": "2022-11-19",
+   "city": "纽约市",
+   "r": "NY",
+   "c": "US",
+   "lat": 40.71,
+   "lon": -74.01,
+   "ti": "时代广场接驳线上，三人抢座位，骂一名亚裔男子“Asian pig”，拳打脚踢",
+   "st": "19 岁女子以仇恨犯罪起诉",
+   "tags": [
+    "transit",
+    "hate"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "雅虎新闻转载",
+     "url": "https://news.yahoo.com/woman-charged-hate-crime-anti-001500420.html"
+    },
+    {
+     "title": "NextShark",
+     "url": "https://nextshark.com/woman-hate-crime-charge-nyc-asian-pig"
+    }
+   ]
+  },
+  {
+   "id": "LM-20221202-19",
+   "d": "2022-12-02",
+   "city": "昆西",
+   "r": "MA",
+   "c": "US",
+   "lat": 42.25,
+   "lon": -71.0,
+   "ti": "邮局外，一名男子对带着三个孩子的越南裔一家喊“滚回中国去”，两次开车撞人",
+   "st": "联邦仇恨犯罪认罪，2024-09 判 18 个月",
+   "tags": [
+    "hate",
+    "child"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "联邦检察官，马萨诸塞",
+     "url": "https://www.justice.gov/usao-ma/pr/quincy-man-sentenced-over-one-year-prison-hate-crime"
+    }
+   ]
+  },
+  {
+   "id": "LM-20230111-20",
+   "d": "2023-01-11",
+   "city": "布卢明顿",
+   "r": "IN",
+   "c": "US",
+   "lat": 39.17,
+   "lon": -86.53,
+   "ti": "公交车上，18 岁华裔大学生头部被刺多刀，只因为她是中国人",
+   "st": "联邦仇恨犯罪认罪，2024-12 判 6 年",
+   "tags": [
+    "transit",
+    "hate"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "联邦检察官，印第安纳南区",
+     "url": "https://www.justice.gov/usao-sdin/pr/bloomington-woman-sentenced-six-years-federal-prison-racially-motivated-stabbing-18"
+    }
+   ]
+  },
+  {
+   "id": "LM-20251029-21",
+   "d": "2025-10-29",
+   "city": "纽约市",
+   "r": "NY",
+   "c": "US",
+   "lat": 40.71,
+   "lon": -74.01,
+   "ti": "同一人一天之内在华埠连袭五名亚裔；最后一人在 Bowery 站台被踢打，跳下轨道躲避，下巴和颧骨骨折",
+   "st": "曼哈顿大陪审团以仇恨犯罪起诉",
+   "tags": [
+    "transit",
+    "hate"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "Chelsea News",
+     "url": "https://www.chelseanewsny.com/news/recidivist-indicted-for-asian-hate-crime-spree-in-chinatown-BM5394470"
+    },
+    {
+     "title": "Manhattan Voice",
+     "url": "https://manhattanvoiceny.blogspot.com/2025/12/nyc-local-news-bronx-man-indicted-for-string-hate-crimes-in-chinatown.html"
+    }
+   ]
+  },
+  {
+   "id": "LM-20260220-22",
+   "d": "2026-02-20",
+   "city": "多伦多",
+   "r": "ON",
+   "c": "CA",
+   "lat": 43.65,
+   "lon": -79.38,
+   "ti": "市中心，三名行人先后从背后被踢打，有人被骂种族脏话，一人在地铁扶梯上被打头",
+   "st": "12 岁和 14 岁两名女孩被控伤害；警方按反东亚裔仇恨犯罪调查",
+   "tags": [
+    "transit",
+    "minor",
+    "hate"
+   ],
+   "g": "B",
+   "src": [
+    {
+     "title": "CP24",
+     "url": "https://www.cp24.com/local/toronto/2026/02/26/two-girls-12-and-14-charged-in-suspected-anti-east-asian-assaults-in-downtown-toronto/"
+    },
+    {
+     "title": "CTV",
+     "url": "https://www.ctvnews.ca/toronto/article/two-girls-12-and-14-charged-in-suspected-anti-east-asian-assaults-in-downtown-toronto/"
+    }
+   ]
+  },
+  {
+   "id": "LM-20261120-23",
+   "d": "2026-11-20",
+   "city": "纽约市",
+   "r": "NY",
+   "c": "US",
+   "lat": 40.71,
+   "lon": -74.01,
+   "ti": "曼哈顿华埠，62 岁的余金（Jin Yu）在家中被杀，赶来的朋友也被打伤",
+   "st": "25 岁男子被控一级谋杀等罪；没有按仇恨罪起诉",
+   "tags": [
+    "fatal"
+   ],
+   "g": "A",
+   "src": [
+    {
+     "title": "曼哈顿地检署",
+     "url": "https://manhattanda.org/d-a-bragg-announces-upgraded-charges-in-chinatown-murder-burglary/"
+    }
+   ]
+  }
+ ]
+}

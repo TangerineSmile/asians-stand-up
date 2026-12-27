@@ -118,7 +118,7 @@
   ];
   const topic = q => TOPICS.filter(x => x[0].test(q)).flatMap(x => x[1]).filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i).slice(0, 5);
   const THIN = /下一步|练一练|自测|你会学到|配套|来源|资料等级|常见误区|你可以做什么/;
-  const SKIP = /^(corrections|contribute|verify|videos|stories|tracker|weekly)\b/;
+  const SKIP = /^(corrections|contribute|verify|videos|stories|tracker|weekly|ask|discuss|academy\/practice)\b/;
   let loading = null;
   const load = zh => (loading = loading || {})[zh] || (loading[zh] = build(zh).catch(e => { loading[zh] = null; throw e; }));
   async function build(zh) {
@@ -184,35 +184,37 @@
 
   /* ---------- 界面 ---------- */
   const css = document.createElement('style');
-  css.textContent = `#asu-chat-btn{position:fixed;right:18px;bottom:18px;z-index:9999;border:0;border-radius:999px;padding:13px 18px;background:#40566b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;box-shadow:0 6px 20px #0004;cursor:pointer}
-#asu-chat{--b:light-dark(#fffdf7,#22262b);--i:light-dark(#20242a,#f1eee7);--s:light-dark(#f3eee2,#2b3036);--l:light-dark(#d8d2c4,#4a5058);--m:light-dark(#505a66,#b9c0c9);--k:light-dark(#234a74,#a9cdf2);position:fixed;right:18px;bottom:76px;z-index:9999;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 96px));display:none;flex-direction:column;background:var(--b);color:var(--i);border:1px solid var(--l);border-radius:16px;box-shadow:0 14px 44px #0005;overflow:hidden;font:15px/1.6 system-ui,"PingFang SC","Noto Sans SC",sans-serif}
-#asu-chat.open{display:flex}#asu-chat *{box-sizing:border-box}#asu-chat header{position:relative;padding:12px 48px 12px 16px;background:var(--s);border-bottom:1px solid var(--l)}#asu-chat header b{font-size:16px}#asu-chat header p{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--m)}
-#asu-close{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:inherit}
-#asu-msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}.asu-u{align-self:flex-end;max-width:86%;padding:9px 12px;border-radius:12px;background:#40566b;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere}.asu-a{align-self:stretch;overflow-wrap:anywhere}.asu-a p{margin:0 0 8px}.asu-a ul{margin:0 0 8px;padding-left:20px}.asu-a a{color:var(--k);text-underline-offset:3px}.asu-q{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--l);background:var(--s)}.asu-q a{font-weight:600}.asu-q p{margin:4px 0 0;font-size:14px;white-space:pre-line}.asu-end{font-size:12.5px;line-height:1.55;color:var(--m);border-top:1px solid var(--l);padding-top:8px}.asu-hot{padding:12px 14px;border:2px solid light-dark(#b3261e,#ff8a80);border-radius:10px}.asu-hot p:first-child{font-weight:700}.asu-hot p:last-child{margin:0}
-.asu-f{display:grid;gap:8px;margin:0 0 10px}.asu-f label{display:grid;gap:3px;font-size:13px;color:var(--m)}#asu-chat :is(input,select){width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--m);border-radius:8px;font:inherit;font-size:16px;background:var(--b);color:var(--i)}#asu-chat :is(.asu-f button,#asu-send,.asu-ok button){min-height:42px;border:0;border-radius:8px;padding:0 16px;background:#40566b;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}.asu-ok{display:flex;flex-wrap:wrap;gap:8px}
-#asu-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--l)}#asu-form input{flex:1;min-width:0;width:auto!important}#asu-chat :focus-visible,#asu-chat-btn:focus-visible{outline:3px solid light-dark(#1f6feb,#8ab8ff);outline-offset:2px}`;
+  css.textContent = `#asu-chat-btn{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:4px;padding:12px 20px;background:#d4ac5a;color:#2a1d0e;font:700 16px/1.3 var(--serif,serif);box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer}
+#asu-chat{color-scheme:light;--b:#f4ecd8;--i:#2a2520;--s:#e9dec5;--l:rgba(42,37,32,.22);--m:#5d5445;--k:#6b490c;position:fixed;right:18px;bottom:78px;z-index:9999;width:min(420px,calc(100vw - 24px));height:min(640px,calc(100dvh - 98px));display:none;flex-direction:column;background:var(--b);color:var(--i);border:8px solid #3a2417;border-radius:4px;box-shadow:0 0 0 1px #523521,0 16px 44px rgba(0,0,0,.5);overflow:hidden;font:15px/1.65 var(--sans,system-ui,sans-serif)}
+#asu-chat.open{display:flex}#asu-chat *{box-sizing:border-box}#asu-chat header{position:relative;padding:12px 48px 12px 16px;background:#143328;color:#f1e9d6}#asu-chat header b{font:700 18px/1.35 var(--serif,serif)}#asu-chat header p{margin:4px 0 0;font-size:13px;line-height:1.55;color:#c3bca7;max-width:none}
+#asu-close{position:absolute;top:6px;right:6px;width:42px;height:42px;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:inherit}
+#asu-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}#asu-msgs p,#asu-msgs ul{max-width:none}.asu-u{align-self:flex-end;max-width:86%;padding:9px 14px;border-radius:12px;background:#1c4436;color:#f1e9d6;white-space:pre-wrap;overflow-wrap:anywhere}.asu-a{align-self:stretch;overflow-wrap:anywhere}.asu-a p{margin:0 0 8px}.asu-a ul{margin:0 0 8px;padding-left:20px}.asu-a a{color:var(--k);text-underline-offset:3px}.asu-q{margin:0 0 10px;padding:11px 14px;border-radius:8px;background:var(--s)}.asu-q a{font:700 16px/1.45 var(--serif,serif)}.asu-q p{margin:5px 0 0;font-size:14.5px;white-space:pre-line}.asu-end{font-size:13px;line-height:1.6;color:var(--m);border-top:1px solid var(--l);padding-top:8px}.asu-hot{padding:14px 16px;background:#8e2f37;color:#f8efe0;border-radius:8px}.asu-hot p:first-child{font-weight:700;font-size:17px}.asu-hot p:last-child{margin:0}
+.asu-f{display:grid;gap:10px;margin:0 0 10px;max-width:420px}.asu-f label{display:grid;gap:3px;font-size:14px;color:var(--m)}#asu-chat :is(input,select){width:100%;min-height:44px;padding:8px 12px;border:1px solid #8b7f69;border-radius:8px;font:inherit;font-size:16px;background:#fbf6e9;color:var(--i)}#asu-chat :is(.asu-f button,#asu-send,.asu-ok button){min-height:44px;border:0;border-radius:4px;padding:0 20px;background:#d4ac5a;color:#2a1d0e;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer}.asu-ok{display:flex;flex-wrap:wrap;gap:8px}
+#asu-form{display:flex;gap:8px;padding:12px;background:var(--s)}#asu-form input{flex:1;min-width:0;width:auto!important}#asu-chat :focus-visible,#asu-chat-btn:focus-visible{outline:3px solid #8e2f37;outline-offset:2px}#asu-chat header :focus-visible{outline-color:#d4ac5a}
+#asu-chat.here{position:static;width:100%;height:min(700px,calc(100dvh - 120px));min-height:440px;box-shadow:0 0 0 1px #523521,0 10px 26px rgba(0,0,0,.35)}.here #asu-close{display:none}@media(max-width:560px){#asu-chat{border-width:5px;right:12px}}`;
   document.head.append(css);
   const el = (tag, o = {}, ...kids) => { const e = document.createElement(tag); for (const k in o) k in e ? e[k] = o[k] : e.setAttribute(k, o[k]); e.append(...kids.filter(k => k !== null && k !== undefined)); return e; };
-  const btn = el('button', {id: 'asu-chat-btn', type: 'button', textContent: pageZh ? '问网站助手' : 'Ask the site assistant', 'aria-expanded': 'false', 'aria-controls': 'asu-chat'});
+  const btn = el('button', {id: 'asu-chat-btn', type: 'button', textContent: pageZh ? '问一问' : 'Ask a question', 'aria-expanded': 'false', 'aria-controls': 'asu-chat'});
   const msgs = el('div', {id: 'asu-msgs', role: 'log', 'aria-live': 'polite'});
   const input = el('input', {id: 'asu-input', autocomplete: 'off', maxLength: 600, 'aria-label': pageZh ? '你的问题' : 'Your question', placeholder: pageZh ? '例如：孩子在学校被欺负怎么办' : 'e.g. My child is bullied at school'});
   const form = el('form', {id: 'asu-form'}, input, el('button', {id: 'asu-send', textContent: pageZh ? '问' : 'Ask'}));
   const note = RELAY ? (pageZh ? '不是律师。请不要写姓名、学校、地址、证件号。' : 'Not a lawyer. Please leave out names, schools, addresses and ID numbers.')
     : (pageZh ? '不是律师，还没有接 AI。只在你的浏览器里查本站内容，你写的问题不会发给任何人。' : 'Not a lawyer, and not connected to AI yet. It searches this website inside your browser; your question is not sent to anyone.');
-  const box = el('section', {id: 'asu-chat', role: 'dialog', 'aria-label': pageZh ? '网站助手' : 'Site assistant'},
-    el('header', {}, el('b', {textContent: pageZh ? '网站助手' : 'Site assistant'}), el('p', {textContent: note}), el('p', {textContent: pageZh ? '现在有危险，打 911。想伤害自己，打电话或发短信给 988。' : 'In danger now, call 911. Thoughts of suicide, call or text 988.'}),
+  const box = el('section', {id: 'asu-chat', role: 'dialog', 'aria-label': pageZh ? '问一问' : 'Ask'},
+    el('header', {}, el('b', {textContent: pageZh ? '问一问' : 'Ask'}), el('p', {textContent: note}), el('p', {textContent: pageZh ? '现在有危险，打 911。想伤害自己，打电话或发短信给 988。' : 'In danger now, call 911. Thoughts of suicide, call or text 988.'}),
       el('button', {id: 'asu-close', type: 'button', textContent: '×', 'aria-label': pageZh ? '关闭' : 'Close', onclick: () => show(false)})), msgs, form);
-  document.body.append(btn, box);
+  const here = document.getElementById('asu-here');   // “问一问”页：直接放在页面里，不用悬浮按钮
+  if (here) { box.classList.add('open', 'here'); box.setAttribute('role', 'region'); here.append(box); load(pageZh).catch(() => { }); } else document.body.append(btn, box);
   function show(on) { box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); if (on) { input.focus(); load(pageZh).catch(() => { }); } else btn.focus(); }
   btn.onclick = () => show(!box.classList.contains('open'));
-  box.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
+  if (!here) box.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
   const add = (...k) => { const d = el('div', {className: 'asu-a'}, ...k); msgs.append(d); return d; };
   const P = (t, c = '') => el('p', {textContent: t, className: c});
   const link = (p, t) => el('a', {href: href(p), textContent: t});
   const quote = (h, zh, cut = zh ? 220 : 420) => { return el('div', {className: 'asu-q'}, link(h.p + (h.id ? '#' + encodeURIComponent(h.id) : ''), h.title + (h.h && h.h !== h.title ? (zh ? '：' : ': ') + h.h : '')), P((h.x.slice(0, cut) + (h.x.length > cut ? '…' : '')).replace(/\s*¦[\s¦]*/g, '\n').trim())); };
   const help = (zh, t) => el('p', {}, link(zh ? '#help' : 'en/#help', t.help));
   const related = (q, zh, t, hits) => { const a = topic(q).filter(x => !hits.some(h => h.p === x[0])); return a.length ? [P(t.rel), el('ul', {}, ...a.map(x => el('li', {}, link(x[0], x[zh ? 1 : 2]))))] : []; };
-  const seen = d => { (d.previousElementSibling?.classList.contains('asu-u') ? d.previousElementSibling : d).scrollIntoView({block: 'start'}); };
+  const seen = d => { const e = (d.previousElementSibling?.classList.contains('asu-u') ? d.previousElementSibling : d); msgs.scrollTop += e.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 12; };
   let state = '', consent = '', busy = false;
 
   function limitForm(q, zh, t) {
@@ -255,7 +257,9 @@
     } catch { d.replaceChildren(P(t.fail)); }
     seen(d);
   }
-  form.onsubmit = async e => { e.preventDefault(); const q = input.value.trim(); if (!q || busy) return; busy = true; input.value = ''; try { await answer(q); } finally { busy = false; } };
+  const send = async q => { if (!q || busy) return; busy = true; input.value = ''; try { await answer(q); } finally { busy = false; } };
+  form.onsubmit = e => { e.preventDefault(); send(input.value.trim()); };
+  document.querySelectorAll('[data-ask]').forEach(b => b.onclick = () => { box.scrollIntoView({block: 'nearest'}); send(b.textContent.trim()); });
   add(P(pageZh ? '你好。可以问求助、学校欺负、报警、投诉这些事。我从本站找资料给你看，每条都有原文链接。' : 'Hi. You can ask about getting help, school bullying, reporting to police, or filing complaints. I look things up on this site and link every source. Most detailed pages are in Chinese for now.'));
   if (/[?&]asutest\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__asu = {urgent, find, topic, scrub, checkAI, answer, LAWYER, LIMIT, VERDICT, stateIn}; // 只在本机测试时开放
 })();

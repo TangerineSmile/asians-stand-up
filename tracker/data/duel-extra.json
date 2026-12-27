@@ -1,0 +1,225 @@
+{
+ "rounds": [
+  {
+   "d": "2026-12-05",
+   "res": "推进",
+   "ti": "上万人跨布鲁克林大桥游行",
+   "ask": "让全城看见",
+   "u": "https://www.foxnews.com/live-news/national-jacky-liang-day-new-york-subway-beating-12-12-26",
+   "un": "见 12-12 Fox News 直播汇总",
+   "g": "B",
+   "skip": true
+  },
+  {
+   "d": "2026-12-08",
+   "res": "推进",
+   "ti": "17 岁被告被大陪审团以谋杀罪起诉",
+   "ask": "严惩凶手",
+   "u": "https://www.ajc.com/news/2026/12/a-17-year-old-is-indicted-on-murder-charges-in-the-chinese-chefs-nyc-subway-beating-death/",
+   "un": "AP（AJC 转载）",
+   "g": "B"
+  },
+  {
+   "d": "2026-12-10",
+   "res": "受挫",
+   "ti": "法官第二次驳回把 12 岁被告转到上锁设施",
+   "ask": "严惩凶手",
+   "u": "https://www.fox5ny.com/news/teen-suspects-brooklyn-family-court-jacky-liang-fatal-beating",
+   "un": "FOX 5 NY",
+   "g": "B"
+  },
+  {
+   "d": "2026-12-12",
+   "res": "推进",
+   "ti": "全美梁杰财日：主办方称 90 多场集会",
+   "ask": "让全国看见",
+   "u": "https://www.foxnews.com/live-news/national-jacky-liang-day-new-york-subway-beating-12-12-26",
+   "un": "Fox News 直播",
+   "g": "B"
+  },
+  {
+   "d": "2026-12-13",
+   "res": "推进",
+   "ti": "污蔑梁杰财身份的公众人物演出延期，约 29 名民选官员联名追责",
+   "ask": "不让污名过关",
+   "u": "https://abc7ny.com/post/azealia-banks-show-postponed-remarks-slain-chef-jacky-liang/20154852/",
+   "un": "ABC7 NY",
+   "g": "B"
+  },
+  {
+   "d": "2026-12-14",
+   "res": "推进",
+   "ti": "法官拒绝把 17 岁被告的案子转回家事法庭，不准保释",
+   "ask": "按成人审",
+   "u": "https://fox5ny.com/news/jacky-liang-murder-suspect-17-year-old-in-court",
+   "un": "FOX 5 NY",
+   "g": "B"
+  },
+  {
+   "d": "2026-12-16",
+   "res": "推进",
+   "ti": "州参议员 Lanza 宣布 Jacky's Law（尚无法案编号）",
+   "ask": "修法补漏洞",
+   "u": "https://www.cbsnews.com/newyork/news/jackys-law-jacky-liang-subway-attack/",
+   "un": "CBS New York",
+   "g": "A"
+  },
+  {
+   "d": "2026-12-17",
+   "res": "受挫",
+   "ti": "15 岁被告获准交母亲看管、居家监禁",
+   "ask": "严惩凶手",
+   "u": "https://abc7ny.com/post/jacky-liang-subway-beating-15-year-old-suspect-returns-brooklyn-court-thursday/20171256/",
+   "un": "ABC7 NY",
+   "g": "B"
+  },
+  {
+   "d": "2026-12-21",
+   "res": "推进",
+   "ti": "纽约市议会定 1-12 地铁安全听证，会听公众意见",
+   "ask": "地铁安全",
+   "u": "https://council.nyc.gov/press/2026/12/21/3460/",
+   "un": "纽约市议会新闻稿",
+   "g": "A"
+  },
+  {
+   "d": "2026-12-22",
+   "res": "推进",
+   "ti": "亚美基金会设立首期 2,500 万美元亚裔安全基金",
+   "ask": "社区安全资金",
+   "u": "https://www.morningstar.com/news/pr-newswire/20261222dc25603/the-asian-american-foundation-launches-the-asian-american-safety-fund-to-protect-new-yorkers",
+   "un": "PR Newswire",
+   "g": "C"
+  },
+  {
+   "d": "2026-12-23",
+   "res": "受挫",
+   "ti": "S9938A（Jacky's Law）被发回委员会，2027 年要换编号重提",
+   "ask": "修法补漏洞",
+   "u": "https://www.nysenate.gov/legislation/bills/2025/S9938/amendment/A",
+   "un": "纽约州参议院法案页",
+   "g": "A"
+  },
+  {
+   "d": "2026-12-23",
+   "res": "推进",
+   "ti": "孟昭文与市长公布联邦 Get Home Safe 议程",
+   "ask": "地铁安全",
+   "u": "https://meng.house.gov/media-center/press-releases/meng-joined-mayor-mamdani-and-local-community-organizations-announce",
+   "un": "孟昭文办公室新闻稿",
+   "g": "A"
+  },
+  {
+   "d": "2026-12-24",
+   "res": "受挫",
+   "ti": "检方：调查人员尚未发现偏见动机证据，未加控仇恨罪",
+   "ask": "以仇恨罪起诉",
+   "u": "https://amsterdamnews.com/news/2026/12/24/mlk-weekend-healing-summit-for-black-asian-communities-jacky-liang-death/",
+   "un": "Amsterdam News",
+   "g": "B"
+  }
+ ],
+ "next": [
+  {
+   "d": "2027-01-06",
+   "ti": "纽约州议会 2027 年会期开幕",
+   "can": "看 Jacky's Law 换新编号后，给你的州参议员写信要求联署",
+   "u": "https://www.nysenate.gov/legislation/laws/CNS/A13S4"
+  },
+  {
+   "d": "2027-01-11",
+   "ti": "家事法庭：案发时 12 岁的被告上午 10:30（美东）本人到庭",
+   "can": "关注当天战报；不到场骚扰任何未成年人或其家人",
+   "u": "https://abc7ny.com/post/jacky-liang-subway-beating-15-year-old-suspect-returns-brooklyn-court-thursday/20171256/"
+  },
+  {
+   "d": "2027-01-12",
+   "ti": "纽约市议会地铁安全听证，听取公众意见",
+   "can": "报名作证或交书面证词（时间和报名方式待公布）",
+   "u": "https://council.nyc.gov/testify/"
+  },
+  {
+   "d": "2027-01-16",
+   "ti": "布鲁克林非裔与亚裔社区疗愈峰会",
+   "can": "带朋友一起去，站在一起",
+   "u": "https://amsterdamnews.com/news/2026/12/24/mlk-weekend-healing-summit-for-black-asian-communities-jacky-liang-death/"
+  },
+  {
+   "d": "2027-01-24",
+   "ti": "司法部示范州法期限（EO 14443，按签署日加 45 天推算）",
+   "can": "看示范法里对严重暴力未成年人的写法",
+   "u": "https://whitehouse.gov/presidential-actions/2026/12/establishing-the-national-compact-to-defeat-violent-crime"
+  },
+  {
+   "d": "2027-02-08",
+   "ti": "布鲁克林州最高法院：17 岁被告下一次庭期",
+   "can": "关注当天战报",
+   "u": "https://fox5ny.com/news/jacky-liang-murder-suspect-17-year-old-in-court"
+  }
+ ],
+ "debate": [
+  {
+   "ph": "PH-09",
+   "claim": "“他先动手的”",
+   "n": 128,
+   "reb": "车厢里谁先推了谁，改变不了站台上的追打和踩头。检方按谋杀起诉，法官 12-14 拒绝把案子转回家事法庭、不准保释。辩方的说法不等于法院认定。",
+   "u": "https://fox5ny.com/news/jacky-liang-murder-suspect-17-year-old-in-court",
+   "un": "FOX 5 NY 12-14",
+   "g": "B"
+  },
+  {
+   "ph": "PH-14",
+   "claim": "“活该”",
+   "n": 51,
+   "reb": "一个 42 岁的厨师下班回家，被打到再也没醒来。为杀人叫好，就是在给下一次暴力鼓掌。检方按谋杀罪起诉。",
+   "u": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/",
+   "un": "布鲁克林地检署新闻稿",
+   "g": "A"
+  },
+  {
+   "ph": "PH-01",
+   "claim": "“你会是下一个 Jacky”",
+   "n": 41,
+   "reb": "这句话已经从网上走到车厢里：12-10 Caltrain 的录像里，一名女子边踢人边说“你会是下一个”。当面听到就报警、录像、记下时间地点。",
+   "u": "https://www.nbcbayarea.com/news/local/caltrain-rider-anti-asian-harassment/4195414/",
+   "un": "NBC Bay Area",
+   "g": "B"
+  },
+  {
+   "ph": "PH-10",
+   "claim": "“只是几个孩子”",
+   "n": 12,
+   "reb": "Murder is murder。17 岁被告被大陪审团以谋杀罪起诉，按成人审；12 岁被告在家事法庭也被控二级谋杀。",
+   "u": "https://www.ajc.com/news/2026/12/a-17-year-old-is-indicted-on-murder-charges-in-the-chinese-chefs-nyc-subway-beating-death/",
+   "un": "AP（AJC 转载）",
+   "g": "B"
+  },
+  {
+   "ph": "PH-08",
+   "claim": "“全是被操纵的心理战”",
+   "n": 6,
+   "reb": "到 12-10，已有 14.3 万多笔捐款、超过 1,000 万美元，平台称为今年最大。这么多人自己掏钱，不是谁能操纵出来的。",
+   "u": "https://goodmorningamerica.com/news/story/fundraiser-family-chef-killed-nyc-subway-attack-largest-138816384",
+   "un": "Good Morning America",
+   "g": "A"
+  },
+  {
+   "ph": "PH-07",
+   "claim": "“他是非法的”",
+   "n": 3,
+   "reb": "官方记录显示梁杰财是合法永久居民。带头造谣的公众人物被约 29 名民选官员联名追责，演出延期。",
+   "u": "https://abc7ny.com/post/azealia-banks-show-postponed-remarks-slain-chef-jacky-liang/20154852/",
+   "un": "ABC7 NY",
+   "g": "B"
+  },
+  {
+   "ph": "PH-17",
+   "claim": "“选择性愤怒”",
+   "n": 14,
+   "reb": "家属一再说不要借案煽动族群对立；1-16 布鲁克林有非裔与亚裔社区的疗愈峰会。我们为梁杰财站出来，也和每一个受害者站在一起。",
+   "u": "https://amsterdamnews.com/news/2026/12/24/mlk-weekend-healing-summit-for-black-asian-communities-jacky-liang-death/",
+   "un": "Amsterdam News",
+   "g": "B"
+  }
+ ]
+}
