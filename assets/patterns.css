@@ -1,0 +1,20 @@
+/* 玄甲纹样底座（KC-10）。来自 June 与 DeepSeek 的定稿（壮壮 1600 号件第 7 轮）。
+   还没有接到任何页面。要用时在页面里加 <link rel="stylesheet" href="…/assets/patterns.css">。
+   颜色跟着栏目的 --ink 走，SVG 里不写颜色。纹样只做结构，不做壁纸；规矩见根目录 CLAUDE.md。
+   用法：<div class="pat pat-edge" aria-hidden="true"></div>；铺底的父元素要有 position:relative 和 isolation:isolate。 */
+:root{--pattern-alpha-bg:.04;--pattern-alpha-board:.06;--pattern-alpha-edge:.15;--pattern-alpha-row:.10;--pattern-alpha-legal:.12;--pattern-alpha-quiet:.03;--pattern-alpha-support:.08}
+.pat{pointer-events:none;background-color:var(--ink);-webkit-mask-repeat:repeat;mask-repeat:repeat}
+/* 边饰：一条横带 */
+.pat-edge,.pat-divider{height:16px;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x}
+.pat-edge{-webkit-mask-image:url(patterns/hui-edge.svg);mask-image:url(patterns/hui-edge.svg);opacity:var(--pattern-alpha-edge)}
+.pat-divider{-webkit-mask-image:url(patterns/yunlei.svg);mask-image:url(patterns/yunlei.svg);opacity:var(--pattern-alpha-row)}
+/* 铺底：贴在父元素后面 */
+.pat-bg{position:absolute;inset:0;z-index:-1}
+.pat-board{-webkit-mask-image:url(patterns/fangsheng.svg);mask-image:url(patterns/fangsheng.svg);opacity:var(--pattern-alpha-board)}
+.pat-hero{-webkit-mask-image:url(patterns/fangsheng.svg);mask-image:url(patterns/fangsheng.svg);opacity:var(--pattern-alpha-bg);inset:auto 0 0 auto;width:40%;height:60%}
+.pat-water{-webkit-mask-image:url(patterns/shuibo.svg);mask-image:url(patterns/shuibo.svg);opacity:var(--pattern-alpha-quiet)}
+.pat-cloud{-webkit-mask-image:url(patterns/yunqi.svg);mask-image:url(patterns/yunqi.svg);opacity:var(--pattern-alpha-support)}
+/* 手机上关掉铺底和云雷分隔，留边饰 */
+@media(max-width:720px){.pat-bg{display:none}.pat-divider{height:1px;-webkit-mask-image:none;mask-image:none}.pat-edge{opacity:var(--pattern-alpha-row)}}
+@media print{.pat{display:none}}
+@media(forced-colors:active){.pat{display:none}}
