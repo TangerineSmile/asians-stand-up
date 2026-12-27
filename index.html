@@ -8,7 +8,7 @@
 <meta property="og:title" content="亚裔挺身学院 · Asians Stand Up">
 <meta property="og:description" content="跟进梁杰财案和北美反亚裔事件，每条更新配一课延伸学习：怎么应对、怎么取证报警、怎么推动修法。">
 <meta name="description" content="亚裔挺身学院（Asians Stand Up）：面向北美华人和亚裔家庭的反歧视学院，紧急求助导航、梁杰财案追踪、应对话术、法律常识和课程。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="./assets/seal.svg">
 <link rel="canonical" href="https://tangerinesmile.github.io/asians-stand-up/">
 <meta property="og:url" content="https://tangerinesmile.github.io/asians-stand-up/">
 <meta property="og:image" content="https://tangerinesmile.github.io/asians-stand-up/assets/share-card.png">
@@ -21,260 +21,43 @@
 <meta name="twitter:image" content="https://tangerinesmile.github.io/asians-stand-up/assets/share-card.png">
 <link rel="alternate" hreflang="zh-Hans" href="./">
 <link rel="alternate" hreflang="en" href="./en/">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#111418,#eef0f2);--mute:light-dark(#545b64,#a7aeb6);
---line:light-dark(#dfe2e6,#2a2f36);--soft:light-dark(#f3f4f6,#181b20);--red:light-dark(#c8231a,#ff5a4d);
---yel:#f2c230;--night:#101318;--night2:#1c2129}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
-h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:900}
-h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px;font-weight:700}
-p{margin:0 0 1em;max-width:70ch}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.scroll{overflow-x:auto}
-code{overflow-wrap:anywhere}
-/* top */
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;gap:12px;align-items:center;padding:8px max(5vw,16px)}
-.brand{font-weight:900;white-space:nowrap;text-decoration:none}
-.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-.nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--mute)}
-.nav a[aria-current]{color:var(--ink);background:var(--soft);font-weight:700}
-.sos{flex:none;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:8px;font-size:15px}
-.private{background:var(--soft);color:var(--mute);font-size:13px;text-align:center;padding:6px 16px}
-/* hero */
-.hero{background:var(--night);color:#f4f5f7;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-.hero h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.01em}
-.hero p{color:#c9ced5;font-size:17px}
-.hero svg{width:100%;height:auto;display:block}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid currentColor}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-/* grids */
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
-.card h3{margin-bottom:.35em}
-.card p{color:var(--mute);margin:0}
-.stance{border:0;border-top:4px solid var(--ink);border-radius:0;padding:16px 0 0}
-.stance b{display:block;font-size:22px;font-weight:900;margin-bottom:6px;line-height:1.25}
-.stance p{color:var(--ink)}
-.stance small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
-.soft{background:var(--soft)}
-.big{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1;color:var(--red)}
-.fig p{margin:.4em 0 0;color:var(--mute);font-size:15px}
-.rule{background:var(--red);color:#fff}
-.rule h2{color:#fff}
-.rule p{color:#fff;font-size:17px}
-.sec{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.sec a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:110px}
-.sec a:hover,.sec a:focus-visible{border-color:var(--ink)}
-.sec a b{display:block;font-size:18px;margin-bottom:4px}
-.sec a span{color:var(--mute);font-size:15px}
-/* blocks */
-.sub{border-bottom:1px solid var(--line);background:var(--bg)}
-.sub .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;padding-block:8px;font-size:15px}
-.sub a{text-decoration:none;color:var(--mute)}
-.sub a[aria-current]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.sub:empty{display:none}
-.learn{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
-.learn a{font-weight:700}
-.cite{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}
-.cite code{background:#232832;color:#e9edf1;border-radius:8px;padding:8px 10px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
-.cite button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid #5b626c;background:transparent;color:inherit;cursor:pointer}
-.layer{border-top:4px solid var(--ink);padding-top:14px;margin-top:22px}
-.layer h3{margin:0 0 4px}
-/* views */
-.view{display:none}.view.on{display:block}
-.lede{font-size:18px;color:var(--mute)}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px}
-.steps>li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900}
-.steps b{display:block}
-.say{background:var(--soft);border-radius:10px;padding:12px 14px;margin:8px 0 0;font-size:15px}
-.say i{font-style:normal;font-weight:700}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:700;background:var(--soft)}
-.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);margin:2px 4px 2px 0;white-space:nowrap}
-.tag.r{background:var(--red);color:#fff}
-.note{font-size:13px;color:var(--mute)}
-.warn{border-left:4px solid var(--red);padding:12px 16px;background:var(--soft);border-radius:0 10px 10px 0;margin:16px 0}
-.warn p{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.chips button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.case{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.case .d{font-weight:700}
-.case .d small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.case h3{font-size:18px;margin:0 0 4px}
-.case p{margin:4px 0;color:var(--ink);font-size:15px}
-@media(max-width:600px){.case{grid-template-columns:minmax(0,1fr);gap:4px}}
-.tl{display:grid;gap:0;margin:12px 0}
-.tl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:10px 0;border-left:3px solid var(--line);padding-left:14px;position:relative}
-.tl div::before{content:"";position:absolute;left:-8px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--ink)}
-.tl div.f::before{background:var(--red)}
-.tl b{font-weight:700}
-.bars{display:grid;gap:8px;margin:12px 0}
-.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:15px}
-.bar i{display:block;height:22px;background:var(--ink);border-radius:4px}
-.bar i.r{background:var(--red)}
-.lv{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.lv .card b{font-size:15px;color:var(--red)}
-.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
-.chat{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
-.msg{padding:10px 14px;border-radius:12px;max-width:85%;font-size:15px}
-.msg.u{justify-self:end;background:var(--ink);color:var(--bg)}
-.msg.a{background:var(--soft)}
-.form{display:grid;gap:18px;max-width:760px}
-.form label{display:block;font-weight:700;margin-bottom:6px}
-.form small{display:block;color:var(--mute);font-weight:400;font-size:14px}
-.form input[type=text],.form input[type=date],.form input[type=time],.form select,.form textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
-.form textarea{min-height:110px;resize:vertical}
-.row2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{display:inline-flex;align-items:center;gap:6px;font-weight:400;border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;margin:0;cursor:pointer}
-.form button{font:inherit;font-weight:700;min-height:48px;padding:10px 22px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer;justify-self:start}
-pre{background:var(--soft);padding:14px;border-radius:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.story{border-top:4px solid var(--ink);padding-top:16px}
-.story dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;margin:0}
-.story dt{font-weight:700}.story dd{margin:0}
-@media(max-width:600px){.story dl{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--night);color:#c9ced5;font-size:14px}
-footer p{max-width:none}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}.bar{grid-template-columns:90px minmax(0,1fr) 40px}}
-@media(prefers-reduced-motion:no-preference){.flame{animation:fl 2.4s ease-in-out infinite alternate}@keyframes fl{to{opacity:.7}}}
-
-@media(max-width:720px){.top .wrap{flex-wrap:wrap;row-gap:4px}.brand{flex:1}.nav{order:3;flex-basis:100%}}
-.sub .wrap{padding-inline:max(5vw,16px);overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
-.sub a{flex:none}
-.dates{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:14px}
-.dates .card{border-top:4px solid var(--red)}
-.dates .when{font-weight:900;font-size:18px}
-.dates .left{display:inline-block;margin-top:6px;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft)}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.toc a{padding:10px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:700;background:var(--bg)}.band{border-bottom:1px solid var(--line)}h2{max-width:22ch}.card,.fig{line-height:1.55}.grid{gap:20px}@media(max-width:600px){body{font-size:17px}.toc a{flex:1 1 42%;text-align:center}}</style>
+<link rel="stylesheet" href="./assets/site.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="private">第一版 · 内容截至 2026 年 12 月 26 日 · 数据版本 2026-12-26.1 · 本站提供法律常识，不构成法律意见 · <a href="./en/" lang="en">English</a></div>
+<div class="private">内容截至 2026 年 12 月 26 日。本站提供法律常识，不构成法律意见。<a href="./en/" lang="en">English</a></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#home">亚裔挺身学院<span class="note"> · Asians Stand Up</span></a>
-  <nav class="nav" id="nav">
-    <a href="#track" data-b="track">案件追踪中心</a><a href="./tracker/">实时追踪</a><a href="#academy" data-b="learn">学院</a><a href="#support" data-b="support">支持我们</a><a href="#about" data-b="about">关于与方法</a>
-  </nav>
-  <button id="theme-toggle" type="button" aria-label="切换深色/浅色" style="flex:none;background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:15px;cursor:pointer">深色</button>
+  <a class="brand" href="#home">亚裔挺身学院</a>
+  <nav class="nav" id="nav" aria-label="主菜单"><a href="./tracker/" data-b="track">追踪</a><a href="./academy/" data-b="learn">学院</a><a href="./law/" data-b="law">法律</a><a href="./ask/" data-b="ask">问一问</a><a href="#support" data-b="support">支持</a><a href="#about" data-b="about">关于</a></nav>
   <a class="sos" href="#help">紧急求助</a>
 </div></header>
 <nav class="sub" id="sub" aria-label="本栏目页面"></nav>
 
 <main>
-<!-- HOME -->
 <section class="view" id="v-home">
   <div class="hero band"><div class="wrap">
     <div>
-      <h1>亚裔挺身学院</h1><p class="note" style="color:#c9ced5" lang="en">Asians Stand Up</p>
-      <p>每个在北美的华人，都可能是下一个 Jacky。我们把看到的事实变成别人也会认真对待的证据和研究，让每个华人家庭有知识、有勇气、有方法，为自己争取在这里好好生活的权利。</p>
-      <div class="cta"><a class="btn red" href="#help">刚被欺负或正在危险中</a><a class="btn" href="./tracker/">实时追踪中心</a><a class="btn" href="#liang">梁杰财案跟进</a></div>
+      <h1>有人站出来，<br>我们就落下一子</h1>
+      <p>每个在北美的华人，都可能是下一个 Jacky。亚裔挺身学院把看到的事实变成证据和研究，让每个华人家庭有知识、有勇气、有方法，为自己争取在这里好好生活的权利。</p>
+      <div class="cta"><a class="btn red" href="#help">刚被欺负，或正在危险中</a><a class="btn gold" href="./tracker/">看棋盘和地图</a><a class="btn" href="./academy/">开始上课</a></div>
     </div>
-    <svg viewBox="0 0 640 420" role="img" aria-label="夜里的地铁站台，一排人手持蜡烛站在黄色安全线后">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2230"/><stop offset="1" stop-color="#0d1015"/></linearGradient>
-        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></linearGradient>
-        <radialGradient id="halo"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="640" height="420" fill="url(#sky)"/>
-      <!-- tunnel and train -->
-      <path d="M0 40 Q320 -10 640 40 V200 H0Z" fill="#161b24"/>
-      <rect x="0" y="118" width="640" height="70" fill="#232a36"/>
-      <g fill="#3a4454">
-        <rect x="20" y="128" width="70" height="38" rx="6"/><rect x="110" y="128" width="70" height="38" rx="6"/><rect x="200" y="128" width="70" height="38" rx="6"/><rect x="290" y="128" width="70" height="38" rx="6"/><rect x="380" y="128" width="70" height="38" rx="6"/><rect x="470" y="128" width="70" height="38" rx="6"/><rect x="560" y="128" width="70" height="38" rx="6"/>
-      </g>
-      <rect x="0" y="176" width="640" height="6" fill="#c8231a"/>
-      <text x="606" y="106" fill="#f4f5f7" font-size="22" font-weight="900" font-family="Noto Sans SC,sans-serif" text-anchor="end">D</text>
-      <circle cx="598" cy="98" r="18" fill="none" stroke="#f26b1d" stroke-width="3"/>
-      <!-- platform -->
-      <path d="M0 200 H640 V420 H0Z" fill="#2b313b"/>
-      <rect x="0" y="200" width="640" height="16" fill="#f2c230"/>
-      <g fill="#c99d1f"><rect x="10" y="204" width="6" height="8"/><rect x="40" y="204" width="6" height="8"/><rect x="70" y="204" width="6" height="8"/><rect x="100" y="204" width="6" height="8"/><rect x="130" y="204" width="6" height="8"/><rect x="160" y="204" width="6" height="8"/><rect x="190" y="204" width="6" height="8"/><rect x="220" y="204" width="6" height="8"/><rect x="250" y="204" width="6" height="8"/><rect x="280" y="204" width="6" height="8"/><rect x="310" y="204" width="6" height="8"/><rect x="340" y="204" width="6" height="8"/><rect x="370" y="204" width="6" height="8"/><rect x="400" y="204" width="6" height="8"/><rect x="430" y="204" width="6" height="8"/><rect x="460" y="204" width="6" height="8"/><rect x="490" y="204" width="6" height="8"/><rect x="520" y="204" width="6" height="8"/><rect x="550" y="204" width="6" height="8"/><rect x="580" y="204" width="6" height="8"/><rect x="610" y="204" width="6" height="8"/></g>
-      <rect x="0" y="216" width="640" height="204" fill="url(#glow)" opacity=".35"/>
-      <!-- crowd: back row -->
-      <g fill="#3e4654">
-        <circle cx="70" cy="262" r="15"/><rect x="50" y="278" width="40" height="80" rx="16"/>
-        <circle cx="170" cy="258" r="15"/><rect x="150" y="274" width="40" height="84" rx="16"/>
-        <circle cx="270" cy="262" r="14"/><rect x="251" y="277" width="38" height="80" rx="16"/>
-        <circle cx="370" cy="256" r="15"/><rect x="350" y="272" width="40" height="86" rx="16"/>
-        <circle cx="470" cy="260" r="15"/><rect x="450" y="276" width="40" height="82" rx="16"/>
-        <circle cx="570" cy="263" r="14"/><rect x="551" y="278" width="38" height="80" rx="16"/>
-      </g>
-      <!-- crowd: front row with candles -->
-      <g fill="#0b0d11">
-        <circle cx="30" cy="290" r="19"/><rect x="5" y="310" width="50" height="110" rx="20"/>
-        <circle cx="120" cy="284" r="20"/><rect x="94" y="305" width="52" height="115" rx="20"/>
-        <circle cx="214" cy="296" r="16"/><rect x="194" y="313" width="40" height="107" rx="17"/>
-        <circle cx="318" cy="282" r="20"/><rect x="292" y="303" width="52" height="117" rx="20"/>
-        <circle cx="420" cy="290" r="19"/><rect x="395" y="310" width="50" height="110" rx="20"/>
-        <circle cx="510" cy="300" r="14"/><rect x="494" y="315" width="32" height="105" rx="14"/>
-        <circle cx="604" cy="286" r="20"/><rect x="578" y="307" width="52" height="113" rx="20"/>
-      </g>
-      <g>
-        <circle cx="52" cy="330" r="22" fill="url(#halo)"/><rect x="49" y="333" width="6" height="22" fill="#f1ead8"/><path class="flame" d="M52 318 q6 8 0 14 q-6 -6 0 -14z" fill="#ffb347"/>
-        <circle cx="146" cy="326" r="22" fill="url(#halo)"/><rect x="143" y="329" width="6" height="22" fill="#f1ead8"/><path class="flame" d="M146 314 q6 8 0 14 q-6 -6 0 -14z" fill="#ffb347"/>
-        <circle cx="232" cy="336" r="20" fill="url(#halo)"/><rect x="229" y="339" width="6" height="20" fill="#f1ead8"/><path class="flame" d="M232 324 q6 8 0 14 q-6 -6 0 -14z" fill="#ffb347"/>
-        <circle cx="344" cy="324" r="22" fill="url(#halo)"/><rect x="341" y="327" width="6" height="22" fill="#f1ead8"/><path class="flame" d="M344 312 q6 8 0 14 q-6 -6 0 -14z" fill="#ffb347"/>
-        <circle cx="446" cy="330" r="22" fill="url(#halo)"/><rect x="443" y="333" width="6" height="22" fill="#f1ead8"/><path class="flame" d="M446 318 q6 8 0 14 q-6 -6 0 -14z" fill="#ffb347"/>
-        <circle cx="526" cy="338" r="18" fill="url(#halo)"/><rect x="523" y="341" width="6" height="18" fill="#f1ead8"/><path class="flame" d="M526 327 q6 8 0 14 q-6 -6 0 -14z" fill="#ffb347"/>
-        <circle cx="580" cy="326" r="22" fill="url(#halo)"/><rect x="577" y="329" width="6" height="22" fill="#f1ead8"/><path class="flame" d="M580 314 q6 8 0 14 q-6 -6 0 -14z" fill="#ffb347"/>
-      </g>
-      <text x="20" y="232" fill="#111418" font-size="11" font-weight="700" font-family="Noto Sans SC,sans-serif">请站在黄线后 · STAND BEHIND THE YELLOW LINE</text>
-    </svg>
+    <a class="heroboard" href="./tracker/" aria-label="打开看板：北美各州省有没有人站出来">
+      <div class="boardframe"><div class="tiles" id="hb"></div></div>
+      <div class="cap"><span id="hbcap">金子：已经有人站出来的州省。空心圈：有活动预告，还没核实。</span></div>
+    </a>
   </div></div>
 
-  <div class="band soft" id="today"><div class="wrap">
-    <h2>今天</h2><nav class="toc" aria-label="本页目录"><a href="#help">紧急求助</a><a href="#first-step">2分钟第一步</a><a href="#liang">梁案</a><a href="#track">追踪</a><a href="#academy">学院课程</a><a href="#support">支持我们</a><a href="#about">关于方法</a></nav>
-    <div class="grid today">
-      <div class="card"><h3>今天有什么新</h3><p class="note" id="td-asof">正在读取实时追踪……</p><ul id="td-news"></ul><p><a href="./tracker/">看实时追踪 →</a></p></div>
-      <div class="card"><h3>今天学一课</h3><p><b id="td-lt"></b></p><p id="td-lp"></p><p class="note">练一练：<span id="td-lq"></span></p><p><a id="td-ll" href="./academy/">去上这一课 →</a></p></div>
-      <div class="card"><h3>什么时候回来看</h3><ul><li><b>每天美东晚上：</b>实时追踪更新案件、言论和地图。</li><li><b>每周日：</b><a href="./weekly/">周报</a>，一页看完这一周。</li><li><b>下一个日子：</b><span id="td-next">见下面的日期</span></li></ul><p class="note">每次改错都记在<a href="./corrections/">更正记录</a>。</p></div>
-    </div>
-  </div></div>
-<style>.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.today ul{padding-left:18px;margin:8px 0}.today li{margin:6px 0}</style>
-<script>
-(()=>{
- const L=[{"s": "m03", "c": "M03", "t": "遇到暴力和骚扰时怎么办：最慌的那几秒钟说什么、做什么", "p": "先保命，再讲理：往人多、有监控、有工作人员的地方走。", "q": "在电梯里有人推你、骂你。电梯门开了，对方还挡在门口。你第一句话说什么？往哪里走？"}, {"s": "m04", "c": "M04", "t": "取证和报警：让事情留下记录，让警察写进报告", "p": "打 911 先说地点，再说发生了什么，要翻译就说“Mandarin”或“Cantonese”。", "q": "你在酒店被骚扰，前台说“监控我们会看看”。你要怎么说，才能让他们真的把录像保存下来？"}, {"s": "m04q", "c": "M04Q", "t": "我或孩子被警察盘问时：先要律师", "p": "你被怀疑做了什么，和你是受害人，是两种情况，说的话完全不同。", "q": "对方家长报警说你先动手，警察来敲门问你“发生了什么”。你的第一句话是什么？"}, {"s": "m06", "c": "M06", "t": "心理创伤支持：事情过去了，心里还没过去", "p": "受了惊吓、睡不着、不敢出门，是正常反应，不是你软弱。", "q": "家里老人被骂过以后不肯再一个人出门。你会怎么开口和他聊？第一句说什么？"}, {"s": "m07", "c": "M07", "t": "家长和青少年：孩子在学校被欺负，家长怎么做", "p": "学校在法律上必须处理种族欺凌，不是“孩子之间的事”。", "q": "孩子回家说同学叫他“virus”。你今晚给老师写的邮件，第一句写什么？"}, {"s": "m01", "c": "M01", "t": "认识歧视和仇恨犯罪：先把名字叫对", "p": "歧视、骚扰、偏见事件、仇恨犯罪是四件不同的事，各有各的去处。", "q": "有人在超市排队时说“你们中国人把病毒带来了”，没有动手。按这一课的表，这属于哪一类？你可以向谁报告？"}, {"s": "m02", "c": "M02", "t": "法律常识：刑事、民事和少年司法", "p": "刑事案是政府告被告，民事案是你自己告对方要赔偿，两条路可以同时走。", "q": "检察官决定不起诉打你的人。你还能做什么？（提示：想想民事那条路。）"}, {"s": "m05", "c": "M05", "t": "法律援助和维权：报警之外，你还能做什么", "p": "报警之后还可以自己告；刑事判得轻甚至不起诉，民事照样可以打。", "q": "孩子被同学打伤，对方家长说“小孩子打架而已”。按这一课，你有哪几条路可以要赔偿？期限分别是多久？"}, {"s": "m08", "c": "M08", "t": "媒体素养：识别谣言、举报仇恨、讲好我们的事", "p": "转发前做五个检查：谁发的、哪天、哪里、原始来源、有没有官方说法。", "q": "家族群里转来一段“某地又有华人被打死”的视频，没有日期和地点。你会怎么回？"}, {"s": "m10", "c": "M10", "t": "历史脉络：歧视在美国和加拿大一再重演", "p": "19 世纪的排华暴力很少有人受罚，“有罪不罚”让暴力一再发生。", "q": "孩子问“为什么有人叫我们滚回中国去”。用这一课的一段历史，你会怎么讲给他听？"}, {"s": "m09", "c": "M09", "t": "社区组织和倡导：把愤怒变成能改变法律的行动", "p": "从转发核实消息到组织社区，有五级行动，每个人都能从 5 分钟的第一级开始。", "q": "你只有 15 分钟。按这一课的电话话术，给你选区的州议员打一个电话，你会说哪三句话？"}];
- const d=new Date();const day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
- const x=L[day%L.length];
- document.getElementById("td-lt").textContent=x.c+" "+x.t;
- document.getElementById("td-lp").textContent=x.p;
- document.getElementById("td-lq").textContent=x.q;
- document.getElementById("td-ll").href="./academy/"+x.s+"/";
- const dates=[["2027-01-03","SafeWalks NYC 暂停陪走"],["2027-01-11","梁案家事法庭"],["2027-01-12","纽约市议会地铁安全听证会"],["2027-01-24","司法部示范州法截止"],["2027-02-08","梁案成人法庭"]];
- const today=d.toISOString().slice(0,10);
- const n=dates.find(a=>a[0]>=today);
- if(n){const p=n[0].split("-");document.getElementById("td-next").textContent=(+p[1])+" 月 "+(+p[2])+" 日，"+n[1]+"（倒计时见下面）";}
- fetch("./tracker/data/daily.json").then(r=>r.json()).then(j=>{
-   document.getElementById("td-asof").textContent="更新到 "+j.as_of+(j.edition?" · "+j.edition:"");
-   const ul=document.getElementById("td-news");
-   (j.headline||[]).slice(0,3).forEach(h=>{const li=document.createElement("li");li.textContent=h;ul.appendChild(li)});
- }).catch(()=>{document.getElementById("td-asof").textContent="实时追踪暂时没读到，请直接打开实时追踪。"});
-})();
-</script>
-
-  <div class="band"><div class="wrap">
+  <div class="band soft"><div class="wrap">
     <h2>你现在是哪种情况？</h2>
     <div class="sec">
-      <a href="#first-step"><b>刚刚出事了</b><span>先确认安全，用 2 分钟做三件事，给自己留好选择。</span></a>
-      <a href="./academy/m01/"><b>不确定算不算</b><span>歧视、骚扰、偏见事件、仇恨犯罪怎么分。不一定是犯罪，也值得记下来。</span></a>
+      <a href="#first-step"><b>刚刚出事了</b><span>先确认安全，用 2 分钟做三件事。</span></a>
+      <a href="./academy/m01/"><b>不确定算不算</b><span>歧视、骚扰、偏见事件、仇恨犯罪怎么分。</span></a>
       <a href="./academy/m09/"><b>我想采取行动</b><span>写信、作证、联系议员、推动修法。</span></a>
+      <a href="./ask/"><b>不知道该怎么办</b><span>把经过写下来，告诉你先做什么、怎么说、期限是哪天。</span></a>
+      <a href="./contribute/"><b>我想说出来</b><span>写下你的经历，会帮到下一个人。</span></a>
       <a href="./scenarios/"><b>我在帮别人</b><span>旁观者怎么说、怎么陪，家长怎么帮孩子。</span></a>
     </div>
-    <h3 id="first-step" style="margin-top:28px">2 分钟第一步 <span class="note" lang="en">· First step in 2 minutes</span></h3>
+    <h3 id="first-step" style="margin-top:36px">2 分钟第一步</h3>
     <ol class="steps">
       <li><div><b>你现在安全吗？不安全，请拨 911。</b><span class="note" lang="en">Are you safe right now? If not, call 911.</span></div></li>
       <li><div><b>今天不用决定要不要报警。先做三件事，给自己留好选择。</b><span class="note" lang="en">You don't have to decide today whether to report. These steps keep your options open.</span>
@@ -283,32 +66,30 @@ footer p{max-width:none}
           <li>记下时间、地点、对方原话、谁看见了，用什么语言写都可以。<span class="note" lang="en"> Write down the time, the place, the exact words and who saw it, in any language.</span></li>
           <li>告诉一个你信任的人。<span class="note" lang="en"> Tell one person you trust.</span></li>
         </ul></div></li>
-      <li><div><b>有些途径的期限很短，请尽早看下一步。</b><span class="note" lang="en">Some options have short deadlines, so look at the next step soon.</span> <a href="./academy/m04/">取证和报警</a> · <a href="./academy/m05/">报警之外的三条路</a> · <a href="./facts/">各项期限</a></div></li>
+      <li><div><b>有些途径的期限很短，请尽早看下一步。</b><span class="note" lang="en">Some options have short deadlines, so look at the next step soon.</span> <a href="./academy/m04/">取证和报警</a>，<a href="./academy/m05/">报警之外的三条路</a>，<a href="./facts/">各项期限</a></div></li>
     </ol>
   </div></div>
 
-  <div class="band soft"><div class="wrap">
-    <h2>接下来要关注的日期</h2>
-    <div class="dates"><a class="card" href="#help" style="text-decoration:none;display:block"><span class="when">1 月 3 日</span><h3>纽约 SafeWalks NYC 暂停陪走服务</h3><p>恢复时间未公布，需要陪同的长辈请提前安排。</p><span class="left" data-date="2027-01-03"></span></a><a class="card" href="#liang" style="text-decoration:none;display:block"><span class="when">1 月 11 日</span><h3>梁杰财案家事法庭</h3><p>MIN-P-20261125-02 上午 10:30（美东）本人到庭；-03 的程序同日继续。</p><span class="left" data-date="2027-01-11"></span></a><a class="card" href="#track" style="text-decoration:none;display:block"><span class="when">1 月 12 日</span><h3>纽约市议会地铁安全听证会</h3><p>市议会表示会听取公众意见，具体时间和报名方式待公布。</p><span class="left" data-date="2027-01-12"></span></a><a class="card" href="#reform" style="text-decoration:none;display:block"><span class="when">1 月 24 日</span><h3>司法部示范州法截止</h3><p>白宫行政令 14443 要求司法部在这一天前拿出示范州法。</p><span class="left" data-date="2027-01-24"></span></a><a class="card" href="#liang" style="text-decoration:none;display:block"><span class="when">2 月 8 日</span><h3>梁杰财案成人法院庭期</h3><p>MIN-P-20261125-01 在布鲁克林最高法院出庭，钟点未公开。</p><span class="left" data-date="2027-02-08"></span></a></div>
-    <p class="note">日期按美东时间。庭期以法院公告为准，有变化会写进更正记录。</p>
-  </div></div>
-<div class="band"><div class="wrap">
-    <h2>我们的四个立场</h2>
-    <div class="grid">
-      <div class="card stance"><b>梁杰财案是反亚裔暴力</b><p>这是华人社区的定性，依据是案情、同期多起针对华人的袭击和疫情以来的模式。</p><small>官方状态：没有按仇恨犯罪起诉。检方 12 月 24 日最新表态：还没有发现偏见动机证据。</small></div>
-      <div class="card stance"><b>Murder is murder</b><p>够年龄杀人，就够年龄按成人受审、受罚。我们推动把这一点写进法律，同时让每一起案件都被抓到、被起诉。</p><small>纽约现行法：13 到 15 岁涉谋杀可按成人起诉，12 岁只能进家事法庭。</small></div>
-      <div class="card stance"><b>危险正在从个人变成系统</b><p>中美关系越紧张，在美华人越容易被当作“敌国的人”。二战时的日裔就经历过，所以很多日裔来声援梁案游行。</p><small>据百人会统计，26 个州出现过 63 部针对中国公民的土地法案。</small></div>
-      <div class="card stance"><b>看清别人，也看清自己</b><p>别的群体对我们的伤害要拿数据说清楚，不给任何族裔定罪。我们自己的弱项，比如不敢开口、怕事、少参与、不懂法，也要正视和训练。</p><small>这是学院所有研究的共同原则。</small></div>
-    </div>
-  </div></div>
-
-  <div class="band rule"><div class="wrap">
-    <h2>中国政府、中国政治、中国人，是三回事</h2>
-    <p>很多华人只是守法、本分的普通人，并不认同中国政府的政治立场。批评时说“中国政府”，不说“中国”或“中国人”。这是学院所有内容的写作规则，也是我们教给读者的说话方式。</p>
-    <p>据百人会的调查实验，批评时把“中国”换成“中国政府”，美国受访者对华裔的敌意明显下降。</p>
+  <div class="band" id="today"><div class="wrap two">
+    <div><h2>今天要知道的</h2><p class="note" id="td-asof">正在读取……</p><ol id="td-news"></ol><p><a href="./tracker/#today">今天的全部更新</a></p></div>
+    <div class="card"><h3 id="td-lt" style="margin-top:0">今天学一课</h3><p id="td-lp"></p><p><b>练一练：</b><span id="td-lq"></span></p><p><a id="td-ll" href="./academy/">去上这一课</a></p></div>
   </div></div>
 
   <div class="band soft"><div class="wrap">
+    <h2>还没出的牌：接下来的日子</h2>
+    <div class="dates"><a class="card" href="#help"><span class="when">1 月 3 日</span><h3>纽约 SafeWalks NYC 暂停陪走服务</h3><p>恢复时间未公布，需要陪同的长辈请提前安排。</p><span class="left" data-date="2027-01-03"></span></a><a class="card" href="./tracker/#case"><span class="when">1 月 11 日</span><h3>梁杰财案家事法庭</h3><p>MIN-P-20261125-02 上午 10:30（美东）本人到庭；-03 的程序同日继续。</p><span class="left" data-date="2027-01-11"></span></a><a class="card" href="./tracker/#case"><span class="when">1 月 12 日</span><h3>纽约市议会地铁安全听证会</h3><p>市议会表示会听取公众意见，具体时间和报名方式待公布。</p><span class="left" data-date="2027-01-12"></span></a><a class="card" href="#reform"><span class="when">1 月 24 日</span><h3>司法部示范州法截止</h3><p>白宫行政令 14443 要求司法部在这一天前拿出示范州法。</p><span class="left" data-date="2027-01-24"></span></a><a class="card" href="./tracker/#case"><span class="when">2 月 8 日</span><h3>梁杰财案成人法院庭期</h3><p>MIN-P-20261125-01 在布鲁克林最高法院出庭，钟点未公开。</p><span class="left" data-date="2027-02-08"></span></a></div>
+    <p class="note" style="margin-top:14px">日期按美东时间。庭期以法院公告为准，有变化会写进更正记录。</p>
+  </div></div>
+
+  <div class="band"><div class="wrap"><section class="paper creed">
+     <h2>我们的家在这里，我们只代表自己</h2>
+     <div>
+    <p>我们在美国生活、工作、养育孩子，守这里的法律，也受这里的法律保护。有人刚来不久，有人早已入籍，有人就在这里出生。可别人往往只看一眼长相，就喊一声“中国人”。</p>
+    <p>“中国人”这个词，连着很多人的家人、语言和文化，我们不丢掉它；你怎么称呼自己，由你自己定。只是有一点要说清：中国人不代表中国政府的任何观点，也不该为任何政府的事受气、挨打。</p>
+    <p class="reply">谁把国家之间的账算到你头上，你可以这样回：<q>我住在这里，我只代表我自己。</q><a href="./scenarios/china-proxy/">这种场合怎么说</a></p></div>
+   </section></div></div>
+
+   <div class="band soft"><div class="wrap">
     <h2>为什么需要这所学院</h2>
     <div class="grid">
       <div class="fig"><div class="big">519 条</div><p>学院事件总表收录的美加反亚裔事件（2020 至 2026 年），其中 445 条有两个以上来源或官方文件。</p></div>
@@ -316,40 +97,23 @@ footer p{max-width:none}
       <div class="fig"><div class="big">57.8%</div><p>2024 年大选亚裔投票率，白人是 70.4%（美国人口普查局）。</p></div>
       <div class="fig"><div class="big">12 岁</div><p>纽约法律的缺口：梁案中案发时 12 岁的男孩只能进家事法庭，初次安置最长 18 个月，可以逐年延长，过了 18 岁再延长须本人同意，一般最迟到 21 岁。</p></div>
     </div>
-    <h3 style="margin-top:32px">未成年人伤害与惩罚 <span class="note" lang="en">Minors, harm and punishment</span></h3><div class="grid"> <div class="fig"><div class="big">437,300</div><p>2021 年少年法院处理的违法案件，较 2005 年下降 73%（OJJDP）。</p></div> <div class="fig"><div class="big">42,300</div><p>2021 年少年法院处理的暴力犯罪案件，其中刑事杀人 1,500 件（OJJDP）。</p></div> <div class="fig"><div class="big">34.0%</div><p>12–17 岁青少年被欺凌的比例；亚裔为 9.0%，涉及仇恨言语为 7.2%（CDC/NCES）。</p></div> <div class="fig"><div class="big">411,350</div><p>2019–2023 年未成年受害者，其中 82% 认识加害者；FBI 数据覆盖不完整。</p></div> <div class="fig"><div class="big">65%</div><p>少年案件处置为缓刑的比例；28% 为住宿安置，暴力案件中 37% 离家安置（OJJDP）。</p></div> <div class="fig"><div class="big">2,800</div><p>移送成人法院的少年案件，占全部案件约 1%（OJJDP）。</p></div> </div><p class="note">逮捕不等于有罪，案件不等于人数。长期青少年暴力下降，不声称普遍犯罪浪潮。来源：OJJDP/BJS/FBI/CDC/NCES，2026-12-26 核。</p> <h3 style="margin-top:32px">本站数据覆盖到哪一步</h3>
-    <p>下面是实时追踪的核实进度，直接读数据文件，不手写。已核实只算 A 级（官方文件）和 B 级（两个独立可靠来源）；只有一个来源的只计入「待核实」，不公开原话。</p>
-    <div class="grid" id="coverage"><div class="fig"><div class="big">…</div><p>正在读取核实进度</p></div></div>
-    <p class="note">法律库目前只覆盖纽约、加州、德州、华盛顿州四州，其他州请先看<a href="./facts/">事实表</a>和<a href="./law/">法律库总览</a>，不要把四州的期限套到别的州。英文版目前只有首页，中文内容更全。</p>
   </div></div>
-<script>
-fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
- const c=m.counts||{},p=m.pending||{};
- const rows=[["已核实事件上图",c.map,"待核实行动线索 "+(p.map_action||0)+" 条"],
- ["已核实公众表态",c.voices,"待核实 "+(p.voices||0)+" 条"],
- ["已核实言论条目",c.rhetoric,"待核实 "+(p.rhetoric||0)+" 条，只计数不公开"],
- ["已核实梁案时间线",c.timeline,"待核实 "+(p.timeline||0)+" 条"]];
- document.getElementById("coverage").innerHTML=rows.map(r=>'<div class="fig"><div class="big">'+(r[1]??"—")+'</div><p>'+r[0]+'。'+r[2]+'。</p></div>').join("")+'<p class="note">数据截至 '+(m.as_of||"")+'，详见<a href="./tracker/">实时追踪</a>。</p>';
-}).catch(()=>{document.getElementById("coverage").innerHTML='<p>核实进度暂时没读到，请直接看<a href="./tracker/">实时追踪</a>。</p>'});
-</script>
 
   <div class="band"><div class="wrap">
-    <h2>十个栏目</h2>
+    <h2>未成年人：受到的伤害，和法律怎么处理</h2>
+    <div class="grid g3"> <div class="fig"><div class="big">437,300</div><p>2021 年全美少年法院处理的违法案件，比 2005 年少 73%。</p></div> <div class="fig"><div class="big">42,300</div><p>其中的暴力犯罪案件，包括 1,500 件刑事杀人。</p></div> <div class="fig"><div class="big">34.0%</div><p>12 到 17 岁的孩子，过去一年被欺凌过的比例。另一项只问校内的调查里，全体学生是 19.2%，亚裔学生是 9.0%，有 7.2% 的亚裔学生在学校被人用仇恨字眼称呼。两项调查问法不同，不能直接比。</p></div> <div class="fig"><div class="big">411,350</div><p>2019 到 2023 年，凶杀、绑架和重伤害三类案件里报给 FBI 的未成年受害者。已知双方关系的，82% 是家人或认识的人。</p></div> <div class="fig"><div class="big">65%</div><p>2021 年被少年法院裁定有违法行为的案件里，最重的处分是缓刑的比例；28% 送进机构安置。只看暴力案件，37% 被安排离家安置。</p></div> <div class="fig"><div class="big">2,800</div><p>2021 年由少年法院法官移送成人法院的案件，占正式立案的 1%。</p></div> </div><p class="note">案件数不等于人数，一个孩子可能有几个案件。FBI 这份数据平均只覆盖全国 64.7% 的人口。亚裔学生报告得少，不等于受到的伤害少。来源：<a href="https://ojjdp.ojp.gov/publications/delinquency-cases-in-juvenile-court-2021.pdf">少年法院案件</a>、<a href="https://www.ojp.gov/library/publications/violent-crime-cases-juvenile-court-2021">少年法院暴力案件</a>、<a href="https://www.cdc.gov/nchs/products/databriefs/db514.htm">疾控中心欺凌调查</a>、校内调查<a href="https://nces.ed.gov/programs/crime/tables/SCS_2022_Table_01.asp">表 1</a>和<a href="https://nces.ed.gov/programs/crime/tables/SCS_2022_Table_04.asp">表 4</a>、<a href="https://cde.ucr.cjis.gov/LATEST/resources/reports/Child%20Victimization%202019-2023.pdf">FBI 未成年受害者报告</a>。2026 年 12 月 26 日核对。</p>
+  </div></div>
+
+  <div class="band soft"><div class="wrap">
+    <h2>随手能用的</h2>
     <div class="sec">
-      <a href="#help"><b>紧急求助</b><span>先打 911，然后做这 5 件事，加州和纽约的热线。</span></a>
-      <a href="#track"><b>案件追踪中心</b><span>庭期和法案日历、网络言论统计、每周三件事，每条配一课。</span></a>
-      <a href="#academy"><b>学院课程</b><span>三层十模块：入门、进阶、行动者与组织者。</span></a>
-      <a href="#playbook"><b>情景应对话术</b><span>当场、报警、警察到场、学校、职场、议员、媒体。</span></a>
-      <a href="#cases"><b>事件档案</b><span>核实过的事件，按类型和司法结果筛选。</span></a>
-      <a href="#liang"><b>重大案件跟进</b><span>梁杰财案：时间线、庭期、社区可以做的事。</span></a>
-      <a href="#law"><b>分州法律库</b><span>民事和刑事的区别、仇恨犯罪门槛、少年案件。</span></a>
-      <a href="#reform"><b>修法追踪</b><span>Jacky's Law、各州少年重罪对比、五条诉求。</span></a>
-      <a href="#resources"><b>资源目录</b><span>机构、热线、法律援助，标明语言和核验日期。</span></a>
-      <a href="#about"><b>关于与方法</b><span>来源等级、编号和版本、更正记录、引用和下载、隐私。</span></a>
+      <a href="#playbook"><b>应对话术</b><span>当场、报警、学校、职场、议员、媒体，每一句都能照着说。</span></a>
+      <a href="./academy/practice/"><b>情境小练习</b><span>六个场景，12 道题，先在家里练一遍。</span></a>
+      <a href="./research/"><b>研究简报</b><span>31 篇，家长和年轻人都看得懂。</span></a>
+      <a href="#resources"><b>资源目录</b><span>机构、热线、法律援助。</span></a>
     </div>
   </div></div>
 </section>
-
-<!-- HELP -->
 <section class="view" id="v-help">
   <div class="band"><div class="wrap">
     <h2>正在危险中，先打 911</h2>
@@ -363,7 +127,7 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
       <li><div><b>保全证据</b>拍伤口、拍现场、截图网上的辱骂。当天就请商家、酒店或地铁方书面保存监控，监控可能很快被覆盖。</div></li>
       <li><div><b>就医并留下病历，再向热线报告</b>即使伤看起来不重。病历和热线记录以后都能用在刑事和民事程序里。</div></li>
     </ol>
-    <div class="warn"><p><b>医药费、心理咨询、误工可以申请州政府补偿。</b>加州写明不要求公民身份；纽约申请不要求社会安全号，官方列出的条件里没有移民身份这一项。纽约从 2025 年 12 月 31 日起不再要求报警记录，3 年内申请都可以。详见“法律库”。</p></div>
+    <div class="warn"><p><b>医药费、心理咨询、误工可以申请州政府补偿。</b>加州写明不要求公民身份；纽约申请不要求社会安全号，官方列出的条件里没有移民身份这一项。纽约从 2025 年 12 月 31 日起不再要求报警记录，3 年内申请都可以。详见<a href="./academy/m05/">法律援助和维权</a>。</p></div>
   </div></div>
   <div class="band soft"><div class="wrap">
     <h2>可以打给谁</h2>
@@ -373,7 +137,7 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
         <tr><td>全美</td><td>正在发生的犯罪、危险</td><td><b>911</b></td></tr>
         <tr><td>全美</td><td>向 FBI 报告仇恨犯罪，可匿名</td><td>1-800-CALL-FBI，或网上 tips.fbi.gov</td></tr>
         <tr><td>全美</td><td>情绪崩溃、想不开，24 小时</td><td>打电话或发短信 <b>988</b></td></tr>
-        <tr><td>纽约州</td><td>人权厅仇恨与偏见事件热线</td><td>(844) 662-4283，或网上表格</td></tr>
+        <tr><td>纽约州</td><td>人权局仇恨与偏见事件热线</td><td>(844) 662-4283，或网上表格</td></tr>
         <tr><td>纽约州</td><td>州仇恨犯罪工作组：威胁、骚扰、歧视</td><td>888-392-3644，或发短信 HATE 到 81336</td></tr>
         <tr><td>纽约州</td><td>州总检察长民权局</td><td>1-800-771-7755</td></tr>
         <tr><td>纽约市</td><td>没到犯罪程度的偏见事件，比如辱骂</td><td>311，或 212-416-0197（市人权委员会）</td></tr>
@@ -383,7 +147,7 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
         <tr><td>全美</td><td>向民间机构登记事件，有中文表格</td><td><a href="https://stopaapihate.org/report-hate/">Stop AAPI Hate 报告表</a></td></tr>
       </tbody>
     </table></div>
-    <p class="note">号码核验：FBI 仇恨犯罪页、纽约州人权厅、纽约市防止仇恨犯罪办公室、加州民权厅页面，2026 年 12 月 25 日查阅。每季度复核一次。</p>
+    <p class="note">号码核验：FBI 仇恨犯罪页、纽约州人权局、纽约市防止仇恨犯罪办公室、加州民权厅页面，2026 年 12 月 25 日查阅。每季度复核一次。</p>
     <h3 style="margin-top:28px">近期重要日期</h3>
     <div class="tl">
       <div class="f"><b>2027 年 1 月 3 日</b><span>纽约 SafeWalks NYC 暂停陪走服务，恢复时间未公布。需要陪同的长辈请提前安排家人或其他组织。</span></div>
@@ -395,98 +159,15 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
   </div></div>
 </section>
 
-<!-- LIANG -->
-<section class="view" id="v-liang">
-  <div class="band"><div class="wrap">
-    <h2>梁杰财案（Jacky Liang）</h2>
-    <p class="lede">42 岁的华人厨师，合法永久居民。2026 年 11 月 25 日在布鲁克林日落公园的 D 线地铁上被三名未成年人围住，下车后被拳打脚踢、在昏迷中被踩头。12 月 4 日去世。</p>
-    <div class="tl">
-      <div class="f"><b>11 月 25 日</b><span>在 Fort Hamilton Parkway 站被打倒、在失去意识后被踩踏头面部，颅骨骨折、脑出血。旁观者拍下部分过程并发到网上。</span></div>
-      <div class="f"><b>12 月 4 日</b><span>在 Maimonides 医院去世。</span></div>
-      <div><b>12 月 5 日</b><span>法医认定为他杀。同日数千人跨布鲁克林大桥游行到市政厅。</span></div>
-      <div><b>12 月 7 日</b><span>家事法庭：案发时 12 岁的男孩罪名升为二级谋杀和过失杀人，法官驳回把他转到上锁羁押设施的请求。</span></div>
-      <div><b>12 月 10 日</b><span>白宫签署行政令 EO 14443，要求司法部约 1 月 24 日前起草示范州法，包括严重暴力的未成年人按成人处理。</span></div>
-      <div><b>12 月 11 日</b><span>法官认定 15 岁女孩没有造成梁的死亡。</span></div>
-      <div><b>12 月 12 日</b><span>“全美梁杰财日”：美国华人联盟称组织了 90 多场集会，包括纽约、费城和华盛顿特区。</span></div>
-      <div><b>12 月 14 日</b><span>17 岁被告对两项二级谋杀、一级过失杀人等罪名不认罪，法官拒绝把案子转到家事法庭。检方公开车厢和站台监控录像。</span></div>
-      <div><b>12 月 15 日</b><span>州长宣布投入 3.5 亿美元在另外 50 个地铁站加装防逃票闸机，说愿意和议会讨论修法，但没有提出法案。</span></div>
-      <div><b>12 月 16 日</b><span>州参议员 Andrew Lanza 宣布他的 Jacky's Law 版本，还没有法案编号。</span></div>
-      <div><b>12 月 18 日</b><span>葬礼。家属喊出“We are Jacky, we are one”，宣布筹设家属非营利组织。</span></div>
-      <div><b>12 月 23 日</b><span>州参议院法案 S9938A（Jacky's Law）被发回委员会并删除施行条款，2027 年要用新编号重新提出。</span></div>
-      <div><b>12 月 24 日</b><span>布鲁克林检察官办公室说调查人员还没有发现偏见动机证据。</span></div>
-      <div class="f"><b>2027 年 1 月 11 日</b><span>家事法庭：MIN-P-20261125-02 上午 10:30（美东）本人到庭；MIN-P-20261125-03 的程序同日继续，是否本人到庭未定，钟点未公开。<a class="learn" href="./academy/m02/">延伸学习 LSN-M02-01：纽约家事法庭怎么处理 12 岁和 15 岁的案子</a></span></div>
-      <div class="f"><b>2027 年 2 月 8 日</b><span>MIN-P-20261125-01 在布鲁克林最高法院出庭，钟点未公开。<a class="learn" href="./academy/m02/">延伸学习 LSN-M02-02：少年被按成人起诉是什么意思</a></span></div>
-    </div>
-    <h3 style="margin-top:24px">三名被告现在的法律状态</h3>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>被告</th><th>在哪里审</th><th>罪名和处境</th><th>最重后果</th></tr></thead>
-      <tbody>
-        <tr><td>MIN-P-20261125-01（17 岁）</td><td>成人法院青少年庭</td><td>两项二级谋杀、一级过失杀人等，12 月 14 日不认罪；法官拒绝转家事法庭，不准保释</td><td>25 年至终身</td></tr>
-        <tr><td>MIN-P-20261125-02（案发时 12 岁，现 13 岁）</td><td>家事法庭</td><td>罪名升级为二级谋杀和过失杀人；法官拒绝把他转到安全羁押设施</td><td>初次安置最长 18 个月，可以逐年延长；过了 18 岁再延长须本人同意</td></tr>
-        <tr><td>MIN-P-20261125-03（15 岁）</td><td>家事法庭</td><td>只有轻罪，不涉及致命殴打；12 月 17 日交由母亲带回</td><td>轻罪处置</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note">学院只用代号指称三名被告，代号规则见“关于与方法”。学院不公开任何一名被告的姓名、照片、学校、住处或账号。部分媒体刊出了未成年人姓名，我们不转载。很多报道说 12 岁男孩“可以关到 21 岁”，这不准确，依据是纽约家事法 §355.3。</p>
-  </div></div>
-
-  <div class="band soft"><div class="wrap two">
-    <div>
-      <h2>社区为什么认定这是反亚裔暴力</h2>
-      <p>受害人是在地铁上被随机挑中的华人。同一时期，纽约华埠的余金（Jin Yu）在家中被杀；12 月 5 日，下东区一家华人美甲店被一名边骂梁案集会边动手的女子砸店，店主被拖出店外殴打，纽约警方确认为仇恨犯罪。梁案视频传开后，加州 Caltrain 上有华人男子被踢并被说“你会是下一个”，波士顿有两名刚参加完悼念的华人女性被威胁“活该被踩”。</p>
-      <p>这些放在疫情以来的模式里看：Michelle Go 在时代广场被推下轨道，马耀攀（Yao Pan Ma）在东哈林被踩头致死，Vicha Ratanapakdee 在旧金山被撞倒身亡。</p>
-    </div>
-    <div>
-      <h2>为什么还没有仇恨犯罪指控</h2>
-      <p>纽约刑法 §485.05 要求检方证明：被告“全部或主要地”因为对受害人种族、族裔等的看法才选中他。检方需要的证据通常是：作案时说的话、事前事后的网帖或聊天、对亚裔的一贯言行。</p>
-      <p>布鲁克林检察官说目前偏见证据不足，并说加控仇恨罪也不会提高最高刑期。这正是学院要研究的落差：社区看到的反亚裔暴力，和法律能证明的仇恨犯罪，中间差了什么证据、什么制度。</p>
-    </div>
-  </div></div>
-
-  <div class="band"><div class="wrap">
-    <h2>社区可以合法推动的七件事</h2>
-    <ol class="steps">
-      <li><div><b>向检方提交线索</b>任何人知道被告说过的话、发过的帖子，都可以交给布鲁克林检察官办公室。</div></li>
-      <li><div><b>联名信</b>要求检方公开说明偏见调查做了哪些步骤。中英文模板整理后发布。</div></li>
-      <li><div><b>找已经表态的官员</b>市议员 Susan Zhuang 已公开称这是仇恨犯罪；国会众议员 Hakeem Jeffries 要求调查。</div></li>
-      <li><div><b>走联邦途径</b>向 FBI 和联邦司法部民权司报告，要求评估是否适用联邦仇恨犯罪法。</div></li>
-      <li><div><b>旁听庭期</b>2027 年 2 月 8 日，安静、整齐地坐满旁听席，本身就是信号。</div></li>
-      <li><div><b>媒体和结盟</b>三句话讲清楚案情和诉求；邀请日裔、韩裔、黑人和拉丁裔团体一起发声。</div></li>
-      <li><div><b>推动修法</b>见“修法追踪”。纽约本届会期 12 月 31 日结束，1 月要重新提案。</div></li>
-    </ol>
-    <p class="note">来源：Wikipedia 案件条目、AsAmNews 12 月 21 日、ABC7、IBTimes、香港01，2026 年 12 月 25 日查阅。学院档案编号 incidents #3、L-01 至 L-22。</p>
-  </div></div>
-</section>
-
-<!-- CASES -->
-<section class="view" id="v-cases">
-  <div class="band"><div class="wrap">
-    <h2>事件档案</h2>
-    <p class="lede">第一批精选 14 起。完整的事件总表有 519 条，每条附来源和可靠度。“官方状态”只写检方和法院做了什么，社区定性另写。</p>
-    <div class="chips" id="chips" role="group" aria-label="筛选事件">
-      <button type="button" data-f="all" aria-pressed="true">全部</button>
-      <button type="button" data-f="transit" aria-pressed="false">地铁和公交</button>
-      <button type="button" data-f="fatal" aria-pressed="false">致死</button>
-      <button type="button" data-f="hate" aria-pressed="false">以仇恨犯罪起诉或定罪</button>
-      <button type="button" data-f="minor" aria-pressed="false">未成年施暴者</button>
-      <button type="button" data-f="liang" aria-pressed="false">梁案之后</button>
-    </div>
-    <div id="caselist"></div>
-    <div class="card soft" style="margin-top:28px">
-      <h3>社媒仇恨与模仿监测（筹备中）</h3>
-      <p>每周日更新。网上言论按六类编码：模仿或鼓动袭击、赞美嘲讽暴力、“未成年不会被罚”的免责论、把亚裔比作猪狗的非人化、指责受害人、点名威胁。只公开 A、B 级来源中“已证实”或“多源佐证”的条目；涉及未成年人的一律打码，不留原链接。遇到点名威胁，先报警。</p>
-    </div>
-    <p class="note">隐私规则：只写媒体已广泛公开的受害人姓名；嫌犯一律不写姓名，未成年人只写年龄；不放施暴者自拍或同伙拍的视频。可靠度：A 为警方、检方、法院或政府文件；B 为两个独立可靠来源，或一家可靠媒体加能看到的原视频；只有单一来源的 C 级不上公开页。<a href="./verify/">我们怎么核实</a></p>
-  </div></div>
-</section>
-
-<!-- PLAYBOOK -->
 <section class="view" id="v-playbook">
   <div class="band"><div class="wrap">
     <h2>应对话术：每一句都能照着说</h2>
-    <p><b>按场景查：</b><a href="./scenarios/">情景话术库</a>，街头、邻里、房东、学校、职场、商家、警察、网上十一个场景，每个场景四种说法，还有十二个常见套路的拆解。</p>
-    <p class="lede">完整版是十个场景的中英双语手册。这里是最常用的几段。</p>
+    <p class="lede">先点你现在遇到的事，直接看怎么说。</p>
+    <h3 class="gh">街头和公共场所</h3><div class="go"><a href="./scenarios/street-slur/">街头种族辱骂（“滚回中国去”）</a><a href="./scenarios/followed/">被跟随、被逼近</a><a href="./scenarios/transit/">地铁、公交上被辱骂或挑衅</a><a href="./scenarios/pushed/">被推搡、拦路、故意撞</a><a href="./scenarios/teens-filming/">青少年当面挑衅、起哄、拍摄</a><a href="./scenarios/teens-surround/">被一群人围住、堵住出口</a><a href="./scenarios/service/">餐厅、商店、酒店被区别对待</a><a href="./scenarios/accent-service/">客服或柜台轻视口音、临时改规则</a></div><h3 class="gh">学校和孩子</h3><div class="go"><a href="./scenarios/child-self/">孩子自己面对欺负（7 岁以上）</a><a href="./scenarios/child-groupchat/">孩子在群聊或社交媒体被围攻</a><a href="./scenarios/school-parent/">学校（家长为孩子出面）</a><a href="./scenarios/parent-counteraccuse/">对方家长反咬：“是你家孩子先动手”</a><a href="./scenarios/parent-calls-police-first/">对方家长抢先报警，想用“先报”定故事</a><a href="./scenarios/principal-minimizes/">校长淡化：“没有证据”“孩子太敏感”</a><a href="./scenarios/parents-meeting/">学校主持的双方家长会面</a></div><h3 class="gh">职场</h3><div class="go"><a href="./scenarios/workplace/">职场：被打断、被抢功</a><a href="./scenarios/excluded/">被排除在会议、信息和关键任务之外</a><a href="./scenarios/racist-joke/">种族“玩笑”</a><a href="./scenarios/culture-excuse/">“文化差异”“我们这儿就这样”被拿来开脱</a></div><h3 class="gh">邻居和房东</h3><div class="go"><a href="./scenarios/neighbor/">邻居（噪音、停车、挑衅）</a><a href="./scenarios/landlord/">房东（押金、维修、区别对待）</a></div><h3 class="gh">警察</h3><div class="go"><a href="./scenarios/police/">和警察打交道（只用正式版）</a><a href="./scenarios/police-questions-you/">警察开始问你本人或孩子做了什么（只用正式版）</a></div><h3 class="gh">网上和家里</h3><div class="go"><a href="./scenarios/online/">网络骚扰</a><a href="./scenarios/china-proxy/">被当成中国政府的代言人</a><a href="./scenarios/family-says-endure/">亲友劝“别惹事，忍一忍”</a></div><h3 class="gh">识破套路</h3><div class="go"><a href="./scenarios/tactics/">套路拆解和社会经验</a></div>
+    <h3 class="gh">最常用的四段，就在本页</h3>
+    <div class="go"><a href="#playbook" data-jump="say-now">当场：五句话</a><a href="#playbook" data-jump="say-police">警察到场</a><a href="#playbook" data-jump="say-video">写给酒店或商家</a><a href="#playbook" data-jump="say-media">和媒体说</a></div>
     <div class="two">
-      <div>
+      <div id="say-now" class="anc">
         <h3>当场：五句话</h3>
         <div class="say"><i>Stop. Back off.</i><br>停下，退后。</div>
         <div class="say"><i>Don't touch me.</i><br>别碰我。</div>
@@ -494,55 +175,51 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
         <div class="say"><i>You in the blue jacket, please call 911.</i><br>指着一个具体的旁观者：穿蓝外套的，请帮我打 911。</div>
         <div class="say"><i>He pushed me. I need help.</i><br>大声说出发生了什么，让周围的人成为证人。</div>
       </div>
-      <div>
+      <div id="say-police" class="anc">
         <h3>警察到场</h3>
         <div class="say"><i>Can I have the report number, please?</i><br>请给我报案号。</div>
         <div class="say"><i>May I have your name and badge number?</i><br>请告诉我您的名字和警号。</div>
         <div class="say"><i>He called me "...". I believe this is a bias incident. Please write his words in the report.</i><br>他骂了我“……”，我认为这是偏见事件，请把原话写进报告。</div>
         <div class="say"><i>I'd like to speak with a supervisor.</i><br>警察不愿记录时：我想和您的上级谈。</div>
       </div>
-      <div>
+      <div id="say-video" class="anc">
         <h3>写给酒店或商家：保存监控</h3>
         <div class="say">Subject: Request to preserve video, [date] incident<br>I was assaulted at your property on [date] at about [time] near [location]. Police report number: [number]. Please preserve all video from [time range] and confirm in writing. Thank you.</div>
       </div>
-      <div>
+      <div id="say-media" class="anc">
         <h3>和媒体说：三句话</h3>
         <div class="say">发生了什么（时间、地点、伤情）。<br>我们要求什么（比如检方说明偏见调查）。<br>大家可以做什么（旁听、联名、报告线索）。</div>
-        <p class="note">说“中国政府”，不说“中国”。不点名任何未成年人或他们的家人。</p>
+        <p class="note">只代表自己说话，不替任何政府表态。不点名任何未成年人或他们的家人。</p>
       </div>
     </div>
     
   </div></div>
 </section>
 
-<!-- LAW -->
-<section class="view" id="v-law">
+<section class="view" id="v-resources">
   <div class="band"><div class="wrap">
-    <h2>法律库：先分清三件事</h2>
-    <p><b>分州详细法律库：</b><a href="./law/ny/">纽约州</a> · <a href="./law/ca/">加州</a> · <a href="./law/tx/">德州</a> · <a href="./law/wa/">华盛顿州</a>。所有期限、电话和金额集中在<a href="./facts/">事实表</a>，写明核对日期，过期自动隐藏。每页列出哪些行为是犯罪、仇恨犯罪怎么加重、未成年人怎么处理、受害人能走的路和期限。</p>
-    <div class="grid">
-      <div class="card"><h3>刑事案</h3><p>由检察官起诉，目的是惩罚。你是证人和受害人，不需要自己请律师，但可以请律师代表你和检方沟通。</p></div>
-      <div class="card"><h3>民事案</h3><p>由你起诉，要求赔偿。证明标准比刑事低。可以和刑事案同时进行，也可以告未成年人的监护人。</p></div>
-      <div class="card"><h3>偏见事件和仇恨犯罪</h3><p>辱骂本身通常不是犯罪，是偏见事件，可以向人权机构报告。袭击、威胁、毁物加上偏见动机，才可能是仇恨犯罪，并加重刑罚。</p></div>
-    </div>
-    <h3 style="margin-top:28px">纽约和加州对照（第一版）</h3>
+    <h2>资源目录</h2>
+    <p class="lede">第一版先列全国性机构。每家的服务范围、语言和联系方式，上线前逐一核实并标注日期。</p>
     <div class="scroll"><table class="stack">
-      <thead><tr><th>问题</th><th>纽约</th><th>加州</th></tr></thead>
+      <thead><tr><th>机构</th><th>做什么</th><th>和学院的关系</th></tr></thead>
       <tbody>
-        <tr><td>仇恨犯罪法</td><td>刑法 §485.05：因对种族等的看法“全部或主要地”选中受害人</td><td>刑法 §422.55 起：仇恨犯罪定义和加重</td></tr>
-        <tr><td>涉谋杀的未成年人最低几岁可按成人起诉</td><td>13 岁（二级谋杀）</td><td>16 岁；14 至 15 岁基本不能转成人法院（Prop 57、SB 1391）</td></tr>
-        <tr><td>留在少年系统的最长后果</td><td>12 岁涉杀人案：初次安置最长 18 个月，可以逐年延长；过了 18 岁再延长须本人同意，一般最迟到 21 岁</td><td>安置到 23 岁；成人刑期 7 年以上的可到 25 岁</td></tr>
-        <tr><td>非犯罪的偏见事件向谁报</td><td>州人权厅（3 年内）、市人权委员会</td><td>州民权厅（Civil Rights Department），800-884-1684，一般 1 年内。CA vs Hate 热线已停止</td></tr>
-        <tr><td>受害人自己打民事官司</td><td>民权法 §79-n：每项违法最高 5,000 美元罚金，加损害赔偿和律师费</td><td>Ralph 法：给受害人 25,000 美元罚金，加实际和惩罚性赔偿、律师费</td></tr>
-        <tr><td>能向未成年施暴者的父母要多少</td><td>一般义务法 §3-112：最多 5,000 美元，只赔财物损坏，不赔人身伤害</td><td>民法 §1714.1：每次侵权最多 56,400 美元；人身伤害只赔医疗费</td></tr>
-        <tr><td>州受害人补偿</td><td>受害人服务办公室（OVS）：2025 年 12 月 31 日起不再要求报警记录，3 年内申请，有中文表格，申请不要求社会安全号，官方列出的条件里没有移民身份这一项</td><td>CalVCB：不要求公民身份，7 年内申请，总额上限 70,000 美元</td></tr>
+        <tr><td>Stop AAPI Hate</td><td>事件登记和年度报告，有中文表格</td><td>引用数据，引导读者登记</td></tr>
+        <tr><td>亚美法律辩护和教育基金（AALDEF）</td><td>法律援助、民权诉讼</td><td>转介法律个案</td></tr>
+        <tr><td>Asian Americans Advancing Justice</td><td>政策倡导、法律热线</td><td>转介，修法合作</td></tr>
+        <tr><td>美华协会（OCA）</td><td>全国分会网络、公民参与</td><td>结盟、分会活动</td></tr>
+        <tr><td>百人会（Committee of 100）</td><td>华裔形象和政策研究</td><td>引用调查数据</td></tr>
+        <tr><td>华人权益促进会（CAA）</td><td>湾区华人民权，Stop AAPI Hate 发起方之一</td><td>加州本地合作</td></tr>
+        <tr><td>日裔美国人公民联盟（JACL）</td><td>日裔民权，12 月 7 日就梁案发表声明</td><td>跨族裔结盟</td></tr>
+        <tr><td>纽约州受害人服务办公室（OVS）</td><td>医药费、心理咨询、误工、丧葬补偿，有中文表格</td><td>写进紧急求助和法律库</td></tr>
+        <tr><td>加州受害人补偿委员会（CalVCB）</td><td>同上，不要求公民身份</td><td>写进紧急求助和法律库</td></tr>
+        <tr><td>纽约亚美律师协会（AABANY）</td><td>曼哈顿、布鲁克林、法拉盛每月免费法律咨询</td><td>转介法律个案</td></tr>
+        <tr><td>辟谣吧（华人权益促进会）</td><td>中文网络谣言核查，已记录 600 多条</td><td>中文资讯核实合作</td></tr>
+        <tr><td>NAACP LDF 和纽约 NAACP</td><td>黑人民权；LDF 和 AALDEF 发表联合声明</td><td>跨族裔结盟</td></tr>
       </tbody>
     </table></div>
-    <p class="note">这里是法律常识，不是法律意见。具体案件请咨询执业律师。法律内容还没有经执业律师审阅，以法条原文和官方页面为准，尤其是各项诉讼时效。各州针对中国公民的土地法指南整理后发布。来源：各州法典和州政府网站，学院 civil-remedies 研究，2026 年 12 月 25 日。</p>
   </div></div>
 </section>
 
-<!-- REFORM -->
 <section class="view" id="v-reform">
   <div class="band"><div class="wrap">
     <h2>修法追踪：让法律跟上现实</h2>
@@ -575,71 +252,21 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
     </div>
   </div></div>
 </section>
-
-<!-- ACADEMY -->
-<section class="view" id="v-academy">
+<!-- SUPPORT -->
+<section class="view" id="v-support">
   <div class="band"><div class="wrap">
-    <h2>学院：三层十模块</h2>
-    <p class="lede">从遇事第一分钟会做什么，到能把一件事走完法律程序，再到能组织社区、推动修法。每个模块对应追踪中心的真实事件。</p>
-    <div class="layer"><h3>入门：先保护自己和家人</h3><div class="grid" id="lay1"></div></div>
-    <div class="layer"><h3>进阶：懂法、维权、看清信息</h3><div class="grid" id="lay2"></div></div>
-    <div class="layer"><h3>行动者与组织者：发声、结盟、修法</h3><div class="grid" id="lay3"></div></div>
-    <p class="note"><a href="./academy/">打开学院课程目录</a>：十个模块都有完整课程页，每课含话术、法条、误区、自测和来源。</p>
-    <p class="note">原来的七个学习模块（M1 至 M7）作为底座并入这十个模块。课程编号 LSN-模块-序号，例如 LSN-M02-01。</p>
-    <h3 style="margin-top:28px">四条人群线</h3>
-    <div class="grid">
-      <div class="card"><h3>新移民和长辈</h3><p>中文为主，先学紧急求助和报警话术。</p></div>
-      <div class="card"><h3>家长</h3><p>怎么和孩子谈歧视，怎么找学校，孩子被欺负怎么办。</p></div>
-      <div class="card"><h3>青少年和下一代</h3><p>华人和亚裔在北美的历史，校园里怎么回应，怎么成为领导者。</p></div>
-      <div class="card"><h3>职场人</h3><p>记录工作、争取功劳、找赞助人、升级投诉。</p></div>
+    <h2>支持我们</h2>
+    <p class="lede">亚裔挺身学院免费开放。你的支持，帮助我们继续核实事实、整理证据、做课程，让每个华人家庭在需要的时候有知识、有方法。</p>
+    <div class="grid" style="margin-top:24px">
+      <div class="card"><h3>$3</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn gold" href="https://buy.stripe.com/8x26oJ2N8a2x9pv4UE7g403" target="_blank" rel="noopener">支持 $3</a></p></div>
+      <div class="card"><h3>$5</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn gold" href="https://buy.stripe.com/6oUcN72N8caFeJPfzi7g404" target="_blank" rel="noopener">支持 $5</a></p></div>
+      <div class="card"><h3>$10</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn gold" href="https://buy.stripe.com/bJeaEZfzU5Mh317aeY7g405" target="_blank" rel="noopener">支持 $10</a></p></div>
+      <div class="card"><h3>$20</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn gold" href="https://buy.stripe.com/aFafZj0F0gqV45bcn67g406" target="_blank" rel="noopener">支持 $20</a></p></div>
     </div>
-    <h3 style="margin-top:28px">历史课的主线</h3>
-    <div class="tl">
-      <div><b>1871 年</b><span>洛杉矶华人大屠杀：一夜之间 18 名华人被暴徒杀害。8 人被定罪，后来因技术理由被推翻，没有重审。</span></div>
-      <div><b>1882 年</b><span>排华法案：美国第一部以族裔为对象禁止移民的联邦法律。</span></div>
-      <div><b>1885 年</b><span>怀俄明石泉镇屠杀 28 名华人，大陪审团因“没人愿意作证”不起诉；同年塔科马把全城华人赶走。</span></div>
-      <div><b>1898 年</b><span>黄金德案：美国出生的华人孩子是公民。2026 年 6 月最高法院在出生公民权案中再次引用它。</span></div>
-      <div><b>1923 年</b><span>加拿大排华法：此前华人入境要交人头税。2006 年加拿大政府正式道歉。</span></div>
-      <div><b>1942 年</b><span>日裔美国人被关进集中营，理由是“敌国的人”。</span></div>
-      <div><b>1982 年</b><span>陈果仁（Vincent Chin）在底特律被打死，凶手只被判缓刑和罚款，促成了亚裔民权运动。</span></div>
-      <div><b>2020 年起</b><span>疫情期间反亚裔事件激增，#StopAsianHate 运动。</span></div>
-      <div><b>2018 至 2022 年</b><span>司法部“中国行动计划”：多起华裔科学家案被撤诉或判无罪；调查中 72% 的华裔科学家感到不安全。</span></div>
-      <div class="f"><b>2026 年</b><span>梁杰财案；26 个州通过 63 部针对中国公民的土地法，诉讼多因“原告没有起诉资格”被驳回。</span></div>
-    </div>
+    <div class="card" style="margin-top:20px"><h3>自由金额</h3><p>金额你定，多少都是站出来。</p><p style="margin-top:14px"><a class="btn gold" href="https://donate.stripe.com/9B67sKbuddBk08I5DP3F600" target="_blank" rel="noopener">自由金额支持</a></p></div>
+    <p class="note" style="margin-top:18px">点击金额后会打开 Stripe 安全结账页面。谢谢你和我们一起站出来。</p>
   </div></div>
 </section>
-
-<!-- TRACK -->
-<section class="view" id="v-track">
-  <div class="band"><div class="wrap">
-    <h2>案件追踪中心</h2>
-    <p class="lede">跟进梁杰财案和北美同类事件。每一条更新都配一课“延伸学习”，看新闻的同时学会应对。</p>
-    <div class="sec">
-      <a href="./tracker/"><b>实时追踪中心</b><span>今日更新、事件地图、网络言论传播、舆论和梁案进展，每天更新，可下载数据。</span></a>
-      <a href="#liang"><b>梁杰财案专页</b><span>时间线、三名被告的法律状态、社区可以做的七件事。</span></a>
-      <a href="#cases"><b>事件档案</b><span>北美 2020 至 2026 年的事件，按类型筛选。</span></a>
-      <a href="#reform"><b>修法追踪</b><span>各州少年重罪对比、Jacky's Law、五条诉求。</span></a>
-    </div>
-    <h3 style="margin-top:28px">庭期与法案日历</h3>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>编号</th><th>日期</th><th>事件</th><th>延伸学习</th></tr></thead>
-      <tbody id="crt"></tbody>
-    </table></div>
-  </div></div>
-  <div class="band soft"><div class="wrap">
-    <h2>网上怎么谈梁案：三类有害言论</h2>
-    <p class="lede">按统一编码规范归类的公开帖子数。</p>
-    <div id="speech"></div>
-    <p class="note">数字是截至 2026 年 12 月 25 日的台账计数，抽样复核完成前只用来看趋势，不当成定论。原帖只引用打码版本，不显示账号。B4、B5、B6 是学院编码规范的代号。<a class="learn" href="./academy/m08/">延伸学习 LSN-M08-01：怎么识别和举报网上的仇恨言论</a></p>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <h2>这一周的三件事</h2>
-    <div class="cases" id="week"></div>
-    <p class="note">每周日更新一期，每条都附延伸学习。</p>
-  </div></div>
-</section>
-
-<!-- ABOUT -->
 <section class="view" id="v-about">
   <div class="band"><div class="wrap">
     <h2>关于与方法</h2>
@@ -655,11 +282,18 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
         <h3>未成年人和私人</h3>
         <p>未成年人只用代号（MIN-）。不公开任何未成年人和私人的姓名、照片、学校、住处或账号。引用仇恨原帖时打码，保留首字母，不显示账号。</p>
         <h3>措辞</h3>
-        <p>中国政府、中国政治和中国人是三回事。批评政府时说政府，不把账算到人身上。</p>
+        <p>中国人不代表中国政府的任何观点，本站也不替任何政府说话。写到政府就写政府，写到人就写人，不把国家之间的事算到普通人身上。</p>
       </div>
     </div>
   </div></div>
   <div class="band soft"><div class="wrap">
+    <h2>核实到哪一步了</h2>
+    <p>数字直接读追踪中心的数据文件，不手写。已核实只算 A 级和 B 级；只有一个来源的算“待核实”，不公开原话。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>内容</th><th>已核实</th><th>待核实</th></tr></thead><tbody id="coverage"><tr><td colspan="3">正在读取……</td></tr></tbody></table></div>
+    <p class="note" id="covasof"></p>
+    <p class="note">法律库目前只覆盖纽约、加州、德州、华盛顿州。其他州请先看<a href="./facts/">事实表</a>，不要把这四个州的期限套到别的州。</p>
+  </div></div>
+  <div class="band"><div class="wrap">
     <h2>编号与版本</h2>
     <div class="scroll"><table class="stack">
       <thead><tr><th>前缀</th><th>指什么</th><th>例子</th></tr></thead>
@@ -673,7 +307,7 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
         <tr><td>COR- / STORY-</td><td>更正 / 亲历案例</td><td>COR-20261226-01、STORY-0001</td></tr>
       </tbody>
     </table></div>
-    <p class="note">当前生效版本 2026-12-26.1：事件总表 v1.6（519 条）、同类事件主表 17 条加附表 4 条、言论台账 24 条加增量 301 条（合并中）、更正记录 15 条。编号一经发布不再改，内容变了就记一条更正。</p>
+    <p class="note">当前生效版本 2026-12-26.1：事件总表 v1.6（519 条）、同类事件主表 17 条加附表 4 条、言论台账 24 条加增量 301 条（合并中）、更正记录 18 条。编号一经发布不再改，内容变了就记一条更正。</p>
   </div></div>
   <div class="band"><div class="wrap">
     <h2>更正记录</h2>
@@ -687,17 +321,17 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
     <div>
       <h2>引用与下载</h2>
       <p>每一页底部有“复制引用”。正式站提供脱敏的 CSV 和 JSON：不含账号、截图、未成年人信息，地点只到城市。可以用于报道、研究和教学，要注明出处和数据版本；不得用来骚扰任何人，或煽动对任何群体的仇恨。</p>
-      <p><button type="button" class="btn" id="dlbtn">复制本页事件数据（JSON 示例）</button> <span id="dlnote" role="status"></span></p>
+      <p><a class="btn" href="./tracker/#data">去下载数据</a></p>
     </div>
     <div>
-      <h2>投稿暂未开放</h2>
-      <p>第一版只做教育和求助导航，不收投稿、不开评论、不收文件。遇到事件请先报警，并按“紧急求助”页面保存证据、向官方机构报告。投稿通道开通后会问什么、现在可以先做什么，见<a href="./contribute/">投稿和指出错误</a>。</p>
+      <h2>说出来，或者问一问</h2>
+      <p>想让别人知道你的事，去<a href="./contribute/">写下你的经历</a>；想和别人说说，去<a href="./discuss/">大家讨论</a>；不知道该怎么办，去<a href="./ask/">问一问</a>。遇到危险请先打 911。</p>
     </div>
   </div></div>
   <div class="band"><div class="wrap two">
     <div>
       <h2>隐私</h2>
-      <p>本站是静态网页：不放分析统计、不用 cookie、不加载第三方字体或脚本，也没有表单，不收集任何个人信息。托管平台 GitHub 会按它自己的隐私政策记录访问日志。</p>
+      <p>不放分析统计，不用 cookie。你落过的子、写到一半的草稿只存在你自己的浏览器里。只有你点了“发出去”，讨论和投稿才会到我们这里，先由人看过再公开；我们不存你的 IP。“问一问”里写的话关掉页面就没了。视频用 YouTube 的隐私增强模式播放，点播放以后 YouTube 会按它自己的规则处理。托管平台会记录访问日志。</p>
       <h2>版权与引用</h2>
       <p>本站的图都是自己画的，没有转载新闻图片或视频。引用的报道和公开文件都给出来源链接，原文版权属于原作者。</p>
     </div>
@@ -706,165 +340,51 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{
       <p>梁家的 We Are Jacky 是家属的官方组织；Stand With Jacky 是独立志愿者组织，和家属没有隶属关系。学院做研究和教育，不代表家属发言，也不代收任何款项。</p>
     </div>
   </div></div>
-</section>
-
-<!-- RESEARCH -->
-<section class="view" id="v-research">
-  <div class="band soft"><div class="wrap">
-    <h2>反亚裔仇恨犯罪仍是疫情前的两倍多</h2>
-    <p class="lede">FBI 统计的反亚裔仇恨犯罪，2021 年达到高峰，之后回落，但 2025 年仍远高于 2013 至 2019 年平均每年约 133 起。</p>
-    <div class="bars" id="fbi"></div>
-    <p class="note">2021 年 FBI 换统计系统，首次发布漏了很多大城市警局，这里用补充发布的数字。2025 年用 FBI 年度表 1 的 339 起（单一偏见事件）；FBI 数据网站下载表格的另一种算法是 357 起；早先报道的 318 起是初步数，已更正（COR-20261226-04）。调查数据远高于警方数据：Stop AAPI Hate 和 NORC 调查显示，2025 年 49% 的亚太裔成年人遭遇过仇恨行为。</p>
-  </div></div>
   <div class="band"><div class="wrap">
-    <h2>研究：做别人还没定义清楚的事</h2>
-    <p>31 篇研究简报，分成 8 个系列。每篇都写成家长和年轻人看得懂的话：一句话结论、数据怎么说、对你意味着什么、你可以做什么，开头标明资料等级。<a href="./research/">全部研究简报</a></p>
-    <div id="todaybriefs"><h3>今天推荐的三篇</h3><div class="grid" id="tb"></div><p class="note">每天换三篇，来自不同系列。</p></div>
-    <script>
-(function(){var B=[["r1", "研究 1", "轻贱链：为什么有人把亚裔的命看得这么轻", "不是某个族裔天生坏，而是一串可以被改变的环境：网上的梗、政治言论、没人管的围观。看懂这条链，才知道从哪里下手。", "仇恨与言论"], ["r2", "研究 2", "梁案之后：模仿犯罪和“借案恐吓”", "梁案视频传开后，有没有人模仿？我们按统一方法查了一个月，发现最确定的不是“青少年模仿”，而是成年人拿梁案来吓唬亚裔。", "梁案与模仿"], ["r3", "研究 3", "为什么很多华人被欺负了也不说", "不报案主要不是因为懦弱，而是不知道能报、不知道怎么报、语言不通、不相信有用。这四条都能靠学习解决。", "我们为什么沉默"], ["r4", "研究 4", "谁在伤害亚裔：街头数据怎么说", "很多人私下有自己的判断。这里把能找到的数据摆出来：全国、城市、不同罪名，答案并不一样。我们按行为和地点说话，不给任何族裔定罪。", "数据与社区行动"], ["r5", "研究 5", "竹子天花板：华人在职场上被卡在哪里", "华人在美国职场里人数多、升得慢。研究说，卡住的不是能力，而是“敢不敢说、会不会说、有没有人替你说”。这三样都能练。", "职场"], ["r6", "研究 6", "还没人回答好的十个问题", "学院不重复别人做过的事。下面这些问题，没有机构认真回答过，我们会一个一个去研究，有了结果就在这里和周报里公布。", "数据与社区行动"], ["r7", "研究 7", "梁案三名被告：各走哪条法律路", "同一起致命袭击，17 岁的进成人法院，12 岁的只能进家事法庭，15 岁的被控轻罪。年龄差几天，结果天差地别。", "梁案与模仿"], ["r8", "研究 8", "为什么梁案还没有按仇恨犯罪起诉", "受害人是亚裔，本身不足以定仇恨罪。纽约法律要证明凶手“因为种族”选中了他。缺的是证据，所以社区能做的事很多。", "梁案与模仿"], ["r9", "研究 9", "反亚裔仇恨的数字：哪个版本是真的", "FBI、州政府、市警察、民调，同一年会给出差很多的数字。它们都没错，口径不同。看懂口径，才能用数字说服人。", "仇恨与言论"], ["r10", "研究 10", "网上的话，会不会变成街上的拳头", "研究测到了：一条“Chinese Virus”推文之后，相关标签下的反亚裔内容暴涨。平台规则这两年在放松，家长要知道孩子在网上看到什么。", "仇恨与言论"], ["r11", "研究 11", "网上遇到仇恨内容：先存证，再举报", "普通“举报”走社区规则，常常石沉大海；涉及你或你孩子的视频，走“隐私投诉”更有用。先截图存证，再举报，最后才考虑转发。", "仇恨与言论"], ["r12", "研究 12", "投票、入籍、参选：华人的声音为什么小", "亚裔投票率比白人低约 12 个百分点，一半亚裔选民 2024 年没被任何人联系过。差距在缩小，卡住我们的多半是信息和费用，不是不关心。", "我们为什么沉默"], ["r13", "研究 13", "被欺负之后：心里的伤也要治", "亚裔一年里接受心理治疗的比例只有白人的三分之一，原因不是没需要，而是不好开口、找不到会说中文的人。这一篇告诉你去哪找。", "我们为什么沉默"], ["r14", "研究 14", "未成年人杀人，各州怎么审：纽约 12 岁的缺口", "宾州 10 岁、华盛顿和夏威夷任何年龄，都可能因谋杀进成人程序；纽约 12 岁杀人，最多关到 18 岁，大约 5 年。缺口不在“年龄线高”，在“12 岁这一格是空的”。", "法律与少年司法"], ["r15", "研究 15", "Murder is murder：修法的路、反方的理由、我们的回答", "学院的立场很明确：够年龄杀人，就该承担杀人的后果。要把它写进法律，得先听懂反方最强的六条理由，再一条一条用证据回答。", "法律与少年司法"], ["r16", "研究 16", "报警之外：你可能不知道的 10 条权利", "刑事案件由检方决定告不告，但受害人自己还有路：民事起诉、免费的州政府投诉、不看身份的受害人补偿。纽约从 2025 年底起，申请补偿不一定要警察报告。", "法律与少年司法"], ["r17", "研究 17", "孩子打了人，父母要赔吗", "要赔，但比很多人想的少。加州每宗最多约 5.6 万美元，人身伤害只赔医疗费；纽约基本只管砸坏的东西，最多 5,000 美元。这是又一个该修的法。", "法律与少年司法"], ["r18", "研究 18", "外侨土地法：1913 年的老办法换了新措辞", "26 个州通过了 63 项限制外国人买地买房的法律，佛州是唯一点名中国的。公民和绿卡一般豁免，但阿肯色已出现华裔公民被转交调查的事。", "法律与少年司法"], ["r19", "研究 19", "驱逐运动：一场几乎没人坐牢的屠杀史", "19 世纪下半叶，美国西部发生过 200 多次驱赶华人的事件。洛杉矶一夜杀了 18 人，怀俄明杀了 28 人，几乎没有人为此坐牢。这是“有罪不罚”的历史原型。", "历史与结盟"], ["r20", "研究 20", "从排华法到 Wong Kim Ark：华人一开始就用法律反抗", "排华法案是美国第一部按族群禁止入境的联邦法。华人没有沉默：10 万人拒领居留证，一个旧金山出生的华人青年打赢了出生公民权官司，128 年后还在保护所有人。", "历史与结盟"], ["r21", "研究 21", "日裔为什么站在我们这边", "二战时约 12.2 万日裔被关进营地，近 7 万是美国公民。他们用了 46 年拿回道歉和赔偿。今天，日裔组织是最早为华裔发声的盟友之一。", "历史与结盟"], ["r22", "研究 22", "陈果仁案：判得太轻，点燃了一个族群", "1982 年，27 岁的陈果仁在婚礼前几天被球棒打死。两名凶手只判缓刑和 3,000 美元罚款，一天牢都没坐。这激起了美国第一次真正的泛亚裔民权运动。", "历史与结盟"], ["r23", "研究 23", "“中国行动计划”：忠诚怀疑的现代版", "2018 到 2022 年，司法部这个计划起诉的人里约 88% 有华人血统，只有约四分之一认罪或被定罪。七成华裔科学家说自己作为研究者感到不安全。", "历史与结盟"], ["r24", "研究 24", "加拿大：人头税、“耻辱日”和迟到 23 年的道歉", "约 8.2 万华人交了将近 2,300 万加元人头税。从两位老人要求退钱到总理道歉，用了 23 年，赔偿时大多数当事人已经去世。", "历史与结盟"], ["r25", "研究 25", "跨族裔合作：哪些做法真的有用", "515 项研究的总结说：接触能减少偏见，但一起吃顿饭不够，要有共同目标、平等地位、机构支持和长期合作。黑人和亚裔的联合项目很多，严格评估却几乎没有。", "历史与结盟"], ["r26", "研究 26", "孩子在学校被欺负：学校必须做什么", "加州老师看到种族欺凌，要在安全时立即干预；纽约每所学校必须有一位“尊严法协调员”，员工一个上学日内口头上报。联邦这条路现在慢，州和学区的路要同时走。", "家庭与下一代"], ["r27", "研究 27", "学校教不教亚裔历史：各州的法律", "13 个州有要求教亚裔美国人历史的州法。纽约 2025 年签的只是调研法，不是课程要求；加州的族裔研究毕业要求一直没拨款、没生效。这和很多家长的印象相反。", "家庭与下一代"], ["r28", "研究 28", "让孩子既有根，也会应对：家里怎么谈", "在美国长大的亚裔里，68% 说家里很少或从不谈种族歧视。孩子在网上遇到歧视的比例比家长还高。不谈，孩子就没有应对的话可说。", "家庭与下一代"], ["r29", "研究 29", "华人社区的六种力量：别的社区是怎么做成的", "黑人社区靠合法抵制和法律辩护基金，日裔靠听证会和赔偿运动，锡克社区靠有测量的宣传。每一种都有先例，也都有华人社区可以马上走的第一步。", "数据与社区行动"], ["r30", "研究 30", "旁观者干预、护送和巡逻：证据有多强", "一年近 5 万人上过旁观者干预课，唐人街有人七天巡逻。参与的人都觉得有用，但还没有研究证明它们降低了受害率。学院照实说，也照样推荐去学。", "数据与社区行动"], ["r31", "研究 31", "争取起薪、争取功劳：可以练出来的两件事", "东亚裔更少谈判起薪，原因是更怕伤关系；而谈判对所有族裔都能带来更高起薪。研究找到的可练习的点，就是“敢开口”和“会开口”。", "职场"]];var d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);var bySer={};B.forEach(function(b){(bySer[b[4]]=bySer[b[4]]||[]).push(b)});var sers=Object.keys(bySer);var out=[];for(var i=0;i<3;i++){var se=sers[(day*3+i)%sers.length];var arr=bySer[se];out.push(arr[day%arr.length])}var el=document.getElementById('tb');if(!el)return;el.innerHTML=out.map(function(b){var e=function(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};return '<a class="card" href="./research/'+b[0]+'/" style="text-decoration:none;display:block"><b>'+e(b[4])+'</b><h3>'+e(b[2])+'</h3><p class="note">'+e(b[3])+'</p></a>'}).join('')})();
-    </script>
+    <h2>我们的四个立场</h2>
     <div class="grid">
-      <div class="card"><h3>梁案与模仿</h3><ul><li><a href="./research/r2/">梁案之后：模仿犯罪和“借案恐吓”</a></li><li><a href="./research/r7/">梁案三名被告：各走哪条法律路</a></li><li><a href="./research/r8/">为什么梁案还没有按仇恨犯罪起诉</a></li></ul><p class="note"><a href="./research/#梁案与模仿">全部 3 篇</a></p></div>
-      <div class="card"><h3>仇恨与言论</h3><ul><li><a href="./research/r1/">轻贱链：为什么有人把亚裔的命看得这么轻</a></li><li><a href="./research/r9/">反亚裔仇恨的数字：哪个版本是真的</a></li><li><a href="./research/r10/">网上的话，会不会变成街上的拳头</a></li></ul><p class="note"><a href="./research/#仇恨与言论">全部 4 篇</a></p></div>
-      <div class="card"><h3>我们为什么沉默</h3><ul><li><a href="./research/r3/">为什么很多华人被欺负了也不说</a></li><li><a href="./research/r12/">投票、入籍、参选：华人的声音为什么小</a></li><li><a href="./research/r13/">被欺负之后：心里的伤也要治</a></li></ul><p class="note"><a href="./research/#我们为什么沉默">全部 3 篇</a></p></div>
-      <div class="card"><h3>法律与少年司法</h3><ul><li><a href="./research/r14/">未成年人杀人，各州怎么审：纽约 12 岁的缺口</a></li><li><a href="./research/r15/">Murder is murder：修法的路、反方的理由、我们的回答</a></li><li><a href="./research/r16/">报警之外：你可能不知道的 10 条权利</a></li></ul><p class="note"><a href="./research/#法律与少年司法">全部 5 篇</a></p></div>
-      <div class="card"><h3>历史与结盟</h3><ul><li><a href="./research/r19/">驱逐运动：一场几乎没人坐牢的屠杀史</a></li><li><a href="./research/r20/">从排华法到 Wong Kim Ark：华人一开始就用法律反抗</a></li><li><a href="./research/r21/">日裔为什么站在我们这边</a></li></ul><p class="note"><a href="./research/#历史与结盟">全部 7 篇</a></p></div>
-      <div class="card"><h3>家庭与下一代</h3><ul><li><a href="./research/r26/">孩子在学校被欺负：学校必须做什么</a></li><li><a href="./research/r27/">学校教不教亚裔历史：各州的法律</a></li><li><a href="./research/r28/">让孩子既有根，也会应对：家里怎么谈</a></li></ul><p class="note"><a href="./research/#家庭与下一代">全部 3 篇</a></p></div>
-      <div class="card"><h3>职场</h3><ul><li><a href="./research/r5/">竹子天花板：华人在职场上被卡在哪里</a></li><li><a href="./research/r31/">争取起薪、争取功劳：可以练出来的两件事</a></li></ul><p class="note"><a href="./research/#职场">全部 2 篇</a></p></div>
-      <div class="card"><h3>数据与社区行动</h3><ul><li><a href="./research/r4/">谁在伤害亚裔：街头数据怎么说</a></li><li><a href="./research/r6/">还没人回答好的十个问题</a></li><li><a href="./research/r29/">华人社区的六种力量：别的社区是怎么做成的</a></li></ul><p class="note"><a href="./research/#数据与社区行动">全部 4 篇</a></p></div>
+      <div class="card stance"><b>梁杰财案是反亚裔暴力</b><p>这是华人社区的定性，依据是案情、同期多起针对华人的袭击和疫情以来的模式。</p><small>官方状态：没有按仇恨犯罪起诉。检方 12 月 24 日最新表态：还没有发现偏见动机证据。</small></div>
+      <div class="card stance"><b>Murder is murder</b><p>够年龄杀人，就够年龄按成人受审、受罚。我们推动把这一点写进法律，同时让每一起案件都被抓到、被起诉。</p><small>纽约现行法：13 到 15 岁涉谋杀可按成人起诉，12 岁只能进家事法庭。</small></div>
+      <div class="card stance"><b>危险正在从个人变成系统</b><p>中美关系越紧张，在美华人越容易被当作“敌国的人”。二战时的日裔就经历过，所以很多日裔来声援梁案游行。</p><small>据百人会统计，26 个州出现过 63 部针对中国公民的土地法案。</small></div>
+      <div class="card stance"><b>看清别人，也看清自己</b><p>别的群体对我们的伤害要拿数据说清楚，不给任何族裔定罪。我们自己的弱项，比如不敢开口、怕事、少参与、不懂法，也要正视和训练。</p><small>这是学院所有研究的共同原则。</small></div>
     </div>
   </div></div>
 
-<div class="band rule"><div class="wrap">
-  <h2>升维：从会维权到有力量</h2>
-  <p>法律只是一种力量。我们还研究另外六种，每一种都先学别的群体已经走通的路。</p>
-</div></div>
-<div class="band"><div class="wrap"><div class="grid" id="power"></div></div></div>
-</section>
-
-<!-- RESOURCES -->
-<section class="view" id="v-resources">
-  <div class="band"><div class="wrap">
-    <h2>资源目录</h2>
-    <p class="lede">第一版先列全国性机构。每家的服务范围、语言和联系方式，上线前逐一核实并标注日期。</p>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>机构</th><th>做什么</th><th>和学院的关系</th></tr></thead>
-      <tbody>
-        <tr><td>Stop AAPI Hate</td><td>事件登记和年度报告，有中文表格</td><td>引用数据，引导读者登记</td></tr>
-        <tr><td>亚美法律辩护和教育基金（AALDEF）</td><td>法律援助、民权诉讼</td><td>转介法律个案</td></tr>
-        <tr><td>Asian Americans Advancing Justice</td><td>政策倡导、法律热线</td><td>转介，修法合作</td></tr>
-        <tr><td>美华协会（OCA）</td><td>全国分会网络、公民参与</td><td>结盟、分会活动</td></tr>
-        <tr><td>百人会（Committee of 100）</td><td>华裔形象和政策研究</td><td>引用调查数据</td></tr>
-        <tr><td>华人权益促进会（CAA）</td><td>湾区华人民权，Stop AAPI Hate 发起方之一</td><td>加州本地合作</td></tr>
-        <tr><td>日裔美国人公民联盟（JACL）</td><td>日裔民权，12 月 7 日就梁案发表声明</td><td>跨族裔结盟</td></tr>
-        <tr><td>纽约州受害人服务办公室（OVS）</td><td>医药费、心理咨询、误工、丧葬补偿，有中文表格</td><td>写进紧急求助和法律库</td></tr>
-        <tr><td>加州受害人补偿委员会（CalVCB）</td><td>同上，不要求公民身份</td><td>写进紧急求助和法律库</td></tr>
-        <tr><td>纽约亚美律师协会（AABANY）</td><td>曼哈顿、布鲁克林、法拉盛每月免费法律咨询</td><td>转介法律个案</td></tr>
-        <tr><td>辟谣吧（华人权益促进会）</td><td>中文网络谣言核查，已记录 600 多条</td><td>中文资讯核实合作</td></tr>
-        <tr><td>NAACP LDF 和纽约 NAACP</td><td>黑人民权；LDF 和 AALDEF 发表联合声明</td><td>跨族裔结盟</td></tr>
-      </tbody>
-    </table></div>
-  </div></div>
-</section>
-
-<!-- STORIES -->
-
-
-
-
-<!-- AI -->
-
-<!-- SUPPORT -->
-<section class="view" id="v-support">
-  <div class="band"><div class="wrap">
-    <h2>支持我们 <span class="note" lang="en">· Support us</span></h2>
-    <p class="lede">亚裔挺身学院免费开放。你的支持，帮助我们继续核实事实、整理证据、做课程，让每个华人家庭在需要的时候有知识、有方法。</p>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:24px">
-      <div class="card"><h3>$3</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn red" href="https://buy.stripe.com/8x26oJ2N8a2x9pv4UE7g403" target="_blank" rel="noopener">支持 $3</a></p></div>
-      <div class="card"><h3>$5</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn red" href="https://buy.stripe.com/6oUcN72N8caFeJPfzi7g404" target="_blank" rel="noopener">支持 $5</a></p></div>
-      <div class="card"><h3>$10</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn red" href="https://buy.stripe.com/bJeaEZfzU5Mh317aeY7g405" target="_blank" rel="noopener">支持 $10</a></p></div>
-      <div class="card"><h3>$20</h3><p>一次支持</p><p style="margin-top:14px"><a class="btn red" href="https://buy.stripe.com/aFafZj0F0gqV45bcn67g406" target="_blank" rel="noopener">支持 $20</a></p></div>
-    </div>
-    <div class="card" style="margin-top:20px"><h3>自由金额 · Buy us a coffee</h3><p>金额你定，多少都是站出来。</p><p style="margin-top:14px"><a class="btn red" href="https://donate.stripe.com/9B67sKbuddBk08I5DP3F600" target="_blank" rel="noopener">自由金额支持</a></p></div>
-    <p class="note" style="margin-top:18px">点击金额后会打开 Stripe 安全结账页面。谢谢你和我们一起站出来。</p>
-  </div></div>
-</section>
-
-</main>
+</section></main>
 
 <footer class="band"><div class="wrap">
-  <p><b>亚裔挺身学院</b> · 第一版 v1.0 · 2026 年 12 月 26 日 · 数据版本 2026-12-26.1</p>
-  <p>本站提供法律常识，不构成法律意见。社区定性和法律状态分开写。不公开任何未成年人和私人的身份信息。中国政府、中国政治和中国人是三回事。</p>
-  <p><a href="./corrections/" style="color:inherit">更正记录</a> · <a href="./en/" lang="en" style="color:inherit">English</a></p>
+  <p><b>亚裔挺身学院</b>，第一版，2026 年 12 月 26 日。数据版本 2026-12-26.1。</p>
+  <p>本站提供法律常识，不构成法律意见。社区定性和法律状态分开写。不公开任何未成年人和私人的身份信息。中国人不代表中国政府的任何观点，本站也不代表任何政府。</p>
+  <p><a href="./corrections/" style="color:inherit">更正记录</a>　<a href="./en/" lang="en" style="color:inherit">English</a></p>
   <div class="cite"><span>引用本页：</span><code id="citetxt"></code><button type="button" id="citebtn">复制引用</button><span id="citenote" role="status"></span></div>
 </div></footer>
 
+<script src="./assets/tiles.js"></script>
+<script>
+(()=>{
+ const L=[{"s": "m03", "c": "M03", "t": "遇到暴力和骚扰时怎么办：最慌的那几秒钟说什么、做什么", "p": "先保命，再讲理：往人多、有监控、有工作人员的地方走。", "q": "在电梯里有人推你、骂你。电梯门开了，对方还挡在门口。你第一句话说什么？往哪里走？"}, {"s": "m04", "c": "M04", "t": "取证和报警：让事情留下记录，让警察写进报告", "p": "打 911 先说地点，再说发生了什么，要翻译就说“Mandarin”或“Cantonese”。", "q": "你在酒店被骚扰，前台说“监控我们会看看”。你要怎么说，才能让他们真的把录像保存下来？"}, {"s": "m04q", "c": "M04Q", "t": "我或孩子被警察盘问时：先要律师", "p": "你被怀疑做了什么，和你是受害人，是两种情况，说的话完全不同。", "q": "对方家长报警说你先动手，警察来敲门问你“发生了什么”。你的第一句话是什么？"}, {"s": "m06", "c": "M06", "t": "心理创伤支持：事情过去了，心里还没过去", "p": "受了惊吓、睡不着、不敢出门，是正常反应，不是你软弱。", "q": "家里老人被骂过以后不肯再一个人出门。你会怎么开口和他聊？第一句说什么？"}, {"s": "m07", "c": "M07", "t": "家长和青少年：孩子在学校被欺负，家长怎么做", "p": "学校在法律上必须处理种族欺凌，不是“孩子之间的事”。", "q": "孩子回家说同学叫他“virus”。你今晚给老师写的邮件，第一句写什么？"}, {"s": "m01", "c": "M01", "t": "认识歧视和仇恨犯罪：先把名字叫对", "p": "歧视、骚扰、偏见事件、仇恨犯罪是四件不同的事，各有各的去处。", "q": "有人在超市排队时说“你们中国人把病毒带来了”，没有动手。按这一课的表，这属于哪一类？你可以向谁报告？"}, {"s": "m02", "c": "M02", "t": "法律常识：刑事、民事和少年司法", "p": "刑事案是政府告被告，民事案是你自己告对方要赔偿，两条路可以同时走。", "q": "检察官决定不起诉打你的人。你还能做什么？（提示：想想民事那条路。）"}, {"s": "m05", "c": "M05", "t": "法律援助和维权：报警之外，你还能做什么", "p": "报警之后还可以自己告；刑事判得轻甚至不起诉，民事照样可以打。", "q": "孩子被同学打伤，对方家长说“小孩子打架而已”。按这一课，你有哪几条路可以要赔偿？期限分别是多久？"}, {"s": "m08", "c": "M08", "t": "媒体素养：识别谣言、举报仇恨、讲好我们的事", "p": "转发前做五个检查：谁发的、哪天、哪里、原始来源、有没有官方说法。", "q": "家族群里转来一段“某地又有华人被打死”的视频，没有日期和地点。你会怎么回？"}, {"s": "m10", "c": "M10", "t": "历史脉络：歧视在美国和加拿大一再重演", "p": "19 世纪的排华暴力很少有人受罚，“有罪不罚”让暴力一再发生。", "q": "孩子问“为什么有人叫我们滚回中国去”。用这一课的一段历史，你会怎么讲给他听？"}, {"s": "m09", "c": "M09", "t": "社区组织和倡导：把愤怒变成能改变法律的行动", "p": "从转发核实消息到组织社区，有五级行动，每个人都能从 5 分钟的第一级开始。", "q": "你只有 15 分钟。按这一课的电话话术，给你选区的州议员打一个电话，你会说哪三句话？"}];
+ const $=id=>document.getElementById(id),d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=L[day%L.length];
+ $("td-lt").textContent="今天学一课："+x.t;$("td-lp").textContent=x.p;$("td-lq").textContent=x.q;$("td-ll").href="./academy/"+x.s+"/";
+ fetch("./tracker/data/daily.json").then(r=>r.json()).then(j=>{$("td-asof").textContent="更新到 "+j.as_of;(j.headline||[]).slice(0,3).forEach(h=>{const li=document.createElement("li");li.textContent=h;$("td-news").appendChild(li)})}).catch(()=>{$("td-asof").textContent="今天的更新没读到，请直接打开追踪页。"});
+ Tiles.build($("hb"),"span");
+ fetch("./tracker/data/duel.json").then(r=>r.json()).then(j=>{
+  const s={};for(const e of j.events){const x=s[e.r]||(s[e.r]={v:0,p:0,h:0}),ok=e.g==="A"||e.g==="B";if(e.s==="a")ok?x.v++:x.p++;else if(ok)x.h++}
+  let v=0,p=0;document.querySelectorAll("#hb [data-c]").forEach(t=>{const x=s[t.dataset.c];if(!x)return;if(x.v){t.classList.add("v");v++}else if(x.p){t.classList.add("p");p++}if(x.h)t.insertAdjacentHTML("beforeend","<b>"+x.h+"</b>")});
+  $("hbcap").innerHTML="<b>"+v+" 个州省</b>已经有人站出来，另有 "+p+" 个有活动预告。红色数字是已核实的仇恨事件。";
+ }).catch(()=>{});
+})();
+</script>
 <script>
 {
-const cases=[
-{d:"2026-12-12",p:"波士顿 MBTA 地铁",t:"梁案悼念集会后，两名华人女性在地铁上被威胁“活该被踩”",s:"MBTA 交通警察 12 月 15 日说已看到视频、已开始调查，未见逮捕",f:["transit","liang"],r:"B"},
-{d:"2026-12-10",p:"加州 Caltrain",t:"一名女子踢华人男子三次，模仿他的口音，说“你会是下一个”，旁边乘客没有干预",s:"圣马特奥县警长办公室调查，准备移交地检",f:["transit","liang"],r:"B"},
-{d:"2026-12-05",p:"纽约下东区美甲店",t:"一名女子边骂梁案集会边砸店，打伤员工，把华人店主拖出店外殴打，喊“Chinese get out”",s:"纽约警方确认为仇恨犯罪；截至 12 月 10 日未加控仇恨罪",f:["liang"],r:"B"},
-{d:"2026-11-25",p:"布鲁克林 D 线",t:"梁杰财被三名未成年人围殴、踩头，12 月 4 日去世",s:"17 岁被告被控谋杀；案发时 12 岁男孩在家事法庭；无仇恨罪指控",f:["transit","fatal","minor"],r:"A",k:"#liang"},
-{d:"2026-11-20",p:"纽约华埠",t:"62 岁的余金（Jin Yu）在家中被勒死，室友被打成脑出血",s:"25 岁男子被控二级谋杀，不准保释",f:["fatal"],r:"B"},
-{d:"2026-02-20",p:"多伦多市中心",t:"三名行人被从背后踢打并遭种族辱骂，一人在地铁扶梯上被打头",s:"12 岁和 14 岁两名女孩被控伤害；警方按反东亚裔仇恨犯罪调查",f:["transit","minor","hate"],r:"B"},
-{d:"2025-10-29",p:"纽约地铁",t:"45 岁男子被打下站台掉进轨道，施暴者逃跑时喊反亚裔辱骂；同一人当天连袭 5 名亚裔",s:"以仇恨犯罪起诉，10 项罪名",f:["transit","hate"],r:"A"},
-{d:"2023-01-11",p:"印第安纳州 Bloomington 公交车",t:"印第安纳大学华裔学生被刺头部 7 到 10 刀，施暴者说她是中国人、是“敌人”",s:"联邦仇恨犯罪认罪，判 72 个月",f:["transit","hate"],r:"A"},
-{d:"2022-11-19",p:"纽约时代广场接驳线",t:"三人抢座位，骂一名亚裔男子“Asian pig”，拳打脚踢",s:"19 岁女子以仇恨犯罪起诉",f:["transit","hate"],r:"B"},
-{d:"2022-01-15",p:"纽约时代广场站",t:"华裔女性 Michelle Go 被从背后推下轨道，被进站列车撞死",s:"被控二级谋杀；被认定无受审能力，至今未审",f:["transit","fatal"],r:"B"},
-{d:"2021-04-23",p:"纽约东哈林",t:"61 岁华人马耀攀（Yao Pan Ma）捡罐子时被打倒、被反复踩头，8 个月后去世",s:"以仇恨犯罪认罪一级过失杀人，判 22 年",f:["fatal","hate"],r:"B"},
-{d:"2021-03-16",p:"亚特兰大",t:"三家按摩店枪击，8 人遇难，其中 6 人是亚裔女性",s:"一县认罪终身监禁；另一县检方按佐治亚仇恨犯罪法求处死刑",f:["fatal","hate"],r:"B"},
-{d:"2021-01-28",p:"旧金山",t:"84 岁泰裔老人 Vicha Ratanapakdee 晨练时被全速撞倒，两天后去世，引发全国 #StopAsianHate",s:"陪审团裁定过失杀人；2026 年 3 月判决，报道的刑期说法不一，待核对判决书",f:["fatal"],r:"B"},
-{d:"2020-07-14",p:"布鲁克林本森赫斯特",t:"两名男孩扇一名 89 岁华人老太耳光，并点燃她的衣服",s:"两名 13 岁男孩被捕，三级伤害",f:["minor"],r:"B"}
-];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tagName={transit:"地铁公交",fatal:"致死",hate:"仇恨犯罪",minor:"未成年施暴者",liang:"梁案之后"};
-const list=document.getElementById("caselist");
-function draw(f){
-  list.innerHTML=cases.filter(c=>f==="all"||c.f.includes(f)).map(c=>`<div class="case"><div class="d">${esc(c.d)}<small>${esc(c.p)}</small></div><div><h3>${c.k?`<a href="${c.k}">${esc(c.t)}</a>`:esc(c.t)}</h3><p><b>官方状态：</b>${esc(c.s)}</p>${c.f.map(x=>`<span class="tag${x==="hate"?" r":""}">${tagName[x]}</span>`).join("")}<span class="tag">可靠度 ${esc(c.r)}</span></div></div>`).join("");
-}
-draw("all");
-document.getElementById("chips").addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  for(const x of document.querySelectorAll("#chips button"))x.setAttribute("aria-pressed",x===b?"true":"false");
-  draw(b.dataset.f);
-});
 const states=[["宾夕法尼亚",10],["佛罗里达",0],["夏威夷",0],["华盛顿",0],["纽约",13],["佐治亚",13],["伊利诺伊",13],["内华达",13],["得克萨斯",14],["马萨诸塞",14],["加拿大（成人刑）",14],["新泽西",15],["加利福尼亚",16]];
 document.getElementById("bars").innerHTML=states.map(([n,a])=>`<div class="bar"><span>${esc(n)}</span><i class="${n==="纽约"||n==="加利福尼亚"?"r":""}" style="width:${Math.max(4,a/18*100)}%"></i><b>${a===0?"不限":a+" 岁"}</b></div>`).join("");
-const fbi=[["2019",161],["2020",279],["2021",746],["2022",499],["2023",407],["2024",379],["2025",339]];
-document.getElementById("fbi").innerHTML=fbi.map(([y,n])=>`<div class="bar"><span>${y} 年</span><i class="${n===746?"r":""}" style="width:${n/746*100}%"></i><b>${n}</b></div>`).join("");
-const power=[
-["经济力量","合法的抵制和定向消费。最高法院 1982 年判定，为政治目的的和平抵制受言论自由保护。","整理湾区和纽约华人商会名单，研究抵制的法律边界"],
-["叙事力量","事件发生后几小时内用英文讲清楚。哥大研究发现，微信上辟谣文章的阅读量只有谣言的约四十分之一。","列出华裔英文创作者，设计“事件后 6 小时”回应模板"],
-["法律防卫","志愿律师网络和法律基金。黑人民权的法律辩护基金 1957 年完全独立运作，是治理的样板。","调研华人律师协会的公益项目，估算小型法律基金的规模"],
-["参政管道","选民登记、学区委员会和市议会候选人、议员办公室职员。日裔赔偿运动从 750 多人作证走到 1988 年立法。","统计纽约和湾区华裔民选官员，找出下一次学区选举时间"],
-["安全科技","社区预警、一键取证、监测网上仇恨。犹太社区安全网络 2024 年收到 5,409 份报告。","先走正规报告渠道，绝不公开嫌疑人；设计学院自己的投稿流程"],
-["代际传承","全美约 20 万学生上周末中文学校。研究显示讲文化和历史有帮助，只警告孩子被歧视反而会让他们更觉得自己不属于这里。","设计一套中文学校可用的 6 节课大纲，先在一所学校试讲"]];
-document.getElementById("power").innerHTML=power.map(([t,a,b])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(a)}</p><p style="margin-top:8px;color:var(--ink)"><b>第一步：</b>${esc(b)}</p></div>`).join("");
-const views=["home","help","track","liang","cases","reform","academy","playbook","law","research","resources","support","about"];
-const blocks={track:[["track","追踪中心"],["./tracker/","实时追踪"],["liang","梁杰财案"],["cases","事件档案"],["reform","修法追踪"],["./weekly/","周报"],["./stories/","亲历案例"]],learn:[["academy","三层十模块"],["playbook","应对话术"],["./videos/","视频库"],["law","法律库"],["research","研究"],["./research/","研究简报"],["resources","资源"]],support:[["support","支持我们"]],about:[["about","方法、隐私与版本"],["./verify/","我们怎么核实"],["./contribute/","投稿和指出错误"],["./corrections/","更正记录"]]};
+const views=["home","help","reform","playbook","resources","support","about"];
+// 这些栏目已经合并到各自的目录页，老链接自动转过去
+const moved={track:"tracker/",liang:"tracker/#case",cases:"tracker/#cases",academy:"academy/",law:"law/",research:"research/"};
+const blocks={learn:[["./academy/","课程"],["./academy/practice/","情境小练习"],["playbook","应对话术"],["./scenarios/","情景话术库"],["./videos/","视频库"],["./research/","研究"],["resources","资源"]],law:[["./law/","法律库"],["reform","修法追踪"],["./facts/","期限和电话"]],about:[["about","方法、隐私与版本"],["./verify/","我们怎么核实"],["./contribute/","写下你的经历"],["./corrections/","更正记录"]]};
 const blockOf=v=>Object.keys(blocks).find(k=>blocks[k].some(([x])=>x===v))||"";
-const titles={home:"首页",help:"紧急求助"};for(const k in blocks)for(const [x,t] of blocks[k])titles[x]=t;
-const crt=[
-["CRT-20270111-02","2027-01-11 10:30（美东）","MIN-P-20261125-02 家事法庭出庭，本人到庭","LSN-M02-01 纽约家事法庭怎么处理 12 岁和 15 岁的案子"],
-["CRT-20270111-03","2027-01-11（钟点未公开）","MIN-P-20261125-03 家事法庭程序继续，是否本人到庭未定","LSN-M02-01"],
-["—","2027-01-12","纽约市议会地铁安全听证会，具体时间和报名方式待公布","LSN-M09-01 听证会上两分钟怎么讲"],
-["BILL-FED-EO14443","2027-01-24","司法部示范州法的意见截止（行政令 14443）","LSN-M09-02 怎么给联邦机构提交意见"],
-["CRT-20270208-01","2027-02-08（钟点未公开）","MIN-P-20261125-01 在布鲁克林最高法院出庭","LSN-M02-02 少年被按成人起诉是什么意思"],
-["BILL-NY-S9938A","2026-12-23","Jacky's Law（S9938A）发回委员会并删除施行条款，2027 年要用新编号重新提出","LSN-M09-03 一个法案怎么变成法律"]];
-document.getElementById("crt").innerHTML=crt.map(r=>`<tr>${r.slice(0,3).map(c=>`<td>${esc(c)}</td>`).join("")}<td><a href="${(r[3].match(/LSN-M(\d\d)/)||[])[1]?"./academy/m"+r[3].match(/LSN-M(\d\d)/)[1]+"/":"#academy"}">${esc(r[3])}</a></td></tr>`).join("");
-const speech=[["B4 非人化（比作猪、狗等）",142],["B5 指责受害者、淡化暴力",158],["B6 点名威胁（含“下一个就是你”）",69]];
-document.getElementById("speech").innerHTML=speech.map(([n,c])=>`<div class="bar"><span>${esc(n)}</span><i class="${c===158?"r":""}" style="width:${c/158*100}%"></i><b>${c}</b></div>`).join("");
-const week=[
-["梁案","1 月 11 日家事法庭庭期：MIN-P-20261125-02 本人到庭，上午 10:30。","LSN-M02-01 纽约家事法庭怎么处理少年案子"],
-["修法","S9938A 在 12 月 23 日发回委员会，Jacky's Law 要在 2027 年用新编号重新提出。","LSN-M09-03 一个法案怎么变成法律"],
-["同类事件","12 月 10 日 Caltrain 上有人对华人男子说“你会是下一个”，县警长办公室在调查。","LSN-M04-01 当场怎么取证和报警"]];
-document.getElementById("week").innerHTML=week.map(([t,a,l])=>`<div class="case"><div class="d">${esc(t)}</div><div><p>${esc(a)}</p><a class="learn" href="${(l.match(/LSN-M(\d\d)/)||[])[1]?"./academy/m"+l.match(/LSN-M(\d\d)/)[1]+"/":"#academy"}">延伸学习 ${esc(l)}</a></div></div>`).join("");
-const mods=[
-[1,"M03","遇到暴力和骚扰时怎么办","当场五句话、离开、求助。","./academy/m03/"],[1,"M04","取证和报警","拍脸、录视频、911 怎么说、谁先报警谁是报案人。","./academy/m04/"],[1,"M04Q","我或孩子被警察盘问时","先要律师。加州 17 岁以下必须先和律师谈；纽约要通知父母。","./academy/m04q/"],[1,"M06","心理创伤支持","事后的害怕和愤怒，孩子和长辈怎么照顾。","./academy/m06/"],[1,"M07","家长和青少年","怎么和孩子谈歧视，孩子被欺负找学校。","./academy/m07/"],
-[2,"M01","认识歧视和仇恨犯罪","歧视、骚扰、偏见事件、仇恨犯罪的区别。","./academy/m01/"],[2,"M02","法律常识","刑事和民事、各州差异、少年司法。","./academy/m02/"],[2,"M05","法律援助和维权","受害人补偿、民事起诉、找律师。","./academy/m05/"],[2,"M08","媒体素养","识别谣言和仇恨言论，怎么举报。","./academy/m08/"],[2,"M10","历史脉络","排华法案、日裔集中营、陈果仁案到今天。","./academy/m10/"],
-[3,"M09","社区组织和倡导","写信、听证会发言、媒体三句话、跨族裔结盟、修法路径。","./academy/m09/"]];
-for(const n of [1,2,3])document.getElementById("lay"+n).innerHTML=mods.filter(m=>m[0]===n).map(([,c,t,d,h])=>`<a class="card" href="${h}" style="text-decoration:none;display:block"><b>${c}</b><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join("");
+const titles={home:"首页",help:"紧急求助",support:"支持我们"};for(const k in blocks)for(const [x,t] of blocks[k])titles[x]=t;
 const cor=[
 ["COR-20261226-01","未成年人代号统一用数据包的 A 套：-01 是 17 岁，-02 是案发时 12 岁的男孩，-03 是 15 岁女孩。"],
 ["COR-20261226-02","1 月 11 日的 11:30 是 12 月 10 日听证的时间；1 月 11 日 -02 是 10:30，-03 钟点未公开。"],
@@ -877,29 +397,30 @@ const cor=[
 ["COR-20261226-09","美国华人联盟称组织了 90 多场集会，包括纽约、费城和华盛顿特区；没有找到国家广场游行的来源。"],
 ["COR-20261226-10","Lanza 宣布他的版本，还没有法案编号。"],
 ["COR-20261226-11","改为“合法永久居民”，入境年份没有找到原始来源。"],
-["COR-20261226-12","初次安置最长 18 个月，过了 18 岁再延长须本人同意。"],["COR-20261226-13","可靠度等级改用全站统一标准：A 只指官方文件，两家媒体互相印证是 B，单一来源的 C 级不上公开页。"],["COR-20261226-14","波士顿梁案悼念后的地铁威胁事件：地点改为“波士顿 MBTA 地铁”，不写具体线路；状态改为 MBTA 交通警察 12 月 15 日说已看到视频、已开始调查。"],["COR-20261226-15","时代广场接驳线“Asian pig”案和本森赫斯特 89 岁老人被点火案补上第二个独立来源，从 C 级改为 B 级。"]];
+["COR-20261226-12","初次安置最长 18 个月，过了 18 岁再延长须本人同意。"],["COR-20261226-13","可靠度等级改用全站统一标准：A 只指官方文件，两家媒体互相印证是 B，单一来源的 C 级不上公开页。"],["COR-20261226-14","波士顿梁案悼念后的地铁威胁事件：地点改为“波士顿 MBTA 地铁”，不写具体线路；状态改为 MBTA 交通警察 12 月 15 日说已看到视频、已开始调查。"],["COR-20261226-15","时代广场接驳线“Asian pig”案和本森赫斯特 89 岁老人被点火案补上第二个独立来源，从 C 级改为 B 级。"],["COR-20261226-16", "德州 SB 17：原写“包括短期租赁”，更正为不满一年的租约不受限制；上诉已于 2025 年 12 月 11 日维持驳回。"],["COR-20261226-17", "加州学校投诉的上诉期限：原写“收到答复后 15 天”，更正为“学区调查报告日期起 30 天内”。"],["COR-20261226-18", "司法部社区关系服务处：原写“已关闭”，更正为“2025 年 9 月起被裁撤，裁员通知后来撤回，诉讼还没有结束，目前不要当作求助渠道”。"],["COR-20261226-19", "纽约受害人补偿：原写“不看移民身份”，更正为“申请不要求社会安全号，官方列出的条件里没有移民身份这一项”。"],["COR-20261226-20", "两个都叫 Jacky's Law 的提案内容不同，分开写。"],["COR-20261226-21", "伊利诺伊：补上 16 岁起一级谋杀直接进成人法院；纽约 12 岁被告的安置补上可以逐年延长。"],["COR-20261226-22", "加州民权厅投诉期限写得太笼统：仇恨暴力、商家和住房歧视一般 1 年，就业歧视 3 年。"],["COR-20261226-23", "联邦教育部民权办公室的 180 天，按联邦规章改为从歧视发生之日起算，不再写“最后一次歧视行为后”。"],["COR-20261226-24", "2025 年 10 月 29 日纽约地铁案：受害人是被踢打后自己跳下轨道躲避，不是“被打下站台”。"],["COR-20261226-25", "余金案：12 月 9 日大陪审团以一级谋杀罪起诉，原来写的是二级谋杀。"],["COR-20261226-26", "Vicha Ratanapakdee 案刑期补上：2026 年 3 月 26 日判 8 年，暂缓执行，改为缓刑监管。"],["COR-20261226-27", "追踪页里 S9938A 的说法统一为“发回委员会并删除施行条款”，不再写“撤回”“搁置”“停摆”。"],["COR-20261226-28","首页“未成年人”六个数字：2,800 起移送成人法院，原写占“全部案件”约 1%，更正为占正式立案的 1%；65% 判缓刑，补上“被裁定有违法行为的案件里”；亚裔学生 9.0% 来自另一项校内调查，不能和 34.0% 直接比；411,350 名受害者只含凶杀、绑架和重伤害三类。"]];
 document.getElementById("cor").innerHTML=cor.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");
-document.getElementById("dlbtn").addEventListener("click",()=>{const out=cases.map(c=>({date:c.d,place:c.p,summary:c.t,official_status:c.s,source_grade:c.r,tags:c.f}));navigator.clipboard.writeText(JSON.stringify({dataset_version:"2026-12-26.1",records:out},null,2)).then(()=>{document.getElementById("dlnote").textContent="已复制"}).catch(()=>{document.getElementById("dlnote").textContent="复制没成功"})});
 document.getElementById("citebtn").addEventListener("click",()=>{navigator.clipboard.writeText(document.getElementById("citetxt").textContent).then(()=>{document.getElementById("citenote").textContent="已复制"}).catch(()=>{document.getElementById("citenote").textContent="复制没成功，可以手动选中复制"})});
-const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
-const sha=async buf=>hex(await crypto.subtle.digest("SHA-256",buf));
 const $=id=>document.getElementById(id);
-const pick=n=>{const x=document.querySelector(`input[name=${n}]:checked`);return x?x.parentElement.textContent.trim():""};
-const stamp=()=>{const d=new Date(),z=-d.getTimezoneOffset(),p=n=>String(Math.abs(n)).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${z>=0?"+":"-"}${p(Math.trunc(z/60))}:${p(z%60)}`};
 
 function route(){
-  const h=location.hash.slice(1);const v=views.includes(h)?h:"home";
+  const h=location.hash.slice(1);if(h in moved){location.replace("./"+moved[h]);return}
+  const v=views.includes(h)?h:"home";
   for(const x of views)document.getElementById("v-"+x).classList.toggle("on",x===v);
   const b=blockOf(v);
-  for(const a of document.querySelectorAll("#nav a"))a.toggleAttribute("aria-current",a.dataset.b===b);
+  for(const a of document.querySelectorAll("#nav a"))a.dataset.b===(b||v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
   $("sub").innerHTML=b?`<div class="wrap">${blocks[b].map(([x,t])=>`<a href="${x.startsWith(".")?x:"#"+x}"${x===v?" aria-current=\"page\"":""}>${esc(t)}</a>`).join("")}</div>`:"";
   $("citetxt").textContent=`亚裔挺身学院.《${titles[v]||"首页"}》. 数据版本 2026-12-26.1, 更新于 2026-12-26. ${location.origin+location.pathname}#${v}`;
   if(h&&views.includes(h))window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
+document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;const el=$(a.dataset.jump);if(el){e.preventDefault();el.scrollIntoView({behavior:"smooth"})}});
+fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.counts,p=m.pending;
+ $("coverage").innerHTML=[["地图上的事件和行动",c.map,p.map_action],["公众表态",c.voices,p.voices],["网上言论",c.rhetoric,p.rhetoric],["梁案时间线",c.timeline,p.timeline]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+ $("covasof").textContent="数据截至 "+m.as_of+"。"}).catch(()=>{$("coverage").innerHTML='<tr><td colspan="3">暂时没读到，请看追踪中心。</td></tr>'});
 }
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
-<script>(function(){var r=document.documentElement,b=document.getElementById("theme-toggle");try{var t=localStorage.getItem("asu-theme");if(t)r.dataset.theme=t}catch(e){}function label(){var dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;b.textContent=dark?"浅色":"深色"}label();b.addEventListener("click",function(){var dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("asu-theme",r.dataset.theme)}catch(e){}label()})})();</script>
-<script defer src="assets/chatbot.js"></script></body>
+<script defer src="./assets/chatbot.js"></script>
+<script src="./assets/ui.js" defer></script>
+</body>
 </html>

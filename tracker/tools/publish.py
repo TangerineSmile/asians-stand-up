@@ -8,7 +8,8 @@
 - 公开页面只放 A、B 级。C 级只以「待核实」条数出现（不放原话、标题、来源）。D 级不采用。
 - 反向非人化（PH-18）不公开原话。原话最多 80 字，常见辱骂词遮字，去掉 @账号。
 - 发布闸门：任一公开数据集条数比上次少，或一次多出 30% 以上，停止发布；核对后加 --force，并在 tracker/CHANGELOG.md 写原因。
-- 同时生成：CSV 下载、manifest.json、home.json（给主站首页的小块）、duel.json 和对局看板页 tracker/duel/index.html。
+- 同时生成：CSV 下载、manifest.json、home.json、duel.json（棋盘）、duel-extra.json（每一墩和对弈）。
+- official.json 和 landmarks.json 不归本脚本管，见 tools/official.py 和 tracker/METHOD.md，本脚本不会改动它们。
 """
 import argparse, csv, json, os, re, sys, datetime
 from collections import Counter, defaultdict
@@ -171,18 +172,13 @@ def main():
             "offline": sum(1 for e in cur if e["channel"] == "offline" and e["verification"] in AB)}
     w("duel", duel)
     extra_p = os.path.join(a.src, "duel-extra.json")
-    tpl_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "duel.tpl.html")
-    if os.path.exists(extra_p) and os.path.exists(tpl_p):
+    if os.path.exists(extra_p):
         extra = json.load(open(extra_p, encoding="utf-8"))
         cnt = Counter(e["phrase_id"] for e in cur)
         for d in extra.get("debate", []):
             if d.get("ph") in cnt:
                 d["n"] = cnt[d["ph"]]
-        dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-        html = open(tpl_p, encoding="utf-8").read().replace("__DATA__", dump(duel)).replace("__EXTRA__", dump(extra))
-        out = os.path.join(a.dst, "..", "duel", "index.html")
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w", encoding="utf-8").write(html)
+        w("duel-extra", extra)
     print("已发布", json.dumps(man, ensure_ascii=False))
 
 
