@@ -1,4 +1,4 @@
-/* 站内助手（法律边界审核后的版本，2026-12-26，Groq 超范围路由）
+/* 站内助手（法律边界审核后的版本，2026-12-26）
    默认只在访客自己的浏览器里查本站内容，问题不会离开这台设备。
    RELAY 填上转发程序的网址以后才会接 AI；接之前要先征得访客同意，AI 的回答还要过 checkAI 这一关，过不了就退回本站原文。
    规则改动请先看《法律安全边界审核》。 */
@@ -213,19 +213,19 @@
     const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
     try {
       const r = await fetch(RELAY, {method: 'POST', signal: c.signal, headers: {'content-type': 'application/json'}, body: JSON.stringify({v: 2, q: scrub(q), lang: zh ? 'zh' : 'en', state: st, context: hits.map(h => ({title: h.title + (h.h ? ' / ' + h.h : ''), text: h.x.replace(/¦/g, ' ').slice(0, 800)}))})});
-      if (!r.ok) return ''; const a = String((await r.json()).answer || '').trim(); return checkAI(a, hits) ? a : '';
-    } catch { return ''; } finally { clearTimeout(t); }
+      if (!r.ok) return '【调试】接口状态 '+r.status; const a = String((await r.json()).answer || '').trim(); return checkAI(a, hits) ? a : '';
+    } catch (e) { return '【调试】请求失败：'+e.message; } finally { clearTimeout(t); }
   }
 
   async function askGeneral(q, zh, st) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
     try {
       const r = await fetch(RELAY, {method: 'POST', signal: c.signal, headers: {'content-type': 'application/json'}, body: JSON.stringify({v: 3, q: scrub(q), lang: zh ? 'zh' : 'en', state: st})});
-      if (!r.ok) return ''; const a = String((await r.json()).answer || '').trim();
-      if (a.length < 20 || a.length > 3000) return '';
+      if (!r.ok) return '【调试】接口状态 '+r.status; const a = String((await r.json()).answer || '').trim();
+      if (a.length < 20 || a.length > 3000) return '【调试】回答长度 '+a.length+'：'+a;
       if (/(一定|肯定|必然)(能|会|可以)|(明显|显然|属于|构成)(违法|犯罪|歧视)|你有权(利)?(起诉|获得|要求)|you have the right to|you should sue|this is a hate crime|guarantee/i.test(a)) return '';
       return a;
-    } catch { return ''; } finally { clearTimeout(t); }
+    } catch (e) { return '【调试】请求失败：'+e.message; } finally { clearTimeout(t); }
   }
   /* ---------- 界面 ---------- */
   const css = document.createElement('style');
