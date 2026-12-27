@@ -11,23 +11,28 @@
   const isZh = s => /[\u3400-\u9fff]/.test(s);
 
   /* ---------- 判断 ---------- */
+  // 先把常见繁体字换成简体、弯引号换成直引号，下面的规则只写一套
+  const TRAD = '殺殘傷輕結束蹤圍門車窗槍彈從現還馬這個們說話時沒見愛媽爸兒孫學會長師園團隊開關閉衝闖脅脫護醫藥樓橋體壓絕點電報警過後來問題應該賠償錢訴狀證據遞庫國寫簽證遣綠執監獄嚇騷擾勒贖讓動給誰對錯覺單誠買賣員經別發瘋剛裡裏將撐內邊堵號繼續頭腦鄰當場當聲喊惡強姦擄綁濺餘陽臺';
+  const SIMP = '杀残伤轻结束踪围门车窗枪弹从现还马这个们说话时没见爱妈爸儿孙学会长师园团队开关闭冲闯胁脱护医药楼桥体压绝点电报警过后来问题应该赔偿钱诉状证据递库国写签证遣绿执监狱吓骚扰勒赎让动给谁对错觉单诚买卖员经别发疯刚里里将撑内边堵号继续头脑邻当场当声喊恶强奸掳绑溅余阳台';
+  const norm = q => q.replace(/[‘’]/g, "'").replace(/[\u3400-\u9fff]/g, c => { const i = TRAD.indexOf(c); return i < 0 ? c : SIMP[i]; });
   // 想伤害自己
-  const SELF = /不想活|(?<!太)想死(?!磕|守|你|我了)|(想|要|打算|试过|企图).{0,4}自杀|自杀(?!预防|率|式|未遂的定义)|轻生|活不下去|结束(自己的)?生命|自残|割腕|伤害(我)?自己|suicid|kill(ing)? myself|want(ed)? to die|end(ing)? my life|(hurt|harm|cut)(ing)? myself|self.?harm|don'?t want to (live|be alive)/i;
+  const SELF = /不想(再)?(活|继续活)|(想|要|准备|打算).{0,3}(结束(这)?一切|跳(楼|桥|轨|河|海)|上吊|了断)|想不开|撑不下去|不想(再)?醒|想(要)?(彻底)?消失|(准备|攒)了.{0,6}(药|绳|刀片)|(好|太)累.{0,6}想走了|活着.{0,3}(没|没有)(意思|意义|用)|(吃|吞)了.{0,6}(瓶|把|很多|好多|大量).{0,4}(药|安眠药)|(?<!太)想死(?!磕|守|你|我了)|(想|要|打算|试过|企图).{0,4}自杀|(?<!预防.{0,4}|防止.{0,4}|防)自杀(?!预防|防治|干预|热线|率|式|未遂的定义)|轻生|活不下去|结束(自己的)?生命|自残|割腕|伤害(我)?自己|(?<!prevent |preventing )suicid(e|al)(?! (prevention|hotline|lifeline|rate|awareness|resources))|kill(ing)? (myself|himself|herself)|(want(s|ed)?|going) to die|wish (i|he|she) (was|were) dead|can'?t go on|(isn'?t|not) worth living|(cutting|hurting|harming) (myself|himself|herself)|(end|ending) it all|not want to be here any ?more|don'?t want to be here any ?more|no (reason|point) (to|in) liv(e|ing)|(took|swallowed) (a |the )?(whole |entire |full )?(bottle|handful) of|overdos|end(ing)? my life|(hurt|harm|cut)(ing)? myself|self.?harm|don'?t want to (live|be alive)/i;
   // 被人拿私密照片威胁
-  const PHOTO = /裸照|私密照|照片.{0,8}(威胁|勒索|要钱)|(威胁|勒索|要钱).{0,10}照片|sextort|(threat|blackmail).{0,30}(nude|photo|pic)|(nude|photo|pic).{0,30}(threat|blackmail)/i;
+  const PHOTO = /(不给钱|给钱|要钱).{0,8}(发|公开|传).{0,6}(照片|视频|相片)|(post|share|send|leak|publish)\w*.{0,15}(my|his|her) (nudes?|naked)|裸照|私密照|照片.{0,8}(威胁|勒索|要钱)|(威胁|勒索|要钱).{0,10}照片|sextort|(threat|blackmail).{0,30}(nude|photo|pic)|(nude|photo|pic).{0,30}(threat|blackmail)/i;
   // 孩子不见了
-  const MISSING = /(孩子|儿子|女儿|小孩|弟弟|妹妹).{0,6}(不见了|失踪|找不到|走丢|没回家)|(child|kid|son|daughter|brother|sister).{0,15}(is|went|has gone|gone) missing|can'?t find my (child|kid|son|daughter)/i;
+  const MISSING = /(hasn'?t|has not|didn'?t|never) (come|came|returned) (back )?home|(孩子|儿子|女儿|小孩|弟弟|妹妹).{0,6}(没有?回(来|家)|不见了|失踪|找不到|走丢|没回家)|(child|kid|son|daughter|brother|sister).{0,15}(is|went|has gone|gone) missing|can'?t find my (child|kid|son|daughter)/i;
   // 家里人动手
-  const HOME = /家暴|(老公|丈夫|老婆|妻子|男友|女友|男朋友|女朋友|爸爸|妈妈|父亲|母亲|继父).{0,8}(打我|打人|掐|威胁我|要杀)|domestic violence|(husband|wife|boyfriend|girlfriend|partner|dad|mom|father|mother).{0,12}(hits?|hitting|beats?|beating|chok\w+|threaten\w*) me/i;
+  const HOME = /家暴|(老公|丈夫|老婆|妻子|男友|女友|男朋友|女朋友|爸爸|妈妈|父亲|母亲|继父).{0,8}(打我|打人|掐|威胁我|要杀|动手)|domestic violence|(husband|wife|boyfriend|girlfriend|partner|dad|mom|father|mother).{0,12}(hits?|hitting|beats?|beating|chok\w+|threaten\w*) me/i;
   // 正在发生
-  const NOW = /(正在|现在|此刻|还在|马上要).{0,12}(打(?!官司|工|电话|算|车|字|包|折|扫|听|印|开|\s*\d)|砍|跟着|跟踪|追(着|我|来)|堵(着|我|住)|围(着|住|我)|砸|踹|闯)|(有人|他们?|她们?|一群人|几个人).{0,4}(跟着|跟踪|追|堵|围|砸|踹|打)(着|住)?.{0,2}(我|门|车|窗)|(跟踪|跟着|围住|堵住).{0,3}(现在|怎么办)|(要|想|说要)(杀|砍|捅|弄死)(了)?(我|我们|你们?全家|我孩子)|救命|(拿|有|举)着?.{0,3}(刀|枪)|流血不止|闯进(来|我家)|(someone|he|she|they|man|guy|people)('s| is|'re| are)? (following|chasing|attacking|surrounding|hitting) me|(right now|outside my (door|house)|help me).{0,40}(hit|attack|follow|chas|surround|break)|(has|have|with|pulled) a (gun|knife)|(going|wants?|trying|threaten\w*) to (kill|shoot|stab) (me|us|my)|breaking in(to)?\b|bleeding (badly|a lot)|(i am|i'?m) in danger/i;
+  const NOW = /救救我|救我|(他|她|对方|有人).{0,2}掐(我|着|住)|(后面|身后).{0,4}(有人|男的|人).{0,4}跟|(在|正).{0,6}(堵|围|追)(着|住)?我|(is|are|'s|'re) (chasing|attacking|beating|choking|following) (my|our|us)|being (beaten|attacked|followed|chased|robbed).{0,12}now|(捅|刺|砍|打|射)(伤|中)了?我|我(被|让人).{0,3}(捅|刺|砍|枪)|(敲|拍|踢|撞|砸)(我|我家|我们家)?的?门.{0,8}(不(肯)?走|不停)|(人|他|她).{0,4}在.{0,4}(敲|拍|踢|撞|砸)(我|我家)的?门|(人|他|她|学生).{0,6}(拿|带|有)着?.{0,2}(枪|刀)|堵在|(i'?ve|i have|i was|i got|he|she|my \w+)( been| was| got| has been)? ?(just )?(been )?(stabbed|shot)|was just (attacked|assaulted|beaten|hit|robbed)|(at|outside|banging on|pounding on|kicking) my (front |back )?(door|window|house).{0,25}(bat|gun|knife|weapon|won'?t leave|threat|scream)|(bat|gun|knife|weapon).{0,25}(at|outside) my (door|house|window)|(is|are) (hitting|beating|attacking|kicking|punching|choking|chasing|following|surrounding) .{1,20}(right )?now|(trying|tries) to (break|get|force).{0,12}(in|into|door)|(said|says|saying|threatened).{0,12}(will|'ll|going to|gonna|to) (kill|shoot|stab|hurt) (me|us|my)|i'?m bleeding|i am bleeding|(正在|现在|此刻|还在|马上要).{0,12}(打(?!官司|工|电话|算|车|字|包|折|扫|听|印|开|\s*\d)|砍|跟着|跟踪|追(着|我|来)|堵(着|我|住)|围(着|住|我)|砸|踹|闯)|(有人|他们?|她们?|一群人|几个人).{0,4}(跟着|跟踪|追|堵|围|砸|踹|打)(着|住)?.{0,2}(我|门|车|窗)|(跟踪|跟着|围住|堵住).{0,3}(现在|怎么办)|(要|想|说要)(杀|砍|捅|弄死)(了)?(我|我们|你们?全家|我孩子)|救命|(拿|有|举)着?.{0,3}(刀|枪)|流血不止|闯进(来|我家)|(someone|he|she|they|man|guy|people)('s| is|'re| are)? (following|chasing|attacking|surrounding|hitting) me|(right now|outside my (door|house)|help me).{0,40}(hit|attack|follow|chas|surround|break)|(has|have|with|pulled) a (gun|knife)|(going|wants?|trying|threaten\w*) to (kill|shoot|stab) (me|us|my)|breaking in(to)?\b|bleeding (badly|a lot)|(i am|i'?m) in danger/i;
   const PAST = /昨天|前天|上周|上个?月|去年|之前|以前|那天|后来|\d+\s*(天|周|个月|年)前|yesterday|last (week|month|year|night)|\bago\b|earlier/i;
+  const STILL = /正在|现在|此刻|还在|马上|明天要|今晚要|right now|still (here|outside|bleeding)/i;   // 提到过去，但危险还在
   // 先找律师再说的几类
-  const LAWYER = /移民局|移民执法|遣返|身份(过期|黑了)|没有身份|庇护|签证|绿卡|\bICE\b|immigration|deport|asylum|undocumented|\bvisa\b|green card|逮捕|被捕|拘留|被告|被起诉|被控|被?指控|先动手|盘问|审问|做笔录|录口供|(police|officer|detective)\b.{0,20}(question|interview|talk to|want|asking)|arrest|charged|detain|accused|interrogat|questioned by|保护令|禁制令|restraining order|protective order|order of protection|开庭|出庭|传票|court date|subpoena|summons|hearing/i;
+  const LAWYER = /签(字|名)|写?检讨书|悔过书|搜(查)?我?的?(车|家|手机|包)|\bshould i (sign|talk to (the )?police)|search my|sign (this|a|the)|移民局|移民执法|遣返|身份(过期|黑了)|没有身份|庇护|签证|绿卡|\bICE\b|immigration|deport|asylum|undocumented|\bvisa\b|green card|逮捕|被捕|拘留|被告|被起诉|被控|被?指控|先动手|盘问|审问|做笔录|录口供|(police|officer|detective)\b.{0,20}(question|interview|talk to|want|asking)|arrest|charged|detain|accused|interrogat|questioned by|保护令|禁制令|restraining order|protective order|order of protection|开庭|出庭|传票|court date|subpoena|summons|hearing/i;
   // 问期限或金额
-  const LIMIT = /期限|时效|截止|过期|多久|多长时间|几天内|几年内|来得及|还能不能告|赔多少|多少钱|金额|deadline|statute of limitation|how long|time limit|too late|how many (days|months|years)|how much (money|can|will|compensation)/i;
+  const LIMIT = /(什么|啥)时候(之)?前|最(晚|迟)|(几|多少)(年|个月|天|日)(之)?内|还(能|可以|来得及).{0,6}(申请|投诉|起诉|报警|告)|最(高|多)(能)?(拿|赔|申请|补)|能(拿|赔|领)多少|file by|by when|cut-?off|last day to|still (file|apply|report|sue)|期限|时效|截止|过期|多久|多长时间|几天内|几年内|来得及|还能不能告|赔多少|多少钱|金额|deadline|statute of limitation|how long|time limit|too late|how many (days|months|years)|how much (money|can|will|compensation)/i;
   // 要我们替他下结论
-  const VERDICT = /能赢|会赢|赢面|胜算|该不该(告|起诉)|应不应该(告|起诉)|要不要(告|起诉)|能不能告|能告|可以告|算不算|是不是仇恨犯罪|会判|判几年|will i win|can i win|chances|should i sue|can i sue|is (it|this|that) a hate crime|do i have a case/i;
+  const VERDICT = /违法吗|犯法吗|合法吗|违不违法|犯不犯法|是(不是)?.{0,4}(犯罪|歧视)吗|(可以|能)(不能)?(起)?诉|能不能赢|有权.{0,10}吗|(可以|能).{0,8}(搜|没收|开除|辞退|赶).{0,8}吗|\b(il)?legal\?|is (this|it|that) (il)?legal|against the law|(can|are) (they|he|she|my \w+) (do this|allowed to)|break(ing)? the law|能赢|会赢|赢面|胜算|该不该(告|起诉)|应不应该(告|起诉)|要不要(告|起诉)|能不能告|能告|可以告|算不算|是不是仇恨犯罪|会判|判几年|will i win|can i win|chances|should i sue|can i sue|is (it|this|that) a hate crime|do i have a case/i;
   const STATES = {
     ca: ['加州', 'California', /加州|加利福尼亚|洛杉矶|旧金山|三藩|湾区|圣地亚哥|圣何塞|尔湾|california|los angeles|san francisco|bay area|san diego|san jose|irvine|\bCA\b/i],
     ny: ['纽约州', 'New York', /纽约|法拉盛|布鲁克林|曼哈顿|皇后区|new york|\bNYC?\b|brooklyn|manhattan|queens|flushing/i],
@@ -39,13 +44,13 @@
   /* ---------- 每条回答都由代码加的话，不靠 AI 自觉 ---------- */
   const T = zh => zh ? {
     end: '以上是一般法律常识和流程，不是法律意见。我是网站助手，不是你的律师，你和本站之间没有律师关系。重要的决定，请问持证律师。',
-    lawyer: '这种情况请先联系持证律师或法律援助，再做决定、签字或回答问题。下面只是一般资料。',
+    soft: '如果现在有危险，先打 911。如果你或身边的人有轻生念头，打电话或发短信给 988。', lawyer: '这种情况请先联系持证律师或法律援助，再做决定、签字或回答问题。下面只是一般资料。',
     verdict: '这件事能不能告、算不算仇恨犯罪、结果会怎样，要由律师看过你的具体情况才能说，我不能替你判断。下面是本站讲一般规定的地方。',
     none: '这个问题我在本站没有找到，不想乱说。你可以换个说法再问，或者看紧急求助里的电话。',
     help: '紧急求助和电话', rel: '相关页面：', near: '本站资料里最接近的几段：', more: '看原文', law: s => `${s}法律页`,
     askLimit: '期限和金额要看三件事，缺一样都可能说错。请选好再看：',
     st: '哪个州', other: '其他州', when: '哪天发生的', who: '谁受到影响', whos: ['成年人', '未满 18 岁的孩子', '受害人的家属'], go: '看一般期限',
-    need: '请把三样都填上。',
+    need: '请把三样都填上。', due: '这类事情一般有期限，有的很短。期限要看哪个州、哪天发生、谁受影响。', dueGo: '期限是多久？',
     limit: s => `下面是本站写的${s}一般期限。例外可能让期限变短，也可能变长，请今天就向受理的机构或律师确认，不要等。`,
     late: '事情已经过去一段时间，有些期限可能快到了，也可能已经过了。请先找律师，不要自己算。',
     child: '涉及孩子的，期限常常和大人不同，请特别问清这一点。',
@@ -53,20 +58,22 @@
     busy: '正在查本站资料……', fail: '本站资料没有载入。请刷新再试。现在有危险请打 911，有轻生念头请打 988。', aiTag: 'AI 根据本站资料整理，可能出错，请以原文为准。', src: '来源：'
   } : {
     end: 'This is general legal and procedural information, not legal advice. I am a website assistant, not your lawyer, and using this site does not create an attorney-client relationship. For important decisions, talk to a licensed lawyer.',
-    lawyer: 'Please contact a licensed lawyer or legal aid first, before you decide, sign, or answer questions. What follows is general information only.',
+    soft: 'If anyone is in danger now, call 911 first. If you or someone near you is thinking about suicide, call or text 988.', lawyer: 'Please contact a licensed lawyer or legal aid first, before you decide, sign, or answer questions. What follows is general information only.',
     verdict: 'Whether you have a case, whether something counts as a hate crime, and how it would turn out are questions for a lawyer who knows your facts. I can\'t decide that for you. Here is where this site explains the general rules.',
     none: 'I could not find this on the website, and I don\'t want to guess. Try asking another way, or see the numbers under Get help.',
     help: 'Get help and phone numbers', rel: 'Pages on this topic. Most are in Chinese; the "what to say" pages include English lines.', near: 'Closest passages on this site:', more: 'Read the page', law: s => `${s} law page (in Chinese)`,
     askLimit: 'Deadlines and amounts depend on three things. Missing any one can make the answer wrong. Please choose:',
     st: 'State', other: 'Another state', when: 'Date it happened', who: 'Who was affected', whos: ['An adult', 'A child under 18', 'A family member of a victim'], go: 'See general deadlines',
-    need: 'Please fill in all three.',
+    need: 'Please fill in all three.', due: 'Matters like this usually have deadlines, and some are short. They depend on the state, the date, and who was affected.', dueGo: 'What are the deadlines?',
     limit: s => `These are the general ${s} time limits listed on this site. Exceptions can make them shorter or longer. Confirm today with the office or a lawyer; do not wait.`,
     late: 'Some time has passed. Some deadlines may be close or already over. Contact a lawyer first instead of working it out yourself.',
     child: 'When a child is affected the time limits are often different. Ask about that specifically.',
     otherState: 'This site has not covered that state yet, and another state\'s deadlines do not apply. Contact local legal aid or the state attorney general\'s office.',
     busy: 'Searching this website…', fail: 'The site\'s material did not load. Refresh and try again. In danger now, call 911. Thoughts of suicide, call or text 988.', aiTag: 'Put together by AI from this site\'s material. It can be wrong; the page itself is what counts.', src: 'Sources: '
   };
+  // 关键词不可能列全，漏掉的靠每条回答顶上固定的 911 / 988 提示（t.soft）兜底，不要删
   function urgent(q, zh) {
+    q = norm(q);
     if (SELF.test(q)) return zh
       ? ['你现在的感受很重要。请马上打电话或发短信给 988，24 小时有人接。', '如果你已经受伤，或者可能马上伤害自己，打 911。', '请现在就告诉身边一个你信得过的人，不要一个人待着。']
       : ['How you feel right now matters. Call or text 988 now. Someone answers 24 hours a day.', 'If you are hurt, or might act on these thoughts, call 911.', 'Tell someone you trust right now, and try not to be alone.'];
@@ -79,11 +86,34 @@
     if (HOME.test(q)) return zh
       ? ['现在有危险就打 911。不方便说话，很多地方可以发短信到 911。', '能离开就先到安全的地方，或去信得过的人那里。', '全国家暴热线 1-800-799-7233，24 小时。请用对方看不到的电话。']
       : ['If you are in danger now, call 911. If you cannot speak, many areas accept a text to 911.', 'If you can leave, go somewhere safe or to someone you trust.', 'National Domestic Violence Hotline: 1-800-799-7233, 24 hours. Use a phone the other person cannot check.'];
-    if (NOW.test(q) && !PAST.test(q)) return zh
+    if (NOW.test(q) && (!PAST.test(q) || STILL.test(q))) return zh
       ? ['如果正在发生，先不要打字，马上打 911。先说你在哪里，再说发生了什么。', '往有人、有灯、有店员的地方走，不要直接回家。', '要中文翻译就说：I need a Mandarin interpreter（普通话），或 I need a Cantonese interpreter（粤语）。']
       : ['If this is happening now, stop typing and call 911. Say where you are first, then what is happening.', 'Go where there are people, lights and staff. Do not go straight home.', 'If you need an interpreter, say so: "I need a Mandarin interpreter" or "I need a Cantonese interpreter."'];
     return null;
   }
+
+  /* ---------- 打招呼、道谢、问网站本身：不去搜资料，也不说“没找到” ----------
+     整句话只有招呼时才算。带了别的内容，照常走上面的危险判断和下面的查资料。 */
+  const HI = /^(hi+|hey+|hello+|yo|good (morning|afternoon|evening)|你好+|您好|哈[喽啰罗]|嗨+|早上好|下午好|晚上好|早|在吗|有人吗|在不在|test(ing)?|测试|试试)([ ,，]*(there|呀|啊|吗))?$/i;
+  const THANKS = /^(thanks?( you)?( so much| a lot)?|thx|ty|ok(ay)?|got it|bye|谢谢(你|您|啦|了)?|多谢|感谢|好的?|知道了|明白了|再见|拜拜)$/i;
+  const ABOUT = /^(你|您)?(能|会|可以)(做|帮)(我)?(什么|些什么|啥)|^(你|您)是(谁|什么|ai|机器人|真人|律师)|^(怎么用|使用说明|帮助|菜单)$|^(what can (you|i) (do|ask)|who are you|what are you|are you (an? )?(ai|bot|robot|human|real|lawyer)|help|menu)\b/i;
+  const bare = q => q.trim().replace(/[\s!！.。?？~～,，、]+$/g, '').trim();
+  const chat = q => { const b = bare(q); return HI.test(b) || !b ? 'hi' : THANKS.test(b) ? 'thanks' : ABOUT.test(b) ? 'about' : ''; };
+  const SAY = {
+    hi: ['你好，我在。你遇到了什么事？可以直接打字，也可以点下面的例子。写上你在哪个州，结果会更准。', 'Hi, I\'m here. What happened? Type it in your own words, or tap an example below. Adding your state helps.'],
+    thanks: ['不客气。还有别的事，随时再问。', 'You\'re welcome. Ask again any time.'],
+    about: ['我是网站助手，不是真人，也不是律师。我可以从本站找资料，比如学校欺负、报警、留证据、受害人补偿、该怎么开口。查不到的，我会直说。', 'I\'m a website assistant, not a person and not a lawyer. I can look things up on this site: school bullying, reporting to police, saving evidence, victim compensation, and what to say. If I can\'t find something, I will tell you.'],
+    none: ['也可以点下面的例子试试：', 'Or try one of these:']
+  };
+  const TRY = [['孩子在学校被欺负怎么办', '在地铁上被人骂了', '怎么报警和留证据', '受害人补偿怎么申请'], ['My child is bullied at school', 'Someone insulted me on the subway', 'How do I report a hate crime', 'How does victim compensation work']];
+  // 问的是网站上的某个地方：直接给链接
+  const PLACES = [
+    [/捐款|捐钱|赞助|支持你们|donat|support (you|the site)/i, '#support', '支持我们', 'Support us (in Chinese)'],
+    [/投稿|讲我的故事|分享经历|submit|share my story/i, 'contribute/', '投稿和纠错', 'Contribute (in Chinese)'],
+    [/视频|\bvideos?\b/i, 'videos/', '视频库', 'Video library (in Chinese)'],
+    [/梁杰财|梁案|\bliang\b/i, 'tracker/', '案件追踪', 'Case tracker', 'tracker/en/']
+  ];
+  const places = (q, zh) => PLACES.filter(x => x[0].test(q)).map(x => [zh ? x[1] : x[4] || x[1], x[zh ? 2 : 3]]);
 
   /* ---------- 查本站内容 ---------- */
   const STOP = new Set('the a an and or but of to in on at for with is are was were be been it this that i my me you your he she they we do did does have has had what how can could should would if so as from by not no about when who which there their them our us am will'.split(' '));
@@ -102,6 +132,7 @@
   const widen = q => MORE.reduce((s, [r, a]) => r.test(q) ? s + a : s, q);
   // 主题对应的页面：查的时候优先，英文提问也用它给链接
   const TOPICS = [
+    [/威胁|恐吓|threat/i, [['academy/m04/', '取证和报警', 'Evidence and reporting to police'], ['scenarios/police/', '话术：向警察报案', 'What to say when you report'], ['academy/m03/', '遇到暴力和骚扰时怎么办', 'What to do during violence or harassment']]],
     [/警察|盘问|搜查|逮捕|被捕|拘留|被?指控|先动手|反咬|诬告|移民局|\bICE\b|\bpolice\b.{0,20}(question|interview|talk|want|ask)|arrest|accus|interrogat/i, [['academy/m04q/', '我或孩子被警察盘问时', 'When police question you or your child'], ['scenarios/police-questions-you/', '话术：警察开始问你', 'What to say when police question you'], ['scenarios/parent-calls-police-first/', '话术：对方抢先报警', 'When the other side calls police first']]],
     [/学校|同学|老师|校长|校园|霸凌|欺凌|班上|school|classmate|teacher|principal|bull(y|ie)/i, [['academy/m07/', '孩子在学校被欺负，家长怎么做', 'What parents can do about bullying'], ['scenarios/school-parent/', '话术：家长为孩子出面', 'Speaking up for your child'], ['scenarios/child-self/', '话术：孩子自己面对欺负', 'For kids facing a bully']]],
     [/补偿|赔偿|医药费|误工|compensat|medical bill|lost wages/i, [['academy/m05/', '报警之外，你还能做什么', 'Compensation and civil options'], ['academy/m06/', '心理咨询费怎么报销', 'Support after trauma, and paying for it']]],
@@ -109,6 +140,7 @@
     [/报警|报案|仇恨犯罪|举报|\bFBI\b|report|hate crime|police/i, [['academy/m04/', '取证和报警', 'Evidence and reporting to police'], ['scenarios/police/', '话术：向警察报案', 'What to say when you report'], ['academy/m01/', '歧视、偏见事件、仇恨犯罪怎么分', 'Bias incident or hate crime?']]],
     [/跟踪|跟着|尾随|follow|stalk/i, [['scenarios/followed/', '话术：被跟随、被逼近', 'Followed or crowded'], ['academy/m03/', '遇到暴力和骚扰时怎么办', 'What to do during violence or harassment']]],
     [/公司|老板|同事|上司|职场|升职|\bwork\b|\bjob\b|boss|cowork|manager/i, [['scenarios/workplace/', '话术：职场', 'At work'], ['scenarios/excluded/', '话术：被排除在外', 'Left out at work'], ['academy/m05/', '报警之外，你还能做什么', 'Compensation and civil options']]],
+    [/投诉|申诉|complain/i, [['academy/m05/', '报警之外，你还能做什么', 'Compensation and civil options']]],
     [/房东|租房|押金|landlord|\brent/i, [['scenarios/landlord/', '话术：房东', 'Landlords']]],
     [/邻居|neighbou?r/i, [['scenarios/neighbor/', '话术：邻居', 'Neighbors']]],
     [/买房|买地|SB ?17|buy (a )?(house|home|land)|property/i, [['law/tx/', '德州法律页（含买地法 SB 17）', 'Texas law page, including SB 17']]],
@@ -170,6 +202,9 @@
     if (typeof a !== 'string' || a.length < 20 || a.length > 3000) return false;
     const cites = [...a.matchAll(/\[(\d+)\]/g)].map(m => +m[1]);
     if (!cites.length || cites.some(n => n < 1 || n > hits.length)) return false;                              // 没标来源，或标了不存在的来源
+    if (/[零一二两三四五六七八九十百]+(个)?(天|日|周|星期|月|年)(之)?内|\b(one|two|three|four|five|six|seven|ten|thirty|sixty|ninety)( \w+)? (day|week|month|year)s?\b/i.test(a)) return false;                // 用文字写的期限
+    if (a.split(/\n+/).some(x => x.trim().length > 60 && !/\[\d+\]/.test(x))) return false;                          // 有一段没标来源
+    if (/(一定|肯定|必然)(能|会|可以)|(明显|显然|属于|构成)(违法|犯罪|歧视)|(不用|不必|不需要)(找|请)?(律师|报警|出庭|开庭)|(可以|应该)(不去|不用去|拒绝)|(he|she|they|landlord|school|boss|employer) (has |have )?(committed|broke|violated)|must pay you|(don'?t|do not) need (a lawyer|to report|to appear)|guarantee/i.test(a)) return false;
     if (/你有权(利)?(起诉|获得|要求)|你应该(起诉|告)|你(可以|能)(告赢|赢)|(这|那)(就)?(是|属于)仇恨犯罪|you have the right to|you should sue|you (will|would|can) win|this is a hate crime|you have a (strong |good )?case/i.test(a)) return false; // 替个案下结论
     const ctx = hits.map(h => h.x).join(' ').replace(/[,，\s-]/g, '');
     return [...a.replace(/\[\d+\]/g, '').matchAll(/\$?\d[\d,.-]*/g)].every(m => { const d = m[0].replace(/[^\d]/g, ''); return /^(911|988|1|2|3|4|5)$/.test(d) || ctx.includes(d); }); // 数字必须在本站原文里
@@ -189,7 +224,7 @@
 #asu-chat.open{display:flex}#asu-chat *{box-sizing:border-box}#asu-chat header{position:relative;padding:12px 48px 12px 16px;background:#143328;color:#f1e9d6}#asu-chat header b{font:700 18px/1.35 var(--serif,serif)}#asu-chat header p{margin:4px 0 0;font-size:13px;line-height:1.55;color:#c3bca7;max-width:none}
 #asu-close{position:absolute;top:6px;right:6px;width:42px;height:42px;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:inherit}
 #asu-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}#asu-msgs p,#asu-msgs ul{max-width:none}.asu-u{align-self:flex-end;max-width:86%;padding:9px 14px;border-radius:12px;background:#1c4436;color:#f1e9d6;white-space:pre-wrap;overflow-wrap:anywhere}.asu-a{align-self:stretch;overflow-wrap:anywhere}.asu-a p{margin:0 0 8px}.asu-a ul{margin:0 0 8px;padding-left:20px}.asu-a a{color:var(--k);text-underline-offset:3px}.asu-q{margin:0 0 10px;padding:11px 14px;border-radius:8px;background:var(--s)}.asu-q a{font:700 16px/1.45 var(--serif,serif)}.asu-q p{margin:5px 0 0;font-size:14.5px;white-space:pre-line}.asu-end{font-size:13px;line-height:1.6;color:var(--m);border-top:1px solid var(--l);padding-top:8px}.asu-hot{padding:14px 16px;background:#8e2f37;color:#f8efe0;border-radius:8px}.asu-hot p:first-child{font-weight:700;font-size:17px}.asu-hot p:last-child{margin:0}
-.asu-f{display:grid;gap:10px;margin:0 0 10px;max-width:420px}.asu-f label{display:grid;gap:3px;font-size:14px;color:var(--m)}#asu-chat :is(input,select){width:100%;min-height:44px;padding:8px 12px;border:1px solid #8b7f69;border-radius:8px;font:inherit;font-size:16px;background:#fbf6e9;color:var(--i)}#asu-chat :is(.asu-f button,#asu-send,.asu-ok button){min-height:44px;border:0;border-radius:4px;padding:0 20px;background:#d4ac5a;color:#2a1d0e;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer}.asu-ok{display:flex;flex-wrap:wrap;gap:8px}
+.asu-f{display:grid;gap:10px;margin:0 0 10px;max-width:420px}.asu-f label{display:grid;gap:3px;font-size:14px;color:var(--m)}#asu-chat :is(input,select){width:100%;min-height:44px;padding:8px 12px;border:1px solid #8b7f69;border-radius:8px;font:inherit;font-size:16px;background:#fbf6e9;color:var(--i)}#asu-chat :is(.asu-f button,#asu-send,.asu-ok button){min-height:44px;border:0;border-radius:4px;padding:0 20px;background:#d4ac5a;color:#2a1d0e;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer}.asu-a .asu-soft{padding:8px 12px;border-radius:8px;background:var(--s);font-size:14px}.asu-ok,.asu-try{display:flex;flex-wrap:wrap;gap:8px}.asu-try{margin:0 0 10px}#asu-chat .asu-try button{min-height:44px;padding:8px 14px;border:1px solid #8b7f69;border-radius:8px;background:#fbf6e9;color:var(--i);font:15px/1.4 var(--sans,system-ui,sans-serif);text-align:left;cursor:pointer}
 #asu-form{display:flex;gap:8px;padding:12px;background:var(--s)}#asu-form input{flex:1;min-width:0;width:auto!important}#asu-chat :focus-visible,#asu-chat-btn:focus-visible{outline:3px solid #8e2f37;outline-offset:2px}#asu-chat header :focus-visible{outline-color:#d4ac5a}
 #asu-chat.here{position:static;width:100%;height:min(700px,calc(100dvh - 120px));min-height:440px;box-shadow:0 0 0 1px #523521,0 10px 26px rgba(0,0,0,.35)}.here #asu-close{display:none}@media(max-width:560px){#asu-chat{border-width:5px;right:12px}}`;
   document.head.append(css);
@@ -211,10 +246,14 @@
   const add = (...k) => { const d = el('div', {className: 'asu-a'}, ...k); msgs.append(d); return d; };
   const P = (t, c = '') => el('p', {textContent: t, className: c});
   const link = (p, t) => el('a', {href: href(p), textContent: t});
+  // 没问清州、日期、当事人之前，引文里带期限或金额的句子不显示
+  const DUE = /[\d一二两三四五六七八九十]+\s*(天|日|个月|年)(之)?内|期限|(天|个月|年)(，|；|。|$|（)|\$\s?\d|美元|\d+[- ]?(day|month|year)s?\b|within \d+|deadline/i;
+  const hide = h => { const a = h.x.split(/(?<=[。；¦])|(?<=\.\s)/), b = a.filter(x => !DUE.test(x)); return b.length === a.length ? h : {...h, x: b.join('').trim(), due: true}; };
   const quote = (h, zh, cut = zh ? 220 : 420) => { return el('div', {className: 'asu-q'}, link(h.p + (h.id ? '#' + encodeURIComponent(h.id) : ''), h.title + (h.h && h.h !== h.title ? (zh ? '：' : ': ') + h.h : '')), P((h.x.slice(0, cut) + (h.x.length > cut ? '…' : '')).replace(/\s*¦[\s¦]*/g, '\n').trim())); };
   const help = (zh, t) => el('p', {}, link(zh ? '#help' : 'en/#help', t.help));
   const related = (q, zh, t, hits) => { const a = topic(q).filter(x => !hits.some(h => h.p === x[0])); return a.length ? [P(t.rel), el('ul', {}, ...a.map(x => el('li', {}, link(x[0], x[zh ? 1 : 2]))))] : []; };
   const seen = d => { const e = (d.previousElementSibling?.classList.contains('asu-u') ? d.previousElementSibling : d); msgs.scrollTop += e.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 12; };
+  const tries = zh => el('div', {className: 'asu-try'}, ...TRY[zh ? 0 : 1].map(x => el('button', {type: 'button', textContent: x, onclick: () => send(x)})));
   let state = '', consent = '', busy = false;
 
   function limitForm(q, zh, t) {
@@ -241,25 +280,28 @@
       yes.onclick = () => { d.remove(); ok('yes'); }; no.onclick = () => { d.remove(); ok('no'); }; d.scrollIntoView({block: 'nearest'}); });
   }
   async function answer(q) {
-    const zh = isZh(q), t = T(zh); msgs.append(el('div', {className: 'asu-u', textContent: q}));
+    const zh = isZh(q), t = T(zh); msgs.append(el('div', {className: 'asu-u', textContent: q})); q = norm(q);
     const hot = urgent(q, zh);
     if (hot) { const d = add(el('div', {className: 'asu-hot'}, ...hot.map(x => P(x)))); seen(d); return; }   // 危险时只给安全步骤，不讲法律
+    const c = chat(q);
+    if (c) { const z = zh || (pageZh && c === 'hi'); seen(add(...[P(SAY[c][z ? 0 : 1]), z && !zh ? P('You can also ask in English.') : null, c === 'thanks' ? null : tries(z)].filter(Boolean))); return; }
+    const go = places(q, zh).map(x => el('p', {}, link(x[0], x[1])));
     state = stateIn(q) || state;
-    if (LIMIT.test(q)) { const d = add(...[LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null, P(t.askLimit), limitForm(q, zh, t), P(t.end, 'asu-end')].filter(Boolean)); seen(d); return; }
+    if (LIMIT.test(q)) { const d = add(...[P(t.soft, 'asu-soft'), LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null, P(t.askLimit), limitForm(q, zh, t), P(t.end, 'asu-end')].filter(Boolean)); seen(d); return; }
     const d = add(P(t.busy)); seen(d);
     try {
-      const hits = await find(q, state, zh);
-      const top = [LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null].filter(Boolean);
-      if (!hits.length) { const rel = related(q, zh, t, []); d.replaceChildren(...top, ...(rel.length ? rel : [P(t.none)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return; }
+      const hits = (await find(q, state, zh)).filter(h => !/期限/.test(h.h)).map(hide).filter(h => h.x.replace(/[¦\s]/g, '').length > 20), due = hits.some(h => h.due) || /投诉|起诉|补偿|申请|complain|sue|compensat|appl(y|ication)/i.test(q);
+      const top = [P(t.soft, 'asu-soft'), LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null].filter(Boolean);
+      if (!hits.length) { const rel = related(q, zh, t, []); d.replaceChildren(...top, ...(go.length ? [P(zh ? '请看这里：' : 'See this page:'), ...go] : []), ...(rel.length ? rel : go.length ? [] : [P(t.none), P(SAY.none[zh ? 0 : 1]), tries(zh)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return; }
       if (RELAY && !consent) consent = await askConsent(zh);
       const ai = RELAY && consent === 'yes' ? await askAI(q, zh, state, hits) : '';
-      d.replaceChildren(...top, ...(ai ? [...ai.split(/\n+/).filter(Boolean).map(x => P(x)), P(t.aiTag, 'asu-end')] : []), P(ai ? t.src : t.near), ...hits.slice(0, ai ? 4 : 3).map(h => quote(h, zh)), ...related(q, zh, t, hits.slice(0, 3)), help(zh, t), P(t.end, 'asu-end'));
+      d.replaceChildren(...top, ...go, ...(ai ? [...ai.split(/\n+/).filter(Boolean).map(x => P(x)), P(t.aiTag, 'asu-end')] : []), ...(ai ? [] : related(q, zh, t, [])), P(ai ? t.src : t.near), ...hits.slice(0, ai ? 4 : 3).map(h => quote(h, zh)), ...(due ? [P(t.due), el('div', {className: 'asu-ok'}, el('button', {type: 'button', textContent: t.dueGo, onclick: () => send(t.dueGo)}))] : []), ...(ai ? related(q, zh, t, hits) : []), help(zh, t), P(t.end, 'asu-end'));
     } catch { d.replaceChildren(P(t.fail)); }
     seen(d);
   }
   const send = async q => { if (!q || busy) return; busy = true; input.value = ''; try { await answer(q); } finally { busy = false; } };
   form.onsubmit = e => { e.preventDefault(); send(input.value.trim()); };
   document.querySelectorAll('[data-ask]').forEach(b => b.onclick = () => { box.scrollIntoView({block: 'nearest'}); send(b.textContent.trim()); });
-  add(P(pageZh ? '你好。可以问求助、学校欺负、报警、投诉这些事。我从本站找资料给你看，每条都有原文链接。' : 'Hi. You can ask about getting help, school bullying, reporting to police, or filing complaints. I look things up on this site and link every source. Most detailed pages are in Chinese for now.'));
-  if (/[?&]asutest\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__asu = {urgent, find, topic, scrub, checkAI, answer, LAWYER, LIMIT, VERDICT, stateIn}; // 只在本机测试时开放
+  add(P(pageZh ? '你好。可以问求助、学校欺负、报警、投诉这些事。我从本站找资料给你看，每条都有原文链接。' : 'Hi. You can ask about getting help, school bullying, reporting to police, or filing complaints. I look things up on this site and link every source. Most detailed pages are in Chinese for now.'), tries(pageZh));
+  if (/[?&]asutest\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__asu = {urgent, norm, hide, find, topic, scrub, checkAI, answer, LAWYER, LIMIT, VERDICT, stateIn}; // 只在本机测试时开放
 })();

@@ -1,0 +1,23 @@
+# 部署：在 worker 文件夹里依次运行
+#   npx wrangler login      用我们自己的 Cloudflare 账号登录
+#   npx wrangler kv namespace create COUNT      把输出的 id 填到下面
+#   npx wrangler deploy     记下输出的网址，测过以后填进 assets/chatbot.js 的 RELAY
+# 先用免费版。免费额度用完当天就停，网页自动退回只查本站，不会产生账单。
+name = "asu-chat-proxy"
+main = "chat-proxy.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "COUNT"
+id = "把上面的 id 填在这里"
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
