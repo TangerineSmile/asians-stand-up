@@ -3,7 +3,7 @@
   const TYPES=['知识点','概念','课程','研究','话术','法律','视频','亲历'];
   const st={q:'',topic:'',type:'',aud:'',reg:'',limit:40};
   let D,byId={},TZ={};const CH={};let ALL=null,ALLdone=false;
-  function loadChunk(n){if(!CH[n])CH[n]=fetch('./kb-detail-'+n+'.json?v=1227g').then(r=>r.json()).then(o=>{for(const id in o){const it=byId[id];if(it){Object.assign(it,o[id]);it._d=1}}});return CH[n]}
+  function loadChunk(n){if(!CH[n])CH[n]=fetch('./kb-detail-'+n+'.json?v=1227h').then(r=>r.json()).then(o=>{for(const id in o){const it=byId[id];if(it){Object.assign(it,o[id]);it._d=1}}});return CH[n]}
   function loadAll(){if(!ALL)ALL=Promise.all([...Array(D.chunks).keys()].map(loadChunk)).then(()=>{ALLdone=true});return ALL}
   const ready=it=>it.c===undefined||it._d;
   const href=u=>u?('..'+u):'';
@@ -62,7 +62,7 @@
     st.limit=9999;draw();const el=document.getElementById(id);if(el){el.scrollIntoView({block:'start'});const d=el.querySelector('details');if(d)d.open=true}});
   document.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||d.dataset.c===undefined)return;const id=d.dataset.id;
     loadChunk(+d.dataset.c).then(()=>{const sec=document.getElementById(id);if(!sec)return;sec.outerHTML=card(byId[id]);const n=document.getElementById(id);const nd=n&&n.querySelector('details');if(nd)nd.open=true})},true);
-  fetch('./kb-index.json?v=1227g').then(r=>r.json()).then(d=>{
+  fetch('./kb-index.json?v=1227h').then(r=>r.json()).then(d=>{
     D=d; d.items.forEach(i=>byId[i.id]=i); d.topics.forEach(t=>TZ[t.id]=t.zh);
     chips($('#f-topic'),d.topics.map(t=>[t.id,t.zh]),'topic');
     chips($('#f-type'),TYPES.filter(t=>d.items.some(i=>i.type===t)).map(t=>[t,t]),'type');
