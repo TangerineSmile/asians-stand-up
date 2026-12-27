@@ -4,7 +4,7 @@
    规则改动请先看《法律安全边界审核》。 */
 (() => {
   'use strict';
-  const RELAY = '';            // 例如 'https://asu-chat-proxy.zhouzongju.workers.dev/'。没测过就留空。
+  const RELAY = 'https://asu-chat-proxy.zhouzongju.workers.dev/';            // 例如 'https://asu-chat-proxy.zhouzongju.workers.dev/'。没测过就留空。
   const root = new URL('..', document.currentScript.src);
   const pageZh = !/^en/i.test(document.documentElement.lang || 'zh');
   const href = p => new URL(p, root).href;
