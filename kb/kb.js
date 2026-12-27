@@ -26,7 +26,7 @@
     return x.url?`<a href="${esc(href(x.url))}">${esc(x.title)}</a>`:`<a href="#${esc(id)}" data-go="${esc(id)}">${esc(x.title.length>28?x.title.slice(0,28)+'…':x.title)}</a>`}
   function card(it){
     const tp=(it.topics||[]).map(t=>`<span class="tag">${esc(TZ[t]||t)}</span>`).join('');
-    const meta=[it.type,it.kind&&it.type==='知识点'?it.kind:'',it.status&&it.status!=='有效'?it.status:'',
+    const meta=[it.type,it.kind&&it.type==='知识点'?it.kind:'',it.status==='并存'?'有不同说法':'',
       it.as_of?`核对 ${it.as_of}`:'',it.next_check?`下次核对 ${it.next_check}`:'',(it.region||[]).filter(r=>r!=='全美').join('、')].filter(Boolean).join(' · ');
     const title=(it.code?'<span class="kb-meta">'+esc(it.code)+' · </span>':'')+(it.url?`<a href="${esc(href(it.url))}">${esc(it.title)}</a>`:esc(it.title));
     let det='';
