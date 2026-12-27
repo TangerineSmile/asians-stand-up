@@ -39,10 +39,10 @@
   {
    "id": "FED-US-CRS",
    "jurisdiction": "全美",
-   "zh": "联邦司法部社区关系服务处（CRS）已于 2025 年 9 月 30 日关闭，不再是求助渠道。旧资料里还列着它。",
-   "en": "DOJ Community Relations Service closed Sept 30, 2025; not a help channel.",
-   "source": "Wikipedia（引政府和媒体报道）",
-   "url": "https://en.wikipedia.org/wiki/Community_Relations_Service",
+   "zh": "联邦司法部社区关系服务处（CRS）从 2025 年 9 月起被裁撤，2026 年 1 月裁员通知撤回，诉讼还没有结束。目前不要当作求助渠道。",
+   "en": "DOJ began dismantling the Community Relations Service in Sept 2025; layoffs were rescinded in Jan 2026 and litigation continues. Do not rely on it as a help channel.",
+   "source": "民权诉讼资料库（案件记录）",
+   "url": "https://clearinghouse.net/case/47081/",
    "checked": "2026-12-26",
    "next_check": "2027-06-26",
    "risk": "中"
@@ -94,7 +94,7 @@
   {
    "id": "NY-OVS",
    "jurisdiction": "纽约州",
-   "zh": "纽约受害人补偿（OVS）：1-800-247-8035；3 年内申请；2025 年 12 月 31 日起不一定要警察报告；不看移民身份。",
+   "zh": "纽约受害人补偿（OVS）：1-800-247-8035；3 年内申请；2025 年 12 月 31 日起不一定要警察报告；申请不要求社会安全号，官方列出的条件里没有移民身份这一项。",
    "en": "NY OVS: 1-800-247-8035; 3 years; police report no longer always required.",
    "source": "ovs.ny.gov",
    "url": "https://ovs.ny.gov/news/new-law-expands-access-compensation-effective-dec-31-2025",
@@ -106,7 +106,7 @@
    "id": "NY-JUV-12",
    "jurisdiction": "纽约州",
    "zh": "12 岁涉嫌谋杀只能进家事法庭；初次安置最长 18 个月，可逐年延长，过了 18 岁再延长须本人同意。",
-   "en": "In NY a 12-year-old charged with murder goes to Family Court; initial placement up to 18 months.",
+   "en": "In NY a 12-year-old charged with murder goes to Family Court; initial placement up to 18 months, extendable a year at a time; past age 18 only with consent.",
    "source": "学院少年法研究",
    "url": "",
    "checked": "2026-12-26",
@@ -193,10 +193,10 @@
   {
    "id": "TX-SB17",
    "jurisdiction": "德州",
-   "zh": "SB 17 限制中国等“指定国家”的个人和实体取得德州不动产，美国公民和绿卡持有人豁免；挑战诉讼以原告资格被驳回，已上诉。",
-   "en": "Texas SB 17; citizens and green card holders exempt; appeal pending.",
+   "zh": "SB 17 限制中国等“指定国家”的政府、实体和定居在那里的个人等取得德州不动产；不满一年的租约不受限制，美国公民和绿卡持有人豁免。挑战诉讼以原告资格被驳回，第五巡回法院 2025 年 12 月 11 日维持。",
+   "en": "Texas SB 17: leases under one year are not covered; citizens and green card holders exempt; the Fifth Circuit affirmed dismissal for lack of standing on Dec 11, 2025.",
    "source": "国家农业法中心",
-   "url": "https://nationalaglawcenter.org/federal-court-dismisses-challenge-to-texas-newly-enacted-foreign-ownership-law/",
+   "url": "https://www.ca5.uscourts.gov/opinions/pub/25/25-20354-CV0.pdf",
    "checked": "2026-12-26",
    "next_check": "2027-02-26",
    "risk": "高"
