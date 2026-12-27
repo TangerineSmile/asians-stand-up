@@ -55,7 +55,7 @@
   document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
     const id=a.dataset.go;st.q='';st.topic='';st.type='';$('#q').value='';document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===''));
     st.limit=9999;draw();const el=document.getElementById(id);if(el){el.scrollIntoView({block:'start'});const d=el.querySelector('details');if(d)d.open=true}});
-  fetch('./kb-data.json?v=1227b').then(r=>r.json()).then(d=>{
+  fetch('./kb-data.json?v=1227c').then(r=>r.json()).then(d=>{
     D=d; d.items.forEach(i=>byId[i.id]=i); d.topics.forEach(t=>TZ[t.id]=t.zh);
     chips($('#f-topic'),d.topics.map(t=>[t.id,t.zh]),'topic');
     chips($('#f-type'),TYPES.filter(t=>d.items.some(i=>i.type===t)).map(t=>[t,t]),'type');
