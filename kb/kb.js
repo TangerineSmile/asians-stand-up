@@ -37,6 +37,7 @@
     const src=(it.sources||[]);
     if(src.length) det+='<p class="kb-meta">来源</p><ul class="kb-src">'+src.slice(0,12).map(s=>{let h='';try{h=new URL(s.url).hostname.replace(/^www\./,'')}catch(e){}
       return `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title||h)}</a>${s.checked?` <span class="kb-meta">核对 ${esc(s.checked)}</span>`:''}</li>`}).join('')+(src.length>12?`<li class="kb-meta">还有 ${src.length-12} 条</li>`:'')+'</ul>';
+    else if(it.src_private) det+='<p class="kb-meta">来源</p><ul class="kb-src"><li>'+esc(it.src_private)+' <span class="kb-meta">原链接存学院总账，为保护普通作者不公开</span></li></ul>';
     else if(it.type!=='概念'&&it.type!=='视频') det+='<p class="kb-meta">这一条还没有能点开的外部来源。</p>';
     const pts=D.items.filter(p=>p.type==='知识点'&&(p.related||[]).includes(it.id));
     if(pts.length) det+='<p class="kb-meta">这一页用到的知识点</p><p class="kb-rel">'+pts.map(p=>link(p.id)).join('')+'</p>';
@@ -54,7 +55,7 @@
   document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
     const id=a.dataset.go;st.q='';st.topic='';st.type='';$('#q').value='';document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===''));
     st.limit=9999;draw();const el=document.getElementById(id);if(el){el.scrollIntoView({block:'start'});const d=el.querySelector('details');if(d)d.open=true}});
-  fetch('./kb-data.json?v=1227').then(r=>r.json()).then(d=>{
+  fetch('./kb-data.json?v=1227b').then(r=>r.json()).then(d=>{
     D=d; d.items.forEach(i=>byId[i.id]=i); d.topics.forEach(t=>TZ[t.id]=t.zh);
     chips($('#f-topic'),d.topics.map(t=>[t.id,t.zh]),'topic');
     chips($('#f-type'),TYPES.filter(t=>d.items.some(i=>i.type===t)).map(t=>[t,t]),'type');
