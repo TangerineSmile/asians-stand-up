@@ -27,6 +27,6 @@ June 已决定用 asiansstandup.org（2026-12-26），由她本人购买。按 G
 
 ## Claude 做
 
-运行 `domain/switch_domain.py`：把所有页面、分享卡片、sitemap、robots 里的旧网址换成 `https://asiansstandup.org/`，把 CNAME 文件放进网站，重新生成后推送。旧网址 tangerinesmile.github.io/asians-stand-up 会自动跳到新域名。
+运行 `domain/switch_domain.py`：把所有页面、分享卡片、sitemap、robots 里的旧网址换成 `https://asiansstandup.org/`，把 CNAME 文件放进网站，重新生成后推送。旧网址 asiansstandup.org 会自动跳到新域名。
 
 来源：GitHub Docs《Managing a custom domain for your GitHub Pages site》，2026-12-26 核对。

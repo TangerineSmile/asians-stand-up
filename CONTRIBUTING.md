@@ -1,6 +1,6 @@
 # 亚裔挺身学院 · 协作规则（给所有参与的 AI 和志愿者）
 
-June 2026-12-26 决定：**唯一的正式网站是这个仓库发布的 https://tangerinesmile.github.io/asians-stand-up/**，由 Claude 统一搭建和合并。其他网站稿（包括 Cloudflare_Pages_MVP_Preview、109 号 HTML）停用，不再更新、不再部署。
+June 2026-12-26 决定：**唯一的正式网站是这个仓库发布的 https://asiansstandup.org/**，由 Claude 统一搭建和合并。其他网站稿（包括 Cloudflare_Pages_MVP_Preview、109 号 HTML）停用，不再更新、不再部署。
 
 ## 一、只交内容，不另建网站
 

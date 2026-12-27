@@ -29,10 +29,12 @@ window.Board = function (D, h) {
   $("sr").innerHTML = stat(hV.length, say("起已核实的仇恨事件", "verified hate incidents"), hate.length > hV.length ? say(`另有 ${hate.length - hV.length} 起待核实`, `${hate.length - hV.length} more not yet verified`) : say(`在 ${cities(hV)} 座城市`, `in ${cities(hV)} cities`)) + stat(OF.total.toLocaleString("en-US"), say("起反亚裔仇恨犯罪", "anti-Asian hate crimes"), say("FBI，2019 至 2025 年", "FBI, 2019 to 2025")) + stat(DU.rh_ab, say("条已核实的仇恨话术", "verified hateful remarks"), say(`另有 ${DU.rh_total - DU.rh_ab} 条待核实线索；当面说出的已核实 ${DU.offline} 条`, `${DU.rh_total - DU.rh_ab} more leads not yet verified; ${DU.offline} verified as said in person`)) + stat(DU.rh_grp_ab["威胁"], say("条已核实的威胁或叫好", "verified threats or cheers for the attack"), say(`另有 ${DU.rh_grp["威胁"] - DU.rh_grp_ab["威胁"]} 条待核实`, `${DU.rh_grp["威胁"] - DU.rh_grp_ab["威胁"]} more not yet verified`));
 
   /* 今天 */
-  $("news").innerHTML = (D.daily.headline || []).map(x => `<li>${esc(x)}</li>`).join("");
+  const Pc = window.Pic, cards = (zh ? D.daily.cards : D.daily.cards_en) || (D.daily.headline || []).map(x => ({ic: Pc.soon(x), side: "n", big: "", ti: x, tx: ""}));
+  $("news").innerHTML = cards.map(c => `<article class="tc">${Pc.fig(c)}<div class="tb">${c.big ? `<div class="num">${esc(c.big)}</div>` : ""}<h3>${esc(c.ti)}</h3>${c.tx ? `<p>${esc(c.tx)}</p>` : ""}${c.go ? `<a href="${esc(c.go)}">${esc(c.gt)}</a>` : ""}</div></article>`).join("");
   $("changes").innerHTML = (D.daily.changes || []).map(x => `<li>${esc(x)}</li>`).join("");
   $("newsday").textContent = D.daily.as_of;
-  $("soon").innerHTML = h.upcoming().slice(0, 4).map(d => { const n = h.daysUntil(d.date); return `<li><span class="num">${n === 0 ? say("今天", "Today") : say(n + " 天", pl(n, "day"))}</span><div><b>${short(d.date)}${d.time ? " " + esc(d.time) + say(" 美东", " ET") : ""}${d.status === "tentative" ? say("（待定）", " (not confirmed)") : ""}</b>${esc(d.title_zh)}</div></li>`; }).join("");
+  const CAN = Object.fromEntries(EX.next.map(x => [x.d, x.can]));
+  $("soon").innerHTML = h.upcoming().slice(0, 8).map(d => { const n = h.daysUntil(d.date), k = Pc.soon(d.title_zh), f = Math.max(.04, 1 - Math.min(n, 60) / 60); return `<article class="rs1"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="f" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="${(f * 100).toFixed(0)} 100"/></svg>${Pc.icon(k)}</div><div class="num">${n === 0 ? say("今天", "Today") : say(n + " 天后", "in " + pl(n, "day"))}</div><b class="dt">${short(d.date)}${d.time ? " " + esc(d.time) + say(" 美东", " ET") : ""}${d.status === "tentative" ? say("（待定）", " (not confirmed)") : ""}</b><p>${esc(d.title_zh)}</p>${CAN[d.date] ? `<p class="can"><b>${say("你能做：", "What you can do: ")}</b>${esc(CAN[d.date])}</p>` : ""}</article>`; }).join("");
 
   /* 棋盘 */
   const tiles = $("tiles"); T.build(tiles, "button");
@@ -145,6 +147,13 @@ window.Board = function (D, h) {
   const bars = (ys, lab) => { const m = Math.max(...ys, 1); return `<div class="yb" role="img" aria-label="${lab.map((l, i) => say(l + " 年 " + ys[i] + " 起", l + ": " + ys[i])).join(CM)}">${ys.map((v, i) => `<div class="${S.year === i ? "on" : ""}"><b>${v}</b><i style="height:${(v / m * 64).toFixed(0)}px"></i><span>${lab[i].slice(2)}</span></div>`).join("")}</div>`; };
   const span = () => say(" 起", " reported") + (S.year === ALLY ? say("，2019 至 2025 年", ", 2019 to 2025") : say("，" + Y[S.year] + " 年", " in " + Y[S.year]));
   const US = say("我方", "Our side"), THEM = say("对方", "Other side");
+  const onPhone = () => matchMedia("(max-width:720px)").matches;
+  // 手机上的详情：右上角能收起，先列四条，点一下看全部
+  const dress = el => {
+    const btn = (c, s, f) => Object.assign(document.createElement("button"), {type: "button", className: c, textContent: s, onclick: f}), n = el.querySelectorAll(".ev").length;
+    el.prepend(btn("dx", say("收起", "Close"), () => { el.classList.remove("open"); $("boardbox").hidden ? $("mapbox").scrollIntoView({block: "center"}) : $("boardbox").scrollIntoView({block: "center"}); }));
+    if (n > 4) el.append(btn("btn dmore", say(`看全部 ${n} 条`, `Show all ${n}`), () => el.classList.add("all")));
+  };
   function detail() {
     const el = $("detail"), nm = NAMES[S.sel] || S.sel;
     if (S.layer === "now") {
@@ -170,7 +179,7 @@ window.Board = function (D, h) {
       const rest = lm.filter(e => e !== big); if (rest.length) t += `<h4>${say("这里的大案", "Major cases here")}</h4>` + rest.map(lmRow).join("");
       el.innerHTML = t + `<p class="note" style="margin-top:14px">${say("来源：", "Source: ")}<a href="${esc(OF.source.url)}" target="_blank" rel="noopener">${esc(OF.source.title)}</a></p>`;
     }
-    el.scrollTop = 0;
+    el.scrollTop = 0; if (onPhone()) dress(el);
   }
 
   /* 总控 */
@@ -185,17 +194,18 @@ window.Board = function (D, h) {
     $("dlab").textContent = now ? say("截至 ", "As of ") + short(dayStr(S.day)) : S.year === ALLY ? say("七年合计", "All seven years") : Y[S.year] + say(" 年", "");
     if (!timer) $("play").textContent = now ? say(`复盘 ${DAYS} 天`, `Replay ${DAYS} days`) : say("一年一年看", "Year by year");
     $("boardh").textContent = now ? say(`棋盘：${N} 格，每有人站出来就落一子`, `The board: ${N} squares, one stone wherever people stand up`) : say(`七年里，美国警方上报了 ${OF.total.toLocaleString("en-US")} 起反亚裔仇恨犯罪`, `In seven years, U.S. police reported ${OF.total.toLocaleString("en-US")} anti-Asian hate crimes`);
+    $("boardh").classList.toggle("wide", now);
     $("boardp").textContent = now ? say("金子是我方，暗红是对方。只有主办方预告、还没核实举行的，画成空心金圈，不上地图。", "Gold is our side, dark red is the other side. Events that organizers announced but we have not confirmed are hollow gold rings, and are left off the map.") : OF.note;
     $("meter").innerHTML = now ? `<i style="width:${r.nv / N * 100}%;background:var(--gold)"></i><i style="width:${r.np / N * 100}%;background:var(--gold2)"></i>` : OF.by_year.map((n, i) => `<i style="width:${n / OF.total * 100}%;background:${S.year === ALLY || S.year === i ? "#a63f48" : "rgba(166,63,72,.3)"};border-right:1px solid var(--deep)"></i>`).join("");
     $("meterlab").innerHTML = now ? `<span>${say(`已核实落子 ${r.nv} 格`, `${r.nv} squares verified`)}</span><span>${say(`加上预告共 ${r.nv + r.np} / ${N} 格`, `${r.nv + r.np} of ${N} counting announced events`)}</span>` : OF.by_year.map((n, i) => `<span>${say(Y[i] + " 年 " + n, Y[i] + ": " + n)}</span>`).join("");
     $("legend").innerHTML = now ? `<span><i class="dot a"></i>${say("已核实有人站出来", "People stood up, verified")}</span>${S.mode === "tiles" ? `<span><i class="dot p"></i>${say("只有预告", "Announced only")}</span>` : ""}<span><i class="dot h"></i>${S.mode === "tiles" ? say("角标：已核实的仇恨事件数", "Corner number: verified hate incidents") : say("已核实的仇恨事件", "Verified hate incidents")}</span>` : `<span><i class="dot h"></i>${say("越大，上报越多", "Bigger means more reported")}</span>${S.mode === "map" ? `<span><i class="dot o"></i>${say("空心圈：本州其余地方合计", "Hollow circle: the rest of the state together")}</span><span><i class="dot l"></i>${say("大案，点开看官方结果", "Major case, open it for the official outcome")}</span>` : `<span>${say("点一个州，看年份、类型、城市和大案", "Pick a state to see years, types, cities and major cases")}</span>`}`;
-    detail();
+    detail(); follow();
   }
   let timer = null;
   const stop = () => { clearInterval(timer); timer = null; };
   $("modes").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.m; paint(); } });
   $("layers").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { stop(); S.layer = b.dataset.l; S.ev = S.city = null; if (S.layer === "past" && !OF.states[S.sel]) S.sel = "CA"; paint(); } });
-  sl.addEventListener("input", () => { stop(); if (S.layer === "now") S.day = +sl.value; else S.year = +sl.value; paint(); });
+  sl.addEventListener("input", () => { stop(); touched = true; if (S.layer === "now") S.day = +sl.value; else S.year = +sl.value; paint(); });
   $("play").addEventListener("click", () => {
     if (timer) { stop(); paint(); return; }
     const now = S.layer === "now", k = now ? "day" : "year", end = now ? DAYS : ALLY;
@@ -205,38 +215,61 @@ window.Board = function (D, h) {
 
   /* 事件档案：一张表 */
   const tr = /地铁|公交|Caltrain|MBTA|D 线|车站|站台|列车|subway|transit|\bbus\b|station|platform|train\b/i;
-  const LIST = LM.map(e => ({d: e.d, city: e.city, ti: e.ti, st: e.st, g: e.g, src: srcs(e.src), side: "h", f: ["big", ...e.tags]}))
-    .concat(ME.map(e => ({d: e.date, city: e.city, ti: e.title_zh, st: e.id === "MAP-H-20261125-01" ? say("17 岁被告被控谋杀，按成人起诉；另两名在家事法庭；没有仇恨罪指控", "The 17-year-old is charged with murder and prosecuted as an adult. The other two are in Family Court. No hate crime charge.") : "", g: e.verification, src: srcs((e.sources || []).slice(0, 2)), side: e.side === "hate" ? "h" : "a", f: e.side === "hate" ? ["new", ...(tr.test(e.title_zh) ? ["transit"] : []), ...(e.id === "MAP-H-20261125-01" ? ["big", "fatal", "minor"] : [])] : ["act"]}))).sort((a, b) => b.d.localeCompare(a.d));
+  const LIST = LM.map(e => ({d: e.d, city: e.city, ti: e.ti, st: e.st, g: e.g, r: e.r, k: Pc.where(e.ti), src: srcs(e.src), side: "h", f: ["big", ...e.tags]}))
+    .concat(ME.map(e => ({d: e.date, city: e.city, ti: e.title_zh, st: e.id === "MAP-H-20261125-01" ? say("17 岁被告被控谋杀，按成人起诉；另两名在家事法庭；没有仇恨罪指控", "The 17-year-old is charged with murder and prosecuted as an adult. The other two are in Family Court. No hate crime charge.") : "", g: e.verification, r: e.region, k: e.side === "hate" ? Pc.where(e.title_zh) : Pc.ACT[e.type] || "crowd", src: srcs((e.sources || []).slice(0, 2)), side: e.side === "hate" ? "h" : "a", f: e.side === "hate" ? ["new", ...(tr.test(e.title_zh) ? ["transit"] : []), ...(e.id === "MAP-H-20261125-01" ? ["big", "fatal", "minor"] : [])] : ["act"]}))).sort((a, b) => b.d.localeCompare(a.d));
   const FL = [["big", say("大案", "Major cases")], ["new", say("11-25 以来的仇恨事件", "Hate incidents since Nov 25")], ["hate", say("按仇恨罪处理", "Handled as a hate crime")], ["fatal", say("致死", "Fatal")], ["child", say("受害者有孩子", "Children among the victims")], ["minor", say("施暴者未成年", "Attacker under 18")], ["transit", say("地铁公交", "Subway and buses")], ["act", say("社区行动", "Community action")]];
   let ff = "big", more = false;
   $("fl").innerHTML = FL.map(([k, t]) => `<button type="button" data-f="${k}">${t} ${LIST.filter(e => e.f.includes(k)).length}</button>`).join("");
   function list() {
     press("fl", "f", ff); const q = $("q").value.trim().toLowerCase(), r = LIST.filter(e => (q ? (e.ti + e.city + e.st).toLowerCase().includes(q) : e.f.includes(ff)));
-    $("lst").innerHTML = (more || q ? r : r.slice(0, 8)).map(e => `<article class="fi"><div class="fd"><i class="dot ${e.side}"></i><b>${esc(e.d)}</b><span>${esc(e.city)}</span></div><div><h3>${esc(e.ti)}</h3>${e.st ? `<p>${esc(e.st)}</p>` : ""}<p class="note">${say(esc(e.g) + " 级，来源：", "Grade " + esc(e.g) + ". Source: ")}${e.src}</p></div></article>`).join("") || `<p class="note">${say("没有找到。换个城市名或关键词试试。", "Nothing found. Try another city or keyword.")}</p>`;
-    $("more").hidden = more || q || r.length <= 8; $("more").textContent = say(`看全部 ${r.length} 条`, `Show all ${r.length}`);
+    const TG = {fatal: say("致死", "Fatal"), child: say("受害者有孩子", "Child victim"), minor: say("施暴者未成年", "Attacker under 18"), hate: say("按仇恨罪处理", "Hate crime case")};
+    $("lst").innerHTML = (more || q ? r : r.slice(0, 6)).map(e => `<article class="fc">${Pc.pic(e.k, e.side, e.r)}<div class="tb"><p class="fd"><b>${esc(e.d)}</b><span>${esc(e.city)}</span></p><h3>${esc(e.ti)}</h3>${e.f.some(x => TG[x]) ? `<p class="tgs">${e.f.filter(x => TG[x]).map(x => `<span>${TG[x]}</span>`).join("")}</p>` : ""}${e.st ? `<p>${esc(e.st)}</p>` : ""}<p class="note">${say(esc(e.g) + " 级，来源：", "Grade " + esc(e.g) + ". Source: ")}${e.src}</p></div></article>`).join("") || `<p class="note">${say("没有找到。换个城市名或关键词试试。", "Nothing found. Try another city or keyword.")}</p>`;
+    $("more").hidden = more || q || r.length <= 6; $("more").textContent = say(`看全部 ${r.length} 条`, `Show all ${r.length}`);
   }
   $("fl").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { ff = b.dataset.f; more = false; $("q").value = ""; list(); } });
   $("q").addEventListener("input", list); $("more").addEventListener("click", () => { more = true; list(); }); list();
 
-  /* 局势 */
-  const ch = $("chart");
+  /* 局势：上面是我方每天落子，下面是对方每天的话术。点一天看那天的事 */
+  const ch = $("chart"), per = [...Array(DAYS + 1)].map((_, i) => { const d = dayStr(i), a = act.filter(e => e.d === d); return {d, v: a.filter(e => AB(e.g)).length, p: a.filter(e => !AB(e.g)).length, h: hV.filter(e => e.d === d).length, r: DU.rh_daily[d] || 0}; });
+  const best = per.reduce((m, x, i) => x.v + x.p > per[m].v + per[m].p ? i : m, 0), worst = per.reduce((m, x, i) => x.r > per[m].r ? i : m, 0);
+  let pick = best, touched = false;
   function draw() {
-    const W = ch.clientWidth; if (!W) return; const H = 300, lft = 34, pr = 10, top = 18, mid = 150, bot = 268;
-    const per = [...Array(DAYS + 1)].map((_, i) => { const d = dayStr(i), a = act.filter(e => e.d === d); return {d, v: a.filter(e => AB(e.g)).length, p: a.filter(e => !AB(e.g)).length, h: hV.filter(e => e.d === d).length, r: DU.rh_daily[d] || 0}; });
-    const mA = Math.max(...per.map(x => x.v + x.p)), mR = Math.max(...per.map(x => x.r)), bw = (W - lft - pr) / per.length, ya = v => (mid - top - 4) * Math.sqrt(v / mA), yr = v => (bot - mid - 22) * v / mR;
-    let s = `<line x1="${lft}" x2="${W - pr}" y1="${mid}" y2="${mid}" stroke="#f4ecd8" opacity=".7"/>`;
+    const W = ch.clientWidth; if (!W) return; const wide = W > 640, H = wide ? 420 : 350, lft = 4, pr = 4, top = 34, mid = Math.round(H * .54), bot = H - 34, fs = wide ? 15 : 13;
+    const mA = Math.max(...per.map(x => x.v + x.p)), mR = Math.max(...per.map(x => x.r)), bw = (W - lft - pr) / per.length, ya = v => (mid - top - 8) * Math.sqrt(v / mA), yr = v => (bot - mid - 26) * v / mR;
+    let s = "";
     per.forEach((x, i) => {
-      const X = lft + i * bw + 1, w = Math.max(bw - 2, 1), hh = ya(x.v + x.p), hv = hh * (x.v / (x.v + x.p || 1));
-      if (hv) s += `<rect x="${X}" y="${mid - hv}" width="${w}" height="${hv}" fill="var(--gold)"><title>${short(x.d)} ${say("已核实行动", "verified actions")} ${x.v}</title></rect>`;
-      if (hh - hv) s += `<rect x="${X}" y="${mid - hh}" width="${w}" height="${hh - hv}" fill="var(--gold2)"><title>${short(x.d)} ${say("预告", "announced")} ${x.p}</title></rect>`;
-      if (x.r) s += `<rect x="${X}" y="${mid}" width="${w}" height="${yr(x.r)}" fill="rgba(37,39,43,.85)" stroke="#a63f48" stroke-width=".7"><title>${short(x.d)} ${say("话术收录", "remarks logged")} ${x.r}</title></rect>`;
-      for (let k = 0; k < x.h; k++) s += `<circle cx="${X + w / 2}" cy="${mid + 6 + k * 9}" r="3.6" fill="var(--ox)" stroke="#f4ecd8" stroke-width=".8"><title>${short(x.d)} ${say("已核实仇恨事件", "verified hate incidents")} ${x.h}</title></circle>`;
-      if (i % 7 === 0 || (i === DAYS && i % 7 > 2)) s += `<text x="${X + w / 2}" y="${H - 8}" text-anchor="middle">${short(x.d)}</text>`;
+      const X = lft + i * bw, w = Math.max(bw - (wide ? 4 : 2), 1), x0 = X + (bw - w) / 2, hh = ya(x.v + x.p), hv = hh * (x.v / (x.v + x.p || 1));
+      if (i === pick) s += `<rect x="${X}" y="${top - 20}" width="${bw}" height="${bot - top + 26}" fill="rgba(244,236,216,.13)"/>`;
+      if (hv) s += `<rect x="${x0}" y="${mid - hv}" width="${w}" height="${hv}" fill="var(--gold)"/>`;
+      if (hh - hv) s += `<rect x="${x0}" y="${mid - hh}" width="${w}" height="${hh - hv}" fill="var(--gold2)"/>`;
+      if (x.r) s += `<rect x="${x0}" y="${mid + 1}" width="${w}" height="${yr(x.r)}" fill="#25272b" stroke="#a63f48" stroke-width=".8"/>`;
+      for (let k = 0; k < x.h; k++) s += `<circle cx="${X + bw / 2}" cy="${mid + 9 + k * 11}" r="${wide ? 5 : 4}" fill="#b23a45" stroke="#f4ecd8" stroke-width="1"/>`;
+      if (i % 7 === 0) s += `<text x="${Math.max(16, X + bw / 2)}" y="${H - 8}" text-anchor="middle" font-size="${fs}">${short(x.d)}</text>`;
     });
-    [[17, say("全美梁杰财日", "National day for Jacky Liang"), -1], [19, W > 600 ? say("检方公开录像后，“他先动手”变多", "After the DA released video, “he started it” spread") : say("公开录像", "Video out"), 1], [28, say("S9938A 发回委员会", "S9938A recommitted"), 1]].forEach(([i, t, dir]) => { const p = per[i]; if (!p) return; const X = lft + i * bw + bw / 2, y = dir < 0 ? mid - ya(p.v + p.p) + 10 : mid + yr(p.r) + 16, an = X > W * .7 ? "end" : "start"; s += `<text class="ann" x="${X + (an === "end" ? -4 : 8)}" y="${Math.max(14, Math.min(y, bot))}" text-anchor="${an}">${t}</text>`; });
-    ch.setAttribute("viewBox", `0 0 ${W} ${H}`); ch.innerHTML = s + `<text x="0" y="${top + 10}">${say("我方", "Us")}</text><text x="0" y="${bot - 4}">${say("对方", "Them")}</text>`;
+    s += `<line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#f4ecd8" stroke-width="1.5"/>`;
+    const lab = (i, y, t, c) => { const X = lft + i * bw + bw / 2, e = X > W * .62 ? "end" : X < W * .2 ? "start" : "middle"; s += `<text class="pk" x="${e === "end" ? X + bw / 2 : e === "start" ? X - bw / 2 : X}" y="${y}" text-anchor="${e}" fill="${c}" font-size="${fs + 3}">${t}</text>`; };
+    lab(best, mid - ya(per[best].v + per[best].p) - 9, say(`${short(per[best].d)} 站出来最多：${per[best].v + per[best].p} 场`, `${short(per[best].d)}: ${per[best].v + per[best].p} actions`), "#ecca80");
+    lab(worst, mid + yr(per[worst].r) + 20, say(`${short(per[worst].d)} 话术最密：${per[worst].r} 条`, `${short(per[worst].d)}: ${per[worst].r} remarks`), "#eeb4b4");
+    ch.style.height = H + "px"; ch.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    ch.innerHTML = s + `<text class="sd" x="4" y="18" fill="#ecca80" font-size="${fs + 2}">${say("我方，站出来", "Our side")}</text><text class="sd" x="4" y="${mid + 46}" fill="#eeb4b4" font-size="${fs + 2}">${say("对方，仇恨话术", "Their side")}</text>` + per.map((x, i) => `<rect class="hit" data-i="${i}" x="${lft + i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"><title>${short(x.d)}</title></rect>`).join("");
   }
-  new ResizeObserver(draw).observe(ch);
+  function dayCard() {
+    const x = per[pick], ev = EV.filter(e => e.d === x.d && AB(e.g)).sort((a, b) => (b.s === "h") - (a.s === "h"));
+    $("dayb").innerHTML = `<div class="dh"><button type="button" class="btn" data-go="-1" aria-label="${say("前一天", "Previous day")}">${say("前一天", "Prev")}</button><b class="num">${short(x.d)}</b><button type="button" class="btn" data-go="1" aria-label="${say("后一天", "Next day")}">${say("后一天", "Next")}</button><p><span><i class="dot a"></i>${say(`站出来 ${x.v + x.p} 场，已核实 ${x.v}`, `${x.v + x.p} actions, ${x.v} verified`)}</span><span><i class="dot h"></i>${say(`仇恨事件 ${x.h} 起，话术 ${x.r} 条`, `${x.h} hate incidents, ${x.r} remarks`)}</span></p></div>` +
+      (ev.length ? `<div class="dl">${ev.slice(0, 4).map(e => `<div class="dc">${Pc.pic(e.s === "h" ? Pc.where(e.ti) : Pc.ACT[e.t] || "crowd", e.s, e.r)}<p><b>${esc(e.city)}</b>${esc(e.ti)}</p></div>`).join("")}</div>${ev.length > 4 ? `<p class="note">${say(`这天还有 ${ev.length - 4} 件已核实的事，在上面的棋盘里点州省看。`, `${ev.length - 4} more verified items this day. Tap a place on the board above.`)}</p>` : ""}` : `<p class="note">${say("这一天没有已核实的线下事件。", "No verified in-person event this day.")}</p>`);
+  }
+  const choose = i => { stop(); S.layer = "now"; S.day = Math.max(0, Math.min(DAYS, i)); S.city = S.ev = null; paint(); };
+  const follow = () => { if (S.layer === "now" && S.day !== pick && (touched || timer)) { pick = S.day; draw(); dayCard(); } };
+  ch.addEventListener("click", e => { const i = e.target.dataset?.i; if (i !== undefined) { touched = true; choose(+i); } });
+  $("dayb").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { touched = true; choose(pick + +b.dataset.go); } });
+  new ResizeObserver(draw).observe(ch); dayCard();
+
+  /* 手机：点了一格，详情才在棋盘下面打开 */
+  const openDetail = e => { if (!onPhone() || !e.target.closest("#tiles button,#mapsvg [data-e],#mapsvg [data-l],#mapsvg [data-c],#mapsvg [data-s]")) return; const d = $("detail"); d.classList.add("open"); d.classList.remove("all"); d.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+  ["tiles", "mapsvg"].forEach(i => $(i).addEventListener("click", openDetail));
+
+  /* 五步：看过一步，亮一颗子 */
+  const lp = $("loop"), seen = new Set(); if (lp && "IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { const a = lp.querySelector(`[data-s="${e.target.id}"]`); if (e.isIntersecting && a) { a.classList.add("ok"); seen.add(e.target.id); } }), {threshold: .15, rootMargin: "0px 0px -25% 0px"}); lp.querySelectorAll("a").forEach(a => { const t = $(a.dataset.s); t && io.observe(t); a.addEventListener("click", ev => { ev.preventDefault(); t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }); }); }
 
   /* 每一墩 */
   const R = EX.rounds.filter(r => !r.skip), until = d => h.daysUntil(d), nx = Math.max(0, EX.next.findIndex(n => until(n.d) >= 0));

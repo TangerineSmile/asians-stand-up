@@ -1,0 +1,103 @@
+/* 全站分享。任何带 data-share 的按钮都能打开：默认分享当前页，也可以用 data-title、data-url、data-lead 指定。
+   图片上带二维码，微信里长按就能打开。二维码在本机生成，不经过任何外部服务。 */
+(() => {
+  "use strict";
+  const zh = document.documentElement.lang.startsWith("zh"), L = (a, b) => zh ? a : b;
+  const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const i in p) i in e ? e[i] = p[i] : e.setAttribute(i, p[i]); e.append(...k); return e; };
+
+  /* 二维码：字节模式，纠错 M，版本 1 到 10 */
+  function qr(text) {
+    const EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BL = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+    const raw = v => { let r = (16 * v + 128) * v + 64; if (v > 1) { const a = (v / 7 | 0) + 2; r -= (25 * a - 10) * a - 55; if (v > 6) r -= 36; } return r; };
+    const data = [...new TextEncoder().encode(text)]; let v = 1, cap;
+    for (; v <= 10; v++) { cap = (raw(v) >> 3) - EC[v] * BL[v]; if (data.length + (v > 9 ? 3 : 2) <= cap) break; }
+    if (v > 10) return null;
+    const bits = []; const put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(x >> i & 1); };
+    put(4, 4); put(data.length, v > 9 ? 16 : 8); data.forEach(b => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(""), 2));
+    for (let p = 0xEC; cw.length < cap; p ^= 0xEC ^ 0x11) cw.push(p);
+    const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = z << 1 ^ (z >>> 7) * 0x11D; z ^= (y >>> i & 1) * x; } return z; };
+    const gen = Array(EC[v]).fill(0); gen[EC[v] - 1] = 1; for (let i = 0, r = 1; i < EC[v]; i++, r = mul(r, 2)) for (let j = 0; j < EC[v]; j++) { gen[j] = mul(gen[j], r); if (j + 1 < EC[v]) gen[j] ^= gen[j + 1]; }
+    const rem = d => { const r = Array(EC[v]).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); gen.forEach((g, i) => r[i] ^= mul(g, f)); } return r; };
+    const nb = BL[v], total = raw(v) >> 3, short = nb - total % nb, sl = (total / nb | 0) - EC[v], ds = [], es = [];
+    for (let i = 0, k = 0; i < nb; i++) { const d = cw.slice(k, k += sl + (i < short ? 0 : 1)); ds.push(d); es.push(rem(d)); }
+    const out = []; for (let i = 0; i <= sl; i++) ds.forEach(d => i < d.length && out.push(d[i])); for (let i = 0; i < EC[v]; i++) es.forEach(e => out.push(e[i]));
+    const n = v * 4 + 17, m = Array.from({length: n}, () => Array(n).fill(0)), f = Array.from({length: n}, () => Array(n).fill(false));
+    const set = (x, y, d) => { m[y][x] = d ? 1 : 0; f[y][x] = true; };
+    for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    const finder = (cx, cy) => { for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const X = cx + x, Y = cy + y, d = Math.max(Math.abs(x), Math.abs(y)); if (X >= 0 && X < n && Y >= 0 && Y < n) set(X, Y, d !== 2 && d !== 4); } };
+    finder(3, 3); finder(n - 4, 3); finder(3, n - 4);
+    if (v > 1) { const a = (v / 7 | 0) + 2, st = Math.ceil((v * 4 + 4) / (a * 2 - 2)) * 2, p = [6]; for (let q = n - 7; p.length < a; q -= st) p.splice(1, 0, q);
+      p.forEach((x, i) => p.forEach((y, j) => { if (i === 0 && j === 0 || i === 0 && j === a - 1 || i === a - 1 && j === 0) return; for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) set(x + c, y + b, Math.max(Math.abs(b), Math.abs(c)) !== 1); })); }
+    const fmt = () => { let r = 0; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >>> 9) * 0x537; const b = (0 << 10 | r) ^ 0x5412, g = i => b >>> i & 1;
+      for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+      for (let i = 0; i < 8; i++) set(n - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, g(i)); set(8, n - 8, 1); };
+    fmt();
+    if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >>> 11) * 0x1F25; const b = v << 12 | r; for (let i = 0; i < 18; i++) { const a = n - 11 + i % 3, c = i / 3 | 0; set(a, c, b >>> i & 1); set(c, a, b >>> i & 1); } }
+    let i = 0; for (let r = n - 1; r >= 1; r -= 2) { if (r === 6) r = 5; for (let k = 0; k < n; k++) for (let j = 0; j < 2; j++) { const x = r - j, y = (r + 1 & 2) === 0 ? n - 1 - k : k; if (!f[y][x] && i < out.length * 8) { m[y][x] = out[i >>> 3] >>> 7 - (i & 7) & 1; i++; } } }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!f[y][x] && (x + y) % 2 === 0) m[y][x] ^= 1;   // 掩码 0，格式信息同步写的是 M 和 0
+    return m;
+  }
+  function drawQR(g, m, x, y, size) { const q = m.length + 8, s = size / q; g.fillStyle = "#fff"; g.fillRect(x, y, size, size); g.fillStyle = "#1d1713"; m.forEach((r, j) => r.forEach((d, i) => { if (d) g.fillRect(Math.floor(x + (i + 4) * s), Math.floor(y + (j + 4) * s), Math.ceil(s), Math.ceil(s)); })); }
+
+  /* 图片：木框、象牙纸、朱红印章，右下角二维码 */
+  const SERIF = '"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif', SANS = '"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
+  function lines(g, t, w, max) { const out = []; let s = ""; const parts = zh ? [...t] : t.split(/(?<= )/); for (const c of parts) { if (g.measureText(s + c).width > w && s) { if (/^[，。、；：？！”）》]/.test(c)) { s += c; continue; } out.push(s); s = c.trimStart(); if (out.length === max) break; } else s += c; } if (out.length < max && s) out.push(s); else if (out.length === max && s) out[max - 1] = out[max - 1].replace(/.$/, "…"); return out; }
+  function card(o) {
+    const c = el("canvas"), W = c.width = 1080, H = c.height = 1440, g = c.getContext("2d");
+    const wall = getComputedStyle(document.body).getPropertyValue("--bg").trim() || "#16382c";
+    g.fillStyle = wall; g.fillRect(0, 0, W, H); g.fillStyle = "#3a2417"; g.fillRect(48, 48, W - 96, H - 96); g.fillStyle = "#f4ecd8"; g.fillRect(66, 66, W - 132, H - 132);
+    g.strokeStyle = "rgba(58,36,23,.45)"; g.lineWidth = 4; g.strokeRect(88, 88, W - 176, H - 176); g.lineWidth = 1.5; g.strokeRect(99, 99, W - 198, H - 198);
+    g.fillStyle = "#a4372c"; g.fillRect(150, 158, 66, 108); g.strokeStyle = "rgba(246,234,210,.7)"; g.lineWidth = 2; g.strokeRect(155, 163, 56, 98);
+    g.fillStyle = "#f6ead2"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `700 40px ${SERIF}`; g.fillText("挺", 183, 190); g.fillText("身", 183, 236);
+    g.textAlign = "left"; g.fillStyle = "#2a2520"; g.font = `700 40px ${SERIF}`; g.fillText(L("亚裔挺身学院", "Asians Stand Up"), 242, 192); g.fillStyle = "#645b4b"; g.font = `400 27px ${SANS}`; g.fillText(L("免费，不用登录", "Free, no sign-up"), 242, 240);
+    g.fillStyle = "#2a2520"; let size = 74, ls; for (; size > 46; size -= 4) { g.font = `700 ${size}px ${SERIF}`; ls = lines(g, o.title, 770, 9); if (ls.length <= 5) break; }
+    let y = 372; for (const t of ls.slice(0, 5)) { g.fillText(t, 150, y); y += size * 1.42; }
+    y += 14; g.fillStyle = "#4d4537"; g.font = `400 34px ${SANS}`; for (const t of lines(g, o.lead, 780, Math.max(2, Math.floor((1010 - y) / 56)))) { g.fillText(t, 150, y); y += 56; }
+    g.strokeStyle = "rgba(42,37,32,.25)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(150, 1068); g.lineTo(930, 1068); g.stroke();
+    const m = qr(o.url); if (m) drawQR(g, m, 716, 1096, 214);
+    g.fillStyle = "#2a2520"; g.font = `700 42px ${SERIF}`; g.fillText(L("发给一个用得上的人", "Pass this on"), 150, 1158); g.fillStyle = "#645b4b"; g.font = `400 29px ${SANS}`; g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 150, 1216); g.fillText("#WeAreJacky", 150, 1262);
+    return c;
+  }
+
+  /* 面板 */
+  let dlg, cur, tone = 0;
+  const clean = u => { try { const x = new URL(u); return x.href; } catch { return u; } };
+  const here = () => { const c = document.querySelector('link[rel="canonical"]'), v = document.querySelector(".view.on:not(#v-home)"), h = (v || document).querySelector("h1,h2"), l = (v || document).querySelector(".lede");
+    const home = c && /^\/(en\/)?$/.test(new URL(c.href).pathname) && !v;
+    return {title: (document.querySelector('meta[property="og:title"]')?.content && home) ? L("有人站出来，我们就落下一子", document.querySelector('meta[property="og:title"]').content) : (h?.textContent || document.title).trim().replace(/\s+/g, " "),
+      url: (c ? c.href : location.origin + location.pathname) + (v ? location.hash : ""), lead: (home ? L("看北美哪些地方已经有人站出来；遇到歧视和暴力时怎么说、怎么取证、怎么求助，这里都有。", "") : l?.textContent || "").trim().replace(/\s+/g, " ") || document.querySelector('meta[name="description"]')?.content || ""}; };
+  const first = s => (s.match(/^.*?[。！？.!?](?=\s|$|[^\d])/) || [s])[0];
+  const TONES = [
+    [L("发给朋友家人", "To a friend"), o => L(`我刚看到这个，觉得你也用得上：《${o.title}》\n${first(o.lead)}\n${o.url}`, `Thought of you when I saw this: ${o.title}\n${first(o.lead)}\n${o.url}`)],
+    [L("发家长群", "To a parent group"), o => L(`各位家长，分享一页：《${o.title}》\n孩子和老人遇到歧视、欺负的时候，可以照着说、照着做。免费，不用登录，中文写的。\n${o.url}`, `Parents, sharing this page: ${o.title}\nPlain steps for when our kids or elders are targeted. Free, no sign-up.\n${o.url}`)],
+    [L("发朋友圈、小红书", "To post publicly"), o => L(`一个人的力气很小，但每一子都看得见。\n今天我转一页：《${o.title}》\n遇到了，别一个人扛。也请你转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `One person can only do so much, but it adds up when people can see it.\nToday I'm passing on: ${o.title}\nIf it happens to you, you don't have to carry it alone.\n${o.url}\n#AsiansStandUp #WeAreJacky`)],
+    [L("英文版", "In Chinese"), o => L(`Asians Stand Up is a free site on what to say, how to report and how to look out for each other when Asians are targeted.\n${o.url}\n#AsiansStandUp #WeAreJacky`, `亚裔挺身学院：遇到歧视和暴力时怎么说、怎么取证、怎么求助。免费，不用登录。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`)]
+  ];
+  function build() {
+    const say = el("p", {className: "sh2-m", role: "status"}), ta = el("textarea", {rows: 6, "aria-label": L("要发的话，可以自己改", "Your message. Edit it if you like")});
+    const tones = el("div", {className: "sh2-t", role: "group", "aria-label": L("发给谁", "Who is it for")}, ...TONES.map((t, i) => el("button", {type: "button", textContent: t[0], onclick() { tone = i; fill(); }})));
+    const img = el("img", {alt: L("可以存下来发出去的图片，右下角有二维码", "A picture you can save and send, with a QR code")});
+    const blob = () => new Promise(r => card(cur).toBlob(r, "image/png"));
+    const save = async () => { const a = el("a", {href: URL.createObjectURL(await blob()), download: "asians-stand-up.png"}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    const copy = async () => { try { await navigator.clipboard.writeText(ta.value); return true; } catch { ta.focus(); ta.select(); return document.execCommand && document.execCommand("copy"); } };
+    const link = (t, f) => el("a", {textContent: t, target: "_blank", rel: "noopener", href: "#", onclick() { const e = encodeURIComponent; this.href = f(e(ta.value), e(cur.url), e(cur.title)); }});
+    const send = el("button", {className: "btn gold", type: "button", textContent: L("直接发出去", "Share now"), async onclick() {
+      try { const file = new File([await blob()], "asians-stand-up.png", {type: "image/png"}), d = {text: ta.value, files: [file]};
+        if (navigator.canShare?.(d)) await navigator.share(d); else if (navigator.share) await navigator.share({text: ta.value}); else { await copy(); await save(); say.textContent = L("文字复制好了，图片也存好了，打开微信就能发。", "Text copied and picture saved. Open a chat and send them."); return; }
+        say.textContent = L("谢谢你。又多一个人看见了。", "Thank you. One more person will see this.");
+      } catch (x) { if (x.name !== "AbortError") say.textContent = L("没打开分享，可以用“复制文字”和“存图片”。", "Sharing didn't open. Use copy and save instead."); } }});
+    dlg = el("dialog", {className: "sh2", "aria-label": L("分享这一页", "Share this page")},
+      el("div", {className: "sh2-h"}, el("h2", {textContent: L("发给一个用得上的人", "Pass this on to one person")}), el("button", {type: "button", className: "sh2-x", textContent: L("关上", "Close"), onclick() { dlg.close(); }})),
+      el("div", {className: "sh2-b"}, el("div", {className: "sh2-p"}, img, el("p", {className: "note", textContent: L("微信里长按图片，就能打开这一页。", "The QR code opens this page.")})),
+        el("div", {}, tones, ta, el("div", {className: "sh2-a"}, send, el("button", {className: "btn", type: "button", textContent: L("复制文字", "Copy the text"), async onclick() { say.textContent = await copy() ? L("复制好了，去粘贴吧。", "Copied. Paste it anywhere.") : L("请长按文字手动复制。", "Select the text and copy it."); }}), el("button", {className: "btn", type: "button", textContent: L("存图片", "Save picture"), async onclick() { await save(); say.textContent = L("图片存好了。", "Picture saved."); }})),
+          el("p", {className: "sh2-w"}, L("也可以打开：", "Or open: "), link("WhatsApp", t => "https://wa.me/?text=" + t), link("X", t => "https://x.com/intent/post?text=" + t), link("Facebook", (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + u), link(L("邮件", "Email"), (t, u, n) => "mailto:?subject=" + n + "&body=" + t)), say)));
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = TONES[tone][1](cur); };
+    dlg.fill = t => { say.textContent = ""; tone = +t || 0; fill(); img.src = card(cur).toDataURL("image/png"); };
+    document.body.append(dlg);
+  }
+  function open(o = {}) { cur = {...here(), ...Object.fromEntries(Object.entries(o).filter(([, v]) => v))}; cur.url = clean(cur.url); if (!dlg) build(); dlg.fill(o.tone); dlg.showModal(); }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-share]"); if (!b) return; e.preventDefault(); open({title: b.dataset.title, url: b.dataset.url, lead: b.dataset.lead, tone: b.dataset.tone}); });
+  window.Share = {open, qr, card, here};
+})();

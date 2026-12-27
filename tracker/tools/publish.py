@@ -144,7 +144,7 @@ def main():
     nxt = sorted([d for d in lg_pub["dates"] if d["date"] >= as_of], key=lambda d: (d["date"], d.get("time") or ""))
     court = sorted([d for d in nxt if d["id"].startswith("CRT")], key=lambda d: (d["date"], d.get("status") != "scheduled", not d.get("time")))[:1]
     rest = [x for x in nxt if x not in court][:2]
-    home = {"as_of": as_of, "edition": daily.get("edition"), "link": "https://tangerinesmile.github.io/asians-stand-up/tracker/",
+    home = {"as_of": as_of, "edition": daily.get("edition"), "link": "https://asiansstandup.org/tracker/",
             "changes": (daily.get("changes") or [])[:3], "headline": (daily.get("headline") or [])[:3], "changes_en": (daily.get("changes_en") or [])[:3], "dates_en": daily.get("dates_en") or [], "headline_en": (daily.get("headline_en") or [])[:3],
             "next": [{"date": d["date"], "time": d.get("time"), "tz": d.get("tz"), "title_zh": d["title_zh"]} for d in court + rest],
             "counts": {"verified_hate": sum(1 for e in mp_pub["events"] if e["side"] == "hate" and not e.get("baseline")),

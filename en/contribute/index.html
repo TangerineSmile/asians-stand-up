@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write to us · Asians Stand Up</title>
+<meta name="description" content="Tell us what happened, send a news link, offer help or report a mistake. No real name needed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Write to us">
+<meta property="og:description" content="Tell us what happened, send a news link, offer help or report a mistake. No real name needed.">
+<link rel="icon" href="../../assets/seal.svg">
+<link rel="canonical" href="https://asiansstandup.org/en/contribute/">
+<meta property="og:url" content="https://asiansstandup.org/en/contribute/">
+<meta property="og:image" content="https://asiansstandup.org/assets/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="亚裔挺身学院 · Asians Stand Up">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Write to us">
+<meta name="twitter:description" content="Tell us what happened, send a news link, offer help or report a mistake. No real name needed.">
+<meta name="twitter:image" content="https://asiansstandup.org/assets/share-card.png">
+<link rel="alternate" hreflang="zh-Hans" href="../../contribute/">
+<link rel="alternate" hreflang="en" href="./">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="../../assets/site.css?v=1226n">
+</head>
+<body data-sec="write">
+<div class="private">Content as of December 26, 2026. Legal information, not legal advice. <a href="../../" lang="zh-Hans">中文</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Asians Stand Up</a>
+  <nav class="nav" aria-label="Menu"><a href="../../tracker/en/">Tracker</a><a href="./" aria-current="page">Write to us</a><a href="../../" lang="zh-Hans">中文完整版</a></nav><button class="shr" type="button" data-share>Share</button><a class="sos" href="../#help">Get help now</a>
+</div></header>
+<main>
+<div class="band"><div class="wrap letterwrap">
+  <h1>Write to us</h1>
+  <p class="lede">Three sentences is enough. What you write can help the next person it happens to. You don't need to use your real name.</p>
+  <p class="note">In danger right now? Call 911 first.</p>
+  <div class="kinds" id="kinds" role="group" aria-label="What would you like to send">
+   <button type="button" data-k="story"><span class="ki" data-ic="pen"></span><b>My story</b><small>Something that happened to you or your family</small></button>
+   <button type="button" data-k="lead"><span class="ki" data-ic="online"></span><b>A lead or news link</b><small>An incident, video or article you saw</small></button>
+   <button type="button" data-k="help"><span class="ki" data-ic="shield"></span><b>I can help</b><small>Skills, time or learning materials</small></button>
+   <button type="button" data-k="fix"><span class="ki" data-ic="scale"></span><b>Report a mistake</b><small>Which page, which line</small></button>
+  </div>
+  <form class="form letter" id="form">
+   <p id="off" class="tk-empty">Submissions are not open yet. What you write stays in your own browser, and you can come back and send it once they open.</p>
+   <label data-for="help">Which one are you<select name="role"><option value="">Choose one</option><option value="law">Lawyers and law students</option><option value="care">Counselors and social workers</option><option value="teach">Teachers and researchers</option><option value="material">People with books, papers or archives</option><option value="ally">Friends from any Asian community</option><option value="lang">Bilingual readers and translators</option><option value="media">Journalists and creators</option><option value="tech">Engineers and designers</option><option value="org">Community groups, schools and businesses</option><option value="other">Something else</option></select></label>
+   <label><span id="lb">What happened</span><textarea name="body" rows="7" maxlength="6000" required></textarea></label>
+   <label data-for="lead help fix">Link (optional)<input name="url" inputmode="url" maxlength="600" autocomplete="off" placeholder="https://"></label>
+   <label data-for="story">What you did, and what happened after (optional)<textarea name="did" rows="3" maxlength="3000"></textarea></label>
+   <label data-for="story">The one thing you want others to know (optional)<textarea name="wish" rows="2" maxlength="1500"></textarea></label>
+   <div class="row" data-for="story lead">
+    <label>Month and year<input type="month" name="month"></label>
+    <label>State or province<input name="region" maxlength="40" autocomplete="off"></label>
+    <label>What kind of place<select name="place"><option value="">Skip</option><option value="transit">Subway or bus</option><option value="street">Street</option><option value="school">School</option><option value="work">Work</option><option value="shop">Store or restaurant</option><option value="home">Where I live</option><option value="online">Online</option><option value="other">Somewhere else</option></select></label>
+   </div>
+   <fieldset data-for="story"><legend>Your age</legend>
+    <label class="ck"><input type="radio" name="age" value="18+" required>18 or older</label>
+    <label class="ck"><input type="radio" name="age" value="13-17">13 to 17</label>
+    <label class="ck"><input type="radio" name="age" value="under13">Under 13</label>
+    <p id="u13" class="note" hidden>Please ask a parent or an adult you trust to write this for you. That keeps you safe. If you feel really bad right now, call or text 988.</p>
+    <p id="teen" class="note" hidden>You can write to us. Please leave out contact details and the name of your school. It helps if one adult you trust knows about this too.</p>
+   </fieldset>
+   <fieldset data-for="story"><legend>How much can we share</legend>
+    <label class="ck"><input type="radio" name="consent" value="stats" required>Count it, but don't publish it</label>
+    <label class="ck"><input type="radio" name="consent" value="anon">Publish it with identifying details removed</label>
+    <label class="ck"><input type="radio" name="consent" value="contact">Contact me before publishing</label>
+   </fieldset>
+   <label class="ck" data-for="help"><input type="checkbox" name="adult" value="yes" required>I am 18 or older</label>
+   <label id="ct" hidden>How to reach you (never published)<input name="contact" maxlength="120" autocomplete="off"></label>
+   <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+   <label class="ck"><input type="checkbox" name="agree" required>I have left out real names, schools and addresses, and anything that identifies a minor. Adults already named in the news are fine.</label>
+   <p class="tk-act"><button class="btn gold" type="submit">Save as draft</button><button class="btn" type="button" id="look">Preview</button><button class="btn" type="button" id="cp">Copy the text</button><button class="btn" type="button" id="wipe">Delete draft</button><span role="status"></span></p>
+   <div class="prev" id="prev" hidden></div>
+  </form>
+ </div></div>
+ <div class="band soft"><div class="wrap">
+  <h2>What happens next</h2>
+  <ol class="steps after">
+   <li><div><b>A person reads it</b>They remove anything that could identify you or anyone else.</div></li>
+   <li><div><b>We ask you</b>If you chose “contact me first”, nothing is published until you say yes.</div></li>
+   <li><div><b>It goes up</b>Stories are marked as told by the person involved, and are not counted as verified incidents.</div></li>
+   <li><div><b>You can take it back</b>Use your reference number to change or withdraw it at any time.</div></li>
+  </ol>
+  <p class="note">Save your evidence first: keep two copies of videos and photos, and write down the time, the place, the exact words and who was there.</p>
+ </div></div>
+</main>
+<footer class="band"><div class="wrap">
+  <p><b>Asians Stand Up Academy</b> · Version 1.0 · December 26, 2026 · Data version 2026-12-26.1</p>
+  <p>Legal information, not legal advice. Laws change; check official sources or a licensed attorney for your situation.</p>
+  <p><a href="../../corrections/" style="color:inherit">Corrections</a> · <a href="../../" lang="zh-Hans" style="color:inherit">中文</a></p>
+</div></footer>
+<script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
+<script defer src="../../assets/chatbot.js?v=1226n"></script>
+<script src="../../assets/pic.js?v=1226n"></script>
+<script src="../../assets/api.js?v=1226n"></script>
+<script src="../../assets/story.js?v=1226n" defer></script>
+<script src="../../assets/share.js?v=1226n" defer></script>
+<script src="../../assets/ui.js?v=1226n" defer></script>
+<script>for(const s of document.querySelectorAll("[data-ic]"))s.innerHTML=Pic.icon(s.dataset.ic);</script>
+</body>
+</html>
