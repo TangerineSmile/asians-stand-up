@@ -217,6 +217,16 @@
     } catch { return ''; } finally { clearTimeout(t); }
   }
 
+  async function askGeneral(q, zh, st) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
+    try {
+      const r = await fetch(RELAY, {method: 'POST', signal: c.signal, headers: {'content-type': 'application/json'}, body: JSON.stringify({v: 3, q: scrub(q), lang: zh ? 'zh' : 'en', state: st})});
+      if (!r.ok) return ''; const a = String((await r.json()).answer || '').trim();
+      if (a.length < 20 || a.length > 3000) return '';
+      if (/(一定|肯定|必然)(能|会|可以)|(明显|显然|属于|构成)(违法|犯罪|歧视)|你有权(利)?(起诉|获得|要求)|you have the right to|you should sue|this is a hate crime|guarantee/i.test(a)) return '';
+      return a;
+    } catch { return ''; } finally { clearTimeout(t); }
+  }
   /* ---------- 界面 ---------- */
   const css = document.createElement('style');
   css.textContent = `#asu-chat-btn{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:4px;padding:12px 20px;background:#d4ac5a;color:#2a1d0e;font:700 16px/1.3 var(--serif,serif);box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer}
@@ -292,7 +302,10 @@
     try {
       const hits = (await find(q, state, zh)).filter(h => !/期限/.test(h.h)).map(hide).filter(h => h.x.replace(/[¦\s]/g, '').length > 20), due = hits.some(h => h.due) || /投诉|起诉|补偿|申请|complain|sue|compensat|appl(y|ication)/i.test(q);
       const top = [P(t.soft, 'asu-soft'), LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null].filter(Boolean);
-      if (!hits.length) { const rel = related(q, zh, t, []); d.replaceChildren(...top, ...(go.length ? [P(zh ? '请看这里：' : 'See this page:'), ...go] : []), ...(rel.length ? rel : go.length ? [] : [P(t.none), P(SAY.none[zh ? 0 : 1]), tries(zh)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return; }
+      if (!hits.length) { const rel = related(q, zh, t, []);
+        let gen = '';
+        if (RELAY && !go.length) { if (!consent) consent = await askConsent(zh); if (consent === 'yes') gen = await askGeneral(q, zh, state); }
+        d.replaceChildren(...top, ...(go.length ? [P(zh ? '请看这里：' : 'See this page:'), ...go] : []), ...(gen ? [P(zh ? '这个问题本站还没有收录，下面是 AI 的一般性回答，不是律师意见，请自行核实。' : 'This site does not cover that yet. Below is a general AI answer, not legal advice; please verify it.', 'asu-soft'), ...gen.split(/\n+/).filter(Boolean).map(x => P(x)), P(t.aiTag, 'asu-end')] : []), ...(rel.length ? rel : go.length || gen ? [] : [P(t.none), P(SAY.none[zh ? 0 : 1]), tries(zh)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return; }
       if (RELAY && !consent) consent = await askConsent(zh);
       const ai = RELAY && consent === 'yes' ? await askAI(q, zh, state, hits) : '';
       d.replaceChildren(...top, ...go, ...(ai ? [...ai.split(/\n+/).filter(Boolean).map(x => P(x)), P(t.aiTag, 'asu-end')] : []), ...(ai ? [] : related(q, zh, t, [])), P(ai ? t.src : t.near), ...hits.slice(0, ai ? 4 : 3).map(h => quote(h, zh)), ...(due ? [P(t.due), el('div', {className: 'asu-ok'}, el('button', {type: 'button', textContent: t.dueGo, onclick: () => send(t.dueGo)}))] : []), ...(ai ? related(q, zh, t, hits) : []), help(zh, t), P(t.end, 'asu-end'));
