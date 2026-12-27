@@ -40,8 +40,8 @@
   <p class="note" id="count" aria-live="polite"></p>
   <div id="list" class="kb-list"></div>
   <details class="kb-how"><summary>这个知识库是怎么做的</summary>
-    <p>每份原始资料先登记一次，再一句一句拆成知识点。每个知识点写清楚：出自哪份资料哪一段、原话、适用范围、什么情况下不成立、核实等级、哪天核对、下次哪天再核。说法有出入的两条都留着，写明各自的背景。还没有来源的题目，标成“待补”，不删。</p>
-    <p>核实等级：A 是官方文件或原始研究；B 是两个互相独立的可靠来源，或一家可靠媒体加原视频；C 是只有一个来源、还没核完，只在这里标“待核”，不在别的页面当事实用。</p>
+    <p>每份原始资料先登记一次，再一句一句拆成知识点。每个知识点写清楚：出自哪份资料哪一段、原话、适用范围、什么情况下不成立、核实等级、哪天核对、下次哪天再核。说法有出入的两条都留着，写明各自的背景。还没找到来源的题目，先在后台记着，等找到来源再放上来。</p>
+    <p>核实等级：A 是官方文件或原始研究；B 是两个互相独立的可靠来源，或一家可靠媒体加原视频；C 是只有一个来源、还没核完的，不放进知识库，也不在别的页面当事实用。</p>
   </details>
 </div></article>
 <style>
@@ -53,7 +53,7 @@
 .kb-row .chips{margin:6px 0}
 .kb-sel label{display:inline-flex;gap:8px;align-items:center;color:var(--mute);margin-right:16px}
 .kb-list{display:grid;gap:14px;margin-top:8px}
-.kb-item{padding:16px 20px}
+.kb-item{padding:16px 20px;overflow-wrap:anywhere}
 .kb-item h3{font-size:18px;margin:.2em 0 .3em}
 .kb-item h3 a{color:inherit;text-decoration:none}
 .kb-meta{font-size:14px;color:var(--mute)}
