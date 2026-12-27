@@ -1,3 +1,5 @@
+/* 旧网址会跳到不加密的 http，这里换成 https，问助手才能用 */
+if (location.protocol === 'http:' && /(^|\.)asiansstandup\.org$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));
 /* 全站共用：电话点一下就能拨；长页面自动加目录；键盘用户可以跳到正文。 */
 /* 网址还不是 https 时，浏览器不给复制功能，这里补上旧办法，“复制”按钮照样能用。 */
 if (!navigator.clipboard) Object.defineProperty(navigator, 'clipboard', {value: {writeText: x => new Promise((ok, no) => {
