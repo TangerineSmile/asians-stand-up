@@ -32,6 +32,21 @@
   };
   const fill = (el, p) => { const s = el && el.querySelector(".on"); if (!s) return; const t = document.createElement("div"); t.innerHTML = `<svg ${crop(Math.max(p, .5))}></svg>`; for (const a of t.firstChild.attributes) s.setAttribute(a.name, a.value); p > 0 ? s.removeAttribute("display") : s.setAttribute("display", "none"); };
   const raw = i => { need(i); return `<svg class="rawb" viewBox="-108 -100 216 200" aria-hidden="true"><g style="--i:#f7f1e2;--e:#d8962c;--s:#22312f;${D[i][2]}"><use href="#bst-${i}"/></g></svg>`; };
-  window.BST = {coin, raw, fill, name: i => D[i][0], say: i => D[i][1], n: 11, BAIZE: 11};
+  const zh = document.documentElement.lang.startsWith("zh");
+  const EN = [
+    ["Azure Dragon", "Han dynasty roof-tile motif"],
+    ["Vermilion Bird", "Han dynasty roof-tile motif"],
+    ["White Tiger", "Han dynasty roof-tile motif"],
+    ["Black Tortoise", "Han dynasty roof-tile motif: tortoise and snake"],
+    ["Lion", "Third roof-ridge beast, Hall of Supreme Harmony"],
+    ["Celestial Horse", "Fourth roof-ridge beast, Hall of Supreme Harmony"],
+    ["Seahorse", "Fifth roof-ridge beast, Hall of Supreme Harmony"],
+    ["Suanni", "Sixth roof-ridge beast, Hall of Supreme Harmony"],
+    ["Yayu", "Seventh roof-ridge beast, Hall of Supreme Harmony"],
+    ["Xiezhi", "Eighth roof-ridge beast, Hall of Supreme Harmony"],
+    ["Douniu", "Ninth roof-ridge beast, Hall of Supreme Harmony"],
+    ["Bronze Mask", "Sanxingdui"]
+  ];
+  window.BST = {coin, raw, fill, name: i => zh ? D[i][0] : (EN[i]?.[0] || D[i][0]), say: i => zh ? D[i][1] : (EN[i]?.[1] || D[i][1]), n: 11, BAIZE: 11};
   document.querySelectorAll("[data-beast]").forEach(e => { const i = +e.dataset.beast; e.innerHTML = i > 10 ? raw(i) : coin(i); });
 })();
