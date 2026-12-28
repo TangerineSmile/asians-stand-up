@@ -87,10 +87,10 @@ window.Board = function (D, h) {
       $("offmap").textContent = off.length ? say("地图范围外：", "Outside the map: ") + off.join(CM) + END : "";
     } else {
       OF.cities.forEach(c => {
-        const n = val(c.y); if (!n) return; const xy = proj([c.lon, c.lat]); if (!inside(xy)) { off.push(say(`${c.zh} ${n} 起`, `${c.zh} ${n}`)); return; }
+        const n = val(c.y); if (!n) return; const xy = proj([c.lon, c.lat]); const cn = zh ? c.zh : (c.en || c.zh); if (!inside(xy)) { off.push(say(`${cn} ${n} 起`, `${cn} ${n}`)); return; }
         const r = (1.6 + 1.35 * Math.sqrt(n)) / Math.pow(z, .74);
-        out += `<circle class="of${S.city === c.en + c.r ? " on" : ""}" data-c="${esc(c.en + c.r)}" cx="${xy[0].toFixed(2)}" cy="${xy[1].toFixed(2)}" r="${r.toFixed(2)}"><title>${esc(c.zh)}${CL}${say(n + " 起", n + " reported")}</title></circle>`;
-        lab.push({x: xy[0], y: xy[1], r, t: c.zh + " " + n, n});
+        out += `<circle class="of${S.city === c.en + c.r ? " on" : ""}" data-c="${esc(c.en + c.r)}" cx="${xy[0].toFixed(2)}" cy="${xy[1].toFixed(2)}" r="${r.toFixed(2)}"><title>${esc(cn)}${CL}${say(n + " 起", n + " reported")}</title></circle>`;
+        lab.push({x: xy[0], y: xy[1], r, t: cn + " " + n, n});
       });
       /* 名单里没有坐标的地方，合成一个空心圈放在州的中间 */
       if (z === 1) Object.entries(OF.states).forEach(([c, s]) => {
@@ -165,16 +165,17 @@ window.Board = function (D, h) {
         evs.filter(e => e.ti && !(one && e.ti === one.title_zh)).map(e => evRow({side: e.s === "h" ? "h" : AB(e.g) ? "a" : "p", who: e.s === "h" ? THEM : AB(e.g) ? US : US + say("（待核实）", " (not yet verified)"), day: short(e.d), city: e.city, g: e.g, ti: e.ti, src: url(e.u) ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.un || say("打开", "Open"))}</a>` : ""})).join("") +
         (hc ? `<div class="ev">${say(`另有 ${hc} 起仇恨事件只有单一来源，正在核实，暂不展示。`, `${pl(hc, "more hate incident")} with a single source, still being checked and not shown.`)}</div>` : "");
     } else {
+      const KIND_EN = {"动手打人": "Simple assault", "毁坏财物、纵火": "Vandalism / arson", "恐吓威胁": "Intimidation", "持械或重伤害": "Aggravated assault", "入室或盗窃": "Burglary / theft", "抢劫": "Robbery", "其他": "Other", "性侵": "Sexual assault"};
       const s = OF.states[S.sel], lm = LM.filter(e => e.r === S.sel && (S.year === ALLY || e.d.slice(0, 4) === Y[S.year])).reverse(), c = S.city && OF.cities.find(v => v.en + v.r === S.city);
       const big = LM.find(e => e.id === S.ev);
-      let t = c ? `<h3>${esc(c.zh)}</h3><p class="note">${zh ? esc(c.en) + CM : ""}${esc(nm)}</p><p class="sum"><b class="num">${val(c.y)}</b>${span()}</p>${bars(c.y, Y)}` : `<h3>${esc(nm)}</h3>`;
+      let t = c ? `<h3>${esc(zh ? c.zh : (c.en || c.zh))}</h3><p class="note">${zh ? esc(c.en) + CM : ""}${esc(nm)}</p><p class="sum"><b class="num">${val(c.y)}</b>${span()}</p>${bars(c.y, Y)}` : `<h3>${esc(nm)}</h3>`;
       if (big) t += lmRow(big);
       if (s) {
         t += (c ? `<h4>${esc(say(nm + "全州", "All of " + nm))}</h4>` : "") + `<p class="sum"><b class="num">${val(s.y).toLocaleString("en-US")}</b>${span()}</p>` + (c ? "" : bars(s.y, Y)) +
-          `<p class="kinds">${say("七年合计：", "Seven years together: ")}${s.k.map(([k, n]) => `${esc(k)} ${n}`).join(CM)}${END}${s.juv ? say(`有未成年受害者的 ${s.juv} 起。`, ` With a victim under 18: ${s.juv}.`) : ""}${s.school ? say(`发生在学校的 ${s.school} 起。`, ` At a school: ${s.school}.`) : ""}</p>`;
+          `<p class="kinds">${say("七年合计：", "Seven years together: ")}${s.k.map(([k, n]) => `${esc(zh ? k : (KIND_EN[k] || k))} ${n}`).join(CM)}${END}${s.juv ? say(`有未成年受害者的 ${s.juv} 起。`, ` With a victim under 18: ${s.juv}.`) : ""}${s.school ? say(`发生在学校的 ${s.school} 起。`, ` At a school: ${s.school}.`) : ""}</p>`;
         if (S.sel === "NY") t += `<p class="kinds">${say("纽约市警察局另有一份更新到 2026 年 9 月的数据：", "The NYPD keeps its own data, updated to September 2026: ")}${OF.nypd.by_year.filter(x => +x[0] > 2019).map(([y, n]) => say(`${y} 年 ${n} 起`, `${n} in ${y}`)).join(CM)}${say("。两份数据有重叠，不能相加。", ". The two sets overlap, so do not add them together. ")}<a href="${esc(OF.nypd.source.url)}" target="_blank" rel="noopener">${say("来源", "Source")}</a></p>`;
         const cs = OF.cities.filter(v => v.r === S.sel);
-        t += `<details><summary>${say(`哪些地方报过（${s.agencies} 个警察机构）`, `Which places reported (${pl(s.agencies, "police agency", "police agencies")})`)}</summary><p class="kinds">${cs.map(v => `${esc(v.zh)} ${v.n}`).concat(s.rest.map(([n, k]) => `${esc(n)} ${k}`)).join(CM)}</p></details>`;
+        t += `<details><summary>${say(`哪些地方报过（${s.agencies} 个警察机构）`, `Which places reported (${pl(s.agencies, "police agency", "police agencies")})`)}</summary><p class="kinds">${cs.map(v => `${esc(zh ? v.zh : (v.en || v.zh))} ${v.n}`).concat(s.rest.map(([n, k]) => `${esc(n)} ${k}`)).join(CM)}</p></details>`;
       } else t += `<p>${T.CANADA.has(S.sel) ? say("加拿大的官方统计是另一套（加拿大统计局），还没有收进来。", "Canada’s official count is a separate one (Statistics Canada). We have not added it yet.") : say("FBI 数据里没有这里的反亚裔记录。很多警察机构不上报，不等于没有发生。", "The FBI data has no anti-Asian record here. Many police agencies do not report, so that does not mean nothing happened.")}</p>`;
       const rest = lm.filter(e => e !== big); if (rest.length) t += `<h4>${say("这里的大案", "Major cases here")}</h4>` + rest.map(lmRow).join("");
       el.innerHTML = t + `<p class="note" style="margin-top:14px">${say("来源：", "Source: ")}<a href="${esc(OF.source.url)}" target="_blank" rel="noopener">${esc(OF.source.title)}</a></p>`;
@@ -195,7 +196,7 @@ window.Board = function (D, h) {
     if (!timer) $("play").textContent = now ? say(`复盘 ${DAYS} 天`, `Replay ${DAYS} days`) : say("一年一年看", "Year by year");
     $("boardh").textContent = now ? say(`棋盘：${N} 格，每有人站出来就落一子`, `The board: ${N} squares, one stone wherever people stand up`) : say(`七年里，美国警方上报了 ${OF.total.toLocaleString("en-US")} 起反亚裔仇恨犯罪`, `In seven years, U.S. police reported ${OF.total.toLocaleString("en-US")} anti-Asian hate crimes`);
     $("boardh").classList.toggle("wide", now);
-    $("boardp").textContent = now ? say("金子是我方，暗红是对方。只有主办方预告、还没核实举行的，画成空心金圈，不上地图。", "Gold is our side, dark red is the other side. Events that organizers announced but we have not confirmed are hollow gold rings, and are left off the map.") : OF.note;
+    $("boardp").textContent = now ? say("金子是我方，暗红是对方。只有主办方预告、还没核实举行的，画成空心金圈，不上地图。", "Gold is our side, dark red is the other side. Events that organizers announced but we have not confirmed are hollow gold rings, and are left off the map.") : (zh ? OF.note : "FBI hate crime incidents involving anti-Asian bias, including multiple-bias incidents (so the total is slightly higher than single-bias counts: 357 vs. 339 in 2025). Reporting by police agencies is voluntary, so low numbers do not mean an area is safe. Each incident is classified by its most serious offense.");
     $("meter").innerHTML = now ? `<i style="width:${r.nv / N * 100}%;background:var(--gold)"></i><i style="width:${r.np / N * 100}%;background:var(--gold2)"></i>` : OF.by_year.map((n, i) => `<i style="width:${n / OF.total * 100}%;background:${S.year === ALLY || S.year === i ? "#a63f48" : "rgba(166,63,72,.3)"};border-right:1px solid var(--deep)"></i>`).join("");
     $("meterlab").innerHTML = now ? `<span>${say(`已核实落子 ${r.nv} 格`, `${r.nv} squares verified`)}</span><span>${say(`加上预告共 ${r.nv + r.np} / ${N} 格`, `${r.nv + r.np} of ${N} counting announced events`)}</span>` : OF.by_year.map((n, i) => `<span>${say(Y[i] + " 年 " + n, Y[i] + ": " + n)}</span>`).join("");
     $("legend").innerHTML = now ? `<span><i class="dot a"></i>${say("已核实有人站出来", "People stood up, verified")}</span>${S.mode === "tiles" ? `<span><i class="dot p"></i>${say("只有预告", "Announced only")}</span>` : ""}<span><i class="dot h"></i>${S.mode === "tiles" ? say("角标：已核实的仇恨事件数", "Corner number: verified hate incidents") : say("已核实的仇恨事件", "Verified hate incidents")}</span>` : `<span><i class="dot h"></i>${say("越大，上报越多", "Bigger means more reported")}</span>${S.mode === "map" ? `<span><i class="dot o"></i>${say("空心圈：本州其余地方合计", "Hollow circle: the rest of the state together")}</span><span><i class="dot l"></i>${say("大案，点开看官方结果", "Major case, open it for the official outcome")}</span>` : `<span>${say("点一个州，看年份、类型、城市和大案", "Pick a state to see years, types, cities and major cases")}</span>`}`;

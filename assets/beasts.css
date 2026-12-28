@@ -890,10 +890,47 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
   .top a.lang-btn>*{font-size:0}
   .top a.lang-btn::after{content:"EN";position:static!important;background:none!important;font:700 15px/1 Georgia,serif;letter-spacing:.04em}
   .top .shr,.top .sos{padding:0 11px!important;font-size:15px!important;letter-spacing:.02em!important}
-  html[lang^=en] .top .brand{font-size:0!important}
-  html[lang^=en] .top .langs{display:inline-flex!important;align-items:center;min-height:42px;padding:0 11px;border:1px solid rgba(214,179,106,.72);border-radius:4px;color:#F6EBD0;text-decoration:none;font-size:15px}
+  html[lang^=en] .top .wrap{padding-inline:10px!important;gap:5px!important}
+  html[lang^=en] .top .brand{font-size:13.5px!important;letter-spacing:0!important;gap:5px!important;flex:1 1 auto!important;min-width:0;overflow:visible!important}
+  html[lang^=en] .top .brand::before{width:20px!important;height:30px!important;font-size:11px!important}
+  html[lang^=en] .top a.lang-btn{padding:0 8px!important;font-size:13.5px!important;min-width:auto!important;letter-spacing:.02em!important}
+  html[lang^=en] .top a.lang-btn::after{content:none!important;display:none!important}
+  html[lang^=en] .top .langs{display:none!important}
+  html[lang^=en] .top .shr,html[lang^=en] .top .sos{padding:0 8px!important;font-size:13px!important;letter-spacing:0!important;white-space:nowrap}
   .tiles .t.p{box-shadow:inset 0 0 0 1.4px rgba(202,166,94,.9)!important}
   .tiles .t.p::before{box-shadow:none!important}
 }
+@media(max-width:375px){
+  html[lang^=en] .top .wrap{padding-inline:8px!important;gap:4px!important}
+  html[lang^=en] .top .brand{font-size:12.5px!important;gap:4px!important}
+  html[lang^=en] .top .brand::before{width:18px!important;height:28px!important;font-size:10px!important}
+  html[lang^=en] .top a.lang-btn,html[lang^=en] .top .shr,html[lang^=en] .top .sos{padding:0 6px!important;font-size:12px!important;min-height:36px!important}
+}
+/* 英文版首屏与导航微调：横排大号衬线标题、按钮不溢出 */
+html[lang^=en] .top .nav a{font-size:15.5px;padding:6px 9px;letter-spacing:.01em}
+html[lang^=en] .top .brand{letter-spacing:.02em}
+html[lang^=en] .fs-v2 .wrap{grid-template-columns:minmax(0,820px)!important;justify-content:center!important;gap:0!important}
+html[lang^=en] .fs-v2 .fsay{max-width:780px}
+html[lang^=en] .fs-v2 h1.fs-en-hero{writing-mode:horizontal-tb!important;text-orientation:mixed!important;font-family:Georgia,"Times New Roman",var(--serif),serif;font-weight:700;font-size:clamp(38px,5vw,64px);line-height:1.12;letter-spacing:-.01em;color:#F8F2E4;text-shadow:0 2px 12px rgba(0,0,0,.55),0 1px 0 rgba(255,248,225,.28);margin:0 0 18px!important}
+html[lang^=en] .fs-v2 .fs-zh-sub{font-family:var(--serif);font-size:clamp(18px,1.7vw,22px);letter-spacing:.14em;color:#e0c584;margin:0 0 22px!important}
+html[lang^=en] .fs-v2 .motto{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(19px,1.8vw,23px)!important;line-height:1.68!important;max-width:38em;margin:0 0 32px!important}
+html[lang^=en] .fact-v2{flex-wrap:wrap}
+html[lang^=en] .lawhero .slip b{writing-mode:vertical-rl;text-orientation:mixed;font-size:15px;letter-spacing:.06em;line-height:1.1;text-align:center}
+@media(max-width:860px){
+  html[lang^=en] .fs-v2 h1.fs-en-hero{font-size:32px!important;line-height:1.16!important}
+  html[lang^=en] .fs-v2 .motto{font-size:18px!important;line-height:1.62!important;margin:0 0 24px!important}
+}
 /* 很窄的手机（不到 350px）只留印章，紧急求助不能被挤出去 */
 @media(max-width:350px){.top .brand{font-size:0!important}}
+
+/* 英文版：西文衬线（中文宋体的撇号是全宽的）、神兽寓意、编钟横写转竖、图例不重叠 */
+html[lang^=en]{--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC",serif}
+.gmean{max-width:1100px;margin:34px auto 0;padding:0 20px 44px;text-align:left}
+.gmean h3{font:700 23px/1.4 var(--serif);margin:0 0 16px;text-align:center}
+.gmean dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:0}
+.gmean dl div{border-top:1px solid #cfc3a6;padding-top:12px}
+.gmean dt{font:700 19px/1.4 var(--serif)}.gmean dt span{font-weight:400;font-size:16px;color:#5a665f;margin-left:4px}
+.gmean dd{margin:4px 0 0;font-size:16.5px;line-height:1.6}.gmean>p{margin:20px 0 0;font-size:16px;line-height:1.65;color:#4b5a54}
+@media(max-width:860px){.gmean dl{grid-template-columns:1fr;gap:12px}.gmean{margin-top:24px}}
+html[lang^=en] .bo b{writing-mode:vertical-rl!important;text-orientation:mixed!important;white-space:nowrap!important;width:auto!important;font-size:18px!important;letter-spacing:.02em!important}
+html[lang^=en] .key>div{grid-template-columns:118px minmax(0,1fr)}

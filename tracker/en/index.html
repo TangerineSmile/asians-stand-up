@@ -2,74 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tracker · Asians Stand Up</title>
-<meta name="description" content="Daily tracker of the Jacky Liang case and anti-Asian incidents in North America: verified incidents vs. community action, rhetoric citing the case, public reaction, court dates and bills. Every item graded and sourced.">
-<link rel="canonical" href="https://asiansstandup.org/tracker/en/">
-<link rel="alternate" hreflang="zh-Hans" href="../">
-<link rel="icon" href="../../assets/seal.svg">
-<link rel="stylesheet" href="../../assets/site.css?v=1226n">
-<link rel="stylesheet" href="../../assets/design.css">
-<link rel="stylesheet" href="../../assets/merge.css">
-<link rel="stylesheet" href="../../assets/beasts.css">
-<link rel="stylesheet" href="../../assets/zhuang.css">
-<link rel="stylesheet" href="../tracker.css?v=1226n">
+<title>Redirecting to Asians Stand Up Tracker…</title>
+<meta http-equiv="refresh" content="0; url=../../en/tracker/">
+<link rel="canonical" href="https://asiansstandup.org/en/tracker/">
+<script>location.replace("../../en/tracker/" + location.search + location.hash);</script>
 </head>
-<body data-sec="track">
-<header class="top"><div class="wrap">
- <a class="brand" href="../../en/">Asians Stand Up</a>
- <nav class="nav" aria-label="Menu"><a href="./" aria-current="page">Tracker</a><a href="../../en/">Home</a><a href="../../en/contribute/">Write to us</a><a href="../" lang="zh-Hans">中文完整版</a></nav>
- <button class="shr" type="button" data-share>Share</button><a class="sos" href="../../en/#help">Get help</a>
-</div></header>
-<div class="statusbar" id="statusbar">Loading…</div>
-<main>
-<section class="band" id="today"><div class="wrap">
- <h1>What happened since Jacky Liang was killed, in one place</h1>
- <p class="lede">Where the Jacky Liang case stands, and what happens after anti-Asian crimes are reported.</p>
-  <p class="note">We track rhetoric that cites the case, public reaction, hate incidents and community action across North America, and the court case and bills. Pages show only verified items: grade A (official documents) and grade B (two independent reliable sources, or one reliable outlet plus the visible original). Single-source leads are counted as pending, with no quotes or links. The board, map and full case files are on the Chinese page.</p>
-  <div class="cta" style="margin:14px 0 20px"><a class="btn gold" href="#case">See the case timeline</a></div>
- <div class="kpis" id="kpis"></div>
-</div></section>
-<section class="band soft"><div class="wrap"><h2>What changed today</h2><ul class="points" id="changes"></ul></div></section>
-<section class="band"><div class="wrap"><h2>Key points</h2><ol class="points" id="headline"></ol></div></section>
-<section class="band soft" id="dates"><div class="wrap"><h2>Coming up</h2><ol class="dates" id="dl"></ol><p class="small mute">Times are New York time where published.</p></div></section>
-<section class="band" id="method"><div class="wrap two">
- <div><h2>Method</h2>
- <ul class="points">
-  <li><b class="vb A">A</b> Official document: police, prosecutor, court or government.</li>
-  <li><b class="vb B">B</b> Two independent reliable sources, or one reliable outlet plus the visible original video or post.</li>
-  <li><b class="vb C">C</b> Single source. Not shown on pages; counted as pending only.</li>
-  <li>Minors are never named; the three defendants appear only as codes MIN-P-20261125-01 (17), -02 (12 at the time), -03 (15). Private people are not named.</li>
-  <li>We record behavior, place and structure; we do not blame any race. People of Chinese descent do not speak for the Chinese government.</li>
-  <li>Counts are what we collected, not totals or rates.</li>
- </ul></div>
- <div><h2>Data</h2>
- <p>Download the verified data (JSON and CSV) from the <a href="../#data">data section</a>. Please cite: <i>Asians Stand Up Tracker, data as of <span id="asof2"></span>.</i> <span id="lic"></span></p>
- <p class="small">This page uses no third-party services and collects nothing about visitors.</p></div>
-</div></section>
-</main>
-<footer class="band"><div class="wrap"><p>Asians Stand Up Tracker. Legal information, not legal advice. In danger, call 911.</p></div></footer>
-<script>
-(function(){
- var $=function(s){return document.querySelector(s)};
- var esc=function(s){return s==null?"":String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
- var today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(new Date());
- var dn=function(d){var p=d.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5};
- Promise.all(["home","manifest"].map(function(f){return fetch("../data/"+f+".json",{cache:"no-cache"}).then(function(r){return r.json()})})).then(function(a){
-  var h=a[0],m=a[1],P=m.pending||{};
-  $("#asof2").textContent=h.as_of;
-  $("#statusbar").textContent="Data as of "+h.as_of+". Verified: "+m.counts.map+" map points, "+m.counts.rhetoric+" rhetoric entries. Pending leads: "+((P.rhetoric||0)+(P.map_action||0)+(P.map_hate||0));
-  var k=function(n,l){return '<div class="kpi"><b>'+esc(n)+"</b><span>"+esc(l)+"</span></div>"};
-  $("#kpis").innerHTML=k(h.counts.verified_hate,"verified hate incidents since Nov 25")+k(h.counts.verified_action,"verified community actions")+k(h.counts.verified_rhetoric,"verified rhetoric entries")+k(h.counts.pending_rhetoric,"rhetoric leads pending (counted only)");
-  $("#changes").innerHTML=(h.changes_en||[]).map(function(x){return"<li>"+esc(x)+"</li>"}).join("");
-  $("#headline").innerHTML=(h.headline_en||[]).map(function(x){return"<li>"+esc(x)+"</li>"}).join("");
-  $("#dl").innerHTML=(h.dates_en||[]).filter(function(d){return d.date>=today}).map(function(d){var n=dn(d.date)-dn(today);return'<li><div class="dd">'+esc(d.date)+"<small>"+(d.time?esc(d.time)+" ET, ":"")+(n===0?"today":"in "+n+" days")+"</small></div><div>"+esc(d.title)+"</div></li>"}).join("");
-  $("#lic").textContent=m.license?"License: "+m.license+".":"License to be confirmed; until then please cite with source and date.";
- }).catch(function(){$("#statusbar").textContent="Could not load data. Please refresh."});
-})();
-</script>
-<script src="../../assets/share.js?v=1226n" defer></script>
-<script src="../../assets/ui.js?v=1226n" defer></script>
-<script src="../../assets/design.js" defer></script>
+<body>
+<p>This page has moved to <a href="../../en/tracker/">https://asiansstandup.org/en/tracker/</a>.</p>
 </body>
 </html>
