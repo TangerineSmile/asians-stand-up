@@ -52,6 +52,7 @@
   fetch(dataBase + "fbi-anti-asian.json").then(r => r.json()).then(data => {
     const rows = data.years || [];
     if (!rows.length) return;
+    window.FBI_YEARS = rows; // 分享图用同一份数据
 
     // 图 1：反亚裔案件数柱状图（2019-2025）
     const c1 = $("fbi-incidents-svg");
