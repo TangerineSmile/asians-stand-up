@@ -102,19 +102,26 @@
     o => L(`${o.title}，${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `${o.title}. ${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n${o.url}\n#AsiansStandUp #WeAreJacky`),
     o => L(`In 2025, the FBI recorded 357 anti-Asian hate crime incidents, 1.8 times the 2019 count.\n${o.url.replace("/tracker/", "/en/tracker/")}\n#AsiansStandUp #WeAreJacky`, `2025 年，FBI 记录了 357 起反亚裔案件，是 2019 年的 1.8 倍。\n${o.url.replace("/en/tracker/", "/tracker/")}\n#亚裔挺身学院 #WeAreJacky`)
   ];
-  /* 分享逐年地图动画时用的话 */
+  /* 分享 31 天地图复盘动画时用的话（最后单独一行放完整网址，前后不加标点） */
+  const DAYS = [
+    o => L(`你看看这段 31 天复盘动画：${o.title}\n${o.lead}\n点开就能直接播放：\n${o.url}`, `Watch this 31-day replay: ${o.title}\n${o.lead}\nOpen to play it right away:\n${o.url}`),
+    o => L(`各位家长，这段十几秒的动画值得看一眼：${o.title}\n${o.lead}\n点开直接播放：\n${o.url}`, `Parents, these 19 seconds are worth a look: ${o.title}\n${o.lead}\nOpen to play:\n${o.url}`),
+    o => L(`${o.title}\n${o.lead}\n#亚裔挺身学院 #WeAreJacky\n${o.url}`, `${o.title}\n${o.lead}\n#AsiansStandUp #WeAreJacky\n${o.url}`),
+    o => L(`After Jacky Liang, Who Stood Up? Watch 31 days across North America unfold day by day.\n#AsiansStandUp #WeAreJacky\n${o.url.replace("/share/days/", "/en/share/days/")}`, `梁杰财遇害以后，谁站了出来？看北美 31 天一天一天发生。\n#亚裔挺身学院 #WeAreJacky\n${o.url.replace("/en/share/days/", "/share/days/")}`)
+  ];
+  /* 分享逐年地图动画时用的话（最后单独一行放完整网址，前后不加标点） */
   const YEARS = [
     o => L(`你看看这段动画：美国反亚裔仇恨犯罪，从 2019 到 2025，一年一年在地图上变化。\n${o.lead}\n点开可以自己看每个城市：\n${o.url}`, `Watch this: anti-Asian hate crimes on the U.S. map, year by year from 2019 to 2025.\n${o.lead}\nOpen it to look up any city:\n${o.url}`),
     o => L(`各位家长，这段十几秒的动画值得看一眼：美国反亚裔仇恨犯罪，一年一年在地图上变化。\n${o.lead}\n也和孩子说一声：遇到了别忍着，先告诉大人，记下来，报上去。\n${o.url}`, `Parents, these 15 seconds are worth your time: anti-Asian hate crimes on the U.S. map, year by year.\n${o.lead}\nPlease tell your kids: if it happens, tell an adult, write it down, and report it.\n${o.url}`),
-    o => L(`七年，一张地图。\n${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `Seven years, one map.\n${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n${o.url}\n#AsiansStandUp #WeAreJacky`),
-    o => L(`Seven years, one map: 199 anti-Asian hate crime incidents reported to the FBI in 2019, 781 in 2021, 357 in 2025.\n${o.url.replace("/tracker/", "/en/tracker/")}\n#AsiansStandUp #WeAreJacky`, `七年，一张地图：警方上报给 FBI 的反亚裔案件，2019 年 199 起，2021 年 781 起，2025 年 357 起。\n${o.url.replace("/en/tracker/", "/tracker/")}\n#亚裔挺身学院 #WeAreJacky`)
+    o => L(`七年，一张地图。\n${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n#亚裔挺身学院 #WeAreJacky\n${o.url}`, `Seven years, one map.\n${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n#AsiansStandUp #WeAreJacky\n${o.url}`),
+    o => L(`Seven years, one map: 199 anti-Asian hate crime incidents reported to the FBI in 2019, 781 in 2021, 357 in 2025.\n#AsiansStandUp #WeAreJacky\n${o.url.replace("/share/years/", "/en/share/years/").replace("/tracker/", "/en/tracker/")}`, `七年，一张地图：警方上报给 FBI 的反亚裔案件，2019 年 199 起，2021 年 781 起，2025 年 357 起。\n#亚裔挺身学院 #WeAreJacky\n${o.url.replace("/en/share/years/", "/share/years/").replace("/en/tracker/", "/tracker/")}`)
   ];
   function build() {
     const say = el("p", {className: "sh2-m", role: "status"}), ta = el("textarea", {rows: 6, "aria-label": L("要发的话，可以自己改", "Your message. Edit it if you like")});
     const tones = el("div", {className: "sh2-t", role: "group", "aria-label": L("发给谁", "Who is it for")}, ...TONES.map((t, i) => el("button", {type: "button", textContent: t[0], onclick() { tone = i; fill(); }})));
     const img = el("img", {alt: L("可以存下来发出去的图片，右下角有二维码", "A picture you can save and send, with a QR code")});
     const blob = () => new Promise(r => card(cur).toBlob(r, "image/png"));
-    const vid = el("video", {muted: true, loop: true, playsInline: true, controls: true, hidden: true, "aria-label": L("逐年变化的地图动画", "The year-by-year map animation")});
+    const vid = el("video", {muted: true, loop: true, playsInline: true, controls: true, hidden: true, "aria-label": L("地图动画", "Map animation")});
     /* 先把视频取好：手机要求点了按钮马上就分享，等下载会失败 */
     let clip = null, clipOf = "";
     const loadClip = u => { if (clipOf === u && clip) return; clipOf = u; clip = null; fetch(u + ".mp4").then(r => r.ok ? r.blob() : null).then(b => { if (clipOf === u) clip = b; }).catch(() => { clipOf = ""; }); };
@@ -122,25 +129,35 @@
     const save = async () => { if (cur.video) { get(".mp4"); return; } const a = el("a", {href: URL.createObjectURL(await blob()), download: "asians-stand-up.png"}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
     const copy = async () => { try { await navigator.clipboard.writeText(ta.value); return true; } catch { ta.focus(); ta.select(); return document.execCommand && document.execCommand("copy"); } };
     const link = (t, f) => el("a", {textContent: t, target: "_blank", rel: "noopener", href: "#", onclick() { const e = encodeURIComponent; this.href = f(e(ta.value), e(cur.url), e(cur.title)); }});
+    const sendLink = el("button", {className: "btn gold", type: "button", hidden: true, textContent: L("发链接（点开就播放）", "Send the link (plays on open)"), async onclick() {
+      try {
+        if (navigator.share) { await navigator.share({title: cur.title, text: ta.value, url: cur.url}); say.textContent = L("谢谢你。又多一个人看见了。", "Thank you. One more person will see this."); }
+        else { await copy(); say.textContent = L("链接和文字复制好了，贴到聊天里就能点开播放。", "Link and text copied. Paste into any chat to play on open."); }
+      } catch (x) { if (x.name !== "AbortError") { await copy(); say.textContent = L("链接和文字复制好了，贴到聊天里就能点开播放。", "Link and text copied. Paste into any chat."); } }
+    }});
     const send = el("button", {className: "btn gold", type: "button", textContent: L("直接发出去", "Share now"), async onclick() {
       try { if (cur.video && !clip) { say.textContent = L("动画还在准备，过几秒再点一次。", "The animation is still loading. Try again in a few seconds."); loadClip(cur.video); return; }
         const file = cur.video ? new File([clip], "asians-stand-up-map.mp4", {type: "video/mp4"}) : new File([await blob()], "asians-stand-up.png", {type: "image/png"}), d = {text: ta.value, files: [file]};
-        if (navigator.canShare?.(d)) await navigator.share(d); else if (navigator.share) await navigator.share({text: ta.value}); else { await copy(); await save(); say.textContent = cur.video ? L("文字复制好了，视频也存好了，打开微信就能发。", "Text copied and video saved. Open a chat and send them.") : L("文字复制好了，图片也存好了，打开微信就能发。", "Text copied and picture saved. Open a chat and send them."); return; }
+        if (navigator.canShare?.(d)) await navigator.share(d); else if (navigator.share) await navigator.share({text: ta.value, url: cur.url}); else { await copy(); await save(); say.textContent = cur.video ? L("文字复制好了，视频也存好了，打开微信就能发。", "Text copied and video saved. Open a chat and send them.") : L("文字复制好了，图片也存好了，打开微信就能发。", "Text copied and picture saved. Open a chat and send them."); return; }
         say.textContent = L("谢谢你。又多一个人看见了。", "Thank you. One more person will see this.");
-      } catch (x) { if (x.name !== "AbortError") say.textContent = L("没打开分享，可以用“复制文字”和“存图片”。", "Sharing didn't open. Use copy and save instead."); } }});
+      } catch (x) { if (x.name !== "AbortError") say.textContent = L("没打开分享，可以用“复制文字”和“存视频/存图片”。", "Sharing didn't open. Use copy and save instead."); } }});
     const saveB = el("button", {className: "btn", type: "button", async onclick() { await save(); say.textContent = cur.video ? L("视频开始下载了。", "The video is downloading.") : L("图片存好了。", "Picture saved."); }});
     const gifB = el("button", {className: "btn", type: "button", textContent: L("存动图", "Save GIF"), onclick() { get(".gif"); say.textContent = L("动图开始下载了。", "The GIF is downloading."); }});
+    const copyB = el("button", {className: "btn", type: "button", textContent: L("复制文字", "Copy the text"), async onclick() { say.textContent = await copy() ? L("复制好了，去粘贴吧。", "Copied. Paste it anywhere.") : L("请长按文字手动复制。", "Select the text and copy it."); }});
     const tip = el("p", {className: "note"});
     dlg = el("dialog", {className: "sh2", "aria-label": L("分享这一页", "Share this page")},
       el("div", {className: "sh2-h"}, el("h2", {textContent: L("发给一个用得上的人", "Pass this on to one person")}), el("button", {type: "button", className: "sh2-x", textContent: L("关上", "Close"), onclick() { dlg.close(); }})),
       el("div", {className: "sh2-b"}, el("div", {className: "sh2-p"}, img, vid, tip),
-        el("div", {}, tones, ta, el("div", {className: "sh2-a"}, send, el("button", {className: "btn", type: "button", textContent: L("复制文字", "Copy the text"), async onclick() { say.textContent = await copy() ? L("复制好了，去粘贴吧。", "Copied. Paste it anywhere.") : L("请长按文字手动复制。", "Select the text and copy it."); }}), saveB, gifB),
+        el("div", {}, tones, ta, el("div", {className: "sh2-a"}, sendLink, send, gifB, copyB, saveB),
           el("p", {className: "sh2-w"}, L("也可以打开：", "Or open: "), link("WhatsApp", t => "https://wa.me/?text=" + t), link("X", t => "https://x.com/intent/post?text=" + t), link("Facebook", (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + u), link(L("邮件", "Email"), (t, u, n) => "mailto:?subject=" + n + "&body=" + t)), say)));
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = (cur.chart === "years" ? YEARS[tone] : cur.chart === "hate" ? HATE[tone] : TONES[tone][1])(cur); };
+    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = (cur.chart === "days" ? DAYS[tone] : cur.chart === "years" ? YEARS[tone] : cur.chart === "hate" ? HATE[tone] : TONES[tone][1])(cur); };
     dlg.fill = t => { say.textContent = ""; dlg.querySelector("h2").textContent = cur.video ? L("把这段动画发出去", "Share this animation") : cur.chart ? L("把这张图发出去", "Share this chart") : L("发给一个用得上的人", "Pass this on to one person"); tone = +t || 0; fill();
-      img.hidden = !!cur.video; vid.hidden = gifB.hidden = !cur.video; saveB.textContent = cur.video ? L("存视频", "Save video") : L("存图片", "Save picture");
-      tip.textContent = cur.video ? L("视频适合朋友圈、小红书；动图可以直接发微信群。", "Use the video for social posts and the GIF for group chats.") : L("微信里长按图片，就能打开这一页。", "The QR code opens this page.");
+      img.hidden = !!cur.video; vid.hidden = gifB.hidden = sendLink.hidden = !cur.video;
+      send.className = cur.video ? "btn" : "btn gold";
+      send.textContent = cur.video ? L("发视频", "Send video") : L("直接发出去", "Share now");
+      saveB.textContent = cur.video ? L("存视频", "Save video") : L("存图片", "Save picture");
+      tip.textContent = cur.video ? L("发链接点开就能直接播放；发视频适合朋友圈、小红书；存动图可直接发微信群。", "Send the link so friends play it with one tap; video works for social posts and GIF for group chats.") : L("微信里长按图片，就能打开这一页。", "The QR code opens this page.");
       if (cur.video) { loadClip(cur.video); vid.muted = true; vid.src = cur.video + ".mp4"; vid.play().catch(() => {}); } else img.src = card(cur).toDataURL("image/png"); };
     dlg.addEventListener("close", () => vid.pause());
     document.body.append(dlg);

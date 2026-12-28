@@ -51,7 +51,7 @@
   function md(d) { return d ? d.replace(/^\d{4}-/, "").replace("-", "-") : ""; }
 
   var D = {}, DATA_BASE = document.body.dataset.dataBase || "data/";
-  var files = ["daily", "liang", "map-events", "rhetoric", "sentiment", "basemap", "manifest", "duel", "duel-extra", "official", "landmarks"];
+  var files = ["daily", "liang", "map-events", "rhetoric", "sentiment", "basemap", "manifest", "duel", "duel-extra", "official", "landmarks", "day-notes", "voices"];
   Promise.all(files.map(function (f) { return fetch(DATA_BASE + f + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }))
     .then(function (a) { files.forEach(function (f, i) { D[f] = /^(liang|map-events|rhetoric|sentiment)$/.test(f) ? tidy(a[i]) : a[i]; }); init(); })
     .catch(function (e) { if ($("#statusbar")) $("#statusbar").textContent = say("数据载入失败（" + e.message + "），请稍后刷新。", "The data did not load (" + e.message + "). Please refresh in a moment."); });
@@ -62,7 +62,7 @@
 
   function init() {
     if ($("#statusbar")) status();
-    BOARD = window.Board(D, { esc: esc, upcoming: upcoming, daysUntil: daysUntil });
+    BOARD = window.Board(D, { esc: esc, upcoming: upcoming, daysUntil: daysUntil, siteRoot: document.body.dataset.siteRoot || "../", mediaBase: document.body.dataset.mediaBase || (ZH ? "../assets/media/" : "../../assets/media/") });
     if ($("#signals")) signals();
     if ($("#rhNotes") && $("#rhTable")) { rhetoric(); } else if ($("#rhNotes")) {
       var r = D.rhetoric || {}, rn = ZH ? (r.notes_zh || (D.daily && D.daily.rhetoric) || []) : ((D.daily && D.daily.rhetoric_en) || []);
