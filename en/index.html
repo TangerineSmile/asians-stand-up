@@ -29,7 +29,7 @@
 <body data-sec="home">
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">Asians Stand Up</a>
-  <nav class="nav" aria-label="Main menu"><a href="./tracker/" data-b="track">Tracker</a><a href="../academy/" data-b="learn">Academy</a><a href="./law/" data-b="law">Law</a><a href="./ask/" data-b="ask">Ask AI</a><a href="./contribute/" data-b="write">Write</a><a href="#support" data-b="give">Support</a><a href="#about" data-b="about">About</a></nav>
+  <nav class="nav" aria-label="Main menu"><a href="./tracker/" data-b="track">Tracker</a><a href="./academy/" data-b="learn">Academy</a><a href="./law/" data-b="law">Law</a><a href="./ask/" data-b="ask">Ask AI</a><a href="./contribute/" data-b="write">Write</a><a href="#support" data-b="give">Support</a><a href="#about" data-b="about">About</a></nav>
   <a class="lang-btn" href="../" lang="zh-Hans">中文</a><button class="shr" type="button" data-share>Share</button><a class="sos" href="#help">Get Help</a>
 </div></header>
 <nav class="sub" id="sub" aria-label="Section pages"></nav>
@@ -44,7 +44,7 @@
       <div class="fact-v2">
         <a class="btn-cin" href="#help">It Just Happened. What Do I Do?</a>
         <a class="btn-bone" href="./tracker/#step4">Make Your Move · Record Your Story</a>
-        <a class="lnk-quiet" href="../academy/">Enter the Academy (in Chinese)</a>
+        <a class="lnk-quiet" href="./academy/">Enter the Academy</a>
       </div>
     </div>
   </div></div>
@@ -84,14 +84,14 @@
 
   <div class="band herd" id="beasts"><div class="wrap">
   <h2>Finish a Lesson, Light Up a Guardian</h2>
-  <p class="hsay">Eleven lessons, about ten minutes each. Drawn from classical Chinese architecture: the first four from Han dynasty roof tiles, and the next seven from the roof ridge of the Hall of Supreme Harmony in the Forbidden City. <a class="btn gold" href="../academy/">Go to Academy (in Chinese)</a></p>
+  <p class="hsay">Eleven lessons, about ten minutes each. Drawn from classical Chinese architecture: the first four from Han dynasty roof tiles, and the next seven from the roof ridge of the Hall of Supreme Harmony in the Forbidden City. <a class="btn gold" href="./academy/">Go to Academy</a></p>
 </div><div class="gwall"><div class="wrap"><div class="gods" id="gods"></div><div class="ridge" id="ridge"></div></div></div></div>
 
 <div class="band fwb" id="today"><i class="fw fw-chan" aria-hidden="true"></i><div class="wrap">
     <h2>What to Know Today</h2><p class="mute" id="td-asof">Loading…</p>
     <div class="tcards three3" id="td-news"></div>
     <div class="cta"><a class="btn gold" href="./tracker/#today">See all five updates in the Tracker</a></div>
-    <div class="card today1"><div><h3 id="td-lt" style="margin-top:0">Today’s Lesson</h3><p id="td-lp"></p><p><b>Practice: </b><span id="td-lq"></span></p></div><a class="btn" id="td-ll" href="../academy/">Take this lesson (in Chinese)</a></div>
+    <div class="card today1"><div><h3 id="td-lt" style="margin-top:0">Today’s Lesson</h3><p id="td-lp"></p><p><b>Practice: </b><span id="td-lq"></span></p></div><a class="btn" id="td-ll" href="../academy/">Take this lesson</a></div>
   </div></div>
 
   <div class="band soft fwb ry"><i class="fw fw-ruyi" aria-hidden="true"></i><div class="wrap">
@@ -315,7 +315,7 @@
     <h2>Head to Tail, <span class="nb">Closing the Circle</span></h2>
     <p class="rdp" style="font-size:21px;color:#16382C;font-weight:700">People who share the same resolve—one after another—carrying the work against discrimination and violence all the way through.</p>
     <p style="font-size:17.5px">No special background required; five minutes is enough:</p>
-    <ul class="five"><li>Read <a href="../academy/m03/">Lesson 1 (in Chinese)</a> aloud to an older family member.</li><li>Send <a href="./tracker/#step4">a letter to your state legislator</a>.</li><li>Check the <a href="./tracker/#step2">Tracker data</a> for anything we missed.</li><li>Reply “it happened to me too” in <a href="../discuss/">Discussion (in Chinese)</a>.</li></ul>
+    <ul class="five"><li>Read <a href="./academy/m03/">Lesson 1</a> aloud to an older family member.</li><li>Send <a href="./tracker/#step4">a letter to your state legislator</a>.</li><li>Check the <a href="./tracker/#step2">Tracker data</a> for anything we missed.</li><li>Reply “it happened to me too” in <a href="../discuss/">Discussion (in Chinese)</a>.</li></ul>
     <div class="donate-strip">
       <div class="donate-head"><b>Chip in to keep fact-checking independent and lessons free</b><span>Tap an amount to open secure Stripe checkout</span></div>
       <div class="donate-row">
@@ -397,7 +397,7 @@
   {"s":"m09","c":"M09","t":"Organizing and Advocacy: Turning Anger into Law Reform","p":"From sharing verified facts to organizing locally, there are five levels of action—everyone can start with a 5-minute step.","q":"You have 15 minutes. Using the phone script in this lesson, what three sentences do you say when calling your state legislator?"}
  ];
  const $=id=>document.getElementById(id),d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=L[day%L.length];
- $("td-lt").textContent="Today’s Lesson: "+x.t;$("td-lp").textContent=x.p;$("td-lq").textContent=x.q;$("td-ll").href="../academy/"+x.s+"/";
+ $("td-lt").textContent="Today’s Lesson: "+x.t;$("td-lp").textContent=x.p;$("td-lq").textContent=x.q;{const r=["m03"].includes(x.s);$("td-ll").href=(r?"./academy/":"../academy/")+x.s+"/";$("td-ll").textContent="Take this lesson"+(r?"":" (in Chinese)");}
  fetch("../tracker/data/daily.json").then(r=>r.json()).then(j=>{$("td-asof").textContent="Updated "+j.as_of;const e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));$("td-news").innerHTML=(j.cards_en||j.cards||[]).slice(0,3).map(c=>`<a class="tc" href="./tracker/${c.go&&c.go[0]==="#"?c.go:"#step1"}">${Pic.fig(c)}<div class="tb">${c.big?`<div class="num">${e(c.big)}</div>`:""}<h3>${e(c.ti)}</h3><p>${e(c.tx)}</p></div></a>`).join("")}).catch(()=>{$("td-asof").textContent="Could not load today’s updates—open the Tracker directly."});
  document.querySelectorAll("[data-cal]").forEach(a=>a.insertAdjacentHTML("afterbegin",Pic.fig({cal:a.dataset.cal,ic:a.dataset.ic,side:"n"})));
  new IntersectionObserver(e=>document.body.classList.toggle("atop",e[0].isIntersecting),{threshold:.35}).observe(document.querySelector(".fs"));
@@ -423,8 +423,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const states=[["Pennsylvania",10],["Florida",0],["Hawaii",0],["Washington",0],["New York",13],["Georgia",13],["Illinois",13],["Nevada",13],["Texas",14],["Massachusetts",14],["Canada (adult sentence)",14],["New Jersey",15],["California",16]];
 document.getElementById("bars").innerHTML=states.map(([n,a])=>`<div class="bar"><span>${esc(n)}</span><i class="${n==="New York"||n==="California"?"r":""}" style="width:${Math.max(4,a/18*100)}%"></i><b>${a===0?"No floor":"Age "+a}</b></div>`).join("");
 const views=["home","help","reform","resources","support","about"];
-const moved={track:"tracker/",liang:"tracker/#step1",cases:"tracker/#step2",academy:"../academy/",law:"law/",research:"../research/",playbook:"../scenarios/"};
-const blocks={learn:[["../academy/","Lessons (in Chinese)"],["../academy/practice/","Practice (in Chinese)"],["../scenarios/","What to Say (in Chinese)"],["../videos/","Videos (in Chinese)"],["../research/","Research (in Chinese)"],["../kb/","Knowledge Base (in Chinese)"],["resources","Resources"]],law:[["./law/","Law Library"],["reform","Law Reform Tracker"],["./facts/","Deadlines & Hotlines"]],about:[["about","About Us"],["../verify/","How We Verify (in Chinese)"],["../corrections/","Corrections (in Chinese)"]]};
+const moved={track:"tracker/",liang:"tracker/#step1",cases:"tracker/#step2",academy:"academy/",law:"law/",research:"../research/",playbook:"../scenarios/"};
+const blocks={learn:[["academy/","Lessons"],["../academy/practice/","Practice (in Chinese)"],["../scenarios/","What to Say (in Chinese)"],["../videos/","Videos (in Chinese)"],["../research/","Research (in Chinese)"],["../kb/","Knowledge Base (in Chinese)"],["resources","Resources"]],law:[["./law/","Law Library"],["reform","Law Reform Tracker"],["./facts/","Deadlines & Hotlines"]],about:[["about","About Us"],["../verify/","How We Verify (in Chinese)"],["../corrections/","Corrections (in Chinese)"]]};
 const blockOf=v=>Object.keys(blocks).find(k=>blocks[k].some(([x])=>x===v))||"";
 const titles={home:"Home",help:"Get Help Now",support:"Support Us"};for(const k in blocks)for(const [x,t] of blocks[k])titles[x]=t;
 const cor=[
