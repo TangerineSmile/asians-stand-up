@@ -1,0 +1,631 @@
+{
+ "as_of": "2026-12-27",
+ "labels": {
+  "PH-01": {
+   "zh": "你会是下一个",
+   "en": "You’re next"
+  },
+  "PH-03": {
+   "zh": "踩头威胁",
+   "en": "Stomping threats"
+  },
+  "PH-04": {
+   "zh": "骂人是猪",
+   "en": "“Pig” insults"
+  },
+  "PH-05": {
+   "zh": "滚回你的国家",
+   "en": "Go back to your country"
+  },
+  "PH-06": {
+   "zh": "抵制亚裔商家",
+   "en": "Boycott Asian businesses"
+  },
+  "PH-07": {
+   "zh": "骂人是非法移民",
+   "en": "“Illegal” smears"
+  },
+  "PH-08": {
+   "zh": "说悼念是心理战",
+   "en": "“It’s a psyop”"
+  },
+  "PH-09": {
+   "zh": "是他先动手",
+   "en": "He started it"
+  },
+  "PH-10": {
+   "zh": "他们只是孩子",
+   "en": "They’re just kids"
+  },
+  "PH-11": {
+   "zh": "现场的风凉话",
+   "en": "Mocking at the scene"
+  },
+  "PH-12": {
+   "zh": "当成梗来玩",
+   "en": "Turning it into a joke"
+  },
+  "PH-13": {
+   "zh": "亚裔不会还手",
+   "en": "Asians don’t fight back"
+  },
+  "PH-14": {
+   "zh": "他活该",
+   "en": "He deserved it"
+  },
+  "PH-15": {
+   "zh": "种族蔑称",
+   "en": "Racial slurs"
+  },
+  "PH-19": {
+   "zh": "嘲笑口音",
+   "en": "Mocking an accent"
+  },
+  "PH-20": {
+   "zh": "造谣抹黑",
+   "en": "Smears"
+  }
+ },
+ "counts": {
+  "2026-11-25": {
+   "n": 1,
+   "top": [
+    [
+     "PH-11",
+     1
+    ]
+   ]
+  },
+  "2026-11-26": {
+   "n": 0,
+   "top": []
+  },
+  "2026-11-27": {
+   "n": 0,
+   "top": []
+  },
+  "2026-11-28": {
+   "n": 0,
+   "top": []
+  },
+  "2026-11-29": {
+   "n": 0,
+   "top": []
+  },
+  "2026-11-30": {
+   "n": 0,
+   "top": []
+  },
+  "2026-12-01": {
+   "n": 0,
+   "top": []
+  },
+  "2026-12-02": {
+   "n": 0,
+   "top": []
+  },
+  "2026-12-03": {
+   "n": 0,
+   "top": []
+  },
+  "2026-12-04": {
+   "n": 0,
+   "top": []
+  },
+  "2026-12-05": {
+   "n": 1,
+   "top": [
+    [
+     "PH-05",
+     1
+    ]
+   ]
+  },
+  "2026-12-06": {
+   "n": 2,
+   "top": [
+    [
+     "PH-05",
+     1
+    ],
+    [
+     "PH-03",
+     1
+    ]
+   ]
+  },
+  "2026-12-07": {
+   "n": 5,
+   "top": [
+    [
+     "PH-05",
+     1
+    ],
+    [
+     "PH-07",
+     1
+    ],
+    [
+     "PH-10",
+     1
+    ]
+   ]
+  },
+  "2026-12-08": {
+   "n": 18,
+   "top": [
+    [
+     "PH-01",
+     6
+    ],
+    [
+     "PH-03",
+     3
+    ],
+    [
+     "PH-09",
+     3
+    ]
+   ]
+  },
+  "2026-12-09": {
+   "n": 10,
+   "top": [
+    [
+     "PH-14",
+     4
+    ],
+    [
+     "PH-03",
+     3
+    ],
+    [
+     "PH-13",
+     2
+    ]
+   ]
+  },
+  "2026-12-10": {
+   "n": 15,
+   "top": [
+    [
+     "PH-03",
+     3
+    ],
+    [
+     "PH-01",
+     2
+    ],
+    [
+     "PH-13",
+     2
+    ]
+   ]
+  },
+  "2026-12-11": {
+   "n": 9,
+   "top": [
+    [
+     "PH-12",
+     2
+    ],
+    [
+     "PH-15",
+     2
+    ],
+    [
+     "PH-08",
+     1
+    ]
+   ]
+  },
+  "2026-12-12": {
+   "n": 10,
+   "top": [
+    [
+     "PH-03",
+     3
+    ],
+    [
+     "PH-09",
+     3
+    ],
+    [
+     "PH-01",
+     1
+    ]
+   ]
+  },
+  "2026-12-13": {
+   "n": 15,
+   "top": [
+    [
+     "PH-01",
+     3
+    ],
+    [
+     "PH-03",
+     3
+    ],
+    [
+     "PH-13",
+     3
+    ]
+   ]
+  },
+  "2026-12-14": {
+   "n": 18,
+   "top": [
+    [
+     "PH-14",
+     6
+    ],
+    [
+     "PH-15",
+     3
+    ],
+    [
+     "PH-01",
+     2
+    ]
+   ]
+  },
+  "2026-12-15": {
+   "n": 25,
+   "top": [
+    [
+     "PH-09",
+     13
+    ],
+    [
+     "PH-14",
+     4
+    ],
+    [
+     "PH-03",
+     3
+    ]
+   ]
+  },
+  "2026-12-16": {
+   "n": 29,
+   "top": [
+    [
+     "PH-09",
+     10
+    ],
+    [
+     "PH-15",
+     6
+    ],
+    [
+     "PH-14",
+     5
+    ]
+   ]
+  },
+  "2026-12-17": {
+   "n": 25,
+   "top": [
+    [
+     "PH-09",
+     10
+    ],
+    [
+     "PH-03",
+     6
+    ],
+    [
+     "PH-01",
+     2
+    ]
+   ]
+  },
+  "2026-12-18": {
+   "n": 23,
+   "top": [
+    [
+     "PH-09",
+     12
+    ],
+    [
+     "PH-14",
+     4
+    ],
+    [
+     "PH-01",
+     3
+    ]
+   ]
+  },
+  "2026-12-19": {
+   "n": 15,
+   "top": [
+    [
+     "PH-09",
+     5
+    ],
+    [
+     "PH-14",
+     4
+    ],
+    [
+     "PH-01",
+     2
+    ]
+   ]
+  },
+  "2026-12-20": {
+   "n": 8,
+   "top": [
+    [
+     "PH-03",
+     2
+    ],
+    [
+     "PH-09",
+     2
+    ],
+    [
+     "PH-01",
+     1
+    ]
+   ]
+  },
+  "2026-12-21": {
+   "n": 9,
+   "top": [
+    [
+     "PH-01",
+     3
+    ],
+    [
+     "PH-14",
+     3
+    ],
+    [
+     "PH-03",
+     1
+    ]
+   ]
+  },
+  "2026-12-22": {
+   "n": 15,
+   "top": [
+    [
+     "PH-09",
+     7
+    ],
+    [
+     "PH-01",
+     2
+    ],
+    [
+     "PH-14",
+     2
+    ]
+   ]
+  },
+  "2026-12-23": {
+   "n": 13,
+   "top": [
+    [
+     "PH-01",
+     4
+    ],
+    [
+     "PH-15",
+     3
+    ],
+    [
+     "PH-09",
+     3
+    ]
+   ]
+  },
+  "2026-12-24": {
+   "n": 12,
+   "top": [
+    [
+     "PH-09",
+     4
+    ],
+    [
+     "PH-03",
+     4
+    ],
+    [
+     "PH-01",
+     1
+    ]
+   ]
+  },
+  "2026-12-25": {
+   "n": 10,
+   "top": [
+    [
+     "PH-09",
+     5
+    ],
+    [
+     "PH-14",
+     2
+    ],
+    [
+     "PH-15",
+     2
+    ]
+   ]
+  }
+ },
+ "days": {
+  "2026-11-25": {
+   "title_zh": "下班路上，他没能回家",
+   "title_en": "He was on his way home from work",
+   "sum_zh": "42 岁的厨师梁杰财在布鲁克林 D 线地铁上遭三名未成年人殴打，九天后去世。",
+   "sum_en": "Jacky Liang, a 42-year-old chef, was beaten by three minors on a D train in Brooklyn. He died nine days later.",
+   "remind_zh": "坐地铁时靠近司机或列车员的车厢。看到有人被打，先拨 911，再喊出声。",
+   "remind_en": "On the subway, ride near the operator or conductor. If someone is being attacked, call 911 first, then make noise.",
+   "link": "scenarios/transit/",
+   "link_zh": "地铁公交上怎么办",
+   "link_en": "What to do on transit"
+  },
+  "2026-12-04": {
+   "title_zh": "他走了，家属捐出了他的器官",
+   "title_en": "He died, and his family donated his organs",
+   "sum_zh": "梁杰财在医院去世。第二天，法医认定是他杀。同一天出现的请愿，一周内有近 18 万人签名。",
+   "sum_en": "Jacky Liang died in the hospital. The next day, the medical examiner ruled it a homicide. A petition started that day gathered nearly 180,000 signatures within a week.",
+   "remind_zh": "愤怒可以变成一个名字、一封信、一次作证。",
+   "remind_en": "Turn anger into a signature, a letter, a testimony.",
+   "link": "academy/m09/",
+   "link_zh": "学会推动修法",
+   "link_en": "Learn how to change the law"
+  },
+  "2026-12-05": {
+   "title_zh": "一边是上万人过桥，一边是店主被拖出店外",
+   "title_en": "Thousands crossed the bridge. A shop owner was dragged from her store.",
+   "sum_zh": "约一万人走过布鲁克林大桥。同一天，下东区一位华裔美甲店主被骂“滚出去”，拖到店外殴打，警方按仇恨犯罪处理。",
+   "sum_en": "About 10,000 people marched across the Brooklyn Bridge. The same day, a Chinese American nail salon owner on the Lower East Side was told to “get out,” dragged outside, and beaten. Police classified it as a hate crime.",
+   "remind_zh": "开店的人：监控对准门口和收银台，录像当天就另存一份。",
+   "remind_en": "Shop owners: aim a camera at the door and the register, and save a copy of the footage the same day.",
+   "link": "scenarios/service/",
+   "link_zh": "店里遇到这种事怎么办",
+   "link_en": "What to do in a store"
+  },
+  "2026-12-07": {
+   "title_zh": "当过兵，照样被骂“滚回你的国家”",
+   "title_en": "He served this country. He was still told to go back.",
+   "sum_zh": "波士顿 Ruggles 站，一位亚裔国民警卫队员被骂以后遭到攻击。他公开讲出经过，警方认出了嫌疑人，并申请起诉。",
+   "sum_en": "At Boston’s Ruggles station, an Asian American National Guard member was insulted and then attacked. He spoke publicly, and police identified a suspect and sought charges.",
+   "remind_zh": "说出来有用。录像和原话，让警方找得到人。",
+   "remind_en": "Speaking up works. Video and exact words help police find the person.",
+   "link": "scenarios/street-slur/",
+   "link_zh": "当街被骂怎么办",
+   "link_en": "What to do on the street"
+  },
+  "2026-12-10": {
+   "title_zh": "“你会是下一个”，第一次有人当面说出口",
+   "title_en": "“You’re going to be the next one,” said to his face",
+   "sum_zh": "加州 Caltrain 列车上，一名成年女子踢了亚裔乘客三次，说出这句话。同一天，伯克利 150 多名师生点起烛光。",
+   "sum_en": "On a Caltrain train in California, a woman kicked an Asian passenger three times and said those words. The same day, more than 150 people at UC Berkeley held a candlelight vigil.",
+   "remind_zh": "先换车厢，再录像。原话、时间、车次，三样都记下。",
+   "remind_en": "Change cars first, then record. Write down three things: the words, the time, the train.",
+   "link": "scenarios/transit/",
+   "link_zh": "地铁公交上怎么办",
+   "link_en": "What to do on transit"
+  },
+  "2026-12-12": {
+   "title_zh": "25 座城市，同一天站出来",
+   "title_en": "25 cities stood up on the same day",
+   "sum_zh": "我们核实到 29 场集会和悼念，主办方说全美有 90 多场。散场以后，波士顿一位华人女士在地铁站被当面威胁“踩死你”，警方已经立案。",
+   "sum_en": "We verified 29 rallies and vigils, and organizers counted more than 90. Afterward, a Chinese woman in a Boston subway station was threatened with being stomped. Police opened an investigation.",
+   "remind_zh": "站出来的人越多，每个人越安全。散场以后，两个人以上一起走。",
+   "remind_en": "The more of us stand up, the safer each of us is. When it ends, leave with someone.",
+   "link": "scenarios/street-slur/",
+   "link_zh": "当面被威胁怎么办",
+   "link_en": "What to do face to face"
+  },
+  "2026-12-14": {
+   "title_zh": "被告说不认罪，法官说不准保释",
+   "title_en": "He pleaded not guilty. The judge denied bail.",
+   "sum_zh": "17 岁被告按成人起诉谋杀，法官拒绝把案子转回家事法庭。检方同日公开监控画面，“是他先动手”的说法第二天就多了起来。",
+   "sum_en": "The 17-year-old is charged with murder as an adult, and the judge refused to send the case to Family Court. Prosecutors released surveillance video the same day, and “he started it” remarks jumped the next day.",
+   "remind_zh": "案子要看法庭，不看评论区。转发之前，先看来源。",
+   "remind_en": "Follow the court, not the comments. Check the source before you share.",
+   "link": "verify/",
+   "link_zh": "学会核对消息",
+   "link_en": "Learn to check a claim"
+  },
+  "2026-12-15": {
+   "title_zh": "旧金山 11 比 0，把话写进了决议",
+   "title_en": "San Francisco put it in writing, 11 to 0",
+   "sum_zh": "旧金山参事会一致通过决议，谴责针对亚裔的暴力。同一天，我们收录到 13 条“是他先动手”。",
+   "sum_en": "The San Francisco Board of Supervisors voted unanimously to condemn violence against Asians. The same day, we logged 13 “he started it” remarks.",
+   "remind_zh": "你的市议会表态了吗？写一封信去问。",
+   "remind_en": "Has your city council spoken? Write and ask.",
+   "link": "academy/m09/",
+   "link_zh": "怎么给议员写信",
+   "link_en": "How to write to your representatives"
+  },
+  "2026-12-16": {
+   "title_zh": "法案有了名字，网上的恶意也到了最高点",
+   "title_en": "A bill got its name. Online malice hit its peak.",
+   "sum_zh": "纽约州两份法案都叫 Jacky’s Law。同一天我们收录到 29 条攻击、威胁和开脱的话，是这一个月里最多的一天。",
+   "sum_en": "Two New York bills now carry the name Jacky’s Law. That day we logged 29 attacks, threats, and excuses, the most of any day that month.",
+   "remind_zh": "声音最难听的那天，也是最该往前走的那天。",
+   "remind_en": "The day the noise was ugliest was the day to keep moving.",
+   "link": "#reform",
+   "link_zh": "看修法走到哪一步",
+   "link_en": "See where the bills stand"
+  },
+  "2026-12-18": {
+   "title_zh": "出殡那天，又有人被打",
+   "title_en": "On the day of his funeral, another man was beaten",
+   "sum_zh": "数百人排队送别梁杰财，州长和市长都到场。同一天下午，日落公园一位华裔外卖员被四名蒙面男子围殴，电单车被抢。警方没有认定为仇恨犯罪。",
+   "sum_en": "Hundreds lined up to say goodbye to Jacky Liang, with the governor and mayor present. That afternoon in Sunset Park, four masked men beat a Chinese American delivery worker and took his e-bike. Police did not classify it as a hate crime.",
+   "remind_zh": "不管算不算仇恨犯罪，受伤都要报警、看医生、申请补偿。",
+   "remind_en": "Hate crime or not: call the police, see a doctor, and apply for victim compensation.",
+   "link": "law/",
+   "link_zh": "看各州的期限和补偿",
+   "link_en": "See deadlines and compensation by state"
+  },
+  "2026-12-21": {
+   "title_zh": "听证会定了日子，轮到我们说话",
+   "title_en": "The hearing is set. It is our turn to speak.",
+   "sum_zh": "纽约市议会宣布，2027 年 1 月 12 日就地铁安全开听证会，质询警方，也听取公众作证。",
+   "sum_en": "The New York City Council set a subway safety hearing for January 12, 2027. It will question the police and hear public testimony.",
+   "remind_zh": "两分钟的证词，也能写进记录。现在就动笔。",
+   "remind_en": "Two minutes of testimony goes on the record. Start writing now.",
+   "link": "academy/m09/",
+   "link_zh": "怎么写证词",
+   "link_en": "How to write testimony"
+  },
+  "2026-12-23": {
+   "title_zh": "法案退回去了，我们不退",
+   "title_en": "The bill was sent back. We are not going back.",
+   "sum_zh": "S9938A 被发回委员会。2027 年 1 月 6 日新会期开始，要换新编号重提。同一天，国会众议员孟昭文和纽约市长在法拉盛公布“平安回家”议程。",
+   "sum_en": "S9938A was sent back to committee. It needs a new number when the session opens January 6, 2027. The same day, Rep. Grace Meng and the mayor announced the Get Home Safe agenda in Flushing.",
+   "remind_zh": "会期一开始，就写信给你的州议员，请他们联署。",
+   "remind_en": "When the session opens, write to your state legislators and ask them to co-sponsor.",
+   "link": "#reform",
+   "link_zh": "看修法走到哪一步",
+   "link_en": "See where the bills stand"
+  }
+ },
+ "default": {
+  "remind": [
+   {
+    "when": "hate",
+    "zh": "先保住自己，再留住证据：原话、时间、地点、录像。",
+    "en": "Protect yourself first. Then keep the evidence: words, time, place, video.",
+    "link": "#help",
+    "link_zh": "打开紧急求助",
+    "link_en": "Open emergency help"
+   },
+   {
+    "when": "action",
+    "zh": "有人替我们站出来，下一步轮到我们。",
+    "en": "Someone stood up for us. The next move is ours.",
+    "link": "tracker/#join",
+    "link_zh": "我也落一子",
+    "link_en": "Place my stone"
+   },
+   {
+    "when": "voices",
+    "zh": "看到这种话，不吵架，不沉默：截图、举报、发事实。",
+    "en": "When you see words like these, don’t brawl and don’t go quiet. Screenshot, report, post the facts.",
+    "link": "scenarios/online/",
+    "link_zh": "网上被攻击怎么办",
+    "link_en": "What to do online"
+   },
+   {
+    "when": "quiet",
+    "zh": "这一天没有新的记录。没有记录，不等于没有发生。",
+    "en": "Nothing new was logged this day. No record does not mean nothing happened.",
+    "link": "contribute/?k=lead",
+    "link_zh": "报一条线索",
+    "link_en": "Send a lead"
+   }
+  ]
+ }
+}
