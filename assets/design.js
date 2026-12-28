@@ -83,26 +83,45 @@
 
   /* ---------- 法律：三句话、人话和法条、误区对照、期限条 ---------- */
   const law = $('#lawps');
+  const zh = document.documentElement.lang.startsWith('zh');
   if (law && $('.lawtop')) (async () => {
-    $$('.lawp', law).forEach(p => { const st = p.dataset.p; if (st === 'xx') return; p.dataset.ready = ''; 
-      const tri = el('<div class="tri3 patbox"><div class="pat pat-corner" aria-hidden="true"></div><h3>三句话，先给你答案</h3><dl><div><dt>适用情形</dt><dd></dd></div><div class="lim"><dt>期限总表里最急的一项</dt><dd>正在读取……</dd></div><div><dt>下一步</dt><dd></dd></div></dl></div>');
-      const dd = $$('dd', tri), q = $$('.qs a', p); dd[0].textContent = $('.note', p).textContent; const own = q.find(a => /还能走/.test(a.textContent)); if (own) dd[2].append(Object.assign(own.cloneNode(true), {className: 'nx'}));
+    $$('.lawp', law).forEach(p => { const st = p.dataset.p; if (st === 'xx') return; p.dataset.ready = '';
+      const tri = el(zh
+        ? '<div class="tri3 patbox"><div class="pat pat-corner" aria-hidden="true"></div><h3>三句话，先给你答案</h3><dl><div><dt>适用情形</dt><dd></dd></div><div class="lim"><dt>期限总表里最急的一项</dt><dd>正在读取……</dd></div><div><dt>下一步</dt><dd></dd></div></dl></div>'
+        : '<div class="tri3 patbox"><div class="pat pat-corner" aria-hidden="true"></div><h3>Three Quick Answers</h3><dl><div><dt>What’s Covered</dt><dd></dd></div><div class="lim"><dt>Shortest Deadline</dt><dd>Loading…</dd></div><div><dt>Next Step</dt><dd></dd></div></dl></div>');
+      const dd = $$('dd', tri), q = $$('.qs a', p); dd[0].textContent = $('.note', p).textContent; const own = q.find(a => /还能走|paths can I take/i.test(a.textContent)); if (own) dd[2].append(Object.assign(own.cloneNode(true), {className: 'nx'}));
       $('.note', p).hidden = true; $('.qs', p).before(tri);
-      const two = el(`<div class="two2"><div class="sw" role="group" aria-label="看哪一版"><button type="button" aria-pressed="true">人话版</button><button type="button" aria-pressed="false">法条版</button></div><div class="tk"></div><div class="tk src"><h3>法条原文</h3><ul></ul></div></div>`);
+      const two = el(zh
+        ? `<div class="two2"><div class="sw" role="group" aria-label="看哪一版"><button type="button" aria-pressed="true">人话版</button><button type="button" aria-pressed="false">法条版</button></div><div class="tk"></div><div class="tk src"><h3>法条原文</h3><ul></ul></div></div>`
+        : `<div class="two2"><div class="sw" role="group" aria-label="Choose view"><button type="button" aria-pressed="true">Plain Language</button><button type="button" aria-pressed="false">Statute Links</button></div><div class="tk"></div><div class="tk src"><h3>Primary Statutory Links</h3><ul></ul></div></div>`);
       const [a, b] = $$('.tk', two), [x, y] = $$('.sw button', two); $('.qs', p).before(two); a.append($('.qs', p)); const sw = n => { two.dataset.on = n; x.setAttribute('aria-pressed', !n); y.setAttribute('aria-pressed', !!n); }; x.onclick = () => sw(0); y.onclick = () => sw(1); sw(0);
-      read(`${me}law/${st}/index.html`).then(doc => {
-        const h = $$('h2', doc).find(h => /期限总表/.test(h.textContent)); let t = h; while (t && !t.querySelector?.('table')) t = t.nextElementSibling;
-        const rows = $$('tbody tr', t).map(r => [...r.children].map(c => c.textContent.trim())), days = s => { const m = s.match(/(\d+)\s*(天|个月|年)/); return m ? m[1] * {天: 1, 个月: 30, 年: 365}[m[2]] : 1e9; };
-        const s = rows.slice().sort((a, b) => days(a[1]) - days(b[1]))[0]; dd[1].innerHTML = `<b>${esc(s[1])}</b><small>${esc(s[0])}。告政府机构或公立学校，期限可能更短，今天就问律师。</small>`; p.dataset.lim = s[0] + '：' + s[1]; bar();
+      read(`${me}${zh ? '' : 'en/'}law/${st}/index.html`).then(doc => {
+        const h = $$('h2', doc).find(h => /期限总表|Deadlines Summary/i.test(h.textContent)); let t = h; while (t && !t.querySelector?.('table')) t = t.nextElementSibling;
+        const rows = $$('tbody tr', t).map(r => [...r.children].map(c => c.textContent.trim()));
+        const days = s => { const m = zh ? s.match(/(\d+)\s*(天|个月|年)/) : s.match(/(\d+)\s*(days?|months?|years?)/i); if (!m) return 1e9; const u = m[2].toLowerCase(); return m[1] * ({天: 1, 个月: 30, 年: 365, day: 1, days: 1, month: 30, months: 30, year: 365, years: 365}[u] || 1); };
+        const s = rows.slice().sort((a, b) => days(a[1]) - days(b[1]))[0];
+        dd[1].innerHTML = zh
+          ? `<b>${esc(s[1])}</b><small>${esc(s[0])}。告政府机构或公立学校，期限可能更短，今天就问律师。</small>`
+          : `<b>${esc(s[1])}</b><small>${esc(s[0])}. Claims against government agencies or public schools may be shorter—confirm with a lawyer today.</small>`;
+        p.dataset.lim = s[0] + (zh ? '：' : ': ') + s[1]; bar();
         const seen = new Set(); $('ul', b).innerHTML = $$('main a[href^="http"]', doc).filter(a => !seen.has(a.href) && seen.add(a.href) && /law|legis|senate|statute|courts?|\.gov/i.test(a.href)).slice(0, 8).map(a => { const li = a.closest('li'), tx = li && li.textContent.length < 90 ? li.textContent : a.textContent; return `<li><a href="${esc(a.href)}" target="_blank" rel="noopener">${esc(tx.trim())}</a></li>`; }).join('');
-      }).catch(() => { dd[1].textContent = '请看期限总表。'; });
+      }).catch(() => { dd[1].textContent = zh ? '请看期限总表。' : 'See the Deadlines Summary.'; });
     });
     const strip = el('<div class="limbar"><div class="pat pat-edge" aria-hidden="true"></div><span></span></div>'); document.body.append(strip);
-    function bar() { const p = $('.lawp:not([hidden])', law); $('span', strip).textContent = p?.dataset.lim ? '期限总表里最急的一项，' + p.dataset.lim + '。告政府机构或公立学校可能更短。' : ''; strip.hidden = !p?.dataset.lim; }
+    function bar() { const p = $('.lawp:not([hidden])', law); $('span', strip).textContent = p?.dataset.lim ? (zh ? '期限总表里最急的一项，' + p.dataset.lim + '。告政府机构或公立学校可能更短。' : 'Shortest deadline in the table: ' + p.dataset.lim + '. Claims against government agencies or public schools may be shorter.') : ''; strip.hidden = !p?.dataset.lim; }
     new MutationObserver(bar).observe(law, {attributes: true, subtree: true, attributeFilter: ['hidden']});
-    const m = await read(me + 'academy/m01/index.html'), h = $$('h2', m).find(h => /误区/.test(h.textContent)), items = []; let n = h?.nextElementSibling;
-    while (n && n.tagName !== 'H2') { $$('li', n).forEach(li => { const b = li.querySelector('strong,b'); if (b) { const w = b.textContent.trim(); b.remove(); items.push([w, li.textContent.trim()]); } }); n = n.nextElementSibling; }
-    if (items.length) law.closest('.band').after(el(`<div class="band myth"><div class="wrap"><h2>常见误区</h2><div class="mh"><b>有人这样说</b><b>实际上</b></div>${items.map(([a, b]) => `<div class="mr"><p>${esc(a)}</p><p>${esc(b)}</p></div>`).join('')}</div></div>`));
+    if (zh) {
+      const m = await read(me + 'academy/m01/index.html'), h = $$('h2', m).find(h => /误区/.test(h.textContent)), items = []; let n = h?.nextElementSibling;
+      while (n && n.tagName !== 'H2') { $$('li', n).forEach(li => { const b = li.querySelector('strong,b'); if (b) { const w = b.textContent.trim(); b.remove(); items.push([w, li.textContent.trim()]); } }); n = n.nextElementSibling; }
+      if (items.length) law.closest('.band').after(el(`<div class="band myth"><div class="wrap"><h2>常见误区</h2><div class="mh"><b>有人这样说</b><b>实际上</b></div>${items.map(([a, b]) => `<div class="mr"><p>${esc(a)}</p><p>${esc(b)}</p></div>`).join('')}</div></div>`));
+    } else {
+      const items = [
+        ['“If someone yelled a slur at me, that’s a hate crime.”', 'Most insults without a threat are not crimes; they are bias incidents. Report them anyway: the report counts in the statistics and may become evidence in a later prosecution.'],
+        ['“It wasn’t charged as a hate crime, so it wasn’t about race.”', 'Not so. What can be proven in court is often less than what the community sees. Jacky Liang’s case is an example: as of December 26, 2026, no hate crime charge had been filed, but the community has strong reason to see it as anti-Asian violence.'],
+        ['“A hate crime always means a longer sentence.”', 'Not always. The most serious crimes, such as murder, already carry the maximum penalty, so a hate crime charge may not raise the ceiling. It does change how the crime is defined and counted.']
+      ];
+      law.closest('.band').after(el(`<div class="band myth"><div class="wrap"><h2>Common Myths</h2><div class="mh"><b>What people say</b><b>What’s true</b></div>${items.map(([a, b]) => `<div class="mr"><p>${esc(a)}</p><p>${esc(b)}</p></div>`).join('')}</div></div>`));
+    }
   })().catch(() => { });
 
   /* ---------- 问助手 ---------- */

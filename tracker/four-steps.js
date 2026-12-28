@@ -1,8 +1,9 @@
 (() => {
   const $ = id => document.getElementById(id);
+  const zh = document.documentElement.lang.startsWith("zh");
 
   // 1. 梁杰财案时间线：按当天日期自动判断「已发生 / 下一步 / 等待」
-  const LIANG_EVENTS = [
+  const LIANG_EVENTS = zh ? [
     { date: "2026-11-25", text: "梁杰财下班回家，在布鲁克林地铁被三名未成年人袭击" },
     { date: "2026-12-04", text: "梁杰财去世，法医认定他杀" },
     { date: "2026-12-14", text: "17 岁被告按成人被控谋杀等罪，不认罪，羁押" },
@@ -11,6 +12,15 @@
     { date: "2027-01-11", text: "案发时 12 岁的男孩在家事法庭到庭" },
     { date: "2027-01-12", text: "纽约市议会听证，公众可以发言" },
     { date: "2027-02-08", text: "17 岁被告下次出庭" }
+  ] : [
+    { date: "2026-11-25", text: "Jacky Liang is attacked by three minors on a Brooklyn subway while heading home from work" },
+    { date: "2026-12-04", text: "Jacky Liang dies; the medical examiner rules his death a homicide" },
+    { date: "2026-12-14", text: "The 17-year-old defendant is charged as an adult with murder and other offenses, pleads not guilty, and is held without bail" },
+    { date: "2026-12-23", text: "New York Senate bill S9938A is recommitted to committee with its enacting clause stricken" },
+    { date: "2027-01-06", text: "New York’s 2027 legislative session opens; watch whether a new bill gets a number" },
+    { date: "2027-01-11", text: "The boy who was 12 at the time of the attack appears in Brooklyn Family Court" },
+    { date: "2027-01-12", text: "NYC Council hearing on subway safety; open for public input" },
+    { date: "2027-02-08", text: "Next court date for the 17-year-old defendant" }
   ];
 
   const now = new Date();
@@ -24,7 +34,7 @@
   if (tlEl) {
     tlEl.innerHTML = LIANG_EVENTS.map((e, i) => {
       const cls = i === nextIdx ? "is-next" : (nextIdx === -1 || i < nextIdx ? "is-past" : "is-wait");
-      const badge = i === nextIdx ? '<span class="tag-next">下一步</span>' : "";
+      const badge = i === nextIdx ? `<span class="tag-next">${zh ? "下一步" : "Next"}</span>` : "";
       return `<li class="${cls}"><span class="td">${e.date}</span>${badge}<p>${e.text}</p></li>`;
     }).join("");
   }
@@ -32,12 +42,14 @@
   const metaEl = $("liang-meta");
   if (metaEl) {
     const nxt = nextIdx >= 0 ? LIANG_EVENTS[nextIdx] : null;
-    metaEl.innerHTML = `<span>今天是案发后第 <b>${daysSince}</b> 天</span>` +
-      (nxt ? `<span>下一个日子：<b>${nxt.date}</b>（${nxt.text}）</span>` : `<span>已列节点均已过，等待法院与议会新公告</span>`);
+    metaEl.innerHTML = zh
+      ? `<span>今天是案发后第 <b>${daysSince}</b> 天</span>` + (nxt ? `<span>下一个日子：<b>${nxt.date}</b>（${nxt.text}）</span>` : `<span>已列节点均已过，等待法院与议会新公告</span>`)
+      : `<span>Day <b>${daysSince}</b> since the attack</span>` + (nxt ? `<span>Next key date: <b>${nxt.date}</b> (${nxt.text})</span>` : `<span>All listed dates have passed; awaiting new court and legislative notices</span>`);
   }
 
   // 2. 从 data/fbi-anti-asian.json 读取数据并画两张内联 SVG 图
-  fetch("./data/fbi-anti-asian.json").then(r => r.json()).then(data => {
+  const dataBase = document.body.dataset.dataBase || "./data/";
+  fetch(dataBase + "fbi-anti-asian.json").then(r => r.json()).then(data => {
     const rows = data.years || [];
     if (!rows.length) return;
 

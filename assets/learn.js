@@ -1,7 +1,20 @@
 /* 学习进度：只记在读者自己的浏览器里。课程目录、每节课、视频库共用。 */
 (() => {
   "use strict";
-  const A = [["m03", "当场怎么办", 7], ["m04", "取证和报警", 12], ["m04q", "先要律师", 6], ["m06", "心里过不去", 7], ["m07", "孩子被欺负", 10], ["m01", "认清歧视", 8], ["m02", "法律常识", 7], ["m05", "维权的路", 11], ["m08", "识破谣言", 8], ["m10", "历史脉络", 10], ["m09", "组织倡导", 11]];
+  const zh = document.documentElement.lang.startsWith("zh");
+  const A = [
+    ["m03", zh ? "当场怎么办" : "First Seconds", 7],
+    ["m04", zh ? "取证和报警" : "Evidence & Police", 12],
+    ["m04q", zh ? "先要律师" : "Ask for a Lawyer", 6],
+    ["m06", zh ? "心里过不去" : "Trauma Support", 7],
+    ["m07", zh ? "孩子被欺负" : "Help Your Child", 10],
+    ["m01", zh ? "认清歧视" : "Know What Counts", 8],
+    ["m02", zh ? "法律常识" : "Legal Basics", 7],
+    ["m05", zh ? "维权的路" : "Your Legal Options", 11],
+    ["m08", zh ? "识破谣言" : "Spot Rumors", 8],
+    ["m10", zh ? "历史脉络" : "History & Context", 10],
+    ["m09", zh ? "组织倡导" : "Organize & Act", 11]
+  ];
   const KEY = "learn-v1", $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
   const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, set = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { } };
   const st = s => get()[s] || {}, put = (s, o) => { const d = get(); d[s] = {...d[s], ...o, at: Date.now()}; set(d); };
@@ -12,7 +25,7 @@
   /* 图案：学完一课点亮一只，读到几成，釉色填到几成 */
   const pct0 = s => { const x = st(s); return x.done ? 100 : Math.min(95, x.p || 0); }, no = s => A.findIndex(([k]) => k === s);
   const withBeasts = cb => { if (window.BST) return cb(); const l = document.createElement("link"); l.rel = "stylesheet"; l.href = root + "assets/beasts.css"; document.head.append(l); const s = document.createElement("script"); s.src = root + "assets/beasts.js"; s.onload = cb; document.head.append(s); };
-  const seat = i => { const [s, t] = A[i], x = st(s); return `<a class="bst${x.done ? " got" : ""}" href="${url(s)}" aria-label="第 ${i + 1} 课 ${t}，${BST.name(i)}：${x.done ? "点亮了" : x.p ? "读到 " + x.p + "%" : "还没点亮"}">${BST.coin(i, pct0(s))}<b${i < 4 ? ' class="plate"' : ""}>${BST.name(i)}</b><small>第 ${i + 1} 课</small><small>${t}</small></a>`; };
+  const seat = i => { const [s, t] = A[i], x = st(s); return `<a class="bst${x.done ? " got" : ""}" href="${url(s)}" aria-label="${zh ? `第 ${i + 1} 课 ${t}，${BST.name(i)}：${x.done ? "点亮了" : x.p ? "读到 " + x.p + "%" : "还没点亮"}` : `Lesson ${i + 1}: ${t} (in Chinese), ${BST.name(i)}: ${x.done ? "lit" : x.p ? x.p + "% read" : "not lit yet"}`}">${BST.coin(i, pct0(s))}<b${i < 4 ? ' class="plate"' : ""}>${BST.name(i)}</b><small>${zh ? `第 ${i + 1} 课` : `Lesson ${i + 1}`}</small><small>${t}</small></a>`; };
   const herd = () => { const g = $("#gods"), r = $("#ridge"); if (!g) return; g.innerHTML = [0, 1, 2, 3].map(seat).join(""); r.innerHTML = [4, 5, 6, 7, 8, 9, 10].map(seat).join(""); };
   if ($("#gods") && !$("#goon")) withBeasts(() => { herd(); addEventListener("pageshow", herd); });
   const home = $("#goon");

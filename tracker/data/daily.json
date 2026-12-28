@@ -35,6 +35,12 @@
   "先线上、后线下：X 上 12-06 出现「踩头」威胁线索，12-12 波士顿出现第一起核实的当面「踩头」威胁；12-10 Caltrain 出现第一起核实的当面「你是下一个」。这是时间先后，不证明某个帖子导致某次攻击。",
   "「Stumphead」在所有公开网页和本站资料里都查不到，最接近的是「stomp (your) head (in)」（踩头）。本站按「踩头」类统计。"
  ],
+ "rhetoric_en": [
+  "Under the site-wide verification standard, 20 rhetoric entries are verified, with 450 unverified leads counted separately (mostly X keyword hits whose original posts could not be opened).",
+  "“He swung first” is the most common claim among leads, spiking after prosecutors released surveillance video on Dec 14.",
+  "Online before in person: “stomp head” threat leads appeared on X on Dec 6, followed by the first verified in-person threat in Boston on Dec 12; the first verified in-person “you're next” threat occurred on Caltrain on Dec 10. This is chronological order, not proof that a specific post caused a specific attack.",
+  "“Stumphead” does not appear in public records or our archive; the closest phrase is “stomp (your) head (in)” and is grouped under that category."
+ ],
  "map": [
   "地图上只放已核实的点：11-25 以来仇恨一方 17 个、行动一方 55 个。另有 98 场行动待核实，其中 63 场只有主办方预告。",
   "仇恨事件常常紧跟社区活动发生：12-05 大游行前几小时下东区美甲店店主被打、12-12 波士顿悼念会后车站里的威胁、12-17 家事法庭外喊「抵制亚裔商家」。",
@@ -143,6 +149,71 @@
     "委员会",
     "全院",
     "签署"
+   ],
+   "at": 1,
+   "from": 2
+  }
+ ],
+ "cards_en": [
+  {
+   "ic": "subway",
+   "side": "h",
+   "big": "2",
+   "ti": "Two verified in-person threats citing the case",
+   "tx": "Dec 10 on Caltrain in California and Dec 12 at Boston’s Washington Street station—both by adults. Online “next Jacky” posts continue to appear; most are unverified and counted only.",
+   "go": "#step2",
+   "gt": "See online rhetoric",
+   "of": [
+    2,
+    2
+   ]
+  },
+  {
+   "ic": "scale",
+   "side": "n",
+   "big": "0",
+   "ti": "None of the three defendants is charged with a hate crime",
+   "tx": "As of Dec 24, prosecutors say bias evidence is insufficient without ruling it out. The 17-year-old is charged as an adult with murder and held without bail.",
+   "go": "#step1",
+   "gt": "See case timeline",
+   "of": [
+    0,
+    3
+   ]
+  },
+  {
+   "ic": "court",
+   "side": "n",
+   "big": "",
+   "ti": "Next court date: 10:30 a.m. ET",
+   "tx": "The boy who was 12 at the time of the attack is scheduled to appear in person in Brooklyn Family Court.",
+   "go": "#step1",
+   "gt": "See all court dates",
+   "cal": "2027-01-11"
+  },
+  {
+   "ic": "mic",
+   "side": "a",
+   "big": "",
+   "ti": "NYC Council hearing on subway safety",
+   "tx": "Open for public input. Exact time and sign-up instructions have not been published yet; we will update once posted.",
+   "go": "../../academy/m09/",
+   "gt": "How to testify (in Chinese)",
+   "cal": "2027-01-12"
+  },
+  {
+   "ic": "bill",
+   "side": "n",
+   "big": "",
+   "ti": "Jacky's Law recommitted; must be reintroduced",
+   "tx": "S9938A was recommitted on Dec 23. When New York’s new session opens Jan 6, it must be refiled under a new bill number.",
+   "go": "../#reform",
+   "gt": "Law Reform Tracker",
+   "path": [
+    "Filed",
+    "Committee",
+    "Floor",
+    "Signed"
    ],
    "at": 1,
    "from": 2

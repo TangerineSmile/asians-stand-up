@@ -29,21 +29,21 @@ if (!navigator.clipboard) Object.defineProperty(navigator, 'clipboard', {value: 
   const bar = document.createElement('nav'), sheet = document.createElement('dialog');
   bar.className = 'tabbar'; bar.setAttribute('aria-label', zh ? '底部菜单' : 'Bottom menu'); sheet.className = 'sheet'; sheet.setAttribute('aria-label', zh ? '更多栏目' : 'More');
   const tabs = zh ? [['track', me + 'tracker/', '追踪'], ['learn', me + 'academy/', '学院'], ['ask', me + 'ask/', '问助手'], ['write', me + 'contribute/', '投稿']]
-    : [['home', me + 'en/', 'Home'], ['track', me + 'tracker/en/', 'Tracker'], ['ask', me + 'en/#assistant', 'Ask'], ['write', me + 'en/contribute/', 'Write']];
+    : [['track', me + 'en/tracker/', 'Tracker'], ['learn', me + 'academy/', 'Academy'], ['ask', me + 'en/ask/', 'Ask AI'], ['write', me + 'en/contribute/', 'Write']];
   bar.innerHTML = tabs.map(([k, u, s]) => `<a href="${u}" data-k="${k}">${svg(k)}<span>${s}</span></a>`).join('') + `<button type="button" data-k="more" aria-haspopup="dialog">${svg('more')}<span>${zh ? '更多' : 'More'}</span></button>`;
   const G = zh ? [['学着用', [['#playbook', '应对话术'], ['scenarios/', '情景话术库'], ['academy/practice/', '情境小练习'], ['videos/', '视频库'], ['research/', '研究'], ['#resources', '资源目录']]],
     ['法律', [['law/', '各州法律'], ['facts/', '期限和电话'], ['#reform', '修法追踪']]], ['大家', [['stories/', '亲历案例'], ['discuss/', '大家讨论'], ['weekly/', '周报']]], ['我们', [['#support', '支持'], ['#about', '关于'], ['en/', 'English']]]]
-    : [['On this site', [['en/', 'Home'], ['tracker/en/', 'Tracker'], ['en/contribute/', 'Write to us'], ['', '中文网站']]]];
-  sheet.innerHTML = `<div class="shh"><b>${zh ? '更多栏目' : 'More'}</b><button type="button" class="shx">${zh ? '关上' : 'Close'}</button></div>` + G.map(([h, a]) => `<h2>${h}</h2><div class="shg">${a.map(([u, s]) => `<a href="${me || './'}${u}"${s === 'English' ? ' lang="en"' : ''}>${s}</a>`).join('')}</div>`).join('');
+    : [['Learn & Practice', [['en/', 'Home'], ['academy/', 'Academy (in Chinese)'], ['scenarios/', 'What to Say (in Chinese)'], ['academy/practice/', 'Practice Scenarios (in Chinese)'], ['videos/', 'Videos (in Chinese)'], ['research/', 'Research (in Chinese)'], ['en/#resources', 'Resource Directory']]],
+      ['Law', [['en/law/', 'State Laws'], ['en/facts/', 'Deadlines & Hotlines'], ['en/#reform', 'Law Reform Tracker']]],
+      ['Community', [['en/tracker/', 'Tracker'], ['stories/', 'Real Stories (in Chinese)'], ['discuss/', 'Discussion (in Chinese)'], ['weekly/', 'Weekly Brief (in Chinese)']]],
+      ['About', [['en/#support', 'Support'], ['en/#about', 'About'], ['', '中文网站']]]];
+  sheet.innerHTML = `<div class="shh"><b>${zh ? '更多栏目' : 'More'}</b><button type="button" class="shx">${zh ? '关上' : 'Close'}</button></div>` + G.map(([h, a]) => `<h2>${h}</h2><div class="shg">${a.map(([u, s]) => `<a href="${me || './'}${u}"${s === 'English' ? ' lang="en"' : s === '中文网站' ? ' lang="zh-Hans"' : ''}>${s}</a>`).join('')}</div>`).join('');
   document.body.append(bar, sheet);
-  const mark = () => bar.querySelectorAll('[data-k]').forEach(b => { const k = b.dataset.k, s = sec(), on = zh ? k === s || (k === 'more' && ['law', 'give', 'about'].includes(s)) : k === 'home' ? /\/en\/$/.test(location.pathname) && !/tracker/.test(location.pathname) : k === 'track' ? /tracker/.test(location.pathname) : k === 'write' && /contribute/.test(location.pathname); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+  const mark = () => bar.querySelectorAll('[data-k]').forEach(b => { const k = b.dataset.k, s = sec(), on = k === s || (k === 'more' && ['law', 'give', 'about'].includes(s)); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
   mark(); new MutationObserver(mark).observe(document.body, {attributes: true, attributeFilter: ['data-sec']});
   bar.querySelector('button').onclick = () => sheet.showModal();
-  // 英文页没有单独的助手页，点 Ask 直接打开对话框
-  const askBtn = document.getElementById('asu-chat-btn');
-  if (!zh && askBtn) { bar.querySelector('[data-k=ask]').onclick = e => { e.preventDefault(); askBtn.click(); }; if (location.hash === '#assistant') askBtn.click(); }
   sheet.onclick = e => { if (e.target === sheet || e.target.closest('.shx,a')) sheet.close(); };
-  const en = document.querySelector('.private a[lang]'), sh = document.querySelector('.top .shr');
+  const en = document.querySelector('.top a.lang-btn, .private a[lang]'), sh = document.querySelector('.top .shr');
   if (sh) { const a = document.createElement('a'); a.className = 'langs'; a.href = en ? en.getAttribute('href') : zh ? me + 'en/' : me || './'; a.lang = zh ? 'en' : 'zh-Hans'; a.textContent = zh ? 'EN' : '中文'; a.setAttribute('aria-label', zh ? 'English' : '中文'); sh.before(a); }
 
   // 收起：只在手机上。data-pf 写在哪一块，哪一块就先只留标题

@@ -50,9 +50,9 @@
   function daysUntil(d) { return dayNum(d) - dayNum(todayNY()); }
   function md(d) { return d ? d.replace(/^\d{4}-/, "").replace("-", "-") : ""; }
 
-  var D = {};
+  var D = {}, DATA_BASE = document.body.dataset.dataBase || "data/";
   var files = ["daily", "liang", "map-events", "rhetoric", "sentiment", "basemap", "manifest", "duel", "duel-extra", "official", "landmarks"];
-  Promise.all(files.map(function (f) { return fetch("data/" + f + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }))
+  Promise.all(files.map(function (f) { return fetch(DATA_BASE + f + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }))
     .then(function (a) { files.forEach(function (f, i) { D[f] = /^(liang|map-events|rhetoric|sentiment)$/.test(f) ? tidy(a[i]) : a[i]; }); init(); })
     .catch(function (e) { if ($("#statusbar")) $("#statusbar").textContent = say("数据载入失败（" + e.message + "），请稍后刷新。", "The data did not load (" + e.message + "). Please refresh in a moment."); });
 
@@ -65,11 +65,11 @@
     BOARD = window.Board(D, { esc: esc, upcoming: upcoming, daysUntil: daysUntil });
     if ($("#signals")) signals();
     if ($("#rhNotes") && $("#rhTable")) { rhetoric(); } else if ($("#rhNotes")) {
-      var r = D.rhetoric || {};
-      $("#rhNotes").innerHTML = (r.notes_zh || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
+      var r = D.rhetoric || {}, rn = ZH ? (r.notes_zh || (D.daily && D.daily.rhetoric) || []) : ((D.daily && D.daily.rhetoric_en) || []);
+      $("#rhNotes").innerHTML = rn.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
       if ($("#rhOffline")) {
         var off = (r.entries || []).filter(function (e) { return e.channel === "offline" && (e.verification === "A" || e.verification === "B") && !e.context_only; });
-        $("#rhOffline").innerHTML = off.slice(0, 8).map(function (e) { return "<li><b>" + esc(e.date) + "</b> <span>" + esc(e.location || "") + "：" + esc(e.summary_zh || e.quote_masked || "") + "</span></li>"; }).join("");
+        $("#rhOffline").innerHTML = off.slice(0, 8).map(function (e) { return "<li><b>" + esc(e.date) + "</b> <span>" + esc(e.city || e.location || "") + COLON + esc((ZH ? e.summary_zh : "") || e.excerpt || e.quote_masked || "") + "</span></li>"; }).join("");
       }
     }
     if ($("#opAssess")) opinion();
@@ -270,7 +270,7 @@
   function dataView() {
     var m = D.manifest;
     var dl = [["rhetoric.json", say("言论扩散（JSON）", "Rhetoric (JSON)")], ["csv/rhetoric.csv", say("言论扩散（CSV）", "Rhetoric (CSV)")], ["map-events.json", say("11-25 以来的事件（JSON）", "Events since Nov 25 (JSON)")], ["landmarks.json", say("2020 年以来的大案（JSON）", "Major cases since 2020 (JSON)")], ["official.json", say("FBI 和纽约市警察局官方记录汇总（JSON）", "FBI and NYPD records, summarized (JSON)")], ["csv/map-events.csv", say("地图事件（CSV）", "Map events (CSV)")], ["sentiment.json", say("舆情抽样（JSON）", "Public reaction samples (JSON)")], ["csv/sentiment-series.csv", say("舆情每周抽样（CSV）", "Public reaction by week (CSV)")], ["liang.json", say("梁案追踪（JSON）", "Jacky Liang case (JSON)")], ["csv/liang-timeline.csv", say("梁案时间线（CSV）", "Case timeline (CSV)")], ["csv/liang-dates.csv", say("庭期和关键日期（CSV）", "Court dates and key dates (CSV)")], ["manifest.json", say("版本清单", "Version list")]];
-    $("#downloads").innerHTML = dl.map(function (x) { return '<li><a href="' + say("", "../../tracker/") + "data/" + x[0] + '" download>' + x[1] + "</a></li>"; }).join("");
+    $("#downloads").innerHTML = dl.map(function (x) { return '<li><a href="' + DATA_BASE + x[0] + '" download>' + x[1] + "</a></li>"; }).join("");
     $("#lic").textContent = m.license ? say(" 许可：" + m.license + "。", " License: " + m.license + ".") : say(" 数据许可方式还在确定，在此之前请注明出处和数据日期后引用。", " The data license is still being decided. Until then, please credit us and give the data date when you use it.");
     $("#cite").textContent = say("亚裔挺身学院（Asians Stand Up）追踪中心，数据截至 " + m.as_of + "。https://asiansstandup.org/tracker/\n", "") + "Asians Stand Up Tracker, data as of " + m.as_of + ". https://asiansstandup.org/" + say("", "en/") + "tracker/";
   }

@@ -32,6 +32,25 @@
   };
   const fill = (el, p) => { const s = el && el.querySelector(".on"); if (!s) return; const t = document.createElement("div"); t.innerHTML = `<svg ${crop(Math.max(p, .5))}></svg>`; for (const a of t.firstChild.attributes) s.setAttribute(a.name, a.value); p > 0 ? s.removeAttribute("display") : s.setAttribute("display", "none"); };
   const raw = i => { need(i); return `<svg class="rawb" viewBox="-108 -100 216 200" aria-hidden="true"><g style="--i:#f7f1e2;--e:#d8962c;--s:#22312f;${D[i][2]}"><use href="#bst-${i}"/></g></svg>`; };
-  window.BST = {coin, raw, fill, name: i => D[i][0], say: i => D[i][1], n: 11, BAIZE: 11};
+  const zh = document.documentElement.lang.startsWith("zh");
+  // 英文版用音译名，再说清是什么、代表什么：[音译, 直译, 来历, 寓意]
+  const EN = [
+    ["Qinglong", "Azure Dragon", "One of the Four Symbols of the sky, from a Han dynasty roof tile", "Guardian of the East and of spring. Stands for new beginnings and the strength to rise."],
+    ["Zhuque", "Vermilion Bird", "One of the Four Symbols of the sky, from a Han dynasty roof tile", "Guardian of the South and of summer. Stands for fire and light."],
+    ["Baihu", "White Tiger", "One of the Four Symbols of the sky, from a Han dynasty roof tile", "Guardian of the West and of autumn. Stands for courage and for keeping harm away."],
+    ["Xuanwu", "Black Tortoise and Snake", "One of the Four Symbols of the sky, from a Han dynasty roof tile", "Guardian of the North and of winter. Stands for endurance and protection."],
+    ["Shizi", "Lion", "Third figure on the roof ridge of the Hall of Supreme Harmony", "Stands for courage and authority. Lions guard gates across China."],
+    ["Tianma", "Heavenly Horse", "Fourth figure on the roof ridge", "Said to gallop across the sky. Stands for going far and not being held back."],
+    ["Haima", "Sea Horse", "Fifth figure on the roof ridge: a horse that crosses oceans, not the small fish", "Stands for getting through rough water."],
+    ["Suanni", "Lion-like beast", "Sixth figure on the roof ridge", "Said to be strong enough to face tigers and leopards. Stands for fearlessness."],
+    ["Yayu", "Sea creature", "Seventh figure on the roof ridge", "Said to call up clouds and rain and put out fires. Stands for stopping disaster before it spreads."],
+    ["Xiezhi", "Beast of justice", "Eighth figure on the roof ridge", "Said to tell right from wrong and turn its horn on the one at fault. An old Chinese symbol of law and fairness."],
+    ["Douniu", "Horned dragon", "Ninth figure on the roof ridge", "Said to bring rain and drive off calamity. Stands for protecting everyone under the roof."],
+    ["Sanxingdui gold mask", "Gold mask", "From Sanxingdui, a Bronze Age site in Sichuan more than 3,000 years old", "Its wide-open eyes are used here as a sign of keeping watch."]
+  ];
+  window.BST = {coin, raw, fill, name: i => zh ? D[i][0] : (EN[i]?.[0] || D[i][0]), say: i => zh ? D[i][1] : `${EN[i][1]}. ${EN[i][3]}`, n: 11, BAIZE: 11};
+  // 英文版：神兽下面列出每只的寓意
+  const rg = !zh && document.getElementById("ridge");
+  if (rg) { const g = document.createElement("section"); g.className = "gmean"; g.innerHTML = `<h3>What Each Guardian Means</h3><dl>${EN.slice(0, 11).map(e => `<div><dt>${e[0]} <span>${e[1]}</span></dt><dd>${e[3]}</dd></div>`).join("")}</dl><p>Qinglong, Zhuque, Baihu, and Xuanwu are the Four Symbols, guardians of the four directions. The other seven sit on the roof ridge of the Hall of Supreme Harmony in Beijing’s Forbidden City, where they were placed to protect the building.</p>`; (rg.closest(".gwall") || rg).after(g); }
   document.querySelectorAll("[data-beast]").forEach(e => { const i = +e.dataset.beast; e.innerHTML = i > 10 ? raw(i) : coin(i); });
 })();
