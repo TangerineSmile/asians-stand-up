@@ -347,7 +347,9 @@ body{font-size:18px;line-height:1.82}
 
 /* 导航栏安全边距、更大字号、醒目 English 按钮与清晰二级按钮标签 */
 .top .wrap{padding-inline:max(4vw,28px);gap:14px}
-.top .nav a{font-weight:500;font-size:16.5px;padding:6px 10px}
+.top .nav a{font-weight:500;font-size:16.5px;padding:6px 11px;letter-spacing:.06em;color:#EAE2CF!important;text-shadow:0 1px 2px rgba(0,0,0,.55);transition:color .16s}
+.top .nav a:hover{color:#FFF8E6!important}
+.top .nav a[aria-current="page"]{color:#F2D791!important;font-weight:600}
 .top .brand{
   position:relative;
   display:inline-flex!important;
@@ -399,8 +401,86 @@ body{font-size:18px;line-height:1.82}
   .top .brand::before{width:25px!important;height:36px!important;font-size:13px!important}
 }
 .top .langs{display:none!important}
-.top a.lang-btn{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:1px solid rgba(243,239,230,.45);border-radius:3px;color:#F7F3EA!important;font-size:15px;font-weight:600;text-decoration:none;letter-spacing:.03em;background:rgba(243,239,230,.08)}
-.top a.lang-btn:hover{background:rgba(243,239,230,.18);border-color:#F7F3EA}
+/* 顶栏右侧三枚精雕丝绸质感按钮：English（黛青丝绸暗纹）、分享（鎏金繁花宋锦）、紧急求助（极简朱砂细罗纹） */
+.top a.lang-btn,.top .shr,.top .sos{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:42px!important;
+  border-radius:4px!important;
+  text-decoration:none!important;
+  white-space:nowrap;
+  transition:transform .15s,filter .15s,box-shadow .15s;
+}
+.top a.lang-btn:hover,.top .shr:hover,.top .sos:hover{filter:brightness(1.08);transform:translateY(-1px)}
+/* English：黛青丝绸缎面 + 极淡方胜暗纹 + 双层旧金细框 */
+.top a.lang-btn{
+  padding:0 16px!important;
+  background:linear-gradient(142deg,#243b33 0%,#162821 55%,#0f1c17 100%)!important;
+  border:1px solid rgba(214,179,106,.72)!important;
+  color:#F6EBD0!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:15.5px!important;
+  font-weight:600!important;
+  letter-spacing:.05em!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+  box-shadow:0 3px 10px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,244,214,.28),inset 0 0 0 2.5px rgba(214,179,106,.24)!important;
+}
+.top a.lang-btn::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:#d4ac5a;-webkit-mask:url(patterns/fangsheng.svg) 50%/46px repeat;mask:url(patterns/fangsheng.svg) 50%/46px repeat;
+  opacity:.14;pointer-events:none;
+}
+.top a.lang-btn::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(128deg,rgba(255,248,225,.18) 0%,transparent 48%,rgba(0,0,0,.22) 100%);pointer-events:none;
+}
+/* 分享：鎏金繁花宋锦（云凤 + 宝相暗纹）+ 丝绸光泽 */
+.top .shr{
+  padding:0 18px!important;
+  background:linear-gradient(145deg,#cca044 0%,#a27824 54%,#795614 100%)!important;
+  border:1px solid rgba(247,225,164,.82)!important;
+  color:#FFF9EA!important;
+  font-family:var(--serif)!important;
+  font-size:16.5px!important;
+  font-weight:700!important;
+  letter-spacing:.1em!important;
+  text-shadow:0 1px 3px rgba(42,26,4,.68);
+  box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,248,222,.48),inset 0 0 0 2.5px rgba(255,235,178,.34)!important;
+}
+.top .shr::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:url(patterns/yunfeng.svg) 50% 50%/92px auto repeat,url(patterns/m-baoxiang.svg) 100% 50%/52px no-repeat;
+  opacity:.42;mix-blend-mode:soft-light;pointer-events:none;
+}
+.top .shr::after{
+  content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(128deg,rgba(255,252,236,.28) 0%,rgba(255,252,236,.04) 38%,transparent 54%,rgba(0,0,0,.22) 100%);pointer-events:none;
+}
+/* 紧急求助：极简朱砂细罗纹漆面 + 极细旧金内线，威严醒目不花哨 */
+.top .sos{
+  padding:0 18px!important;
+  background:linear-gradient(145deg,#b83a30 0%,#8f241c 56%,#661611 100%)!important;
+  border:1px solid rgba(232,190,126,.62)!important;
+  color:#FFF9EE!important;
+  font-family:var(--serif)!important;
+  font-size:16.5px!important;
+  font-weight:700!important;
+  letter-spacing:.08em!important;
+  text-shadow:0 1px 3px rgba(36,6,4,.65);
+  box-shadow:0 3px 10px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,228,208,.3),inset 0 0 0 2.5px rgba(255,224,180,.18)!important;
+}
+.top .sos::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:repeating-linear-gradient(135deg,rgba(255,238,220,.055) 0 1px,transparent 1px 5px);pointer-events:none;
+}
+.top .sos::after{
+  content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(132deg,rgba(255,236,220,.16) 0%,transparent 46%,rgba(0,0,0,.22) 100%);pointer-events:none;
+}
 .sub .wrap{gap:8px 10px!important;padding-block:10px!important}
 .sub .wrap a{padding:6px 13px!important;border:1px solid rgba(243,239,230,.24);border-radius:4px;background:rgba(243,239,230,.06);font-size:15.5px!important;font-weight:500;color:#EEF1EC!important;text-decoration:none;transition:background .18s,border-color .18s}
 .sub .wrap a:hover{background:rgba(243,239,230,.16);border-color:rgba(243,239,230,.55)}
@@ -749,18 +829,38 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
 .band.fs-v2{background:#101a16!important;color:#F3EFE6;border-bottom:1px solid rgba(241,233,214,.12);padding:clamp(48px,7vw,96px) max(4vw,28px)!important}
 .fs-v2 .fs-tex{position:absolute;inset:0;z-index:0;pointer-events:none;background:#F3EFE6;-webkit-mask:url(patterns/fangsheng.svg) 50% 50%/92px repeat;mask:url(patterns/fangsheng.svg) 50% 50%/92px repeat;opacity:.035}
 .fs-v2 .wrap{position:relative;z-index:1;display:grid!important;grid-template-columns:auto minmax(0,620px)!important;gap:0 clamp(44px,6vw,96px)!important;align-items:center!important;justify-content:center!important;min-height:min(680px,calc(100dvh - 84px))!important;padding:0!important}
-.fs-v2 h1.fs-vert{writing-mode:vertical-rl;text-orientation:upright;margin:0;display:flex;flex-direction:column;gap:22px;font-family:var(--serif);font-weight:700;font-size:clamp(46px,5.2vw,68px);line-height:1.15;letter-spacing:.08em;color:#F7F3EA}
+.fs-v2 h1.fs-vert{writing-mode:vertical-rl;text-orientation:upright;margin:0;display:flex;flex-direction:column;gap:22px;font-family:var(--serif);font-weight:700;font-size:clamp(46px,5.2vw,68px);line-height:1.15;letter-spacing:.1em;color:#F8F2E4;text-shadow:0 2px 10px rgba(0,0,0,.55),0 1px 0 rgba(255,248,225,.28)}
 .fs-v2 h1.fs-vert span{display:block;padding:0!important}
 .fs-v2 .fsay{display:block!important;text-align:left;max-width:580px}
-.fs-v2 .fs-en{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:400;font-size:clamp(18px,1.7vw,22px);letter-spacing:.04em;color:#d6be86;margin:0 0 22px!important;line-height:1.45}
-.fs-v2 .motto{font-family:var(--serif)!important;font-weight:500!important;font-size:clamp(21px,2vw,25px)!important;line-height:1.8!important;color:#F5F1E8!important;margin:0 0 16px!important;max-width:26em}
-.fs-v2 .motto-en{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:16.5px;line-height:1.7;color:rgba(243,239,230,.82);margin:0 0 34px!important;max-width:44em}
-/* 首屏三层级动作：哑光朱砂主钮 + 骨白描边次钮 + 极淡短横线弱文字链 */
+.fs-v2 .fs-en{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:400;font-size:clamp(18px,1.7vw,22px);letter-spacing:.05em;color:#e0c584;text-shadow:0 1px 4px rgba(0,0,0,.45);margin:0 0 22px!important;line-height:1.45}
+.fs-v2 .motto{font-family:var(--serif)!important;font-weight:500!important;font-size:clamp(21px,2vw,25px)!important;line-height:1.8!important;color:#F7F2E6!important;text-shadow:0 1px 4px rgba(0,0,0,.42);margin:0 0 16px!important;max-width:26em}
+.fs-v2 .motto-en{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:16.5px;line-height:1.7;color:rgba(243,239,230,.84);margin:0 0 34px!important;max-width:44em}
+/* 首屏三层级动作：极简朱砂细罗纹主钮 + 黛青丝绸暗花次钮 + 极淡短横线弱文字链 */
 .fact-v2{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.fact-v2 .btn-cin{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:#9E2F2F;color:#fff;border:1px solid #9E2F2F;border-radius:2px;font-size:18px;font-weight:600;letter-spacing:.04em;text-decoration:none;box-shadow:none;transition:background .2s ease}
-.fact-v2 .btn-cin:hover,.fact-v2 .btn-cin:focus-visible{background:#872626}
-.fact-v2 .btn-bone{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;background:rgba(243,239,230,.05);color:#F3EFE6;border:1px solid rgba(243,239,230,.38);border-radius:2px;font-size:16.5px;font-weight:500;letter-spacing:.03em;text-decoration:none;transition:background .2s ease,border-color .2s ease}
-.fact-v2 .btn-bone:hover,.fact-v2 .btn-bone:focus-visible{background:rgba(243,239,230,.12);border-color:rgba(243,239,230,.72)}
+.fact-v2 .btn-cin{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;
+  background:linear-gradient(145deg,#b5392f 0%,#8d241c 56%,#641611 100%);
+  color:#FFF9EE;border:1px solid rgba(232,190,126,.62);border-radius:3px;
+  font:700 18.5px/1 var(--serif);letter-spacing:.08em;text-decoration:none;
+  text-shadow:0 1px 3px rgba(36,6,4,.65);
+  box-shadow:0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,228,208,.28),inset 0 0 0 2.5px rgba(255,224,180,.18);
+  transition:filter .18s,transform .18s;
+}
+.fact-v2 .btn-cin::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,238,220,.055) 0 1px,transparent 1px 5px);pointer-events:none}
+.fact-v2 .btn-cin:hover,.fact-v2 .btn-cin:focus-visible{filter:brightness(1.08);transform:translateY(-1px)}
+.fact-v2 .btn-bone{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;
+  background:linear-gradient(142deg,#1f342c 0%,#14241e 55%,#0e1915 100%);
+  color:#F5EBD2;border:1px solid rgba(214,179,106,.58);border-radius:3px;
+  font:600 17px/1 var(--serif);letter-spacing:.06em;text-decoration:none;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+  box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,244,214,.22),inset 0 0 0 2.5px rgba(214,179,106,.2);
+  transition:filter .18s,transform .18s;
+}
+.fact-v2 .btn-bone::before{content:"";position:absolute;inset:0;z-index:-1;background:#d4ac5a;-webkit-mask:url(patterns/fangsheng.svg) 50%/52px repeat;mask:url(patterns/fangsheng.svg) 50%/52px repeat;opacity:.12;pointer-events:none}
+.fact-v2 .btn-bone:hover,.fact-v2 .btn-bone:focus-visible{filter:brightness(1.1);transform:translateY(-1px)}
 .fact-v2 .lnk-quiet{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:rgba(243,239,230,.78);font-size:16px;font-weight:400;text-decoration:none;margin-top:2px;transition:color .2s ease}
 .fact-v2 .lnk-quiet::before{content:"";display:inline-block;width:22px;height:1px;background:rgba(243,239,230,.38)}
 .fact-v2 .lnk-quiet:hover,.fact-v2 .lnk-quiet:focus-visible{color:#F7F3EA}
