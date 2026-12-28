@@ -1180,7 +1180,7 @@ section.view[id^="v-"]:not(.on){display:none}
   .d6-nums .d6{text-align:center}
   body[data-sec=track] #map .btn.slimb[data-share]{display:none}
 }
-[data-more="5"]:not(.all)>:nth-child(n+6){display:none}
+@media(max-width:860px){[data-more="5"]:not(.all)>:nth-child(n+6){display:none}}
 .rlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:22px}
 .rlinks b{font:700 16px/1.4 var(--serif);color:#6b5226;margin-right:4px}
 .rlinks a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid #c8ae70;border-radius:22px;background:#fffaf0;color:#1d4a3a;font-size:16px;font-weight:600;text-decoration:none}
@@ -1225,3 +1225,30 @@ section.view[id^="v-"]:not(.on){display:none}
   #join .four-cards a{padding:14px 12px!important;min-height:64px!important}
   #join .four-cards span{display:none}
 }
+
+/* 12. 排版收齐：最后一行不留缺口，并排两栏高度相近，页脚下面不露白 */
+:is(.shelf,.go,.toc,.qs,.ogs,.tels){display:flex!important;flex-wrap:wrap}
+.shelf>*{flex:1 1 350px;min-width:0}
+.go>*,.qs>*,.ogs>*{flex:1 1 250px;min-width:0}
+.toc>*{flex:1 1 210px;min-width:0}
+.tels>*{flex:1 1 250px;min-width:0}
+@media(max-width:600px){.toc>*,.ogs>*{flex-basis:calc(50% - 6px)}}
+@media(max-width:400px){.shelf>*{flex-basis:100%}}
+.lesson .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.lesson .grid>:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:560px){.lesson .grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:561px){.steps.after:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:721px){body>footer.band{box-shadow:0 60px 0 #112a21}}
+@media(min-width:901px){.askwrap #asu-chat{height:auto!important;max-height:560px!important;min-height:0!important}.askwrap{align-items:stretch}}
+.step3-bridge{max-width:none}
+@media(min-width:861px){
+  #acts+.moreb,#acts~.moreb{display:none}
+  #step1>.wrap.s1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:48px;align-items:start;grid-template-rows:auto auto auto auto auto 1fr}
+  #step1>.wrap.s1>*{grid-column:1/-1}
+  #step1>.wrap.s1>.tstep-kicker{justify-self:start}
+  #step1>.wrap.s1>.tl-liang{grid-column:1;grid-row:4/span 3}
+  #step1>.wrap.s1>.liang-meta{grid-column:2;grid-row:4;margin-top:18px}
+  #step1>.wrap.s1>.liang-note{grid-column:2;grid-row:5}
+  #step1>.wrap.s1>.rlinks{grid-column:2;grid-row:6;margin-top:0}
+}
+.shelf:last-child{margin-bottom:0}
