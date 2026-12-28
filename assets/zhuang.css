@@ -66,3 +66,18 @@
  html[lang^=en] .top .brand{font-size:0}
 }
 @media print{.art main :is(.lesson,.zhi){background:none!important}}
+
+/* ===== 收色：文章页同一种宣纸底；底纹只在页面上头露一段，往下像雾一样化进纸里；锦边收窄 ===== */
+html:root:root:has(>body.art:not(.art-kqg)){--bg:#FAF7EF;--deep:#EBE4D3}
+.art-yun{--pb:#F3F2E9;--pl:#d9d6c6}.art-kq{--pb:#F6F1E5;--pl:#ddd3bd}.art-ren{--pb:#FAF6EA;--pl:#e2d8c0}.art-mei{--pb:#FBF8EE;--pl:#ded6c2}.art-tuan{--pb:#F2F2E7;--pl:#dbd4bd}.art-jihe{--pb:#F8F4E9;--pl:#ded5c1}.art-suo{--pb:#F1F2EA;--pl:#d3d5c6}
+.art main{--sw:16px;background:linear-gradient(transparent,var(--pb) 760px),var(--pb) var(--pu) 50% var(--py,0px)/var(--ps) auto}
+.art[class*=zm-] main :is(.lesson,.zhi,.band:first-child>.wrap)>:first-child::before{width:104px;height:104px;opacity:.85}
+.art :is(.lesson,.zhi) .tldr.tldr{background:var(--soft)}
+.zb-juancao main .lesson.lesson{background-size:auto 40px,auto;padding-top:104px}.zb-guaizi main .lesson.lesson{background-size:auto 36px,auto;padding-top:104px}
+.art .lesson>.pager{background-size:auto 16px}
+.zt-shuixiang main .lesson.lesson::after,.zt-lijiang main .lesson.lesson::after{content:"";display:block;position:absolute;border:0;inset:0 0 auto var(--sw);height:calc(var(--zh) + 2px);background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.35) 45%,#fff);pointer-events:none}
+.zt-shuixiang main .lesson.lesson,.zt-lijiang main .lesson.lesson{position:relative}
+@media(max-width:720px){.art main{--sw:0px;background:linear-gradient(transparent,var(--pb) 420px),var(--pb) var(--pu) 50% var(--py,0px)/var(--ps) auto}
+ .art[class*=zm-] main .lesson>h1::before{opacity:.85}.art[class*=zm-] main :is(.lesson,.zhi,.band:first-child>.wrap)>:first-child::before{width:64px;height:64px}
+ .zb-juancao main .lesson.lesson,.zb-guaizi main .lesson.lesson{padding-top:60px;background-size:auto 32px,auto}
+ :is(.zs-chan,.zs-qiequ,.zs-hui,.zs-fangsheng,.zs-suozi,.zs-shiliu,.zs-suocai) main :is(.lesson.lesson,.zhi.zhi){background-size:auto 14px,auto}}

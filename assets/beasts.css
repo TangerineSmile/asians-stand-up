@@ -209,3 +209,31 @@ body[data-sec=law] .town{aspect-ratio:1600/519}body[data-sec=law] .town .plc{bac
 .nb{display:grid;grid-template-columns:6.6em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:16px}.nb i{height:18px;background:linear-gradient(90deg,#b9ae95 calc(var(--w)/30*100%),#f0eadc 0)}.nb.a i{background:linear-gradient(90deg,#2F6B5B calc(var(--w)/30*100%),#f0eadc 0)}.nb b{font-size:20px;text-align:right}
 .nms{margin:0 0 18px;border-top:1px solid #dcd0b6}.nms div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #dcd0b6}.nms dt{font-weight:700}.nms dd{margin:0}
 @media(max-width:600px){.nmt{grid-template-columns:minmax(0,1fr)}.nms div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* ===== 收色：全站一种宣纸底，深浅几档；深绿和金做主色，朱红只留给印章和紧急求助 ===== */
+html:root:root:has(>body:is([data-sec=learn],[data-sec=ask],[data-sec=give],[data-sec=about],[data-sec=write])):not(:has(>body.art)){--bg:#FAF7EF;--soft:#F3EEE1;--deep:#EBE4D3;--line:#ddd6c4;--ivory:#fff}
+body[data-sec=home] #v-home>.band:where(:not(.fs,.bells)),body[data-sec=track] main .band:where(:not(.thead,#map)){--bg:#FAF7EF;--soft:#F3EEE1;--line:#ddd6c4}
+body[data-sec=home] #v-home>.band[data-pf^="刚出事"],body[data-sec=home] #v-home>#today+.band,body[data-sec=home] #v-home>.band[data-pf^="六个数字"],body[data-sec=track] #soonb.band,body[data-sec=track] #join.band{--bg:#F0F1E8}
+body[data-sec=home] #v-home>.band[data-pf^="四件真事"],body[data-sec=track] #rounds.band{--bg:#F5F0E3}
+body[data-sec=home] #v-home>#today,body[data-sec=home] #v-home>.band[data-pf^="话术"],body[data-sec=track] #today.band{--bg:#FCFAF4}
+body[data-sec=home] #v-home>#board,body[data-sec=track] #scoreb.band,body[data-sec=track] #cases.band{--bg:#FAF7EF}
+body[data-sec=home] #v-home>.band.why{--bg:#FCFAF4;background:#FCFAF4}
+html:root:root:has(>body[data-sec=help]){--bg:#FCFAF4;--soft:#F5F0E3;--deep:#EDE5D3;--line:#e0d8c5;--tint:#EDE5D3}
+.og{background:#fff;box-shadow:0 0 0 1px #e2dac7}.og small{color:#2F6B5B}
+/* ===== 图做配角：底纹更淡，风景和文字相接的地方像雾一样化开 ===== */
+.fw-yun{opacity:.13}.fw-ruyi{opacity:.07}.fw-suo,.fw-chan,.fw-hui{opacity:.035}#v-about .fw,#v-resources .fw{opacity:.05}
+.mist{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center;margin-bottom:26px}.mist>div>:first-child{margin-top:0}
+.mist figure{margin:0;text-align:right}.mist img{display:block;width:100%;height:auto;opacity:.72;-webkit-mask:radial-gradient(56% 58% at 55% 50%,#000 40%,transparent 100%);mask:radial-gradient(56% 58% at 55% 50%,#000 40%,transparent 100%)}
+.mist figcaption{font:14px/1.6 var(--serif);color:var(--mute);margin-top:4px}
+.mist.hu img{opacity:1;-webkit-mask:linear-gradient(90deg,transparent,#000 7% 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7% 93%,transparent)}.mist.hu figcaption{text-align:center}
+.askhero>img{opacity:.7;-webkit-mask:linear-gradient(90deg,transparent 18%,#000 72%),linear-gradient(#000 45%,transparent 96%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 18%,#000 72%) intersect,linear-gradient(#000 45%,transparent 96%)}
+.town img{opacity:.5;-webkit-mask:linear-gradient(transparent,#000 34% 72%,transparent);mask:linear-gradient(transparent,#000 34% 72%,transparent)}
+.band.peak{background:linear-gradient(#F0F1E8,#FAF7EF)}.hsimg{opacity:.5;-webkit-mask:linear-gradient(90deg,transparent 22%,#000 70%),linear-gradient(transparent,#000 14% 52%,transparent 92%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 22%,#000 70%) intersect,linear-gradient(transparent,#000 14% 52%,transparent 92%)}
+.scn img{opacity:.78}.hold img{width:min(100%,400px);margin:auto;opacity:.86;filter:saturate(.7)}
+.plc.plc{background:none;color:var(--mute);letter-spacing:.06em;font-weight:400}
+.prize{grid-template-columns:minmax(0,250px) auto}.prize figcaption b{font-size:34px}
+.band.herd:has(.gwall){background:#F3EEE1}.gwall{background:url(patterns/coping.svg) 50% 0/40px 52px repeat-x,linear-gradient(#fff,#FAF7EF)}
+.lu img{width:min(100%,320px)}
+@media(max-width:900px){.prize{grid-template-columns:150px auto}.mist{grid-template-columns:minmax(0,1fr)}.mist figure{max-width:560px}}
+@media(max-width:720px){.mist{gap:6px}.mist:not(.hu) img{height:150px;object-fit:cover}.askhero>img{opacity:.62;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}.hsimg{-webkit-mask:linear-gradient(transparent,#000 14% 52%,transparent 92%);mask:linear-gradient(transparent,#000 14% 52%,transparent 92%)}.lu img{width:200px}.hold img{width:min(100%,260px)}}
+body[data-sec=law] .town .plc{background:none}
