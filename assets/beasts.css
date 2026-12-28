@@ -880,3 +880,18 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
   .fs-v2 .motto-en{font-size:15px!important;line-height:1.65!important;margin:0 0 24px!important}
   .fact-v2{width:100%}.fact-v2 .btn-cin,.fact-v2 .btn-bone{width:100%;box-sizing:border-box}
 }
+/* 上线前修正：手机顶栏露出站名，空圈不压州名，追踪页按钮后面的横线去掉 */
+.thead .loop::before{display:none!important}
+@media(max-width:720px){
+  .top .wrap{padding-inline:12px!important;gap:7px!important}
+  .top .brand{font-size:16px!important;letter-spacing:.02em!important;gap:7px!important;flex:1 0 auto!important}
+  .top .brand::before{width:23px!important;height:34px!important}
+  .top a.lang-btn{padding:0 11px!important;font-size:0!important;min-width:42px}
+  .top a.lang-btn>*{font-size:0}
+  .top a.lang-btn::after{content:"EN";position:static!important;background:none!important;font:700 15px/1 Georgia,serif;letter-spacing:.04em}
+  .top .shr,.top .sos{padding:0 11px!important;font-size:15px!important;letter-spacing:.02em!important}
+  html[lang^=en] .top .brand{font-size:0!important}
+  html[lang^=en] .top .langs{display:inline-flex!important;align-items:center;min-height:42px;padding:0 11px;border:1px solid rgba(214,179,106,.72);border-radius:4px;color:#F6EBD0;text-decoration:none;font-size:15px}
+  .tiles .t.p{box-shadow:inset 0 0 0 1.4px rgba(202,166,94,.9)!important}
+  .tiles .t.p::before{box-shadow:none!important}
+}
