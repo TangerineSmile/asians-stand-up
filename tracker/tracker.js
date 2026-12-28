@@ -28,7 +28,7 @@
     var pub = arr.filter(function (s) { return safeUrl(s.url); });
     return (pub.length ? pub : arr.slice(0, 1)).slice(0, max || 8).map(function (s) {
       if (!pub.length && s.title === OURS) return esc(OURS);
-      var u = safeUrl(s.url), t = esc(s.title || say("来源", "Source")) + (s.date ? paren(esc(s.date)) : "");
+      var u = safeUrl(s.url), t = esc((!ZH && s.title_en) || s.title || say("来源", "Source")) + (s.date ? paren(esc(s.date)) : "");
       return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + "</a>" : t;
     }).join(SEP);
   };
@@ -251,7 +251,7 @@
     }).join("");
     $("#dates").innerHTML = upcoming().map(function (d) {
       var n = daysUntil(d.date);
-      return '<li class="' + esc(d.status) + '"><div class="dd">' + esc(d.date) + "<small>" + (d.time ? esc(d.time) + say(" 美东，", " ET, ") : "") + (n === 0 ? say("今天", "today") : say(n + " 天后", "in " + plural(n, "day"))) + (d.status === "tentative" ? say("，待定", ", not confirmed") : "") + "</small></div><div>" + esc(d.title_zh) + '<div class="small mute">' + esc(d.who || "") + "　" + srcList(d.sources, 2) + "</div></div></li>";
+      return '<li class="' + esc(d.status) + '"><div class="dd">' + esc(d.date) + "<small>" + (d.time ? esc(d.time) + say(" 美东，", " ET, ") : "") + (n === 0 ? say("今天", "today") : say(n + " 天后", "in " + plural(n, "day"))) + (d.status === "tentative" ? say("，待定", ", not confirmed") : "") + "</small></div><div>" + esc((!ZH && d.title_en) || d.title_zh) + '<div class="small mute">' + esc(d.who || "") + "　" + srcList(d.sources, 2) + "</div></div></li>";
     }).join("");
     $("#fund").innerHTML = '<ul class="points small">' + (L.fundraiser || []).map(function (f) { return "<li>" + esc(f.date) + say("：约 ", ": about US$") + esc(Number(f.amount_usd).toLocaleString("en-US")) + say(" 美元 ", " ") + vb(f.verification) + (f.note_zh ? COMMA + esc(f.note_zh) : "") + "</li>"; }).join("") + "</ul>";
     $("#asks").innerHTML = say("<tr><th>诉求</th><th>谁在提</th><th>进展</th></tr>", "<tr><th>Demand</th><th>Who is asking</th><th>Where it stands</th></tr>") + (L.asks || []).map(function (a) { return "<tr><td>" + esc(a.ask_zh) + '</td><td class="small">' + esc(a.who) + '</td><td class="small">' + esc(a.status_zh) + "</td></tr>"; }).join("");

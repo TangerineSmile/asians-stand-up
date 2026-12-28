@@ -3,7 +3,7 @@
   "use strict";
   const root = document.getElementById("sosbox"); if (!root) return;
   const zh = document.documentElement.lang.startsWith("zh");
-  const base = zh ? "./" : "../";
+  const base = "./";
   const P = zh ? [
     ["I need help. Please call 911.", "我需要帮助，请打 911。"],
     ["This man is following me. Call 911.", "这个男人在跟踪我，打 911。"],
@@ -71,7 +71,7 @@
   const pick = i => {
     const s = S[i]; root.querySelectorAll("#sit button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
     $("#do").hidden = false;
-    $("#do").innerHTML = `<h3>${s[0]}${zh ? "：现在做这三件" : ": do these three things now"}</h3><ol class="steps">${s[2].map(x => `<li><div>${esc(x)}</div></li>`).join("")}</ol><div class="ph one"><b lang="en">${esc(s[3])}</b><span>${s[4]}</span>${two(s[3], s[4])}</div><p class="dog">${i === 7 ? `<a class="btn red" href="tel:988">${zh ? "打 988" : "Call 988"}</a>` : `<a class="btn red" href="tel:911">${zh ? "打 911" : "Call 911"}</a>`}<a class="btn" href="${base}${s[5]}">${zh ? "这种情况的完整做法" : "Full guide for this situation (in Chinese)"}</a></p>`;
+    $("#do").innerHTML = `<h3>${s[0]}${zh ? "：现在做这三件" : ": do these three things now"}</h3><ol class="steps">${s[2].map(x => `<li><div>${esc(x)}</div></li>`).join("")}</ol><div class="ph one"><b lang="en">${esc(s[3])}</b><span>${s[4]}</span>${two(s[3], s[4])}</div><p class="dog">${i === 7 ? `<a class="btn red" href="tel:988">${zh ? "打 988" : "Call 988"}</a>` : `<a class="btn red" href="tel:911">${zh ? "打 911" : "Call 911"}</a>`}<a class="btn" href="${base}${s[5]}">${zh ? "这种情况的完整做法" : "Full guide for this situation"}</a></p>`;
     $("#do").scrollIntoView({block: "nearest"});
   };
   const firstRegion = Object.keys(T)[0];
