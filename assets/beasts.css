@@ -617,11 +617,59 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
 .donate-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:14px}
 .donate-head b{font:700 19.5px/1.4 var(--serif);color:#142f24;letter-spacing:.04em}
 .donate-head span{font-size:14.5px;color:#5c513a}
-.donate-row{display:flex;flex-wrap:nowrap;gap:9px;align-items:center}
-.donate-row a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;background:linear-gradient(180deg,#2F6B5B,#215043);color:#fff;border:1px solid rgba(255,244,210,.2);border-radius:3px;font-size:17.5px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 3px 8px rgba(22,56,44,.2);transition:transform .15s,filter .15s}
-.donate-row a:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.donate-row a.custom-amt{flex:1.35 1 auto;background:linear-gradient(180deg,#b88c32,#966f22);color:#fff}
-.donate-row a.custom-amt:hover{filter:brightness(1.06)}
+.donate-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+.donate-row a{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  flex:1 1 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:50px;
+  padding:0 14px;
+  color:#FFF9EB;
+  border:1px solid rgba(212,175,98,.72);
+  border-radius:4px;
+  font:700 18.5px/1 var(--serif);
+  letter-spacing:.04em;
+  text-decoration:none;
+  white-space:nowrap;
+  text-shadow:0 1px 3px rgba(0,0,0,.62);
+  box-shadow:0 4px 10px rgba(24,20,12,.22),inset 0 1px 0 rgba(255,246,220,.38),inset 0 0 0 2.5px rgba(235,204,136,.32);
+  transition:transform .16s,box-shadow .16s,filter .16s;
+}
+.donate-row a::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-position:50% 50%;
+  background-repeat:repeat;
+  opacity:.34;
+  mix-blend-mode:soft-light;
+  pointer-events:none;
+}
+.donate-row a::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(128deg,rgba(255,250,235,.22) 0%,rgba(255,250,235,.04) 36%,transparent 52%,rgba(0,0,0,.24) 100%);
+  pointer-events:none;
+}
+.donate-row a:hover{filter:brightness(1.08);transform:translateY(-1.5px);box-shadow:0 7px 16px rgba(24,20,12,.28),inset 0 1px 0 rgba(255,246,220,.5),inset 0 0 0 2.5px rgba(242,216,154,.55)}
+/* 五枚各具织锦纹样与丝绸光泽的按钮 */
+.donate-row a:nth-child(1){background:linear-gradient(145deg,#3b7466 0%,#235247 55%,#183b32 100%)}
+.donate-row a:nth-child(1)::before{background-image:url(patterns/chan.svg);background-size:62px auto}
+.donate-row a:nth-child(2){background:linear-gradient(145deg,#335b6d 0%,#213f4e 55%,#162c38 100%)}
+.donate-row a:nth-child(2)::before{background-image:url(patterns/suozi-bg.svg);background-size:58px auto}
+.donate-row a:nth-child(3){background:linear-gradient(145deg,#8d3b39 0%,#692625 55%,#4c1918 100%)}
+.donate-row a:nth-child(3)::before{background-image:url(patterns/shiliu.svg);background-size:auto 42px}
+.donate-row a:nth-child(4){background:linear-gradient(145deg,#4f4569 0%,#362e4b 55%,#241e34 100%)}
+.donate-row a:nth-child(4)::before{background-image:url(patterns/kongque.svg);background-size:76px auto}
+.donate-row a.custom-amt{flex:1.4 1 auto;background:linear-gradient(145deg,#b98d34 0%,#90691e 55%,#6d4d13 100%);border-color:rgba(244,218,152,.85)}
+.donate-row a.custom-amt::before{background-image:url(patterns/yunfeng.svg);background-size:88px auto;opacity:.42}
 @media(max-width:600px){.donate-row{flex-wrap:wrap}.donate-row a{flex:1 1 calc(33% - 6px)}}
 /* 修法醒目横幅卡 */
 .reform-callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:22px 0;padding:20px 24px;background:#16382C;color:#F5F1E8;border-radius:4px;border-left:5px solid #d4ac5a}
