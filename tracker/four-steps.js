@@ -98,7 +98,7 @@
           `<rect x="${x26.toFixed(1)}" y="${top26}" width="${bw.toFixed(1)}" height="${(baseY - top26).toFixed(1)}" fill="url(#g26fill)"/>` +
           `<path d="M${x26.toFixed(1)},${top26} L${x26.toFixed(1)},${baseY} M${x26r.toFixed(1)},${top26} L${x26r.toFixed(1)},${baseY}" stroke="url(#g26stroke)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>` +
           `<text x="${cx26.toFixed(1)}" y="${(baseY - 48).toFixed(1)}" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#a4372c">?</text>` +
-          `<text x="${cx26.toFixed(1)}" y="${(top26 - 6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8e2f37">${zh ? "还没公布" : "Not yet out"}</text>` +
+          `<text x="${cx26.toFixed(1)}" y="${(top26 - 6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8e2f37">${zh ? "还没交齐" : "Incomplete"}</text>` +
           `<text x="${cx26.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a4372c">2026</text>`;
 
         c1.setAttribute("viewBox", `0 0 ${W} ${H}`);

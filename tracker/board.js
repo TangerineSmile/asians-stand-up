@@ -304,7 +304,7 @@ window.Board = function (D, h) {
   const ch = $("chart"), dayb = $("dayb");
   const countVoicesDay = d => (DN.counts && DN.counts[d]) ? DN.counts[d].n : (DU.rh_daily[d] || 0);
   const per = [...Array(DAYS + 1)].map((_, i) => { const d = dayStr(i), a = act.filter(e => e.d === d); return {d, v: a.filter(e => AB(e.g)).length, p: a.filter(e => !AB(e.g)).length, h: hV.filter(e => e.d === d).length, r: countVoicesDay(d)}; });
-  const best = per.reduce((m, x, i) => x.v + x.p > per[m].v + per[m].p ? i : m, 0), worst = per.reduce((m, x, i) => x.r > per[m].r ? i : m, 0);
+  const best = per.reduce((m, x, i) => x.v > per[m].v ? i : m, 0), worst = per.reduce((m, x, i) => x.r > per[m].r ? i : m, 0);
   const dec12 = per.findIndex(x => x.d === "2026-12-12");
   let pick = dec12 >= 0 ? dec12 : best, touched = false;
   if ($("day-summary")) {
@@ -329,7 +329,7 @@ window.Board = function (D, h) {
     });
     s += `<line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#f4ecd8" stroke-width="1.5"/>`;
     const lab = (i, y, t, c) => { const X = lft + i * bw + bw / 2, e = X > W * .62 ? "end" : X < W * .2 ? "start" : "middle"; s += `<text class="pk" x="${e === "end" ? X + bw / 2 : e === "start" ? X - bw / 2 : X}" y="${y}" text-anchor="${e}" fill="${c}" font-size="${fs + 2}">${t}</text>`; };
-    lab(best, mid - ya(per[best].v + per[best].p) - 9, say(`${short(per[best].d)} 站出来最多：${per[best].v + per[best].p} 场`, `${short(per[best].d)}: ${per[best].v + per[best].p} actions`), "#ecca80");
+    lab(best, mid - ya(per[best].v + per[best].p) - 9, say(`${short(per[best].d)} 站出来最多：${per[best].v} 场`, `${short(per[best].d)}: ${per[best].v} verified actions`), "#ecca80");
     lab(worst, mid + yr(per[worst].r) + 20, say(`${short(per[worst].d)} 攻击言论最多：${per[worst].r} 条`, `${short(per[worst].d)}: ${per[worst].r} remarks`), "#eeb4b4");
     ch.style.height = H + "px"; ch.setAttribute("viewBox", `0 0 ${W} ${H}`);
     ch.innerHTML = s + `<text class="sd" x="4" y="18" fill="#ecca80" font-size="${fs + 2}">${say("我方，站出来", "Our side")}</text><text class="sd" x="4" y="${mid + 46}" fill="#eeb4b4" font-size="${fs + 2}">${say("对方，攻击言论", "Hostile remarks")}</text>` + per.map((x, i) => `<rect class="hit" data-i="${i}" x="${lft + i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"><title>${short(x.d)}</title></rect>`).join("");

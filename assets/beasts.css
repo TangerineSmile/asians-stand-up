@@ -1163,3 +1163,35 @@ body[data-sec=law] table.stack th:first-child,body[data-sec=law] table.stack td:
 body[data-sec=law] table.stack td:not(:first-child){width:32%;font-size:15.5px;color:#2c3530}
 body[data-sec=law] table.stack tr:last-child td{border-bottom:0}
 @media(max-width:720px){body[data-sec=law] table.stack th:first-child,body[data-sec=law] table.stack td:first-child{width:auto;min-width:0;border-right:0}body[data-sec=law] table.stack td:not(:first-child){width:auto}}
+
+/* 10. 检查后补的几处 */
+section.view[id^="v-"]:not(.on){display:none}
+.hv-card .vc-cnt{align-self:flex-start}
+@media(max-width:820px){
+  .sig-cards{gap:8px}
+  .sig-card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 12px;padding:12px 14px;align-items:center}
+  .sig-card b{font-size:27px;white-space:nowrap;grid-row:1 / span 2}
+  .sig-card p{font-size:15px;line-height:1.5}
+  .sig-card a{padding-top:2px}
+}
+@media(max-width:860px){.hv-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}.hv-card{flex:0 0 min(290px,80vw);scroll-snap-align:start}}
+@media(max-width:720px){
+  .d6-nums .d6-hate p,.d6-nums .d6-act p{display:none}
+  .d6-nums .d6{text-align:center}
+  body[data-sec=track] #map .btn.slimb[data-share]{display:none}
+}
+[data-more="5"]:not(.all)>:nth-child(n+6){display:none}
+.rlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:22px}
+.rlinks b{font:700 16px/1.4 var(--serif);color:#6b5226;margin-right:4px}
+.rlinks a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid #c8ae70;border-radius:22px;background:#fffaf0;color:#1d4a3a;font-size:16px;font-weight:600;text-decoration:none}
+.rlinks a:hover{background:#f3e6c4}
+@media(max-width:720px){.rlinks{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}.rlinks>*{flex:none}}
+@media(max-width:720px){
+  #map #boardh,#map #boardh.wide{display:block!important;font-size:23px;line-height:1.35;margin:4px 0 12px}
+  .ctl{gap:6px}
+  .ctl .seg{padding:4px;gap:4px}
+  #map #zooms:not([hidden]){display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  #map #zooms button{flex:none}
+  html[lang^=en] #map #layers button{font-size:14px;padding-inline:9px}
+}
+.top .brand::before{flex:none}
