@@ -197,7 +197,7 @@
    "big": "",
    "ti": "NYC Council hearing on subway safety",
    "tx": "Open for public input. Exact time and sign-up instructions have not been published yet; we will update once posted.",
-   "go": "../academy/m09/",
+   "go": "../../academy/m09/",
    "gt": "How to testify (in Chinese)",
    "cal": "2027-01-12"
   },
@@ -207,7 +207,7 @@
    "big": "",
    "ti": "Jacky's Law recommitted; must be reintroduced",
    "tx": "S9938A was recommitted on Dec 23. When New York’s new session opens Jan 6, it must be refiled under a new bill number.",
-   "go": "../en/#reform",
+   "go": "../#reform",
    "gt": "Law Reform Tracker",
    "path": [
     "Filed",
