@@ -111,13 +111,13 @@
   /* ---------- 支持 ---------- */
   const sup = $('#v-support');
   if (sup) {
-    const money = $('.money', sup), done = el('<p class="done" role="status" hidden><i class="seal2" aria-hidden="true">落子</i>谢谢，这一步也算一子。</p>');
+    const money = $('.money, .donate-strip', sup), done = el('<p class="done" role="status" hidden><i class="seal2" aria-hidden="true">落子</i>谢谢，这一步也算一子。</p>');
     if (V === 2) {
       $('h1', sup).textContent = '这件事，不是一群人能做完的'; const L = $('.lede', sup), s = k => $(`.seat[href*="role=${k}"]`, sup), card = (t, a, w) => `<div class="way"><h2>${t}</h2><p>${esc($('p', a).textContent)}</p><small>${esc($('small', a).textContent)}</small><a class="btn" href="${esc(a.getAttribute('href'))}">${w}</a></div>`;
       const w = el(`<div class="ways">${card('技术支援', s('tech'), '我来修一处')}<div class="way"><h2>财力支持</h2><p>用来付网站和核实的开销。</p><small>会打开 Stripe 的付款页面</small><a class="btn gold" href="#money">选一个金额</a></div>${card('文化传播', s('lang'), '我来改一页')}</div>`);
       L.after(w); money.id = 'money'; $('[href="#money"]', w).addEventListener('click', e => { e.preventDefault(); money.scrollIntoView({block: 'center'}); });
       money.before(el('<h2>钱去哪了</h2>')); 
     }
-    money.after(done); sup.addEventListener('click', e => { if (e.target.closest('[data-share],.money a,.five a')) done.hidden = false; }); pat(money.closest('.band'), 'pat-bg pat-cloud');
+    if (money) { money.after(done); sup.addEventListener('click', e => { if (e.target.closest('[data-share],.money a,.donate-strip a,.five a')) done.hidden = false; }); }
   }
 })();
