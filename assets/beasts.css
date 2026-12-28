@@ -575,17 +575,53 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
 .tl-link span{font-size:16.5px;line-height:1.65}
 .tl-link em{font-style:normal;font-size:14.5px;font-weight:600;color:#2F6B5B;white-space:nowrap}
 @media(max-width:720px){.tl-link{grid-template-columns:minmax(0,1fr);gap:4px}}
-/* 支持页：修复 h1/h2 内 .nb 被统计条规则误伤导致的竖折小字；紧凑横向打赏条（字大、齐整、不拉长屏幕） */
+/* 支持页：修复 h1/h2 内 .nb 被统计条规则误伤导致的竖折小字；洒金笺宝相花暗纹精致横排打赏条 */
 :is(h1,h2,h3) .nb{display:inline!important;font:inherit!important;margin:0!important;white-space:nowrap}
-.donate-strip{margin-top:20px;padding:16px 20px;background:#FCFAF4;border:1px solid #d5ccb6;border-left:4px solid #A8812F;border-radius:3px}
-.donate-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:12px}
-.donate-head b{font:700 18.5px/1.4 var(--serif);color:#16382C}
-.donate-head span{font-size:14.5px;color:#55645c}
-.donate-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
-.donate-row a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;background:#2F6B5B;color:#fff;border-radius:3px;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .16s}
-.donate-row a:hover{background:#16382C}
-.donate-row a.custom-amt{flex:1.3 1 auto;background:#A8812F}
-.donate-row a.custom-amt:hover{background:#8c6922}
+.donate-strip{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  margin-top:22px;
+  padding:22px 24px 20px;
+  background:linear-gradient(135deg,#FDF9EE 0%,#F7EFE0 55%,#F1E4C9 100%);
+  border:1.5px solid #c6a152;
+  border-radius:5px;
+  box-shadow:0 12px 30px rgba(138,100,32,.14),inset 0 0 0 4px rgba(253,249,238,.82),inset 0 0 0 5px rgba(185,147,76,.36);
+}
+.donate-strip::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:#A8812F;
+  -webkit-mask:url(patterns/fangsheng.svg) 0 0/72px repeat;
+  mask:url(patterns/fangsheng.svg) 0 0/72px repeat;
+  opacity:.065;
+  pointer-events:none;
+}
+.donate-strip::after{
+  content:"";
+  position:absolute;
+  right:-18px;
+  top:50%;
+  transform:translateY(-50%);
+  width:190px;
+  height:190px;
+  z-index:-1;
+  background:url(patterns/m-baoxiang.svg) 50%/contain no-repeat;
+  opacity:.18;
+  -webkit-mask:radial-gradient(circle at 60% 50%,#000 32%,transparent 76%);
+  mask:radial-gradient(circle at 60% 50%,#000 32%,transparent 76%);
+  pointer-events:none;
+}
+.donate-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:14px}
+.donate-head b{font:700 19.5px/1.4 var(--serif);color:#142f24;letter-spacing:.04em}
+.donate-head span{font-size:14.5px;color:#5c513a}
+.donate-row{display:flex;flex-wrap:nowrap;gap:9px;align-items:center}
+.donate-row a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;background:linear-gradient(180deg,#2F6B5B,#215043);color:#fff;border:1px solid rgba(255,244,210,.2);border-radius:3px;font-size:17.5px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 3px 8px rgba(22,56,44,.2);transition:transform .15s,filter .15s}
+.donate-row a:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.donate-row a.custom-amt{flex:1.35 1 auto;background:linear-gradient(180deg,#b88c32,#966f22);color:#fff}
+.donate-row a.custom-amt:hover{filter:brightness(1.06)}
 @media(max-width:600px){.donate-row{flex-wrap:wrap}.donate-row a{flex:1 1 calc(33% - 6px)}}
 /* 修法醒目横幅卡 */
 .reform-callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:22px 0;padding:20px 24px;background:#16382C;color:#F5F1E8;border-radius:4px;border-left:5px solid #d4ac5a}
