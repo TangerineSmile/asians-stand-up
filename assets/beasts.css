@@ -479,13 +479,54 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
 .creed-v2 .creed-foot{margin:22px 0 0;padding-top:16px;border-top:1px solid #e2dac7;font-size:15.5px;line-height:1.7;color:#45534c}
 .creed-v2 details{margin-top:14px;padding:12px 16px;background:#FCFAF4;border:1px solid #ddd6c4;border-radius:3px}
 .creed-v2 details summary{cursor:pointer;font-weight:700;color:#2F6B5B;font-size:16px}
-/* 首页棋盘旁注释与每天局势底框 */
+/* 首页棋盘旁注释与精致深墨漆面「每天的局势」追踪图 */
 #board .key dt{font-size:17px}#board .key dd{font-size:16px;color:#3d4c45}
-#board .bdd{background:#FCFAF4;border:1px solid #d5ccb6;border-left:4px solid #2F6B5B;border-radius:4px;padding:20px 24px;margin-top:8px;box-shadow:0 6px 20px rgba(22,56,44,.06)}
-#board .bdd h3{font-size:22px;color:#16382C;margin-bottom:6px}
-#board .bdd>p{font-size:16.5px;color:#3f4d46;margin-bottom:10px}
-#board .fdays{background:#F5F0E3;border-radius:3px;padding:28px 12px 26px!important}
-#board .fdays em{font-size:14.5px;color:#3f4d46}
+#board .bdd{
+  position:relative;
+  background:linear-gradient(155deg,#172b23 0%,#101f19 60%,#0c1713 100%)!important;
+  color:#F3EFE6;
+  border:1px solid rgba(202,166,94,.38);
+  border-top:2.5px solid rgba(214,180,108,.75);
+  border-radius:6px;
+  padding:24px 28px 22px;
+  margin-top:12px;
+  box-shadow:0 16px 36px rgba(10,18,14,.22),inset 0 1px 0 rgba(255,240,200,.14);
+}
+#board .bdd h3{font:700 22px/1.35 var(--serif);color:#f3e1b2;letter-spacing:.06em;margin:0 0 6px}
+#board .bdd>p{font-size:16px;color:rgba(243,239,230,.82);margin:0 0 14px}
+#board .fdays{
+  background:
+    repeating-linear-gradient(180deg,transparent 0 28px,rgba(243,239,230,.06) 28px 29px),
+    linear-gradient(180deg,rgba(8,16,12,.35),rgba(8,16,12,.6))!important;
+  border:1px solid rgba(202,166,94,.24);
+  border-radius:4px;
+  height:164px!important;
+  padding:34px 16px 30px!important;
+  gap:5px!important;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.45);
+}
+#board .fdays i u{
+  background:linear-gradient(180deg,#f5dc97 0%,#c99c46 52%,#87621d 100%)!important;
+  border-radius:2px 2px 0 0;
+  box-shadow:0 0 8px rgba(212,172,90,.28);
+}
+#board .fdays i s{border-top:1.5px solid rgba(202,166,94,.52)!important}
+#board .fdays i s b{
+  width:7px!important;height:7px!important;
+  background:radial-gradient(circle at 35% 30%,#ec6e64,#a4372c 62%,#5e1612 100%)!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+#board .fdays em{font-size:14.5px!important;color:rgba(243,239,230,.78)!important;bottom:6px!important}
+#board .fdays em.pk{
+  top:6px!important;bottom:auto!important;
+  padding:2px 10px;
+  background:rgba(202,166,94,.18);
+  border:1px solid rgba(214,180,108,.55);
+  border-radius:3px;
+  color:#f7e4b2!important;
+  font-size:14.5px!important;
+  font-weight:700!important;
+}
 
 /* 追踪页：四步醒目导航按钮 + 历史厚重引文卡 + 第三步高对比度 + 空白过渡引导 + 50/50落子分享 */
 .thead .lede{display:block!important;color:#e4e9e2!important;margin:10px 0 18px!important}
@@ -529,23 +570,43 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
 .tl-link span{font-size:16.5px;line-height:1.65}
 .tl-link em{font-style:normal;font-size:14.5px;font-weight:600;color:#2F6B5B;white-space:nowrap}
 @media(max-width:720px){.tl-link{grid-template-columns:minmax(0,1fr);gap:4px}}
-/* 支持页：大方醒目的捐款支持块 */
-.donate-box{margin-top:22px;padding:24px 26px;background:#FCFAF4;border:2px solid #A8812F;border-radius:4px;box-shadow:0 8px 24px rgba(168,129,47,.1)}
-.donate-box h3{margin:0 0 8px;font-size:22px;color:#16382C;font-family:var(--serif)}
-.donate-box p{margin:0 0 16px;font-size:17px;color:#3f4d46}
-.donate-btns{display:flex;flex-wrap:wrap;gap:12px}
-.donate-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:#2F6B5B;color:#fff;border-radius:3px;font-size:18px;font-weight:700;text-decoration:none;transition:background .16s}
-.donate-btns a:hover{background:#16382C}
-.donate-btns a.custom-amt{background:#A8812F}
-.donate-btns a.custom-amt:hover{background:#8c6922}
+/* 支持页：修复 h1/h2 内 .nb 被统计条规则误伤导致的竖折小字；紧凑横向打赏条（字大、齐整、不拉长屏幕） */
+:is(h1,h2,h3) .nb{display:inline!important;font:inherit!important;margin:0!important;white-space:nowrap}
+.donate-strip{margin-top:20px;padding:16px 20px;background:#FCFAF4;border:1px solid #d5ccb6;border-left:4px solid #A8812F;border-radius:3px}
+.donate-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:12px}
+.donate-head b{font:700 18.5px/1.4 var(--serif);color:#16382C}
+.donate-head span{font-size:14.5px;color:#55645c}
+.donate-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
+.donate-row a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;background:#2F6B5B;color:#fff;border-radius:3px;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .16s}
+.donate-row a:hover{background:#16382C}
+.donate-row a.custom-amt{flex:1.3 1 auto;background:#A8812F}
+.donate-row a.custom-amt:hover{background:#8c6922}
+@media(max-width:600px){.donate-row{flex-wrap:wrap}.donate-row a{flex:1 1 calc(33% - 6px)}}
 /* 修法醒目横幅卡 */
 .reform-callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:22px 0;padding:20px 24px;background:#16382C;color:#F5F1E8;border-radius:4px;border-left:5px solid #d4ac5a}
 .reform-callout b{display:block;font:700 20px/1.4 var(--serif);color:#f5e2ad;margin-bottom:4px}
 .reform-callout span{font-size:16px;color:#e6ebe8}
 .reform-callout a.btn{background:#d4ac5a;border-color:#d4ac5a;color:#1a140a;font-weight:700;white-space:nowrap}
-/* 法律页冲击力引导块 */
-.law-hook{margin:16px 0 20px;padding:16px 20px;background:#15191a;color:#f5f5f5;border-left:4px solid #9E2F2F;border-radius:3px;font-size:17.5px;line-height:1.7}
-.law-hook b{color:#fff;font-size:19px}
+/* 法律页：古墨条（徽墨锭）+ 宣纸旁墨滴污渍对比 */
+.inkstick-wrap{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:14px;align-items:center;margin:18px 0 22px}
+.inkstick{
+  position:relative;
+  padding:18px 24px;
+  background:linear-gradient(155deg,#2e3234 0%,#1d2022 45%,#131516 100%);
+  color:#e8e6e0;
+  border-radius:4px;
+  border-top:1.5px solid rgba(255,255,255,.18);
+  border-left:1.5px solid rgba(255,255,255,.12);
+  border-right:2px solid #090a0b;
+  border-bottom:4px solid #08090a;
+  box-shadow:6px 10px 22px rgba(15,18,20,.26),inset 0 0 0 6px #181a1c,inset 0 0 0 7px rgba(215,210,198,.26);
+  font-size:17px;
+  line-height:1.75;
+}
+.inkstick b{display:block;font:700 20px/1.4 var(--serif);letter-spacing:.08em;color:#f4f0e4;margin-bottom:4px}
+.inkstick span{display:block;color:#d6d4ce;font-size:16px}
+.ink-drops{display:block;width:74px;height:auto;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
+@media(max-width:600px){.inkstick-wrap{grid-template-columns:minmax(0,1fr);gap:8px}.ink-drops{width:54px;margin-left:auto}}
 
 /* 首屏：深墨黛青底 + 极淡方胜底纹(≤0.04) + 1px 骨线，无彩色花边/无光斑 */
 .band.fs-v2{background:#101a16!important;color:#F3EFE6;border-bottom:1px solid rgba(241,233,214,.12);padding:clamp(48px,7vw,96px) max(4vw,28px)!important}
