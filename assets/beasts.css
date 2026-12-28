@@ -922,3 +922,15 @@ html[lang^=en] .lawhero .slip b{writing-mode:vertical-rl;text-orientation:mixed;
 }
 /* 很窄的手机（不到 350px）只留印章，紧急求助不能被挤出去 */
 @media(max-width:350px){.top .brand{font-size:0!important}}
+
+/* 英文版：西文衬线（中文宋体的撇号是全宽的）、神兽寓意、编钟横写转竖、图例不重叠 */
+html[lang^=en]{--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC",serif}
+.gmean{max-width:1100px;margin:34px auto 0;padding:0 20px 44px;text-align:left}
+.gmean h3{font:700 23px/1.4 var(--serif);margin:0 0 16px;text-align:center}
+.gmean dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:0}
+.gmean dl div{border-top:1px solid #cfc3a6;padding-top:12px}
+.gmean dt{font:700 19px/1.4 var(--serif)}.gmean dt span{font-weight:400;font-size:16px;color:#5a665f;margin-left:4px}
+.gmean dd{margin:4px 0 0;font-size:16.5px;line-height:1.6}.gmean>p{margin:20px 0 0;font-size:16px;line-height:1.65;color:#4b5a54}
+@media(max-width:860px){.gmean dl{grid-template-columns:1fr;gap:12px}.gmean{margin-top:24px}}
+html[lang^=en] .bo b{writing-mode:vertical-rl!important;text-orientation:mixed!important;white-space:nowrap!important;width:auto!important;font-size:18px!important;letter-spacing:.02em!important}
+html[lang^=en] .key>div{grid-template-columns:118px minmax(0,1fr)}

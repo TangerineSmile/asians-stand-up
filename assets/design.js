@@ -114,6 +114,13 @@
       const m = await read(me + 'academy/m01/index.html'), h = $$('h2', m).find(h => /误区/.test(h.textContent)), items = []; let n = h?.nextElementSibling;
       while (n && n.tagName !== 'H2') { $$('li', n).forEach(li => { const b = li.querySelector('strong,b'); if (b) { const w = b.textContent.trim(); b.remove(); items.push([w, li.textContent.trim()]); } }); n = n.nextElementSibling; }
       if (items.length) law.closest('.band').after(el(`<div class="band myth"><div class="wrap"><h2>常见误区</h2><div class="mh"><b>有人这样说</b><b>实际上</b></div>${items.map(([a, b]) => `<div class="mr"><p>${esc(a)}</p><p>${esc(b)}</p></div>`).join('')}</div></div>`));
+    } else {
+      const items = [
+        ['“If someone yelled a slur at me, that’s a hate crime.”', 'Most insults without a threat are not crimes; they are bias incidents. Report them anyway: the report counts in the statistics and may become evidence in a later prosecution.'],
+        ['“It wasn’t charged as a hate crime, so it wasn’t about race.”', 'Not so. What can be proven in court is often less than what the community sees. Jacky Liang’s case is an example: as of December 26, 2026, no hate crime charge had been filed, but the community has strong reason to see it as anti-Asian violence.'],
+        ['“A hate crime always means a longer sentence.”', 'Not always. The most serious crimes, such as murder, already carry the maximum penalty, so a hate crime charge may not raise the ceiling. It does change how the crime is defined and counted.']
+      ];
+      law.closest('.band').after(el(`<div class="band myth"><div class="wrap"><h2>Common Myths</h2><div class="mh"><b>What people say</b><b>What’s true</b></div>${items.map(([a, b]) => `<div class="mr"><p>${esc(a)}</p><p>${esc(b)}</p></div>`).join('')}</div></div>`));
     }
   })().catch(() => { });
 
