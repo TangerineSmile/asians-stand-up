@@ -397,8 +397,11 @@ body{font-size:18px;line-height:1.82}
   flex:none;
 }
 @media(max-width:720px){
-  .top .brand{font-size:18.5px!important;letter-spacing:.08em!important;gap:9px!important;padding-right:0;border-right:0;margin-right:0}
-  .top .brand::before{width:25px!important;height:36px!important;font-size:13px!important}
+  .top .wrap{padding-inline:10px!important;gap:6px!important}
+  .top .brand{font-size:15.5px!important;letter-spacing:.03em!important;gap:6px!important;padding-right:0;border-right:0;margin-right:0;flex:1 1 auto;min-width:0;overflow:hidden}
+  .top .brand::before{width:22px!important;height:34px!important;font-size:12px!important}
+  .top a.lang-btn{padding:0 8px!important;font-size:13px!important;min-height:34px!important;letter-spacing:.01em!important}
+  .top .shr,.top .sos{padding:0 10px!important;font-size:13.5px!important;min-height:34px!important;letter-spacing:.03em!important}
 }
 .top .langs{display:none!important}
 /* 顶栏右侧三枚精雕丝绸质感按钮：English（黛青丝绸暗纹）、分享（鎏金繁花宋锦）、紧急求助（极简朱砂细罗纹） */
