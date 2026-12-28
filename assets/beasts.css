@@ -895,3 +895,5 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
   .tiles .t.p{box-shadow:inset 0 0 0 1.4px rgba(202,166,94,.9)!important}
   .tiles .t.p::before{box-shadow:none!important}
 }
+/* 很窄的手机（不到 350px）只留印章，紧急求助不能被挤出去 */
+@media(max-width:350px){.top .brand{font-size:0!important}}
