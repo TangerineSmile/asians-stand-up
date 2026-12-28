@@ -1,0 +1,68 @@
+/* ===== 装裱：锦边（长条）、团花（圆、方）、题头风景、尾花 =====
+   每页只加这个样式文件和 body 上两个类名：zs-锦边，zm-团花。有头有脸的花边只横着用。 */
+.art main{--sw:32px}
+.zs-chan{--vs:url(patterns/v-chan.svg);--hs:url(patterns/h-chan.svg)}
+.zs-qiequ{--vs:url(patterns/v-qiequ.svg);--hs:url(patterns/h-qiequ.svg)}
+.zs-hui{--vs:url(patterns/v-hui.svg);--hs:url(patterns/h-hui.svg)}
+.zs-fangsheng{--vs:url(patterns/v-fangsheng.svg);--hs:url(patterns/h-fangsheng.svg)}
+.zs-suozi{--vs:url(patterns/v-suozi.svg);--hs:url(patterns/h-suozi.svg)}
+.zs-shiliu{--vs:url(patterns/v-shiliu.svg);--hs:url(patterns/shiliu.svg)}
+.zs-suocai{--vs:url(patterns/v-suocai.svg);--hs:url(patterns/h-suocai.svg)}
+.zm-feng{--tk:url(patterns/m-feng.svg)}.zm-kongque{--tk:url(patterns/m-kongque.svg)}.zm-xing{--tk:url(patterns/m-xing.svg)}
+.zm-duizuo{--tk:url(patterns/m-duizuo.svg)}.zm-tuoling{--tk:url(patterns/m-tuoling.svg)}.zm-shuangniao{--tk:url(patterns/m-shuangniao.svg)}
+.zm-hua{--tk:url(patterns/m-hua.svg)}.zm-que{--tk:url(patterns/m-que.svg)}.zm-tuanfeng{--tk:url(patterns/m-tuanfeng.svg)}
+.zm-baoxiang{--tk:url(patterns/m-baoxiang.svg)}.zm-baoxiang-g{--tk:url(patterns/m-baoxiang-g.svg)}.zm-shiliu{--tk:url(patterns/m-shiliu.svg)}.zm-zhong{--tk:url(patterns/m-zhong.svg)}
+.zm-pan{--tk:url(patterns/pan.svg)}
+.art-suo{--pb:#EDF3F4;--pu:url(patterns/suozi-bg.svg);--ps:190px;--pl:#b9ccd1}
+/* 锦边：纸的左边镶一条，像书脊 */
+:is(.zs-chan,.zs-qiequ,.zs-hui,.zs-fangsheng,.zs-suozi,.zs-shiliu,.zs-suocai) main :is(.lesson.lesson,.zhi.zhi){background:var(--vs) 0 0/var(--sw) auto repeat-y,rgba(255,255,255,.95);padding-left:calc(clamp(20px,4.6vw,56px) + var(--sw))}
+:is(.zs-chan,.zs-qiequ,.zs-hui,.zs-fangsheng,.zs-suozi,.zs-shiliu,.zs-suocai) .lesson::before{left:calc(var(--sw) + 9px)}
+.zs-suocai main .band>.wrap.wrap:not(.lesson,.zhi){background:var(--vs) 0 0/var(--sw) auto repeat-y,rgba(255,255,255,.95);padding-left:calc(clamp(22px,3.4vw,48px) + var(--sw))}
+/* 团花：标题右上角一枚，字绕着走 */
+.art[class*=zm-] main :is(.lesson,.zhi,.band:first-child>.wrap)>:first-child{max-width:none}
+.art[class*=zm-] main :is(.lesson,.zhi,.band:first-child>.wrap)>:first-child::before{content:"";float:right;width:138px;height:138px;margin:-6px 0 10px 26px;background:var(--tk) 50%/contain no-repeat;shape-outside:margin-box}
+.art[class*=zm-] main .lesson>h1{clear:none}
+/* 分段：横线当中一朵小花 */
+.art-kqg{--dv:url(patterns/dv-g.svg)}
+.art .lesson>h2{position:relative}
+.art .lesson>h2::before{content:"";position:absolute;left:50%;top:-15px;width:64px;height:30px;margin-left:-32px;background:#fff var(--dv,url(patterns/dv.svg)) 50%/30px no-repeat}
+/* 2 分钟版的一角 */
+.art :is(.lesson,.zhi) .tldr.tldr{background:url(patterns/yunjiao-p.svg) calc(100% + 6px) -8px/112px auto no-repeat,var(--soft)}
+/* 尾花：上一篇、下一篇之前横着收一条 */
+:is(.zb-juancao,.zb-guaizi){--hs:url(patterns/h-qiequ.svg)}
+.art .lesson>.pager{margin-top:48px;padding-top:58px;border-top:0;background:var(--hs) 50% 0/auto 30px repeat-x}
+/* 题头风景：总目录页的纸上先铺一幅画 */
+.zt-shuixiang main .lesson.lesson,.zt-lijiang main :is(.lesson.lesson,.band:first-child>.wrap){--zh:clamp(150px,20vw,250px)}
+.zt-shuixiang main .lesson.lesson{padding-top:calc(var(--zh) + 34px);background:url(scenes/shuixiang.svg) calc(50% + var(--sw)/2) 0/auto var(--zh) no-repeat,var(--vs) 0 0/var(--sw) auto repeat-y,rgba(255,255,255,.96)}
+.zt-lijiang main .lesson.lesson{padding-top:calc(var(--zh) + 34px);background:url(scenes/lijiang.svg) 100% 0/auto var(--zh) no-repeat,var(--vs) 0 0/var(--sw) auto repeat-y,rgba(255,255,255,.96)}
+/* 横的报头：周报用双龙戏珠，排华专题用拐子龙 */
+.zb-juancao main .lesson.lesson,.zb-guaizi main .lesson.lesson{padding-top:128px}
+.zb-juancao main .lesson.lesson{background:url(patterns/juancao.svg) 50% 34px/auto 64px repeat-x,rgba(255,255,255,.96)}
+.zb-guaizi main .lesson.lesson{background:url(patterns/guaizi.svg) 50% 36px/auto 58px repeat-x,rgba(255,255,255,.96)}
+@media(max-width:720px){
+ .art main{--sw:0px}
+ :is(.zs-chan,.zs-qiequ,.zs-hui,.zs-fangsheng,.zs-suozi,.zs-shiliu,.zs-suocai) main :is(.lesson.lesson,.zhi.zhi){background:var(--hs) 50% 0/auto 20px repeat-x,rgba(255,255,255,.97);padding:42px 18px 26px}
+ :is(.zs-chan,.zs-qiequ,.zs-hui,.zs-fangsheng,.zs-suozi,.zs-shiliu,.zs-suocai) .lesson::before{left:5px;top:25px}
+ .zs-suocai main .band>.wrap.wrap:not(.lesson,.zhi){background:var(--hs) 50% 0/auto 20px repeat-x,rgba(255,255,255,.97);padding:42px 12px 22px}
+ .art[class*=zm-] main :is(.lesson,.zhi,.band:first-child>.wrap)>:first-child::before{width:78px;height:78px;margin:-4px 0 6px 12px}
+ .art :is(.lesson,.zhi) .tldr.tldr{background-size:78px auto,auto}
+ .art .lesson>.pager{background-size:auto 22px;padding-top:44px}
+ .zt-shuixiang main .lesson.lesson,.zt-lijiang main .lesson.lesson{padding-top:calc(var(--zh) + 24px)}
+ .zt-shuixiang main .lesson.lesson{background:url(scenes/shuixiang.svg) 50% 0/auto var(--zh) no-repeat,rgba(255,255,255,.97)}
+ .zt-lijiang main .lesson.lesson{background:url(scenes/lijiang.svg) 100% 0/auto var(--zh) no-repeat,rgba(255,255,255,.97)}
+ .zb-juancao main .lesson.lesson,.zb-guaizi main .lesson.lesson{padding-top:72px}
+ .zb-juancao main .lesson.lesson{background:url(patterns/juancao.svg) 50% 0/auto 48px repeat-x,rgba(255,255,255,.97)}
+ .zb-guaizi main .lesson.lesson{background:url(patterns/guaizi.svg) 50% 0/auto 44px repeat-x,rgba(255,255,255,.97)}
+ :is(.zt-shuixiang,.zt-lijiang,.zb-juancao,.zb-guaizi) .lesson::before{display:none}
+}
+/* 修法追踪：题头一条回纹，和法律各州页同一家 */
+#v-reform>.band:first-of-type{background-image:url(patterns/h-hui.svg);background-repeat:repeat-x;background-position:50% 26px;background-size:auto 30px;padding-top:96px}
+/* 手机上面包屑收起来了，团花改挂在标题上 */
+@media(max-width:720px){
+ .art[class*=zm-] main .lesson>.crumb:first-child::before{display:none}
+ .art[class*=zm-] main .lesson>h1::before{content:"";float:right;width:66px;height:66px;margin:-28px 0 4px 8px;background:var(--tk) 50%/contain no-repeat}
+ .art[class*=zm-] main .band>.wrap:not(.lesson)>.crumb:first-child::before{display:none}
+ .art.zm-pan main .band:first-child>.wrap>h1::before{content:"";float:right;width:78px;height:78px;margin:-6px 0 6px 10px;background:var(--tk) 50%/contain no-repeat}
+ html[lang^=en] .top .brand{font-size:0}
+}
+@media print{.art main :is(.lesson,.zhi){background:none!important}}

@@ -15,7 +15,8 @@
 <link rel="icon" href="../assets/seal.svg">
 <link rel="stylesheet" href="../assets/site.css?v=1226n">
 <link rel="stylesheet" href="tracker.css?v=1226n">
-</head>
+<link rel="stylesheet" href="../assets/design.css"><link rel="stylesheet" href="../assets/merge.css">
+<link rel="stylesheet" href="../assets/beasts.css"></head>
 <body data-sec="track">
 <header class="top"><div class="wrap">
  <a class="brand" href="../">亚裔挺身学院</a>
@@ -29,7 +30,7 @@
 <div class="invite" id="invite" hidden></div>
 <section class="view" data-view="board">
  <nav class="pstep" id="pstep" aria-label="一步一步看"></nav>
- <div class="band thead" data-step="map"><div class="wrap">
+ <div class="band thead" data-step="map"><div class="wrap"><figure class="eyes"><span data-beast="11"></span><figcaption>样子取自三星堆的青铜面具</figcaption></figure>
   <h1 id="headline">梁杰财遇害后，北美已有 17 个州省落子</h1>
   <p class="lede" id="lede">这是一盘长棋。集会、听证、修法、教育，每有人站出来，就在棋盘上落一子。</p>
   <div class="cta"><button class="btn gold" type="button" data-share data-title="有人站出来，我们就落下一子" data-url="https://asiansstandup.org/tracker/" data-lead="梁杰财遇害以后，北美哪些地方有人站出来，一张棋盘看清楚。你也可以落下一子。">把这盘棋发给朋友</button><a class="btn wide" href="#join">我也落一子</a><a class="btn wide" href="../contribute/?k=lead">报一条线索</a></div>
@@ -66,7 +67,7 @@
   </div>
  </div></div>
 
- <div class="band soft" id="scoreb" data-step="cases" data-pf="行动、州省、城市、捐款，和仇恨事件"><div class="wrap">
+   <div class="band soft fwb" id="scoreb" data-step="cases" data-pf="行动、州省、城市、捐款，和仇恨事件"><i class="fw fw-yun" aria-hidden="true"></i><div class="wrap">
   <h2>两边各落了多少子</h2>
   <div class="score" aria-label="记分卡">
    <div class="side b"><h2>我方：挺身</h2><p class="who">站出来的人和他们走的每一步</p><div class="stats" id="sb"></div></div>
@@ -76,25 +77,26 @@
   <p class="note" style="margin-top:14px">两栏的数不能相减，所以不写总分：仇恨一方严重少报，话术是定向检索收录的样本，不是全网总量。</p>
  </div></div>
 
- <div class="band" id="today" data-step="today"><div class="wrap">
+ <div class="band fwb" id="rounds" data-step="cases"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap">
+  <h2><span id="roundh">每一墩</span></h2>
+  <p class="mute">像桥牌一样一墩一墩地记：每张牌看的是社区诉求有没有往前走，不是谁打败了谁。法院对未成年人的裁定只写事实。最右边是还没出的牌。</p>
+  <div class="piles" id="piles" role="group" aria-label="三墩牌，点一墩看最近的一张"></div>
+  <div class="rounds" id="rlist" tabindex="0" aria-label="回合列表，可左右滑动"></div>
+  <div class="rnav"><button class="btn" id="rp" type="button">往前翻</button><button class="btn" id="rn" type="button">往后翻</button><button class="btn gold" id="rnext" type="button">看下一墩</button></div>
+ </div></div>
+
+ <div class="band fwb" id="today" data-step="today"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
   <h2>今天要知道的五件事</h2><p class="mute">更新到 <span id="newsday"></span><span class="wide">。先看图和大字，想细看再点开。</span></p>
   <div class="tcards" id="news"></div>
   <details class="fold"><summary>这一期改了什么</summary><div><ul class="points" id="changes"></ul></div></details>
  </div></div>
 
- <div class="band soft" id="soonb" data-step="soonb"><div class="wrap">
+ <div class="band soft fwb ry" id="soonb" data-step="soonb"><i class="fw fw-ruyi" aria-hidden="true"></i><div class="wrap">
   <h2>接下来的日子</h2><p class="mute">圆圈越满，日子越近。每张牌都写了你能做什么。</p>
   <div class="road" id="soon"></div><p class="note"><a href="#case">全部庭期和法案</a></p>
  </div></div>
 
- <div class="band" id="rounds" data-step="cases" data-pf="像桥牌一样，一墩一墩地记"><div class="wrap">
-  <h2><span id="roundh">每一墩</span></h2>
-  <p class="mute">像桥牌一样一墩一墩地记：每张牌看的是社区诉求有没有往前走，不是谁打败了谁。法院对未成年人的裁定只写事实。最右边是还没出的牌。</p>
-  <div class="rounds" id="rlist" tabindex="0" aria-label="回合列表，可左右滑动"></div>
-  <div class="rnav"><button class="btn" id="rp" type="button">往前翻</button><button class="btn" id="rn" type="button">往后翻</button><button class="btn gold" id="rnext" type="button">看下一墩</button></div>
- </div></div>
-
- <div class="band soft" id="join" data-step="join"><div class="wrap">
+ <div class="band soft fwb" id="join" data-step="join"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
   <h2>看懂了，轮到你落子</h2>
   <p class="mute">选一件这周能做到的事，做完点一下，就是你落下的一子。再发给一个人，这盘棋就多一个人看见。</p>
   <p id="alln" class="alln" hidden></p>
@@ -104,7 +106,7 @@
   </div>
  </div></div>
 
- <div class="band" id="cases" data-step="cases"><div class="wrap">
+ <div class="band fwb" id="cases" data-step="cases"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap">
   <h2>事件档案</h2>
   <p class="mute">2020 年以来的大案，加上 11-25 以来核实过的每一件事。图的左边是发生的地方，右边亮起来的那颗子是哪个州省。是不是仇恨犯罪以检方和法院为准，每条都写明。</p>
   <div class="chips" id="fl" role="group" aria-label="筛选"></div>
@@ -117,18 +119,18 @@
 </section>
 
 <section class="view" data-view="case" hidden>
-<div class="band"><div class="wrap">
+<div class="band fwb"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap">
   <h2>梁杰财案追踪</h2>
   <p class="lede">2026 年 11 月 25 日晚，42 岁的华人厨师梁杰财在布鲁克林一个地铁站被三名未成年人袭击，12 月 4 日去世，法医认定是他杀。三个人走的是两条不同的法律路。</p>
   <div class="dcards" id="defs"></div>
   <p class="small mute">三名被告是未成年人，本站只写代号和年龄：MIN-P-20261125-01 是 17 岁，-02 是案发时 12 岁，-03 是 15 岁。</p>
   <details class="fold" id="caseMore"><summary>读完整案情</summary><div><p id="caseSummary"></p></div></details>
  </div></div>
-<div class="band soft"><div class="wrap two">
+<div class="band soft fwb"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap two">
   <div><h3>接下来的日期</h3><ol class="dates" id="dates"></ol></div>
   <div><div data-pf="社区提了什么，谁在提，走到哪一步"><h3>社区诉求进展</h3><div class="scroll"><table class="tbl" id="asks"></table></div></div><div data-pf="捐款页金额，按日期记"><h3>善款</h3><div id="fund"></div></div></div>
  </div></div>
- <div class="band"><div class="wrap two">
+ <div class="band fwb"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap two">
  <div data-pf="把这件事放回疫情以来的模式里看">
       <h2>社区为什么认定这是反亚裔暴力</h2>
       <p>受害人是在地铁上被随机挑中的华人。同一时期，纽约华埠的余金（Jin Yu）在家中被杀；12 月 5 日，下东区一家华人美甲店被一名边骂梁案集会边动手的女子砸店，店主被拖出店外殴打，纽约警方确认为仇恨犯罪。梁案视频传开后，加州 Caltrain 上有华人男子被踢并被说“你会是下一个”，波士顿有两名刚参加完悼念的华人女性被威胁“活该被踩”。</p>
@@ -140,7 +142,7 @@
       <p>布鲁克林检察官说目前偏见证据不足，并说加控仇恨罪也不会提高最高刑期。这正是学院要研究的落差：社区看到的反亚裔暴力，和法律能证明的仇恨犯罪，中间差了什么证据、什么制度。</p>
     </div>
  </div></div>
- <div class="band soft" data-pf="交线索、联名信、旁听、结盟、修法"><div class="wrap">
+ <div class="band soft fwb" data-pf="交线索、联名信、旁听、结盟、修法"><i class="fw fw-chan" aria-hidden="true"></i><div class="wrap">
   <h2>社区可以合法推动的七件事</h2>
   <ol class="steps">
       <li><div><b>向检方提交线索</b>任何人知道被告说过的话、发过的帖子，都可以交给布鲁克林检察官办公室。</div></li>
@@ -152,11 +154,11 @@
       <li><div><b>推动修法</b>见“修法追踪”。纽约本届会期 12 月 31 日结束，1 月要重新提案。</div></li>
     </ol>
  </div></div>
-<div class="band" data-pf="走到哪一步，下一步是什么"><div class="wrap">
+<div class="band fwb" data-pf="走到哪一步，下一步是什么"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
   <h3>法案和政策</h3>
   <div class="scroll"><table class="tbl" id="bills"></table></div>
  </div></div>
-<div class="band soft" data-pf="从 11 月 25 日到今天，每一件都有来源"><div class="wrap">
+<div class="band soft fwb" data-pf="从 11 月 25 日到今天，每一件都有来源"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap">
   <h3>完整时间线</h3>
   <div class="filters"><select id="tlType"><option value="">全部类型</option></select></div>
   <ol class="tl" id="timeline"></ol>
@@ -164,28 +166,29 @@
 </section>
 
 <section class="view" data-view="talk" hidden>
- <div class="band" id="debate"><div class="wrap">
+
+ <div class="band fwb" id="debate"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap">
   <h2>对弈：对方出这一手，我们这样应</h2>
   <p class="mute">左边是对方出得最多的说法，按收录条数排；右边是我们的应手和出处。你可以判一判哪边更有说服力，判断只存在你自己的浏览器里。纯辱骂不上棋盘，只计数。</p>
   <div class="deb" id="deb" data-more="3"></div>
   <div class="disc"><div><div class="num" id="discn">15</div><div>条收录</div></div><div><b>这不是我们的分</b><p>评论区里也有人对涉案未成年人或黑人群体整体辱骂、喊打喊杀。我们单列统计，不转载，也不算作挺身。我方纪律：</p><ul><li>不辱骂任何族裔，不给任何种族定罪</li><li>不点名、不骚扰任何未成年人和他们的家人</li><li>不转载仇恨原文</li><li>不把国家之间的事算到普通人头上</li></ul></div></div>
  </div></div>
- <div class="band soft" data-pf="线上变线下、成年人传给孩子、新城市"><div class="wrap">
+ <div class="band soft fwb" data-pf="线上变线下、成年人传给孩子、新城市"><i class="fw fw-yun" aria-hidden="true"></i><div class="wrap">
   <h2>升级信号</h2>
   <p class="mute">我们盯三种变化：线上说的变成线下做的、成年人的话术传到未成年人、新的城市出现同样的事。</p>
   <div id="signals" class="signals"></div>
  </div></div>
-<div class="band" data-pf="支持和敌意，各是什么样"><div class="wrap">
+<div class="band fwb" data-pf="支持和敌意，各是什么样"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
   <h2>现在的气氛</h2>
   <div id="opAssess" class="assess"></div>
   <ul class="points" id="opNotes"></ul>
  </div></div>
-<div class="band soft" data-pf="当面说出口的仇恨和威胁"><div class="wrap">
+<div class="band soft fwb" data-pf="当面说出口的仇恨和威胁"><i class="fw fw-chan" aria-hidden="true"></i><div class="wrap">
   <h3>从网上到线下：当面说出口的记录</h3>
   <p class="small mute">这里只列当面对人说出的仇恨、威胁和驱逐话语，不含法庭辩护、受访发言和社区悼念标语（这些在下面的全部条目里）。行为等级：0 只有言论，1 当面骚扰或威胁，2 动手，3 致伤或持械。</p>
   <ol class="tl" id="rhOffline"></ol>
  </div></div>
- <div class="band"><div class="wrap">
+ <div class="band fwb"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
   <h2>想看细账</h2>
   <p class="mute">下面是研究者和记者会用到的明细，点开再看。</p>
 <details class="fold"><summary>言论怎么追踪，总数是多少</summary><div>
@@ -243,7 +246,7 @@
   <div class="scroll"><table class="tbl" id="opSamples"></table></div>
  </div></details>
  </div></div>
-<div class="band soft" id="discuss"><div class="wrap">
+<div class="band soft fwb" id="discuss"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap">
   <h2>看完了，你怎么想？</h2>
   <p class="mute">说说你的经历，或者给别人一句支持。你说的话，会有人看见。</p>
   <div data-talk="tracker"></div>
@@ -251,7 +254,7 @@
 </section>
 
 <section class="view" data-view="data" hidden>
- <div class="band"><div class="wrap two">
+ <div class="band fwb"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap two">
   <div>
    <h2>方法</h2>
    <h3>核实等级</h3>
@@ -304,5 +307,6 @@
 <script src="tracker.js?v=1226n"></script>
 <script src="../assets/share.js?v=1226n" defer></script>
 <script src="../assets/ui.js?v=1226n" defer></script>
-</body>
+<script src="../assets/design.js"></script><script src="../assets/merge.js"></script>
+<script src="../assets/beasts.js"></script></body>
 </html>
