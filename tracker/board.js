@@ -201,6 +201,7 @@ window.Board = function (D, h) {
     $("meter").innerHTML = now ? `<i style="width:${r.nv / N * 100}%;background:var(--gold)"></i><i style="width:${r.np / N * 100}%;background:var(--gold2)"></i>` : OF.by_year.map((n, i) => `<i style="width:${n / OF.total * 100}%;background:${S.year === ALLY || S.year === i ? "#a63f48" : "rgba(166,63,72,.3)"};border-right:1px solid var(--deep)"></i>`).join("");
     $("meterlab").innerHTML = now ? `<span>${say(`已核实落子 ${r.nv} 格`, `${r.nv} squares verified`)}</span><span>${say(`加上预告共 ${r.nv + r.np} / ${N} 格`, `${r.nv + r.np} of ${N} counting announced events`)}</span>` : OF.by_year.map((n, i) => `<span>${say(Y[i] + " 年 " + n, Y[i] + ": " + n)}</span>`).join("");
     $("legend").innerHTML = now ? `<span><i class="dot a"></i>${say("已核实有人站出来", "People stood up, verified")}</span>${S.mode === "tiles" ? `<span><i class="dot p"></i>${say("只有预告", "Announced only")}</span>` : ""}<span><i class="dot h"></i>${S.mode === "tiles" ? say("角标：已核实的仇恨事件数", "Corner number: verified hate incidents") : say("已核实的仇恨事件", "Verified hate incidents")}</span>` : `<span><i class="dot h"></i>${say("越大，上报越多", "Bigger means more reported")}</span>${S.mode === "map" ? `<span><i class="dot o"></i>${say("空心圈：本州其余地方合计", "Hollow circle: the rest of the state together")}</span><span><i class="dot l"></i>${say("大案，点开看官方结果", "Major case, open it for the official outcome")}</span>` : `<span>${say("点一个州，看年份、类型、城市和大案", "Pick a state to see years, types, cities and major cases")}</span>`}`;
+    if ($("yrshare")) $("yrshare").hidden = now;
     detail(); follow();
   }
   let timer = null;
@@ -208,12 +209,19 @@ window.Board = function (D, h) {
   $("modes").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.m; paint(); } });
   $("layers").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { stop(); S.layer = b.dataset.l; S.ev = S.city = null; if (S.layer === "past" && !OF.states[S.sel]) S.sel = "CA"; paint(); } });
   sl.addEventListener("input", () => { stop(); touched = true; if (S.layer === "now") S.day = +sl.value; else S.year = +sl.value; paint(); });
-  $("play").addEventListener("click", () => {
+  const run = () => {
     if (timer) { stop(); paint(); return; }
     const now = S.layer === "now", k = now ? "day" : "year", end = now ? DAYS : ALLY;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { S[k] = end; paint(); return; }
-    S[k] = 0; timer = setInterval(() => { S[k]++; if (S[k] >= end) stop(); paint(); }, now ? 600 : 1300); $("play").textContent = say("暂停", "Pause"); paint();
-  });
+    const ys = $("yrshare"); if (ys) ys.classList.remove("done");
+    S[k] = 0; timer = setInterval(() => { S[k]++; if (S[k] >= end) { stop(); if (!now && ys) ys.classList.add("done"); } paint(); }, now ? 600 : 1300); $("play").textContent = say("暂停", "Pause"); paint();
+  };
+  $("play").addEventListener("click", run);
+  // 别人分享的链接：打开就在地图上从 2019 年放起
+  if (new URLSearchParams(location.search).get("play") === "years") {
+    S.mode = "map"; S.layer = "past"; S.sel = "CA";
+    const io = new IntersectionObserver(a => { if (a.some(x => x.isIntersecting)) { io.disconnect(); setTimeout(() => { if (!timer && S.layer === "past") run(); }, 700); } }, {threshold: .5}); io.observe($("mapbox"));
+  }
 
   /* 事件档案：一张表 */
   const tr = /地铁|公交|Caltrain|MBTA|D 线|车站|站台|列车|subway|transit|\bbus\b|station|platform|train\b/i;
