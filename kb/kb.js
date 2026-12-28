@@ -9,7 +9,7 @@
   const KIND_EN={'事实':'Fact','判断':'Assessment','定义':'Definition','数字':'Figure','方法':'Method','案例要素':'Case Element','法条':'Statute','观点':'Viewpoint','话术':'Script'};
   const REG_EN={'全美':'United States','美国':'United States','北美':'North America','全球':'Global','国际':'International','多国':'Multiple Countries','加州':'California','纽约':'New York','纽约州':'New York State','纽约市':'New York City','德州':'Texas','得州':'Texas','华盛顿州':'Washington State','西雅图':'Seattle','旧金山':'San Francisco','旧金山湾区':'SF Bay Area','湾区':'Bay Area','洛杉矶':'Los Angeles','洛杉矶县':'Los Angeles County','奥克兰':'Oakland','圣何塞':'San Jose','尔湾':'Irvine','伯克利':'Berkeley','休斯敦':'Houston','达拉斯':'Dallas','奥斯汀':'Austin','波士顿':'Boston','麻州':'Massachusetts','马萨诸塞':'Massachusetts','马萨诸塞州':'Massachusetts','新泽西':'New Jersey','新泽西州':'New Jersey','宾州':'Pennsylvania','宾夕法尼亚州':'Pennsylvania','匹兹堡':'Pittsburgh','伊利诺伊':'Illinois','伊利诺伊州':'Illinois','芝加哥':'Chicago','厄巴纳-香槟':'Urbana-Champaign','内华达':'Nevada','内华达州':'Nevada','佛州':'Florida','佐治亚':'Georgia','弗吉尼亚':'Virginia','弗吉尼亚州':'Virginia','马里兰':'Maryland','北卡':'North Carolina','俄勒冈':'Oregon','俄勒冈州':'Oregon','波特兰':'Portland','密歇根':'Michigan','密歇根州':'Michigan','明尼苏达':'Minnesota','明尼苏达州':'Minnesota','俄亥俄':'Ohio','印第安纳':'Indiana','威斯康星州':'Wisconsin','科罗拉多':'Colorado','亚利桑那':'Arizona','亚利桑那州':'Arizona','新墨西哥州':'New Mexico','阿肯色':'Arkansas','阿肯色州':'Arkansas','路易斯安那':'Louisiana','路易斯安那州':'Louisiana','密西西比':'Mississippi','田纳西':'Tennessee','肯塔基':'Kentucky','肯塔基州':'Kentucky','怀俄明':'Wyoming','怀俄明州':'Wyoming','罗得岛':'Rhode Island','夏威夷':'Hawaii','阿拉斯加':'Alaska','关岛':'Guam','加拿大':'Canada','BC省':'British Columbia','卑诗':'British Columbia','卑诗省':'British Columbia','不列颠哥伦比亚':'British Columbia','温哥华':'Vancouver','安大略':'Ontario','安大略省':'Ontario','多伦多':'Toronto','魁北克':'Quebec','澳大利亚':'Australia','英国':'United Kingdom','德国':'Germany','荷兰':'Netherlands','瑞士':'Switzerland','芬兰':'Finland','俄罗斯':'Russia','日本':'Japan','中国':'China','中国大陆':'Mainland China','南非':'South Africa','卡塔尔':'Qatar','西班牙语网络':'Spanish-language web'};
   const tr=(m,v)=>zh?v:(m[v]||v);
-  const st={q:'',topic:'',type:'',aud:'',reg:'',limit:40};
+  const st={q:'',topic:'',type:'',aud:'',reg:'',page:'',limit:40};
   // 英文译文放在 kb/en/：t-N.json 是标题，d-N.json 是详情，manifest.json 写着哪几份做好了。没有译文的条目照样显示中文
   let EN={ready:[],all:[]};const enFetch=(k,n)=>zh||!EN.ready.includes(n)?Promise.resolve({}):fetch(BASE+'en/'+k+'-'+n+'.json?v='+(EN.v||1)).then(r=>r.ok?r.json():{}).catch(()=>({}));
   const enTitles=()=>Promise.all(EN.ready.map(n=>enFetch('t',n).then(o=>{for(const id in o){const it=byId[id],x=o[id];if(!it)continue;it.zhTitle=it.title;[it.title,it.desc]=Array.isArray(x)?[x[0],x[1]||it.desc]:[x,it.desc];it.en=1}})));
@@ -28,7 +28,9 @@
     if(it.pending||it.status==='待补')return `<span class="g wait">${zh?'待核':'Pending'}</span>`;
     return it.grade?`<span class="g ${esc(it.grade)}">${esc(it.grade)}</span>`:'';
   }
+  // 从某一课点进来（?page=m05）时，只看这一课用到的知识点
   function match(it){
+    if(st.page&&!(it.type==='知识点'&&(it.related||[]).includes('PAGE-'+st.page)))return false;
     if(st.topic&&!(it.topics||[]).includes(st.topic))return false;
     if(st.type&&it.type!==st.type)return false;
     if(st.aud&&!(it.audience||['所有人']).includes(st.aud))return false;
@@ -71,23 +73,24 @@
     $('#count').textContent=zh
       ?((st.q&&!ALLdone?'正在载入全部内容来搜索… ':'')+`找到 ${rs.length} 条`+(st.q?`，搜的是“${st.q}”`:''))
       :((st.q&&!ALLdone?'Loading full index to search… ':'')+`${rs.length} ${rs.length===1?'entry':'entries'} found`+(st.q?` for “${st.q}”`:''));
+    const pg=st.page&&byId['PAGE-'+st.page]; if(pg){$('#count').insertAdjacentHTML('beforeend',(zh?`，都和“<a href="${esc(href(pg.url))}">${esc(pg.title)}</a>”有关。可以在上面选你的州。 `:` for “<a href="${esc(href(pg.url))}">${esc(pg.title)}</a>”. Choose your state above. `)+`<button type="button" class="btn" id="allkb">${zh?'看整个知识库':'Show everything'}</button>`);$('#allkb').onclick=()=>{st.page='';st.limit=40;draw();upd()}}
     $('#list').innerHTML=rs.slice(0,st.limit).map(card).join('')+(rs.length>st.limit?`<p class="kb-more"><button type="button" class="btn" id="more">${zh?'再看 40 条':'Show 40 more'}</button></p>`:'');
     const m=$('#more'); if(m) m.onclick=()=>{st.limit+=40;draw()};
   }
-  function upd(){const p=new URLSearchParams();for(const k of ['q','topic','type','aud','reg'])if(st[k])p.set(k,st[k]);history.replaceState(null,'',p.toString()?('?'+p):location.pathname)}
+  function upd(){const p=new URLSearchParams();for(const k of ['q','topic','type','aud','reg','page'])if(st[k])p.set(k,st[k]);history.replaceState(null,'',p.toString()?('?'+p):location.pathname)}
   document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
-    const id=a.dataset.go;st.q='';st.topic='';st.type='';$('#q').value='';document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===''));
+    const id=a.dataset.go;st.page='';st.q='';st.topic='';st.type='';$('#q').value='';document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===''));
     st.limit=9999;draw();const el=document.getElementById(id);if(el){el.scrollIntoView({block:'start'});const d=el.querySelector('details');if(d)d.open=true}});
   document.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||d.dataset.c===undefined)return;const id=d.dataset.id;
     loadChunk(+d.dataset.c).then(()=>{const sec=document.getElementById(id);if(!sec)return;sec.outerHTML=card(byId[id]);const n=document.getElementById(id);const nd=n&&n.querySelector('details');if(nd)nd.open=true})},true);
-  Promise.all([fetch(BASE+'kb-index.json?v=1228l').then(r=>r.json()),zh?null:fetch(BASE+'en/manifest.json').then(r=>r.json()).catch(()=>null)]).then(async([d,m])=>{
+  Promise.all([fetch(BASE+'kb-index.json?v=1228m').then(r=>r.json()),zh?null:fetch(BASE+'en/manifest.json').then(r=>r.json()).catch(()=>null)]).then(async([d,m])=>{
     D=d; d.items.forEach(i=>byId[i.id]=i); if(m)EN=m; if(!zh&&EN.ready.length){await enTitles();const n=$('#kb-lang');if(n){if(EN.ready.length>=EN.all.length)n.remove();else n.textContent='We are translating every entry into English. Translated entries come first; the rest are still in Chinese.'}} d.topics.forEach(t=>TZ[t.id]=zh?t.zh:(TOPIC_EN[t.id]||t.zh));
     chips($('#f-topic'),d.topics.map(t=>[t.id,TZ[t.id]]),'topic');
     chips($('#f-type'),TYPES.filter(t=>d.items.some(i=>i.type===t)).map(t=>[t,tr(TYPE_EN,t)]),'type');
     d.audiences.forEach(a=>$('#f-aud').insertAdjacentHTML('beforeend',`<option value="${esc(a)}">${esc(tr(AUD_EN,a))}</option>`));
     [...new Set(d.items.flatMap(i=>i.region||['全美']))].sort((a,b)=>tr(REG_EN,a).localeCompare(tr(REG_EN,b))).forEach(r=>$('#f-reg').insertAdjacentHTML('beforeend',`<option value="${esc(r)}">${esc(tr(REG_EN,r))}</option>`));
     const p=new URLSearchParams(location.search);
-    for(const k of ['q','topic','type','aud','reg']) if(p.get(k)) st[k]=p.get(k);
+    for(const k of ['q','topic','type','aud','reg','page']) if(p.get(k)) st[k]=p.get(k);
     $('#q').value=st.q; $('#f-aud').value=st.aud; $('#f-reg').value=st.reg;
     for(const [k,el] of [['topic','#f-topic'],['type','#f-type']]) document.querySelectorAll(el+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st[k]));
     let t; $('#q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value.trim();st.limit=40;draw();upd()},150)});
