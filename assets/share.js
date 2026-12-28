@@ -129,16 +129,18 @@
     const save = async () => { if (cur.video) { get(".mp4"); return; } const a = el("a", {href: URL.createObjectURL(await blob()), download: "asians-stand-up.png"}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
     const copy = async () => { try { await navigator.clipboard.writeText(ta.value); return true; } catch { ta.focus(); ta.select(); return document.execCommand && document.execCommand("copy"); } };
     const link = (t, f) => el("a", {textContent: t, target: "_blank", rel: "noopener", href: "#", onclick() { const e = encodeURIComponent; this.href = f(e(ta.value), e(cur.url), e(cur.title)); }});
+    /* 网址另外交给系统分享，文字里就不再重复一遍 */
+    const noUrl = s => s.split(cur.url).join("").replace(/\n[^\n]*[：:]\s*$/, "").trim();
     const sendLink = el("button", {className: "btn gold", type: "button", hidden: true, textContent: L("发链接（点开就播放）", "Send the link (plays on open)"), async onclick() {
       try {
-        if (navigator.share) { await navigator.share({title: cur.title, text: ta.value, url: cur.url}); say.textContent = L("谢谢你。又多一个人看见了。", "Thank you. One more person will see this."); }
+        if (navigator.share) { await navigator.share({title: cur.title, text: noUrl(ta.value), url: cur.url}); say.textContent = L("谢谢你。又多一个人看见了。", "Thank you. One more person will see this."); }
         else { await copy(); say.textContent = L("链接和文字复制好了，贴到聊天里就能点开播放。", "Link and text copied. Paste into any chat to play on open."); }
       } catch (x) { if (x.name !== "AbortError") { await copy(); say.textContent = L("链接和文字复制好了，贴到聊天里就能点开播放。", "Link and text copied. Paste into any chat."); } }
     }});
     const send = el("button", {className: "btn gold", type: "button", textContent: L("直接发出去", "Share now"), async onclick() {
       try { if (cur.video && !clip) { say.textContent = L("动画还在准备，过几秒再点一次。", "The animation is still loading. Try again in a few seconds."); loadClip(cur.video); return; }
         const file = cur.video ? new File([clip], "asians-stand-up-map.mp4", {type: "video/mp4"}) : new File([await blob()], "asians-stand-up.png", {type: "image/png"}), d = {text: ta.value, files: [file]};
-        if (navigator.canShare?.(d)) await navigator.share(d); else if (navigator.share) await navigator.share({text: ta.value, url: cur.url}); else { await copy(); await save(); say.textContent = cur.video ? L("文字复制好了，视频也存好了，打开微信就能发。", "Text copied and video saved. Open a chat and send them.") : L("文字复制好了，图片也存好了，打开微信就能发。", "Text copied and picture saved. Open a chat and send them."); return; }
+        if (navigator.canShare?.(d)) await navigator.share(d); else if (navigator.share) await navigator.share({text: noUrl(ta.value), url: cur.url}); else { await copy(); await save(); say.textContent = cur.video ? L("文字复制好了，视频也存好了，打开微信就能发。", "Text copied and video saved. Open a chat and send them.") : L("文字复制好了，图片也存好了，打开微信就能发。", "Text copied and picture saved. Open a chat and send them."); return; }
         say.textContent = L("谢谢你。又多一个人看见了。", "Thank you. One more person will see this.");
       } catch (x) { if (x.name !== "AbortError") say.textContent = L("没打开分享，可以用“复制文字”和“存视频/存图片”。", "Sharing didn't open. Use copy and save instead."); } }});
     const saveB = el("button", {className: "btn", type: "button", async onclick() { await save(); say.textContent = cur.video ? L("视频开始下载了。", "The video is downloading.") : L("图片存好了。", "Picture saved."); }});
