@@ -239,3 +239,16 @@ svg.chart{height:auto;touch-action:manipulation}.chart .hit{cursor:pointer}.char
 .dcard{display:grid;grid-template-columns:120px minmax(0,1fr)}.dfig{grid-template-columns:1fr;align-content:center;padding:14px 12px}.dfig .num{font-size:32px}.roads{grid-template-columns:1fr;gap:6px}.roads i:not(.on){display:none}.dcard .tb{padding:12px 14px}.dcard dl{grid-template-columns:1fr;gap:0}.dcard dt{font-size:13.5px}.dcard dd{margin-bottom:6px;line-height:1.5}
 .wrap.two>div>.pf,.wrap.two>.pf{border-top:1px solid var(--line);padding:8px 0}.wrap.two{gap:12px}.deb{gap:12px}
 }
+
+/* 一墩一墩的牌 */
+.rd .res.lo{width:auto;display:inline-block}
+.piles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:860px;margin:26px auto 30px;align-items:end}
+.pile{border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0}
+.stk{position:relative;display:block;width:150px;height:calc(104px + (var(--n) - 1)*13px)}
+.stk i{position:absolute;left:0;bottom:calc(var(--i)*13px);width:150px;height:104px;border-radius:9px;background:#fdfaf1;border:1px solid #b9a679;box-shadow:0 3px 5px rgba(40,30,10,.28);transform:rotate(calc((var(--i)*7 - 9)*.16deg))}
+.stk i:nth-child(3n){transform:translateX(5px) rotate(-1.1deg)}.stk i:nth-child(3n+2){transform:translateX(-4px) rotate(.9deg)}
+.stk i::before{content:"";position:absolute;inset:6px;border-radius:5px;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.3) 6px 7px),repeating-linear-gradient(-45deg,transparent 0 6px,rgba(255,255,255,.3) 6px 7px),var(--pc);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.pile.w{--pc:#c08f2e}.pile.l{--pc:#8e2f37}.pile.n{--pc:#2F6B5B}
+.pile:hover .stk i:last-child{translate:0 -6px}.stk i{transition:translate .2s}
+.pl{font-size:17px}.pl b{font:700 34px/1 var(--serif)}.pl em{display:block;font-style:normal;font-weight:700;font-size:18px;margin-top:4px}
+@media(max-width:600px){.piles{gap:6px}.stk,.stk i{width:96px}.stk i{height:70px;bottom:calc(var(--i)*9px)}.stk{height:calc(70px + (var(--n) - 1)*9px)}.pl{font-size:15px}.pl b{font-size:28px}}
