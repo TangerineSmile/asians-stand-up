@@ -348,8 +348,56 @@ body{font-size:18px;line-height:1.82}
 /* 导航栏安全边距、更大字号、醒目 English 按钮与清晰二级按钮标签 */
 .top .wrap{padding-inline:max(4vw,28px);gap:14px}
 .top .nav a{font-weight:500;font-size:16.5px;padding:6px 10px}
-.top .brand{font-weight:700;font-size:20px;letter-spacing:.06em}
-.top .brand::before{width:28px;height:40px;font-size:14.5px}
+.top .brand{
+  position:relative;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  font-family:var(--serif)!important;
+  font-weight:700!important;
+  font-size:22px!important;
+  letter-spacing:.12em!important;
+  padding-right:18px;
+  margin-right:4px;
+  border-right:1px solid rgba(212,175,98,.26);
+  background:linear-gradient(180deg,#FFFDF6 0%,#F4E4BE 56%,#CFA85A 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:#F6E8C6;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));
+}
+.top .brand::before{
+  content:"挺身";
+  writing-mode:vertical-rl;
+  text-orientation:upright;
+  display:grid;
+  place-items:center;
+  width:30px!important;
+  height:44px!important;
+  padding:1px 0 0!important;
+  border-radius:3px!important;
+  transform:none!important;
+  background:
+    radial-gradient(ellipse 65% 45% at 28% 18%,rgba(255,220,200,.24) 0%,transparent 70%),
+    linear-gradient(148deg,#be3e33 0%,#92261e 50%,#611510 100%)!important;
+  border:1px solid rgba(226,191,116,.78)!important;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,.52),
+    inset 0 1px 0 rgba(255,235,200,.34),
+    inset 0 0 0 2.5px #791d17,
+    inset 0 0 0 3.5px rgba(246,227,178,.72)!important;
+  -webkit-text-fill-color:#FBF0D2!important;
+  color:#FBF0D2!important;
+  font:700 15.5px/1 var(--serif)!important;
+  letter-spacing:.08em!important;
+  text-shadow:0 1px 2px rgba(40,6,4,.65);
+  flex:none;
+}
+@media(max-width:720px){
+  .top .brand{font-size:18.5px!important;letter-spacing:.08em!important;gap:9px!important;padding-right:0;border-right:0;margin-right:0}
+  .top .brand::before{width:25px!important;height:36px!important;font-size:13px!important}
+}
 .top .langs{display:none!important}
 .top a.lang-btn{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:1px solid rgba(243,239,230,.45);border-radius:3px;color:#F7F3EA!important;font-size:15px;font-weight:600;text-decoration:none;letter-spacing:.03em;background:rgba(243,239,230,.08)}
 .top a.lang-btn:hover{background:rgba(243,239,230,.18);border-color:#F7F3EA}
