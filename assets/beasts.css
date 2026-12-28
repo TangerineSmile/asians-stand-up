@@ -335,18 +335,165 @@ body[data-sec=help] :is(.fw,.wen,.pat,.rib){display:none!important}
 @media(max-width:600px){.funnel-row{grid-template-columns:minmax(0,1fr);gap:4px}.funnel-row b{text-align:left}}
 
 /* ===== 2026-12-28 二轮升级：全局字号放大 + 首屏宋雅骨相门面（落子有声，挺身有据） ===== */
-body{font-size:17.5px;line-height:1.82}
-.lede{font-size:20px;line-height:1.68}
-.note,.small{font-size:15px;line-height:1.68}
-@media(max-width:720px){body{font-size:17px}p,li,dd{font-size:17px}.lede{font-size:18.5px}.note,.small{font-size:14.5px}}
+body{font-size:18px;line-height:1.82}
+.lede{font-size:21px;line-height:1.68;color:#3f4d46}
+.note,.small{font-size:15.5px;line-height:1.7}
+.steps li .note,.steps li span.note{display:block;font-size:15.5px;color:#45534c;margin-top:4px}
+.sec a b{font-size:19px}.sec a span{font-size:16px;line-height:1.6}
+.tc .tb h3{font-size:20px}.tc .tb p,.tc .tb .src2{font-size:16px}
+.bst small{font-size:15px}.bl small{font-size:16.5px}
+.bnote{font-size:16px}
+@media(max-width:720px){body{font-size:17.5px}p,li,dd{font-size:17.5px}.lede{font-size:19px}.note,.small{font-size:15.5px}}
 
-/* 导航栏安全边距与统一字重；首页撤掉彩色瓦当垂边，只留 1px 极细骨线 */
-.top .wrap{padding-inline:max(4vw,28px)}
-.top .nav a{font-weight:500;font-size:16px}
-.top .brand{font-weight:700;letter-spacing:.06em}
+/* 导航栏安全边距、更大字号、醒目 English 按钮与清晰二级按钮标签 */
+.top .wrap{padding-inline:max(4vw,28px);gap:14px}
+.top .nav a{font-weight:500;font-size:16.5px;padding:6px 10px}
+.top .brand{font-weight:700;font-size:20px;letter-spacing:.06em}
+.top .brand::before{width:28px;height:40px;font-size:14.5px}
+.top .langs{display:none!important}
+.top a.lang-btn{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:1px solid rgba(243,239,230,.45);border-radius:3px;color:#F7F3EA!important;font-size:15px;font-weight:600;text-decoration:none;letter-spacing:.03em;background:rgba(243,239,230,.08)}
+.top a.lang-btn:hover{background:rgba(243,239,230,.18);border-color:#F7F3EA}
+.sub .wrap{gap:8px 10px!important;padding-block:10px!important}
+.sub .wrap a{padding:6px 13px!important;border:1px solid rgba(243,239,230,.24);border-radius:4px;background:rgba(243,239,230,.06);font-size:15.5px!important;font-weight:500;color:#EEF1EC!important;text-decoration:none;transition:background .18s,border-color .18s}
+.sub .wrap a:hover{background:rgba(243,239,230,.16);border-color:rgba(243,239,230,.55)}
+.sub .wrap a[aria-current="page"]{background:#A8812F!important;border-color:#A8812F!important;color:#fff!important;font-weight:700}
+.sub .wrap a.pill-hot{border-color:#d4ac5a;background:rgba(212,172,90,.16);color:#f7e5b4!important;font-weight:600}
 body[data-sec=home] .top::after,body[data-sec=home] .sub::after{display:none!important}
 body[data-sec=home] .top{background:#0f1714;border-bottom:1px solid rgba(241,233,214,.12)}
 body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
+
+/* 收藏级紫檀/胡桃木棋盘与玉质溜金立体棋子（首页 + 追踪页共用） */
+.boardframe{
+  position:relative;
+  background:
+    repeating-linear-gradient(92deg,rgba(255,220,165,.045) 0 1px,transparent 1px 5px,rgba(0,0,0,.14) 5px 7px,transparent 7px 14px),
+    repeating-linear-gradient(180deg,rgba(255,235,200,.025) 0 2px,transparent 2px 9px),
+    linear-gradient(145deg,#5a3822 0%,#3d2314 38%,#2a170c 72%,#1e1008 100%)!important;
+  padding:18px!important;
+  border-radius:8px!important;
+  border:1.5px solid rgba(226,191,116,.62)!important;
+  box-shadow:
+    0 26px 56px rgba(8,14,10,.46),
+    0 6px 16px rgba(8,14,10,.32),
+    inset 0 1.5px 0 rgba(255,233,178,.42),
+    inset 0 -2px 4px rgba(0,0,0,.65),
+    inset 0 0 0 4px #24140b,
+    inset 0 0 0 5.5px rgba(216,178,98,.48)!important;
+}
+.tiles{
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 6px),
+    radial-gradient(ellipse at 25% 18%,#214c3c 0%,#143328 55%,#0c2018 100%)!important;
+  border-radius:4px;
+  padding:6px;
+  box-shadow:inset 0 3px 14px rgba(0,0,0,.58),inset 0 0 0 1px rgba(216,178,98,.22);
+}
+.tiles .l{--sq:linear-gradient(145deg,#265443 0%,#1d4234 100%)}
+.tiles .k{--sq:linear-gradient(145deg,#19392d 0%,#122b22 100%)}
+.tiles .t{
+  background:var(--sq)!important;
+  border-radius:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 .5px rgba(241,233,214,.1);
+}
+.tiles .gap{
+  background:linear-gradient(90deg,#11241c,#19352a,#11241c)!important;
+  color:#eedda9!important;
+  font-size:15.5px!important;
+  font-weight:600!important;
+  letter-spacing:.12em;
+  padding:7px 12px!important;
+  border-block:1px solid rgba(216,178,98,.25);
+}
+.tiles .t.v{
+  background:
+    radial-gradient(ellipse 52% 36% at 32% 24%,rgba(255,252,235,.88) 0%,rgba(255,244,200,.25) 55%,transparent 100%),
+    radial-gradient(circle at 38% 34%,#f3d382 0%,#d1a345 44%,#9a7022 80%,#684811 100%)!important;
+  border-radius:50%!important;
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.56),
+    0 1px 2px rgba(0,0,0,.45),
+    inset 0 1.5px 2px rgba(255,252,232,.85),
+    inset 0 -3px 6px rgba(66,42,8,.72),
+    inset 0 0 0 1px rgba(255,236,179,.45)!important;
+}
+.tiles .t.v>span{color:#261805!important;font-weight:700!important;text-shadow:0 1px 0 rgba(255,244,205,.55)}
+.tiles .t.p{
+  border-radius:50%!important;
+  box-shadow:inset 0 0 0 2px rgba(226,191,116,.82),0 2px 6px rgba(0,0,0,.35)!important;
+}
+.tiles .t>b{
+  background:
+    radial-gradient(ellipse 48% 35% at 34% 26%,rgba(255,220,215,.65) 0%,transparent 70%),
+    radial-gradient(circle at 38% 32%,#d85248 0%,#9e2b25 58%,#611512 100%)!important;
+  box-shadow:0 3px 6px rgba(0,0,0,.58),inset 0 1px 1px rgba(255,225,220,.55)!important;
+}
+/* 首页棋盘旁注释与每天局势底框 */
+#board .key dt{font-size:17px}#board .key dd{font-size:16px;color:#3d4c45}
+#board .bdd{background:#FCFAF4;border:1px solid #d5ccb6;border-left:4px solid #2F6B5B;border-radius:4px;padding:20px 24px;margin-top:8px;box-shadow:0 6px 20px rgba(22,56,44,.06)}
+#board .bdd h3{font-size:22px;color:#16382C;margin-bottom:6px}
+#board .bdd>p{font-size:16.5px;color:#3f4d46;margin-bottom:10px}
+#board .fdays{background:#F5F0E3;border-radius:3px;padding:28px 12px 26px!important}
+#board .fdays em{font-size:14.5px;color:#3f4d46}
+
+/* 追踪页：四步醒目导航按钮 + 历史厚重引文卡 + 第三步高对比度 + 空白过渡引导 + 50/50落子分享 */
+.thead .lede{display:block!important;color:#e4e9e2!important;margin:10px 0 18px!important}
+.thead .cta{display:flex!important}
+.thead .loop{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.thead .loop a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px!important;background:rgba(243,239,230,.12)!important;border:1.5px solid rgba(214,190,134,.65)!important;border-radius:4px!important;color:#F7F3EA!important;font-size:16px!important;font-weight:600!important;text-decoration:none!important;transition:transform .16s,background .16s}
+.thead .loop a:hover{background:#A8812F!important;border-color:#A8812F!important;color:#fff!important;transform:translateY(-1px)}
+.tstep-kicker{display:inline-block;padding:4px 14px;background:#16382C;color:#f5e5ba;border-radius:3px;font:700 16px/1.4 var(--serif);letter-spacing:.1em;margin-bottom:10px}
+.tstep-kicker.is-focus{background:#9E2F2F;color:#fff;font-size:18px;padding:6px 18px;box-shadow:0 4px 14px rgba(158,47,47,.25)}
+.tstep-lead{font:700 clamp(22px,2.4vw,29px)/1.5 var(--serif);color:#14231d;margin:8px 0 20px;max-width:40em}
+.sub-angle.hist-hero{background:linear-gradient(135deg,#F3EEE1,#FAF7EF);border:1.5px solid #c9ba98;border-left:6px solid #16382C;padding:24px 28px;margin-top:28px;box-shadow:0 8px 24px rgba(22,56,44,.07)}
+.sub-angle.hist-hero h3{font-size:23px;color:#16382C;margin:0 0 12px;font-family:var(--serif)}
+.sub-angle.hist-hero li{font-size:17.5px;line-height:1.8;margin:10px 0}
+.sub-angle.hist-hero li b{color:#A8812F;font-family:var(--serif);font-size:19px}
+.stat-card{background:#fff;border:1.5px solid #cfc5ae;border-top:3px solid #2F6B5B;border-radius:4px;padding:20px 22px;box-shadow:0 4px 14px rgba(22,56,44,.06);transition:transform .16s,box-shadow .16s}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(22,56,44,.11)}
+.stat-card h4{font-size:16.5px;color:#2F6B5B;font-weight:700;margin-bottom:8px}
+.stat-card .sv{font:700 22px/1.4 var(--serif);color:#111915;margin-bottom:10px}
+.stat-card .sr{font-size:15.5px;color:#45534c;line-height:1.6}
+.gap-bridge{margin:22px 0 0;padding:22px 26px;background:#16382C;color:#F5F1E8;border-radius:4px;border-left:5px solid #d4ac5a}
+.gap-bridge h4{margin:0 0 8px;font-size:20px;color:#f5e2ad;font-family:var(--serif)}
+.gap-bridge p{margin:0 0 14px;font-size:17px;line-height:1.75;color:#eef0ea;max-width:none}
+.gap-bridge .cta a.btn{background:#d4ac5a;border-color:#d4ac5a;color:#1a140a;font-weight:700}
+.resist-head{display:inline-block;font:700 24px/1.35 var(--serif);color:#16382C;border-bottom:3px solid #A8812F;padding-bottom:6px;margin:8px 0 16px}
+.resist-card{background:#fff;border:1.5px solid #cfc5ae;border-left:5px solid #2F6B5B;padding:18px 20px;border-radius:4px;box-shadow:0 4px 12px rgba(22,56,44,.05)}
+.resist-card b{font-size:19px;color:#16382C;margin-bottom:6px}
+.resist-card p{font-size:16.5px;line-height:1.7}
+/* 追踪页 50/50 落子与分享平衡布局 */
+#join .join{display:grid!important;grid-template-columns:1fr 1fr!important;gap:24px!important;align-items:stretch!important}
+#join .acts,#join .share.paper{display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:1.5px solid #d5ccb6;border-radius:4px;padding:22px 24px}
+#join .join-guide{margin:0 0 18px;padding:14px 18px;background:#FCFAF4;border:1px solid #d5ccb6;border-left:4px solid #A8812F;font-size:16.5px;color:#1E2A26}
+@media(max-width:860px){#join .join{grid-template-columns:minmax(0,1fr)!important}}
+
+/* 学院页：更大神兽小图标 + 互动历史线 + 突出原创研究和知识库 */
+.prize-mini{padding:12px 18px;font-size:17px;border:1.5px solid #cfc5ae;background:#fff}
+.prize-mini .pm-ic{width:54px;height:54px}
+.prize-mini .pm-ic .coin{width:54px;height:54px}
+.tl-link{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;margin:8px 0;background:#fff;border:1px solid #d5ccb6;border-left:4px solid #A8812F;border-radius:3px;text-decoration:none;color:#1E2A26;transition:transform .15s,border-color .15s,box-shadow .15s}
+.tl-link:hover{transform:translateX(3px);border-left-color:#2F6B5B;box-shadow:0 4px 14px rgba(22,56,44,.09)}
+.tl-link b{font:700 18px/1.4 var(--serif);color:#A8812F}
+.tl-link span{font-size:16.5px;line-height:1.65}
+.tl-link em{font-style:normal;font-size:14.5px;font-weight:600;color:#2F6B5B;white-space:nowrap}
+@media(max-width:720px){.tl-link{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* 支持页：大方醒目的捐款支持块 */
+.donate-box{margin-top:22px;padding:24px 26px;background:#FCFAF4;border:2px solid #A8812F;border-radius:4px;box-shadow:0 8px 24px rgba(168,129,47,.1)}
+.donate-box h3{margin:0 0 8px;font-size:22px;color:#16382C;font-family:var(--serif)}
+.donate-box p{margin:0 0 16px;font-size:17px;color:#3f4d46}
+.donate-btns{display:flex;flex-wrap:wrap;gap:12px}
+.donate-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:#2F6B5B;color:#fff;border-radius:3px;font-size:18px;font-weight:700;text-decoration:none;transition:background .16s}
+.donate-btns a:hover{background:#16382C}
+.donate-btns a.custom-amt{background:#A8812F}
+.donate-btns a.custom-amt:hover{background:#8c6922}
+/* 修法醒目横幅卡 */
+.reform-callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:22px 0;padding:20px 24px;background:#16382C;color:#F5F1E8;border-radius:4px;border-left:5px solid #d4ac5a}
+.reform-callout b{display:block;font:700 20px/1.4 var(--serif);color:#f5e2ad;margin-bottom:4px}
+.reform-callout span{font-size:16px;color:#e6ebe8}
+.reform-callout a.btn{background:#d4ac5a;border-color:#d4ac5a;color:#1a140a;font-weight:700;white-space:nowrap}
+/* 法律页冲击力引导块 */
+.law-hook{margin:16px 0 20px;padding:16px 20px;background:#15191a;color:#f5f5f5;border-left:4px solid #9E2F2F;border-radius:3px;font-size:17.5px;line-height:1.7}
+.law-hook b{color:#fff;font-size:19px}
 
 /* 首屏：深墨黛青底 + 极淡方胜底纹(≤0.04) + 1px 骨线，无彩色花边/无光斑 */
 .band.fs-v2{background:#101a16!important;color:#F3EFE6;border-bottom:1px solid rgba(241,233,214,.12);padding:clamp(48px,7vw,96px) max(4vw,28px)!important}
