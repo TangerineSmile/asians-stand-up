@@ -7,8 +7,7 @@ window.Site = (() => {
   const base = SITE_API || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ROOT.href + "api" : "");
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const L = (a, b) => zh ? a : b;
-  // 还没有英文页的栏目，先去中文页
-  const page = p => new URL(p, zh || /^(discuss\/|research\/|stories\/|videos\/|weekly\/|verify\/|corrections\/|kb\/)/.test(p) ? ROOT : new URL("en/", ROOT)).href;
+  const page = p => new URL(p, zh ? ROOT : new URL("en/", ROOT)).href;
   const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }};
   async function call(path, body) {
     const r = await fetch(base + path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
