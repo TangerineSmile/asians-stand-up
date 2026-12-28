@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="./tracker/tracker.css?v=1228v2">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="./assets/design.css?v=1228v2"><link rel="stylesheet" href="./assets/merge.css?v=1228v2">
-<link rel="stylesheet" href="./assets/beasts.css?v=1228v7">
+<link rel="stylesheet" href="./assets/beasts.css?v=1228v8">
 <link rel="stylesheet" href="./assets/zhuang.css"></head>
 <body data-sec="home" data-data-base="./tracker/data/" data-site-root="./" data-media-base="./assets/media/">
 <header class="top"><div class="wrap">
@@ -505,7 +505,7 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.count
 })();
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
-<script src="./tracker/four-steps.js?v=1228v3" defer></script>
+<script src="./tracker/four-steps.js?v=1228v4" defer></script>
 <script defer src="./assets/chatbot.js?v=1228e"></script>
 <script src="./assets/share.js?v=1228v3" defer></script>
 <script src="./assets/ui.js?v=1226n" defer></script>

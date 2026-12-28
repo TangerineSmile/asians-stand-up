@@ -210,3 +210,32 @@
     }).catch(() => {});
   }
 })();
+// 手机上：次要内容先收起，点一下再展开。电脑上照常全部显示；没有脚本时也全部显示。
+(() => {
+  if (document.body.dataset.sec !== "track") return;
+  const zh = document.documentElement.lang.startsWith("zh"), L = (a, b) => zh ? a : b;
+  const add = (els, open, close, where) => {
+    els = [].concat(els).filter(Boolean); if (!els.length) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "mf"; b.textContent = open; b.setAttribute("aria-expanded", "false");
+    els.forEach(e => e.classList.add("mf-b"));
+    b.onclick = () => { const on = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", on); b.textContent = on ? close : open; els.forEach(e => e.classList.toggle("open", on)); };
+    where === "after" ? els[els.length - 1].after(b) : els[0].before(b);
+    return b;
+  };
+  const q = s => document.querySelector(s), shut = L("收起", "Show less");
+  const tl = q("#liang-tl"); if (tl) add(tl, L("看案子的每一步", "See every step of the case"), shut, "after");
+  add(q(".liang-note>p+p"), L("为什么还没有以仇恨罪起诉", "Why no hate crime charge yet"), shut);
+  const g = [...document.querySelectorAll("#chart-2026 .sig-group")];
+  if (g.length) {
+    const r = document.createElement("div"); r.className = "m3";
+    r.innerHTML = [["81%", L("警察机构报的是零起", "of agencies reported zero")], ["51.9%", L("受害没有报警（各族裔合计）", "not reported to police (all groups)")], ["77%", L("遇到仇恨的亚太裔没有正式报告", "of AAPI who faced hate made no formal report")]].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+    g[0].before(r); add(g, L("看年份、来源和今年已有的信号", "Years, sources, and this year’s signals"), shut);
+  }
+  add(q("#chart-minors .minor-line-wrap"), L("看七年的变化", "See the seven-year trend"), shut);
+  add(q("#step2 .hist-hero ul"), L("看三件事：1882、1942、1982", "Three moments: 1882, 1942, 1982"), shut);
+  add(q("#step4 .resist-tl"), L("看每一次做成了什么", "See what each one won"), shut, "after");
+  add(q("#share"), L("把我落的子发给朋友", "Share my move with friends"), shut);
+  // 从别处跳到收起来的地方时，自动展开
+  const go = () => { let t = null; try { t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); } catch (e) {} const f = t && t.closest(".mf-b:not(.open)"); if (f) { const b = f.previousElementSibling; b && b.classList.contains("mf") ? b.click() : f.nextElementSibling && f.nextElementSibling.click(); } };
+  addEventListener("hashchange", go); go();
+})();

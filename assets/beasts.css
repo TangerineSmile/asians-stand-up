@@ -1197,3 +1197,31 @@ section.view[id^="v-"]:not(.on){display:none}
 .top .brand::before{flex:none}
 #join .join{align-items:start!important}
 #join .acts,#join .share.paper{justify-content:flex-start;gap:12px}
+
+/* 11. 手机追踪页：先看结论，细节点开看 */
+.mf,.m3{display:none}
+@media(max-width:720px){
+  .mf{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;margin:10px 0;padding:8px 16px;border:1px solid #c8ae70;border-radius:6px;background:#fffaf0;color:#1d4a3a;font:700 16px/1.4 var(--sans,inherit);text-align:left;cursor:pointer}
+  .mf::after{content:"＋";margin-left:12px;color:#8a6420;font-size:18px}
+  .mf[aria-expanded=true]::after{content:"－"}
+  .mf-b:not(.open):not(#liang-tl):not(.resist-tl){display:none!important}
+  #liang-tl.mf-b:not(.open)>li:not(:nth-child(3)):not(.is-next){display:none}
+  .resist-tl.mf-b:not(.open)>li:not(.is-next) p{display:none}
+  .resist-tl.mf-b:not(.open)>li:not(.is-next) .yr-body{padding-block:8px;align-self:center}
+  .resist-tl.mf-b:not(.open)>li{margin-bottom:6px;padding-bottom:0;align-items:center}
+  .m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+  .m3 div{padding:10px 6px;text-align:center;background:#fcf8ec;border:1px solid #e2d5b2;border-radius:6px}
+  .m3 b{display:block;font:700 25px/1.2 var(--serif);color:#a4372c}
+  .m3 span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:#33403a}
+  body[data-sec=track] #step2>.wrap>.tstep-lead{display:none}
+  .plaque-grid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  .plaque{padding:14px 12px!important}
+  .plaque-icons{display:none!important}
+  .plaque-num{font-size:38px!important}
+  html[lang^=en] .plaque-num{font-size:30px!important;white-space:nowrap}
+  .plaque-main{font-size:16.5px!important;line-height:1.4!important}
+  .plaque-sub{font-size:14px!important}
+  #join .four-cards{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+  #join .four-cards a{padding:14px 12px!important;min-height:64px!important}
+  #join .four-cards span{display:none}
+}
