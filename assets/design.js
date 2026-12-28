@@ -33,7 +33,7 @@
   const home = $('#v-home');
   if (home) {
     const fs = $('.fs', home);
-    if (document.querySelector('.ghost')) { } else if (V === 1) { $('.fsay', fs).prepend(el('<p class="motto">有人动手，我们记录。<br>有人受欺，我们教你怎么保护自己。</p>')); pat(fs, 'pat-bg pat-hero'); fs.append(el('<div class="pat pat-edge" aria-hidden="true"></div>')); }
+    if (document.querySelector('.ghost,.fs-v2')) { } else if (V === 1) { $('.fsay', fs).prepend(el('<p class="motto">有人动手，我们记录。<br>有人受欺，我们教你怎么保护自己。</p>')); pat(fs, 'pat-bg pat-hero'); fs.append(el('<div class="pat pat-edge" aria-hidden="true"></div>')); }
     else {
       const h = el(`<div class="band h2v"><div class="wrap"><div class="h2l"><h1>有人动手，我们记录。<br>有人受欺，我们教你怎么还手。</h1><i class="drop" aria-hidden="true"></i></div>
         <div class="doors"><a class="door now1" href="#help"><b>我现在不安全</b><span>刚发生了什么</span></a><a class="door" href="#support" data-learn><b><span class="m0">我想学，我想帮，我想查</span><span class="m1">我想先了解</span></b><span>课程、行动、出处</span></a></div>

@@ -29,23 +29,29 @@
 <body data-sec="home">
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">亚裔挺身学院</a>
-  <nav class="nav" id="nav" aria-label="主菜单"><a href="./tracker/" data-b="track">追踪</a><a href="./academy/" data-b="learn">学院</a><a href="./law/" data-b="law">法律</a><a href="./ask/" data-b="ask">问助手</a><a href="./contribute/" data-b="write">投稿</a><a href="#support" data-b="give">支持</a><a href="#about" data-b="about">关于</a></nav>
+  <nav class="nav" id="nav" aria-label="主菜单"><a href="./tracker/" data-b="track">追踪</a><a href="./academy/" data-b="learn">学院</a><a href="./law/" data-b="law">法律</a><a href="./ask/" data-b="ask">问 AI 助手</a><a href="./contribute/" data-b="write">投稿</a><a href="#support" data-b="give">支持</a><a href="#about" data-b="about">关于</a></nav>
   <button class="shr" type="button" data-share>分享</button><a class="sos" href="#help">紧急求助</a>
 </div></header>
 <nav class="sub" id="sub" aria-label="本栏目页面"></nav>
 
 <main>
 <section class="view" id="v-home">
-  <div class="band fs"><div class="ghost" aria-hidden="true"><div class="tiles" id="gb"></div></div><div class="wrap">
-    <h1><span>有人站出来，</span><span>我们就落下一子</span></h1>
+  <div class="band fs fs-v2"><div class="fs-tex" aria-hidden="true"></div><div class="wrap">
+    <h1 class="fs-vert" aria-label="落子有声，挺身有据"><span>落子有声</span><span>挺身有据</span></h1>
     <div class="fsay">
-      <p class="motto">有人因为长相欺负我们，我们不忍着。这里教你保护自己，也把每件事追到底。</p>
-      <div class="fact"><a class="btn red" href="#help">刚被欺负，怎么办</a><a class="txtlink" href="./tracker/#step4">我也落一子（告诉我们你做了什么）</a><a class="txtlink" href="./academy/">开始上课</a></div>
+      <p class="fs-en" lang="en">Stand with Resolve. Move with Evidence.</p>
+      <p class="motto">因亚裔面孔而受欺，不必独自咽下。这里教你先护住自己、固定证据、依法还击；每一件事，都追到底。</p>
+      <p class="motto-en" lang="en">Targeted for how we look? Never swallow it alone. Learn to protect yourself, preserve evidence, and fight back lawfully—every case pursued to the end.</p>
+      <div class="fact-v2">
+        <a class="btn-cin" href="#help">刚被欺负，怎么办</a>
+        <a class="btn-bone" href="./tracker/#step4">我也落一子 · 记录经历</a>
+        <a class="lnk-quiet" href="./academy/">进入学院，先学一招</a>
+      </div>
     </div>
-  </div><div class="rib" aria-hidden="true"></div></div>
+  </div></div>
 
-  <div class="band brd fwb" id="board"><i class="fw fw-suo" aria-hidden="true"></i><i class="fw fw-jiao" aria-hidden="true"></i><div class="wrap">
-    <div class="bdh"><h2>这盘棋怎么看</h2>
+  <div class="band brd fwb" id="board"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
+    <div class="bdh"><p class="bd-oath">有人站出来，我们就落下一子。</p><h2>这盘棋怎么看</h2>
       <p>2026 年 11 月 25 日，42 岁的华人厨师梁杰财在纽约地铁遇袭，后来去世。从那天起，哪里有亚裔站出来，不分来自哪一国，我们就在棋盘上落下一子。</p>
       <p class="fnum"><b id="fn">17</b><span>个州省，已经<br>有人站出来</span></p>
       <dl class="key"><div><dt><i class="pg"></i>金子</dt><dd>这个州或省有人站出来，已经核实</dd></div><div><dt><i class="pp"></i>空圈</dt><dd>有活动预告，还没核实</dd></div><div><dt><i class="pr"></i>红点</dt><dd>已核实的仇恨事件，数字是几起</dd></div></dl></div>
@@ -355,7 +361,7 @@
  fetch("./tracker/data/daily.json").then(r=>r.json()).then(j=>{$("td-asof").textContent="更新到 "+j.as_of;const e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));$("td-news").innerHTML=(j.cards||[]).slice(0,3).map(c=>`<a class="tc" href="./tracker/${c.go&&c.go[0]==="#"?c.go:"#today"}">${Pic.fig(c)}<div class="tb">${c.big?`<div class="num">${e(c.big)}</div>`:""}<h3>${e(c.ti)}</h3><p>${e(c.tx)}</p></div></a>`).join("")}).catch(()=>{$("td-asof").textContent="今天的更新没读到，请直接打开追踪页。"});
  document.querySelectorAll("[data-cal]").forEach(a=>a.insertAdjacentHTML("afterbegin",Pic.fig({cal:a.dataset.cal,ic:a.dataset.ic,side:"n"})));
  new IntersectionObserver(e=>document.body.classList.toggle("atop",e[0].isIntersecting),{threshold:.35}).observe(document.querySelector(".fs"));
- Tiles.build($("hb"),"span");Tiles.build($("gb"),"span");const G=Object.fromEntries([...document.querySelectorAll("#gb [data-c]")].map(e=>[e.dataset.c,e]));$("hb").querySelector(".gap").textContent="上面是加拿大，下面是美国";
+ Tiles.build($("hb"),"span");if($("gb"))Tiles.build($("gb"),"span");const G=Object.fromEntries([...document.querySelectorAll("#gb [data-c]")].map(e=>[e.dataset.c,e]));$("hb").querySelector(".gap").textContent="上面是加拿大，下面是美国";
  fetch("./tracker/data/duel.json").then(r=>r.json()).then(j=>{
   // 每个州省第一次有核实行动的那天，就是落子的日子；日期柱往上是行动，往下的红点是已核实的仇恨事件
   const S="2026-11-25",st={},days=[],by={};for(let x=new Date(S+"T12:00Z"),e=new Date(j.asof+"T12:00Z");x<=e;x.setUTCDate(x.getUTCDate()+1)){const k=x.toISOString().slice(0,10);days.push(k);by[k]={a:0,h:0}}
@@ -363,7 +369,7 @@
   const T=[...document.querySelectorAll("#hb [data-c]")].filter(e=>st[e.dataset.c]),mx=Math.max(...days.map(d=>by[d].a)),pk=days.find(d=>by[d].a===mx),cn=d=>+d.slice(5,7)+" 月 "+ +d.slice(8)+" 日";
   $("fdays").innerHTML=days.map((d,i)=>`<i style="--h:${by[d].a/mx}" data-i="${i}"${by[d].a?"":' class="z"'}><u></u><s>${"<b></b>".repeat(by[d].h)}</s></i>`).join("")+`<em style="left:0">11 月 25 日</em><em class="pk" style="left:${(days.indexOf(pk)+.5)/days.length*100}%">${cn(pk)}，${mx} 场</em><em style="right:0">${cn(j.asof)}</em>`;
   const bars=[...$("fdays").querySelectorAll("[data-i]")],N=T.filter(e=>st[e.dataset.c].v).length;
-  const at=(k,end)=>{let n=0;const day=days[k];T.forEach(e=>{const x=st[e.dataset.c],on=x.v&&x.v<=day;if(on)n++;e.classList.toggle("v",!!on);e.classList.toggle("p",end&&!x.v&&x.p>0);G[e.dataset.c].classList.toggle("v",!!on);const h=x.h.filter(d=>d<=day).length;let b=e.querySelector("b");if(h){if(!b)e.append(b=document.createElement("b"));b.textContent=h}else if(b)b.remove()});bars.forEach((b,i)=>b.classList.toggle("on",i<=k));$("fn").textContent=n};
+  const at=(k,end)=>{let n=0;const day=days[k];T.forEach(e=>{const x=st[e.dataset.c],on=x.v&&x.v<=day;if(on)n++;e.classList.toggle("v",!!on);e.classList.toggle("p",end&&!x.v&&x.p>0);if(G[e.dataset.c])G[e.dataset.c].classList.toggle("v",!!on);const h=x.h.filter(d=>d<=day).length;let b=e.querySelector("b");if(h){if(!b)e.append(b=document.createElement("b"));b.textContent=h}else if(b)b.remove()});bars.forEach((b,i)=>b.classList.toggle("on",i<=k));$("fn").textContent=n};
   let tm=0;const play=()=>{clearInterval(tm);let k=0;at(0,false);tm=setInterval(()=>{k++;at(k,k>=days.length-1);if(k>=days.length-1)clearInterval(tm)},95)};
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;let seen=calm;try{seen=seen||sessionStorage.getItem("asu-play");sessionStorage.setItem("asu-play","1")}catch{}
   at(days.length-1,true);$("fn").textContent=N;if(!calm){$("fplay").hidden=false;$("fplay").onclick=play}
