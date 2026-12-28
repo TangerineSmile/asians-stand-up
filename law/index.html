@@ -34,14 +34,46 @@
         <b>别等吃亏了才翻法条。</b>
         <span>知道哪条法律能罚对方 25,000 美元、哪条路不用警察报告也能拿州政府补偿、哪一天截止，你就不会任人拿捏。点右边抽一支竹简，直接看你所在州的实操清单。</span>
       </div>
-      <svg class="ink-drops" viewBox="0 0 88 96" aria-hidden="true">
-        <path d="M44 12 C48 24, 62 34, 62 47 C62 57, 54 65, 44 65 C34 65, 26 57, 26 47 C26 34, 40 24, 44 12 Z" fill="#1b1e1f" opacity=".82"/>
-        <ellipse cx="40" cy="44" rx="4" ry="7" transform="rotate(-18 40 44)" fill="#fff" opacity=".14"/>
-        <circle cx="22" cy="72" r="7.5" fill="#1b1e1f" opacity=".62"/>
-        <circle cx="68" cy="70" r="4.5" fill="#1b1e1f" opacity=".52"/>
-        <circle cx="52" cy="82" r="3.2" fill="#1b1e1f" opacity=".42"/>
-        <path d="M16 56 C19 52, 22 55, 20 59 C18 62, 14 59, 16 56 Z" fill="#1b1e1f" opacity=".36"/>
-        <ellipse cx="44" cy="49" rx="22" ry="20" fill="#1b1e1f" opacity=".09"/>
+      <svg class="ink-wash" viewBox="0 0 180 132" aria-hidden="true">
+        <defs>
+          <!-- 撕裂感宣纸水墨晕染滤镜：低频拉扯 + 高频纤维毛边 -->
+          <filter id="xuan-tear" x="-30%" y="-30%" width="160%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04 0.11" numOctaves="5" seed="11" result="t1"/>
+            <feDisplacementMap in="SourceGraphic" in2="t1" scale="18" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+            <feGaussianBlur in="d1" stdDeviation="1.6"/>
+          </filter>
+          <filter id="xuan-fiber" x="-25%" y="-25%" width="150%" height="150%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.075 0.14" numOctaves="4" seed="27" result="t2"/>
+            <feDisplacementMap in="SourceGraphic" in2="t2" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <radialGradient id="ink-bleed-outer" cx="44%" cy="52%" r="56%">
+            <stop offset="0%" stop-color="#141719" stop-opacity=".36"/>
+            <stop offset="52%" stop-color="#282d30" stop-opacity=".18"/>
+            <stop offset="84%" stop-color="#3c4347" stop-opacity=".07"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ink-core-wash" cx="42%" cy="48%" r="54%">
+            <stop offset="0%" stop-color="#0b0d0e" stop-opacity=".95"/>
+            <stop offset="48%" stop-color="#191d1f" stop-opacity=".8"/>
+            <stop offset="78%" stop-color="#2f3538" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- 外层被水冲开、撕裂拉扯的淡墨晕染 -->
+        <path d="M18 68 C14 38, 46 16, 92 24 C132 30, 162 44, 158 72 C154 98, 114 114, 72 108 C38 103, 22 90, 18 68 Z" fill="url(#ink-bleed-outer)" filter="url(#xuan-tear)"/>
+        <!-- 横向撕裂墨丝与水痕拉扯 -->
+        <path d="M24 58 Q74 42, 146 56 Q118 74, 42 78 Z" fill="#1e2224" opacity=".28" filter="url(#xuan-tear)"/>
+        <!-- 主滩浓墨（边缘呈宣纸纤维撕裂毛边） -->
+        <path d="M36 64 C32 46, 56 32, 86 36 C112 39, 128 54, 120 72 C112 88, 86 94, 62 88 C44 84, 39 76, 36 64 Z" fill="url(#ink-core-wash)" filter="url(#xuan-fiber)"/>
+        <!-- 浓墨破开的一道清白水裂（黑白张力：法律是护身的白） -->
+        <path d="M84 44 C98 52, 116 56, 140 52 C122 62, 102 64, 86 58 Z" fill="#ffffff" opacity=".42" filter="url(#xuan-tear)"/>
+        <!-- 中心重墨核 -->
+        <path d="M52 62 C52 50, 68 44, 84 48 C96 51, 98 64, 88 73 C78 81, 60 79, 54 70 Z" fill="#0d0f10" opacity=".76" filter="url(#xuan-fiber)"/>
+        <!-- 飞溅小墨星与拖尾 -->
+        <path d="M16 44 C20 39, 28 42, 26 47 C24 51, 14 49, 16 44 Z" fill="#181b1d" opacity=".58" filter="url(#xuan-fiber)"/>
+        <path d="M138 34 C144 31, 152 36, 148 41 C144 45, 134 40, 138 34 Z" fill="#1f2326" opacity=".46" filter="url(#xuan-fiber)"/>
+        <path d="M126 92 C132 88, 141 92, 138 98 C134 103, 122 99, 126 92 Z" fill="#181b1d" opacity=".52" filter="url(#xuan-fiber)"/>
+        <path d="M28 96 C32 93, 38 96, 36 100 C33 103, 25 100, 28 96 Z" fill="#23272a" opacity=".38"/>
       </svg>
     </div>
     <div class="cta" style="margin:14px 0"><a class="btn gold" href="#lawps">选你的州，看实操清单</a><a class="btn" href="../#reform">推动修法：补上 12 岁缺口 →</a></div>

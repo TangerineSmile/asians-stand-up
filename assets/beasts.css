@@ -592,8 +592,8 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
 .reform-callout b{display:block;font:700 20px/1.4 var(--serif);color:#f5e2ad;margin-bottom:4px}
 .reform-callout span{font-size:16px;color:#e6ebe8}
 .reform-callout a.btn{background:#d4ac5a;border-color:#d4ac5a;color:#1a140a;font-weight:700;white-space:nowrap}
-/* 法律页：古墨条（徽墨锭）+ 宣纸旁墨滴污渍对比 */
-.inkstick-wrap{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:14px;align-items:center;margin:18px 0 22px}
+/* 法律页：古墨条（徽墨锭）+ 宣纸旁国画晕染撕裂感一滩墨渍对比 */
+.inkstick-wrap{display:grid;grid-template-columns:minmax(0,1fr) 156px;gap:6px;align-items:center;margin:18px 0 22px}
 .inkstick{
   position:relative;
   padding:18px 24px;
@@ -610,8 +610,8 @@ body[data-sec=home] #v-home>#board{padding-top:clamp(44px,6vw,84px)}
 }
 .inkstick b{display:block;font:700 20px/1.4 var(--serif);letter-spacing:.08em;color:#f4f0e4;margin-bottom:4px}
 .inkstick span{display:block;color:#d6d4ce;font-size:16px}
-.ink-drops{display:block;width:74px;height:auto;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
-@media(max-width:600px){.inkstick-wrap{grid-template-columns:minmax(0,1fr);gap:8px}.ink-drops{width:54px;margin-left:auto}}
+.ink-wash{display:block;width:156px;height:auto;pointer-events:none;margin-left:-8px}
+@media(max-width:600px){.inkstick-wrap{grid-template-columns:minmax(0,1fr);gap:4px}.ink-wash{width:104px;margin-left:auto}}
 
 /* 首屏：深墨黛青底 + 极淡方胜底纹(≤0.04) + 1px 骨线，无彩色花边/无光斑 */
 .band.fs-v2{background:#101a16!important;color:#F3EFE6;border-bottom:1px solid rgba(241,233,214,.12);padding:clamp(48px,7vw,96px) max(4vw,28px)!important}
