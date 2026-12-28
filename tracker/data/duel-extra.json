@@ -8,7 +8,10 @@
    "u": "https://www.foxnews.com/live-news/national-jacky-liang-day-new-york-subway-beating-12-12-26",
    "un": "见 12-12 Fox News 直播汇总",
    "g": "B",
-   "skip": true
+   "skip": true,
+   "ti_en": "Over 10,000 march across the Brooklyn Bridge",
+   "ask_en": "Make the whole city see it",
+   "un_en": "See Dec 12 Fox News live summary"
   },
   {
    "d": "2026-12-08",
@@ -17,7 +20,10 @@
    "ask": "严惩凶手",
    "u": "https://www.ajc.com/news/2026/12/a-17-year-old-is-indicted-on-murder-charges-in-the-chinese-chefs-nyc-subway-beating-death/",
    "un": "AP（AJC 转载）",
-   "g": "B"
+   "g": "B",
+   "ti_en": "17-year-old defendant indicted on murder charges by grand jury",
+   "ask_en": "Hold the killers accountable",
+   "un_en": "AP (via AJC)"
   },
   {
    "d": "2026-12-10",
@@ -26,7 +32,9 @@
    "ask": "严惩凶手",
    "u": "https://www.fox5ny.com/news/teen-suspects-brooklyn-family-court-jacky-liang-fatal-beating",
    "un": "FOX 5 NY",
-   "g": "B"
+   "g": "B",
+   "ti_en": "Judge denies for a second time moving the 12-year-old defendant to a secure facility",
+   "ask_en": "Hold the killers accountable"
   },
   {
    "d": "2026-12-12",
@@ -35,7 +43,10 @@
    "ask": "让全国看见",
    "u": "https://www.foxnews.com/live-news/national-jacky-liang-day-new-york-subway-beating-12-12-26",
    "un": "Fox News 直播",
-   "g": "B"
+   "g": "B",
+   "ti_en": "National Jacky Liang Day: organizers report more than 90 rallies",
+   "ask_en": "Make the whole country see it",
+   "un_en": "Fox News live coverage"
   },
   {
    "d": "2026-12-13",
@@ -44,7 +55,9 @@
    "ask": "不让污名过关",
    "u": "https://abc7ny.com/post/azealia-banks-show-postponed-remarks-slain-chef-jacky-liang/20154852/",
    "un": "ABC7 NY",
-   "g": "B"
+   "g": "B",
+   "ti_en": "Show postponed for public figure who spread falsehoods about Jacky Liang's legal status; roughly 29 elected officials sign joint rebuke",
+   "ask_en": "Push back against smears"
   },
   {
    "d": "2026-12-14",
@@ -53,7 +66,9 @@
    "ask": "按成人审",
    "u": "https://fox5ny.com/news/jacky-liang-murder-suspect-17-year-old-in-court",
    "un": "FOX 5 NY",
-   "g": "B"
+   "g": "B",
+   "ti_en": "Judge refuses to transfer the 17-year-old's case to Family Court and denies bail",
+   "ask_en": "Try as an adult"
   },
   {
    "d": "2026-12-16",
@@ -62,7 +77,9 @@
    "ask": "修法补漏洞",
    "u": "https://www.cbsnews.com/newyork/news/jackys-law-jacky-liang-subway-attack/",
    "un": "CBS New York",
-   "g": "A"
+   "g": "A",
+   "ti_en": "State Sen. Lanza announces Jacky's Law (no bill number yet)",
+   "ask_en": "Close the legal loophole"
   },
   {
    "d": "2026-12-17",
@@ -71,7 +88,9 @@
    "ask": "严惩凶手",
    "u": "https://abc7ny.com/post/jacky-liang-subway-beating-15-year-old-suspect-returns-brooklyn-court-thursday/20171256/",
    "un": "ABC7 NY",
-   "g": "B"
+   "g": "B",
+   "ti_en": "15-year-old defendant released to mother's custody under home confinement",
+   "ask_en": "Hold the killers accountable"
   },
   {
    "d": "2026-12-21",
@@ -80,7 +99,10 @@
    "ask": "地铁安全",
    "u": "https://council.nyc.gov/press/2026/12/21/3460/",
    "un": "纽约市议会新闻稿",
-   "g": "A"
+   "g": "A",
+   "ti_en": "NYC Council sets Jan 12 subway safety hearing with public testimony",
+   "ask_en": "Subway safety",
+   "un_en": "NYC Council press release"
   },
   {
    "d": "2026-12-22",
@@ -89,7 +111,9 @@
    "ask": "社区安全资金",
    "u": "https://www.morningstar.com/news/pr-newswire/20261222dc25603/the-asian-american-foundation-launches-the-asian-american-safety-fund-to-protect-new-yorkers",
    "un": "PR Newswire",
-   "g": "C"
+   "g": "C",
+   "ti_en": "TAAF launches initial $25 million Asian American Safety Fund",
+   "ask_en": "Community safety funding"
   },
   {
    "d": "2026-12-23",
@@ -98,7 +122,10 @@
    "ask": "修法补漏洞",
    "u": "https://www.nysenate.gov/legislation/bills/2025/S9938/amendment/A",
    "un": "纽约州参议院法案页",
-   "g": "A"
+   "g": "A",
+   "ti_en": "S9938A (Jacky's Law) recommitted to committee; must be refiled under a new number in 2027",
+   "ask_en": "Close the legal loophole",
+   "un_en": "NY State Senate bill page"
   },
   {
    "d": "2026-12-23",
@@ -107,7 +134,10 @@
    "ask": "地铁安全",
    "u": "https://meng.house.gov/media-center/press-releases/meng-joined-mayor-mamdani-and-local-community-organizations-announce",
    "un": "孟昭文办公室新闻稿",
-   "g": "A"
+   "g": "A",
+   "ti_en": "Rep. Grace Meng and Mayor Mamdani announce federal Get Home Safe agenda",
+   "ask_en": "Subway safety",
+   "un_en": "Rep. Grace Meng press release"
   },
   {
    "d": "2026-12-24",
@@ -116,7 +146,9 @@
    "ask": "以仇恨罪起诉",
    "u": "https://amsterdamnews.com/news/2026/12/24/mlk-weekend-healing-summit-for-black-asian-communities-jacky-liang-death/",
    "un": "Amsterdam News",
-   "g": "B"
+   "g": "B",
+   "ti_en": "Prosecutors: investigators have not found evidence of bias motive; no hate crime charges added",
+   "ask_en": "Charge as a hate crime"
   }
  ],
  "next": [
@@ -124,37 +156,49 @@
    "d": "2027-01-06",
    "ti": "纽约州议会 2027 年会期开幕",
    "can": "看 Jacky's Law 换新编号后，给你的州参议员写信要求联署",
-   "u": "https://www.nysenate.gov/legislation/laws/CNS/A13S4"
+   "u": "https://www.nysenate.gov/legislation/laws/CNS/A13S4",
+   "ti_en": "2027 New York State legislative session opens",
+   "can_en": "Watch for Jacky's Law under its new bill number, then write your state senator to co-sponsor it"
   },
   {
    "d": "2027-01-11",
    "ti": "家事法庭：案发时 12 岁的被告上午 10:30（美东）本人到庭",
    "can": "关注当天战报；不到场骚扰任何未成年人或其家人",
-   "u": "https://abc7ny.com/post/jacky-liang-subway-beating-15-year-old-suspect-returns-brooklyn-court-thursday/20171256/"
+   "u": "https://abc7ny.com/post/jacky-liang-subway-beating-15-year-old-suspect-returns-brooklyn-court-thursday/20171256/",
+   "ti_en": "Family Court: defendant who was 12 at the time of the attack due to appear in person at 10:30 AM ET",
+   "can_en": "Follow updates that day; never go to harass any minor or their family"
   },
   {
    "d": "2027-01-12",
    "ti": "纽约市议会地铁安全听证，听取公众意见",
    "can": "报名作证或交书面证词（时间和报名方式待公布）",
-   "u": "https://council.nyc.gov/testify/"
+   "u": "https://council.nyc.gov/testify/",
+   "ti_en": "NYC Council subway safety hearing with public testimony",
+   "can_en": "Sign up to testify or submit written testimony (time and registration details TBA)"
   },
   {
    "d": "2027-01-16",
    "ti": "非裔与亚裔社区疗愈峰会",
    "can": "带朋友一起去，站在一起",
-   "u": "https://amsterdamnews.com/news/2026/12/24/mlk-weekend-healing-summit-for-black-asian-communities-jacky-liang-death/"
+   "u": "https://amsterdamnews.com/news/2026/12/24/mlk-weekend-healing-summit-for-black-asian-communities-jacky-liang-death/",
+   "ti_en": "Black and Asian community healing summit",
+   "can_en": "Go with a friend and stand together"
   },
   {
    "d": "2027-01-24",
    "ti": "司法部示范州法期限（EO 14443，按签署日加 45 天推算）",
    "can": "看示范法里对严重暴力未成年人的写法",
-   "u": "https://whitehouse.gov/presidential-actions/2026/12/establishing-the-national-compact-to-defeat-violent-crime"
+   "u": "https://whitehouse.gov/presidential-actions/2026/12/establishing-the-national-compact-to-defeat-violent-crime",
+   "ti_en": "DOJ model state law deadline (EO 14443, 45 days from signing)",
+   "can_en": "Check how the model bill addresses minors charged with serious violent crimes"
   },
   {
    "d": "2027-02-08",
    "ti": "布鲁克林州最高法院：17 岁被告下一次庭期",
    "can": "关注当天战报",
-   "u": "https://fox5ny.com/news/jacky-liang-murder-suspect-17-year-old-in-court"
+   "u": "https://fox5ny.com/news/jacky-liang-murder-suspect-17-year-old-in-court",
+   "ti_en": "Brooklyn State Supreme Court: next court date for the 17-year-old defendant",
+   "can_en": "Follow updates that day"
   }
  ],
  "debate": [
@@ -165,7 +209,9 @@
    "reb": "车厢里谁先推了谁，改变不了站台上的追打和踩头。检方按谋杀起诉，法官 12-14 拒绝把案子转回家事法庭、不准保释。辩方的说法不等于法院认定。",
    "u": "https://fox5ny.com/news/jacky-liang-murder-suspect-17-year-old-in-court",
    "un": "FOX 5 NY 12-14",
-   "g": "B"
+   "g": "B",
+   "claim_en": "\"He started it\"",
+   "reb_en": "Whatever happened inside the subway car does not change the chase and head-stomping on the platform. Prosecutors charged murder, and on Dec 14 the judge refused to move the case to Family Court and denied bail. A defense claim is not a court finding."
   },
   {
    "ph": "PH-14",
@@ -174,7 +220,10 @@
    "reb": "一个 42 岁的厨师下班回家，被打到再也没醒来。为杀人叫好，就是在给下一次暴力鼓掌。检方按谋杀罪起诉。",
    "u": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/",
    "un": "布鲁克林地检署新闻稿",
-   "g": "A"
+   "g": "A",
+   "claim_en": "\"He deserved it\"",
+   "reb_en": "A 42-year-old chef was heading home from work and was beaten so badly he never woke up. Cheering a killing encourages the next act of violence. Prosecutors have filed murder charges.",
+   "un_en": "Brooklyn DA's Office press release"
   },
   {
    "ph": "PH-01",
@@ -183,7 +232,9 @@
    "reb": "这句话已经从网上走到车厢里：12-10 Caltrain 的录像里，一名女子边踢人边说“你会是下一个”。当面听到就报警、录像、记下时间地点。",
    "u": "https://www.nbcbayarea.com/news/local/caltrain-rider-anti-asian-harassment/4195414/",
    "un": "NBC Bay Area",
-   "g": "B"
+   "g": "B",
+   "claim_en": "\"You're the next Jacky\"",
+   "reb_en": "This line has already crossed from online posts into transit cars: in the Dec 10 Caltrain video, a woman kicked a rider while saying 'You're going to be the next one.' If you hear it in person, call police, record safely, and note the time and place."
   },
   {
    "ph": "PH-10",
@@ -192,7 +243,10 @@
    "reb": "Murder is murder。17 岁被告被大陪审团以谋杀罪起诉，按成人审；12 岁被告在家事法庭也被控二级谋杀。",
    "u": "https://www.ajc.com/news/2026/12/a-17-year-old-is-indicted-on-murder-charges-in-the-chinese-chefs-nyc-subway-beating-death/",
    "un": "AP（AJC 转载）",
-   "g": "B"
+   "g": "B",
+   "claim_en": "\"They're just kids\"",
+   "reb_en": "Murder is murder. The 17-year-old was indicted on murder charges by a grand jury and is being prosecuted as an adult; the 12-year-old faces second-degree murder charges in Family Court.",
+   "un_en": "AP (via AJC)"
   },
   {
    "ph": "PH-08",
@@ -201,7 +255,9 @@
    "reb": "到 12-10，已有 14.3 万多笔捐款、超过 1,000 万美元，平台称为今年最大。这么多人自己掏钱，不是谁能操纵出来的。",
    "u": "https://goodmorningamerica.com/news/story/fundraiser-family-chef-killed-nyc-subway-attack-largest-138816384",
    "un": "Good Morning America",
-   "g": "A"
+   "g": "A",
+   "claim_en": "\"It's all a staged psyop\"",
+   "reb_en": "By Dec 10, more than 143,000 donors had given over $10 million—the platform's largest fundraiser of the year. That many ordinary people giving their own money is not something anyone can stage."
   },
   {
    "ph": "PH-07",
@@ -210,7 +266,9 @@
    "reb": "官方记录显示梁杰财是合法永久居民。带头造谣的公众人物被约 29 名民选官员联名追责，演出延期。",
    "u": "https://abc7ny.com/post/azealia-banks-show-postponed-remarks-slain-chef-jacky-liang/20154852/",
    "un": "ABC7 NY",
-   "g": "B"
+   "g": "B",
+   "claim_en": "\"He was undocumented\"",
+   "reb_en": "Official records show Jacky Liang was a lawful permanent resident. Roughly 29 elected officials jointly called out the public figure who spread the smear, and her show was postponed."
   },
   {
    "ph": "PH-17",
@@ -219,7 +277,9 @@
    "reb": "家属一再说不要借案煽动族群对立；1-16 有非裔与亚裔社区的疗愈峰会。我们为梁杰财站出来，也和每一个受害者站在一起。",
    "u": "https://amsterdamnews.com/news/2026/12/24/mlk-weekend-healing-summit-for-black-asian-communities-jacky-liang-death/",
    "un": "Amsterdam News",
-   "g": "B"
+   "g": "B",
+   "claim_en": "\"Selective outrage\"",
+   "reb_en": "The family has repeatedly asked people not to use the case to pit communities against one another, and a Black–Asian community healing summit is set for Jan 16. We stand up for Jacky Liang and stand with every victim."
   }
  ]
 }

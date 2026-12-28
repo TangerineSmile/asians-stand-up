@@ -33,7 +33,7 @@ if (!navigator.clipboard) Object.defineProperty(navigator, 'clipboard', {value: 
   bar.innerHTML = tabs.map(([k, u, s]) => `<a href="${u}" data-k="${k}">${svg(k)}<span>${s}</span></a>`).join('') + `<button type="button" data-k="more" aria-haspopup="dialog">${svg('more')}<span>${zh ? '更多' : 'More'}</span></button>`;
   const G = zh ? [['学着用', [['#playbook', '应对话术'], ['scenarios/', '情景话术库'], ['academy/practice/', '情境小练习'], ['videos/', '视频库'], ['research/', '研究'], ['#resources', '资源目录']]],
     ['法律', [['law/', '各州法律'], ['facts/', '期限和电话'], ['#reform', '修法追踪']]], ['大家', [['stories/', '亲历案例'], ['discuss/', '大家讨论'], ['weekly/', '周报']]], ['我们', [['#support', '支持'], ['#about', '关于'], ['en/', 'English']]]]
-    : [['Learn & Practice', [['en/', 'Home'], ['en/academy/', 'Academy'], ['scenarios/', 'What to Say (in Chinese)'], ['academy/practice/', 'Practice Scenarios (in Chinese)'], ['videos/', 'Videos (in Chinese)'], ['research/', 'Research (in Chinese)'], ['en/#resources', 'Resource Directory']]],
+    : [['Learn & Practice', [['en/', 'Home'], ['en/academy/', 'Academy'], ['en/scenarios/', 'What to Say'], ['en/academy/practice/', 'Practice Scenarios'], ['videos/', 'Videos (in Chinese)'], ['research/', 'Research (in Chinese)'], ['en/#resources', 'Resource Directory']]],
       ['Law', [['en/law/', 'State Laws'], ['en/facts/', 'Deadlines & Hotlines'], ['en/#reform', 'Law Reform Tracker']]],
       ['Community', [['en/tracker/', 'Tracker'], ['stories/', 'Real Stories (in Chinese)'], ['discuss/', 'Discussion (in Chinese)'], ['weekly/', 'Weekly Brief (in Chinese)']]],
       ['About', [['en/#support', 'Support'], ['en/#about', 'About'], ['', '中文网站']]]];
