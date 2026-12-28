@@ -1,0 +1,813 @@
+{
+ "note": "问 AI 页的常见问题。内容由知识库生成，不要手改。t 标题，s 说明，d 怎么做，o 来源名。",
+ "lesson": {
+  "m01": "deadline",
+  "m02": "court",
+  "m03": "insulted",
+  "m04": "video",
+  "m04q": "police",
+  "m05": "money",
+  "m06": "hospital",
+  "m07": "talk-school",
+  "m08": "remove",
+  "m09": "speak-up",
+  "m10": "rights"
+ },
+ "questions": [
+  {
+   "id": "insulted",
+   "zh": "被骂了怎么办？",
+   "en": "Someone insulted me. What can I do?",
+   "first": 1,
+   "points": [
+    "KP-GR-10114",
+    "KP-KC1-2117",
+    "KP-GR-10655"
+   ],
+   "go": [
+    "academy/m03/",
+    "scenarios/street-slur/"
+   ]
+  },
+  {
+   "id": "money",
+   "zh": "被打伤了，能赔多少？",
+   "en": "I was hurt. How much can I get?",
+   "first": 1,
+   "points": [
+    "KP-G26-041",
+    "KP-GR-02116",
+    "KP-CX01-010",
+    "KP-LH01-016",
+    "KP-GR-00972"
+   ],
+   "go": [
+    "academy/m05/"
+   ]
+  },
+  {
+   "id": "talk-school",
+   "zh": "学校说只是开玩笑，我怎么跟学校谈？",
+   "en": "The school says it was a joke. How do I talk to them?",
+   "first": 1,
+   "points": [
+    "KP-G33c3-163",
+    "KP-G33c3-059",
+    "KP-G19-025"
+   ],
+   "go": [
+    "scenarios/principal-minimizes/",
+    "scenarios/school-parent/",
+    "academy/m07/"
+   ],
+   "lead": {
+    "zh": "先写邮件，点名“种族”，请学校书面答复。见面时带一个人陪你。",
+    "en": "Start with an email that names race, and ask for a written reply. Bring someone with you to the meeting."
+   }
+  },
+  {
+   "id": "talk-boss",
+   "zh": "同事或老板歧视我，我怎么开口？",
+   "en": "A coworker or boss discriminates against me. What do I say?",
+   "first": 1,
+   "points": [
+    "KP-GR-00356",
+    "KP-GR-02365",
+    "KP-GR-02344"
+   ],
+   "go": [
+    "scenarios/workplace/",
+    "academy/m01/"
+   ],
+   "lead": {
+    "zh": "先说事实，再说你要什么，说完发一封邮件留底。",
+    "en": "State the facts, say what you want, then send an email so there is a record."
+   }
+  },
+  {
+   "id": "talk-landlord",
+   "zh": "房东不租给我，我怎么跟他谈？",
+   "en": "A landlord will not rent to me. What do I say?",
+   "first": 1,
+   "points": [
+    "KP-GR-00370"
+   ],
+   "go": [
+    "scenarios/landlord/",
+    "academy/m01/"
+   ],
+   "lead": {
+    "zh": "请对方把拒绝的理由写下来。先留证据，再争对错。",
+    "en": "Ask for the reason in writing. Save the evidence before you argue."
+   }
+  },
+  {
+   "id": "talk-shop",
+   "zh": "商家不接待我，我怎么说？",
+   "en": "A business refuses to serve me. What do I say?",
+   "first": 1,
+   "points": [
+    "KP-GR-02116"
+   ],
+   "go": [
+    "scenarios/service/",
+    "academy/m05/"
+   ],
+   "lead": {
+    "zh": "平静地问一句：“为什么不能接待我？”记下回答和店员的名字。",
+    "en": "Calmly ask: “Why can’t you serve me?” Write down the answer and the employee’s name."
+   }
+  },
+  {
+   "id": "settle",
+   "zh": "对方想赔点钱了事，我怎么回？",
+   "en": "They want to pay me to drop it. What do I say?",
+   "first": 1,
+   "points": [
+    "KP-G26-041",
+    "KP-CX01-010"
+   ],
+   "go": [
+    "academy/m05/",
+    "academy/m02/"
+   ],
+   "lead": {
+    "zh": "先别当场签字，也别私下见面。把对方的原话和条件记下来，先问律师。",
+    "en": "Do not sign anything on the spot or meet alone. Write down their exact words and terms, and ask a lawyer first."
+   }
+  },
+  {
+   "id": "video",
+   "zh": "怎么要到监控录像？",
+   "en": "How do I get the security video?",
+   "first": 1,
+   "points": [
+    "KP-GR-01040",
+    "KP-G26-018",
+    "KP-GR-10162"
+   ],
+   "go": [
+    "academy/m04/",
+    "scenarios/police/"
+   ]
+  },
+  {
+   "id": "police",
+   "zh": "警察要搜我、问我孩子，怎么说？",
+   "en": "Police want to search me or question my child. What do I say?",
+   "first": 0,
+   "points": [
+    "KP-GR-10104",
+    "KP-KC1-1201",
+    "KP-G26-021"
+   ],
+   "go": [
+    "academy/m04q/",
+    "scenarios/police-questions-you/"
+   ]
+  },
+  {
+   "id": "hospital",
+   "zh": "去医院要翻译，看心理医生谁出钱？",
+   "en": "How do I get a hospital interpreter, and who pays for counseling?",
+   "first": 0,
+   "points": [
+    "KP-GR-10424",
+    "KP-G20-006",
+    "KP-G26-051"
+   ],
+   "go": [
+    "academy/m06/"
+   ]
+  },
+  {
+   "id": "deadline",
+   "zh": "被歧视了，多久之内要投诉？",
+   "en": "How long do I have to file a discrimination complaint?",
+   "first": 0,
+   "points": [
+    "KP-GR-00356",
+    "KP-GR-00370",
+    "KP-GR-02365",
+    "KP-GR-02344"
+   ],
+   "go": [
+    "academy/m01/"
+   ]
+  },
+  {
+   "id": "court",
+   "zh": "上法庭，受害人能说话吗？",
+   "en": "Can a victim speak in court?",
+   "first": 0,
+   "points": [
+    "KP-KC1-0126",
+    "KP-GR-00641",
+    "KP-GR-10351"
+   ],
+   "go": [
+    "academy/m02/"
+   ]
+  },
+  {
+   "id": "remove",
+   "zh": "视频里有我或孩子，能删吗？",
+   "en": "A video shows me or my child. Can it be removed?",
+   "first": 0,
+   "points": [
+    "KP-KC1-1064",
+    "KP-GR-00333",
+    "KP-GR-10192",
+    "KP-KC1-0093"
+   ],
+   "go": [
+    "academy/m08/"
+   ]
+  },
+  {
+   "id": "speak-up",
+   "zh": "我想让政府听见，怎么做？",
+   "en": "How do I make the government hear me?",
+   "first": 0,
+   "points": [
+    "KP-GR-10130",
+    "KP-GR-10073",
+    "KP-G15-016",
+    "KP-GR-10180"
+   ],
+   "go": [
+    "academy/m09/"
+   ]
+  },
+  {
+   "id": "rights",
+   "zh": "我不是公民，有权利吗？",
+   "en": "I am not a citizen. Do I have rights?",
+   "first": 0,
+   "points": [
+    "KP-G18-010",
+    "KP-G17-006"
+   ],
+   "go": [
+    "academy/m10/"
+   ]
+  }
+ ],
+ "points": {
+  "KP-GR-10114": {
+   "zh": {
+    "t": "只是骂，一般不算犯罪。",
+    "s": "加上威胁或动手，就可能是仇恨犯罪。纽约市警察局是这样说明的。",
+    "d": "记下原话，威胁的那一句最要紧。",
+    "o": "纽约市警察局中文说明"
+   },
+   "en": {
+    "t": "Insults alone are usually not a crime.",
+    "s": "Add a threat or physical force, and it may be a hate crime. That is how the NYPD explains it.",
+    "d": "Write down the exact words, above all any threat.",
+    "o": "NYPD guide in Chinese"
+   },
+   "lesson": "m03"
+  },
+  "KP-KC1-2117": {
+   "zh": {
+    "t": "没受伤，也可以报警。",
+    "s": "在纽约州，因为你的族裔推你、踢你，或者威胁要这样做，是 A 级轻罪。",
+    "d": "告诉警察他说了什么，让警察知道是冲着族裔来的。",
+    "o": "纽约州刑法 240.30 条"
+   },
+   "en": {
+    "t": "You can report it even if you are not hurt.",
+    "s": "In New York State, shoving or kicking you because of your ethnicity, or threatening to, is a Class A misdemeanor.",
+    "d": "Tell police what was said, so they know it was about your ethnicity.",
+    "o": "New York Penal Law 240.30"
+   },
+   "lesson": "m03"
+  },
+  "KP-GR-10655": {
+   "zh": {
+    "t": "不算犯罪，也能留下记录。",
+    "s": "在洛杉矶市，被人用种族话骂，可以上网报“仇恨事件”。",
+    "d": "别的城市先打警察的非紧急电话，问能不能登记。",
+    "o": "洛杉矶警察局"
+   },
+   "en": {
+    "t": "Not a crime? You can still put it on record.",
+    "s": "In the City of Los Angeles, you can report racial insults online as a “hate incident.”",
+    "d": "In other cities, call the police non-emergency line and ask whether they can log it.",
+    "o": "Los Angeles Police Department"
+   },
+   "lesson": "m03"
+  },
+  "KP-G26-041": {
+   "zh": {
+    "t": "被打伤了，州政府可以补偿。",
+    "s": "加州每份申请最多 70,000 美元。只付医药费、误工这类实际损失，而且保险没有付的部分。",
+    "d": "加州在案发后七年内申请。别的州上限和期限不同，先查你的州。",
+    "o": "加州受害者补偿委员会"
+   },
+   "en": {
+    "t": "Injured in a crime? The state may pay.",
+    "s": "California pays up to $70,000 per application. It covers actual losses such as medical bills and lost wages that insurance does not pay.",
+    "d": "In California, apply within seven years of the crime. Caps and deadlines differ elsewhere, so check your state.",
+    "o": "California Victim Compensation Board"
+   },
+   "lesson": "m05"
+  },
+  "KP-GR-02116": {
+   "zh": {
+    "t": "商家因为族裔不接待你，可以告。",
+    "s": "在加州，法院判你赢，每次违法至少赔 4,000 美元。",
+    "d": "留下收据、录像和店员的原话，再找律师或加州民权厅。",
+    "o": "加州民权厅"
+   },
+   "en": {
+    "t": "A business turned you away over ethnicity? You can sue.",
+    "s": "In California, if you win in court, you get at least $4,000 for each violation.",
+    "d": "Keep receipts, video and the exact words, then contact a lawyer or the state Civil Rights Department.",
+    "o": "California Civil Rights Department"
+   },
+   "lesson": "m05"
+  },
+  "KP-CX01-010": {
+   "zh": {
+    "t": "孩子故意打伤人，父母要赔医疗费。",
+    "s": "在加州，父母替孩子赔的上限是每宗 56,400 美元，受伤的只赔医疗、牙科和住院费。纽约最多 5,000 美元，而且只管财物。",
+    "d": "收好每一张医疗账单。",
+    "o": "加州司法委员会"
+   },
+   "en": {
+    "t": "A child hurt you on purpose? The parents may owe medical bills.",
+    "s": "In California, parents’ liability for a child is capped at $56,400 for each wrongful act, and for injuries it covers only medical, dental and hospital costs. In New York the cap is $5,000, for property only.",
+    "d": "Keep every medical bill.",
+    "o": "Judicial Council of California"
+   },
+   "lesson": "m05"
+  },
+  "KP-LH01-016": {
+   "zh": {
+    "t": "被仇恨犯罪伤害，可以另外告对方。",
+    "s": "华盛顿州：实际损失之外，惩罚性赔偿最多 10 万美元。加州：遭到暴力或暴力威胁，法院可判 25,000 美元罚款。",
+    "d": "先问律师。能不能拿到钱，要看对方有没有财产。",
+    "o": "华盛顿州法 9A.36.083"
+   },
+   "en": {
+    "t": "Hurt by a hate crime? You can also sue the attacker.",
+    "s": "Washington: punitive damages up to $100,000 on top of actual losses. California: for violence or threats of violence, a court can order a $25,000 civil penalty.",
+    "d": "Ask a lawyer first. Whether you collect depends on what the other side owns.",
+    "o": "Washington law 9A.36.083"
+   },
+   "lesson": "m05"
+  },
+  "KP-GR-00972": {
+   "zh": {
+    "t": "钱不多，可以走小额法庭。",
+    "s": "加州个人最多告 12,500 美元，纽约市最多 10,000 美元。",
+    "d": "带上账单、照片和报案号。",
+    "o": "加州法院"
+   },
+   "en": {
+    "t": "For smaller amounts, use small claims court.",
+    "s": "An individual can sue for up to $12,500 in California and $10,000 in New York City.",
+    "d": "Bring bills, photos and your report number.",
+    "o": "California Courts"
+   },
+   "lesson": "m05"
+  },
+  "KP-GR-00356": {
+   "zh": {
+    "t": "上班被歧视，最短只有 180 天。",
+    "s": "这是向联邦投诉的一般期限，有些地方是 300 天。向纽约州和加州的民权机构投诉，是三年。",
+    "d": "按 180 天准备，别等公司内部查完。留好邮件、短信和排班表。",
+    "o": "联邦平等就业机会委员会"
+   },
+   "en": {
+    "t": "Discriminated against at work? You may have only 180 days.",
+    "s": "That is the general federal deadline; in some places it is 300 days. State civil rights agencies in New York and California allow three years.",
+    "d": "Plan for 180 days, and do not wait for an internal review to finish. Keep emails, texts and schedules.",
+    "o": "Equal Employment Opportunity Commission"
+   },
+   "lesson": "m01"
+  },
+  "KP-GR-00370": {
+   "zh": {
+    "t": "租房、买房被歧视，一年内投诉。",
+    "s": "这是向联邦住房部投诉的期限。自己去法院告，是两年。",
+    "d": "留下房源广告、短信，还有对方拒绝你的原话。",
+    "o": "联邦住房和城市发展部"
+   },
+   "en": {
+    "t": "Turned away from housing? File within one year.",
+    "s": "That is the deadline for a complaint to HUD, the federal housing department. To sue on your own, it is two years.",
+    "d": "Keep the listing, the texts and the exact words used to turn you down.",
+    "o": "U.S. Department of Housing and Urban Development"
+   },
+   "lesson": "m01"
+  },
+  "KP-GR-02365": {
+   "zh": {
+    "t": "你投诉，老板拿移民身份吓你，可能也违法。",
+    "s": "联邦机构写明：因为你投诉，就威胁向当局举报你，可能算报复。",
+    "d": "记下谁说的、哪一天、原话。先找移民律师，再回应。",
+    "o": "联邦平等就业机会委员会"
+   },
+   "en": {
+    "t": "You complained and your boss threatens your immigration status? That may be illegal too.",
+    "s": "The federal agency says that threatening to report you to authorities because you complained can be retaliation.",
+    "d": "Write down who said it, when, and the exact words. Talk to an immigration lawyer before you respond.",
+    "o": "Equal Employment Opportunity Commission"
+   },
+   "lesson": "m01"
+  },
+  "KP-GR-02344": {
+   "zh": {
+    "t": "不能因为口音就不用你。",
+    "s": "除非口音严重影响你做这份工作。这是联邦机构中文页的原话。",
+    "d": "问清楚拒绝的理由，最好让对方写下来。",
+    "o": "联邦平等就业机会委员会中文页"
+   },
+   "en": {
+    "t": "They cannot reject you just for your accent.",
+    "s": "The exception is when an accent seriously interferes with doing the job.",
+    "d": "Ask for the reason, in writing if you can.",
+    "o": "EEOC page in Chinese"
+   },
+   "lesson": "m01"
+  },
+  "KP-KC1-0126": {
+   "zh": {
+    "t": "打你的是未成年人，你也能在法庭上说话。",
+    "s": "在加州，少年法院的听证，受害人都可以提交陈述，说这件事怎么伤害了你。纽约家事法院也允许，要在决定怎么处置他的听证前至少 10 天通知法院。",
+    "d": "打电话问检察官或法院：“我是受害人，我要做陈述。”",
+    "o": "加州福利与机构法典 656.2 条"
+   },
+   "en": {
+    "t": "Even if a minor hurt you, you can speak in court.",
+    "s": "In California, a victim can present a statement at any juvenile court hearing about how the crime hurt them. New York Family Court allows it too: notify the court at least 10 days before the hearing that decides the outcome.",
+    "d": "Call the prosecutor or the court: “I am the victim, and I want to make a statement.”",
+    "o": "California Welfare and Institutions Code 656.2"
+   },
+   "lesson": "m02"
+  },
+  "KP-GR-00641": {
+   "zh": {
+    "t": "哪天开庭，要主动要求通知。",
+    "s": "在加州，受害人提出要求，才有权收到所有公开庭审的通知，少年案也算。",
+    "d": "写邮件给检察官办公室，留下你的电话和报案号。",
+    "o": "加州总检察长"
+   },
+   "en": {
+    "t": "Ask to be told when court is.",
+    "s": "In California, victims have the right to notice of all public proceedings, juvenile cases included, but only if they ask.",
+    "d": "Email the prosecutor’s office with your phone number and report number.",
+    "o": "California Attorney General"
+   },
+   "lesson": "m02"
+  },
+  "KP-GR-10351": {
+   "zh": {
+    "t": "想在判刑那天发言，提前 10 天说。",
+    "s": "这是纽约州成人重罪案的规定。那天你没到场，就算放弃。",
+    "d": "先问检察官判刑是哪一天，再用书面提出。",
+    "o": "纽约州刑事诉讼法 380.50 条"
+   },
+   "en": {
+    "t": "Want to speak at sentencing? Ask 10 days ahead.",
+    "s": "That is the rule for adult felony cases in New York State. If you do not appear that day, you give up the right.",
+    "d": "Ask the prosecutor for the sentencing date, then make your request in writing.",
+    "o": "New York Criminal Procedure Law 380.50"
+   },
+   "lesson": "m02"
+  },
+  "KP-GR-01040": {
+   "zh": {
+    "t": "地铁录像，最快两天就被盖掉。",
+    "s": "旧金山湾区捷运车厢存 2 到 7 天，洛杉矶公交地铁 72 小时，纽约市公交 30 天。",
+    "d": "当天报案，当天书面要求保存。写清线路、车号、时间。",
+    "o": "湾区捷运监控政策"
+   },
+   "en": {
+    "t": "Transit video can be erased in as little as two days.",
+    "s": "BART train cars in the San Francisco Bay Area keep video 2 to 7 days, LA Metro vehicles 72 hours, New York City buses 30 days.",
+    "d": "Report it and ask in writing to save the video the same day. Give the line, car number and time.",
+    "o": "BART video policy"
+   },
+   "lesson": "m04"
+  },
+  "KP-G26-018": {
+   "zh": {
+    "t": "纽约警察的手机里，就有翻译电话。",
+    "s": "纽约市警察局写明：每名警员配发的手机，都存好了口译线号码。",
+    "d": "警察说没有翻译，就说：“Please call the language line. Mandarin.”",
+    "o": "纽约市警察局语言计划"
+   },
+   "en": {
+    "t": "NYPD officers have an interpreter line on their phones.",
+    "s": "The NYPD says every officer’s department phone is programmed with the language line number.",
+    "d": "If told there is no interpreter, say: “Please call the language line. Mandarin.”",
+    "o": "NYPD language access plan"
+   },
+   "lesson": "m04"
+  },
+  "KP-GR-10162": {
+   "zh": {
+    "t": "警察当场没给案件号，可以去警局要。",
+    "s": "纽约州总检察长提醒：确认警察写了报告，给了你案件号。没写，就去警局要求写。",
+    "d": "记下警察的姓名、警号。再要一份报告副本。",
+    "o": "纽约州总检察长"
+   },
+   "en": {
+    "t": "No case number at the scene? Go to the station and ask.",
+    "s": "The New York Attorney General says to make sure the officer files a report and gives you a case number. If not, go to the precinct and ask for one.",
+    "d": "Write down the officer’s name and badge number, and get a copy of the report.",
+    "o": "New York State Attorney General"
+   },
+   "lesson": "m04"
+  },
+  "KP-GR-10104": {
+   "zh": {
+    "t": "你不同意，警察有时就不能搜。",
+    "s": "在纽约市，警察没有别的法律依据时，必须先告诉你：你不同意，就不搜。拒绝搜查，不能成为抓你的理由。",
+    "d": "说：“I don’t consent to a search.” 如果警察还是搜，不要动手拦。",
+    "o": "纽约市民众投诉审查委员会"
+   },
+   "en": {
+    "t": "Sometimes, if you say no, police cannot search you.",
+    "s": "In New York City, when officers have no other legal basis, they must tell you that they will not search if you refuse. Refusing is not a lawful reason to arrest you.",
+    "d": "Say: “I don’t consent to a search.” If they search anyway, do not physically resist.",
+    "o": "NYC Civilian Complaint Review Board"
+   },
+   "lesson": "m04q"
+  },
+  "KP-KC1-1201": {
+   "zh": {
+    "t": "孩子只要学会一句：我要律师。",
+    "s": "在伊利诺伊，警察正式讯问被扣押的孩子之前，必须先问：要律师吗？愿意跟我谈吗？",
+    "d": "教孩子回答：“Yes, I want a lawyer.” 其他州也可以这样说。",
+    "o": "伊利诺伊州少年法院法"
+   },
+   "en": {
+    "t": "Teach your child one sentence: I want a lawyer.",
+    "s": "In Illinois, before questioning a minor in custody, police must ask: Do you want a lawyer? Do you want to talk to me?",
+    "d": "Teach your child to answer: “Yes, I want a lawyer.” It works in other states too.",
+    "o": "Illinois Juvenile Court Act"
+   },
+   "lesson": "m04q"
+  },
+  "KP-G26-021": {
+   "zh": {
+    "t": "不知道警号，也能投诉警察。",
+    "s": "在纽约市，不知道警察的名字或警号也受理，不管你是什么移民身份都受理，还有免费翻译。",
+    "d": "打 1-800-341-2272。如果你自己有案子在身，先问律师再投诉。",
+    "o": "纽约市民众投诉审查委员会"
+   },
+   "en": {
+    "t": "You can file a complaint without a badge number.",
+    "s": "New York City accepts complaints without the officer’s name or badge number, whatever your immigration status, with free interpreters.",
+    "d": "Call 1-800-341-2272. If you have a criminal case of your own, ask your lawyer first.",
+    "o": "NYC Civilian Complaint Review Board"
+   },
+   "lesson": "m04q"
+  },
+  "KP-GR-10424": {
+   "zh": {
+    "t": "在纽约的医院，急诊 10 分钟内要有翻译。",
+    "s": "住院和门诊是 20 分钟内，从你提出要求算起。",
+    "d": "对护士说：“I need a Mandarin interpreter.” 医院不能让你自己找人。",
+    "o": "纽约州医院规章 405.7 条"
+   },
+   "en": {
+    "t": "In New York hospitals, the ER must provide an interpreter within 10 minutes.",
+    "s": "For inpatients and outpatients it is 20 minutes, counted from your request.",
+    "d": "Tell the nurse: “I need a Mandarin interpreter.” The hospital cannot make you find your own.",
+    "o": "New York hospital rules, section 405.7"
+   },
+   "lesson": "m06"
+  },
+  "KP-G20-006": {
+   "zh": {
+    "t": "不用让孩子当翻译。",
+    "s": "联邦规则写明：除了紧急情况下临时帮一下，医院和诊所不能靠未成年的孩子翻译。",
+    "d": "拿联邦经费的医院和诊所都要守这一条。直接要求专业翻译。",
+    "o": "联邦法规 45 CFR 92.201 条"
+   },
+   "en": {
+    "t": "Your child does not have to interpret.",
+    "s": "Federal rules say hospitals and clinics may not rely on a minor child to interpret, except briefly in an emergency.",
+    "d": "The rule covers hospitals and clinics that receive federal funds. Ask for a professional interpreter.",
+    "o": "Federal rule 45 CFR 92.201"
+   },
+   "lesson": "m06"
+  },
+  "KP-G26-051": {
+   "zh": {
+    "t": "被犯罪伤害，心理咨询费可以报。",
+    "s": "加州最多付 60 次、10,000 美元，只付保险没有付的部分。有些家人的次数少一些。",
+    "d": "先申请受害人补偿，再问咨询师收不收。",
+    "o": "加州受害者补偿委员会"
+   },
+   "en": {
+    "t": "Hurt by a crime? Counseling can be covered.",
+    "s": "California pays for up to 60 sessions and $10,000, for what insurance does not cover. Limits are lower for some family members.",
+    "d": "Apply for victim compensation first, then ask whether the counselor accepts it.",
+    "o": "California Victim Compensation Board"
+   },
+   "lesson": "m06"
+  },
+  "KP-G33c3-163": {
+   "zh": {
+    "t": "先说好：告诉我，不会没收你的手机。",
+    "s": "联邦反霸凌网站说，孩子不肯讲网上被欺负，一大原因是怕手机被收走。",
+    "d": "今晚就说这一句，再问：“最近有没有人拿你的长相或名字开玩笑？”",
+    "o": "联邦反霸凌网站"
+   },
+   "en": {
+    "t": "Promise first: tell me, and I will not take your phone.",
+    "s": "The federal anti-bullying site says a big reason kids hide online bullying is fear of losing their devices.",
+    "d": "Say it tonight, then ask: “Has anyone made fun of how you look, or your name?”",
+    "o": "StopBullying.gov"
+   },
+   "lesson": "m07"
+  },
+  "KP-G33c3-059": {
+   "zh": {
+    "t": "孩子越大，越不会告诉老师。",
+    "s": "被欺负后告诉学校大人的，六年级有 62%，八年级以上只有三到四成。",
+    "d": "上了初中，别等老师来电话，每周自己问一次。",
+    "o": "联邦教育统计中心"
+   },
+   "en": {
+    "t": "The older they get, the less they tell.",
+    "s": "After being bullied, 62% of sixth graders told an adult at school. From eighth grade up, it was only 32% to 41%.",
+    "d": "In middle school and up, do not wait for a call from the teacher. Ask every week.",
+    "o": "National Center for Education Statistics"
+   },
+   "lesson": "m07"
+  },
+  "KP-G19-025": {
+   "zh": {
+    "t": "学校要在几天内告诉你，有规定。",
+    "s": "纽约市公立学校：接到报告后，最迟两个上学日通知家长，五个上学日内开始调查。",
+    "d": "过了时间没消息，就写邮件问，把日期写上。",
+    "o": "纽约市教育局规章 A-832"
+   },
+   "en": {
+    "t": "Schools have a deadline to tell you.",
+    "s": "New York City public schools must notify parents within two school days of a report and start investigating within five.",
+    "d": "If you hear nothing by then, email the school and state the dates.",
+    "o": "NYC Schools regulation A-832"
+   },
+   "lesson": "m07"
+  },
+  "KP-KC1-1064": {
+   "zh": {
+    "t": "脸书、Instagram：孩子的照片可以要求删。",
+    "s": "没满 13 岁，家长或孩子举报都行。13 到 18 岁，要孩子自己举报。",
+    "d": "跟孩子一起点“举报”，选侵犯隐私。先截图留证。",
+    "o": "Meta 隐私规则"
+   },
+   "en": {
+    "t": "Facebook and Instagram: you can ask to remove photos of your child.",
+    "s": "Under 13, a parent or the child can report it. From 13 to 18, the child has to report it.",
+    "d": "Sit down with your child and report it as a privacy violation. Take a screenshot first.",
+    "o": "Meta privacy rules"
+   },
+   "lesson": "m08"
+  },
+  "KP-GR-00333": {
+   "zh": {
+    "t": "YouTube：没经你同意就露了脸，可以投诉。",
+    "s": "全名被公开也可以。家长可以替孩子投诉。",
+    "d": "附上视频网址，写清你在第几分几秒出现。",
+    "o": "YouTube 隐私规则"
+   },
+   "en": {
+    "t": "YouTube: you can complain if your face is shown without consent.",
+    "s": "The same goes for your full name. Parents can file for a child.",
+    "d": "Include the video link and the times when you appear.",
+    "o": "YouTube privacy rules"
+   },
+   "lesson": "m08"
+  },
+  "KP-GR-10192": {
+   "zh": {
+    "t": "微信群里骂人，也能投诉。",
+    "s": "点聊天窗口右上角的“...”，选“投诉”，再选类别。",
+    "d": "先截图，要看得到群名、时间和原话。",
+    "o": "微信安全中心"
+   },
+   "en": {
+    "t": "WeChat: you can report abuse in a group chat.",
+    "s": "Tap “...” at the top right of the chat, choose the report option, then pick a category.",
+    "d": "Take a screenshot first, showing the group name, time and exact words.",
+    "o": "WeChat Safety Center"
+   },
+   "lesson": "m08"
+  },
+  "KP-KC1-0093": {
+   "zh": {
+    "t": "没有账号，也能举报 Instagram。",
+    "s": "没有注册的长辈也可以举报辱骂内容。",
+    "d": "把帖子网址复制下来，填帮助中心的表格。",
+    "o": "Instagram 帮助中心"
+   },
+   "en": {
+    "t": "No account? You can still report on Instagram.",
+    "s": "Family members who never signed up can report abuse too.",
+    "d": "Copy the link to the post and use the form in the Help Center.",
+    "o": "Instagram Help Center"
+   },
+   "lesson": "m08"
+  },
+  "KP-GR-10130": {
+   "zh": {
+    "t": "不想上台，写一封信也算作证。",
+    "s": "纽约市议会收书面证词，听证结束后 72 小时内都能交。想说话，也可以用 Zoom 或电话。",
+    "d": "1 月 12 日的地铁安全听证就能用。证词会公开，别写详细住址和电话。",
+    "o": "纽约市议会"
+   },
+   "en": {
+    "t": "Do not want to speak? A letter counts as testimony.",
+    "s": "The New York City Council accepts written testimony up to 72 hours after a hearing ends. You can also speak by Zoom or phone.",
+    "d": "Use it for the January 12 subway safety hearing. Testimony is public, so leave out your home address and phone number.",
+    "o": "New York City Council"
+   },
+   "lesson": "m09"
+  },
+  "KP-GR-10073": {
+   "zh": {
+    "t": "政府的记录，你可以要来看。",
+    "s": "在纽约州，一般不用说明为什么要。政府收到书面请求后，5 个工作日内必须回应。",
+    "d": "写清要什么、哪段时间。比如：“去年本区反亚裔案件的统计。”",
+    "o": "纽约州开放政府委员会"
+   },
+   "en": {
+    "t": "You can ask to see government records.",
+    "s": "In New York State, you generally do not have to say why. The agency must respond within five business days of a written request.",
+    "d": "Say what you want and for what dates, such as “last year’s figures on anti-Asian cases in this district.”",
+    "o": "New York Committee on Open Government"
+   },
+   "lesson": "m09"
+  },
+  "KP-G15-016": {
+   "zh": {
+    "t": "有些地方，必须给你中文选票。",
+    "s": "华人选民够多的地区，联邦法律要求选票和说明都有中文。",
+    "d": "打电话问本县选举局：“Do you have ballots in Chinese?”",
+    "o": "联邦司法部"
+   },
+   "en": {
+    "t": "In some places, they must give you a ballot in Chinese.",
+    "s": "Where enough voters speak Chinese and meet the legal test, federal law requires ballots and voting materials in Chinese.",
+    "d": "Call your county election office: “Do you have ballots in Chinese?”",
+    "o": "U.S. Department of Justice"
+   },
+   "lesson": "m09"
+  },
+  "KP-GR-10180": {
+   "zh": {
+    "t": "开小店的，留意这笔安保钱。",
+    "s": "纽约市议会出资 20 万美元，给员工 50 人以下的临街小店。我们查的时候还没开放申请。",
+    "d": "先到本区商会登记，开放时会通知你。",
+    "o": "纽约市小店安保资金"
+   },
+   "en": {
+    "t": "Run a small shop? Watch for this security money.",
+    "s": "The New York City Council has funded $200,000 for street-level shops with fewer than 50 employees. Applications were not open when we checked.",
+    "d": "Sign up with your borough’s chamber of commerce to be notified.",
+    "o": "NYC Storefront Security Fund"
+   },
+   "lesson": "m09"
+  },
+  "KP-G18-010": {
+   "zh": {
+    "t": "不是公民，也受宪法平等保护。",
+    "s": "1886 年，旧金山洗衣店主益和告到最高法院，赢了。法院说：平等保护适用于这里的每一个人，不分种族、肤色、国籍。",
+    "d": "有人说“你不是公民，没有权利”，你可以告诉他：这不对。",
+    "o": "最高法院益和案判决"
+   },
+   "en": {
+    "t": "You do not have to be a citizen to have equal protection.",
+    "s": "In 1886, San Francisco laundry owner Yick Wo took his case to the Supreme Court and won. The Court said equal protection covers everyone here, regardless of race, color or nationality.",
+    "d": "If someone says “you are not a citizen, you have no rights,” tell them that is wrong.",
+    "o": "Supreme Court, Yick Wo v. Hopkins"
+   },
+   "lesson": "m10"
+  },
+  "KP-G17-006": {
+   "zh": {
+    "t": "孩子英语不好，学校不能不管。",
+    "s": "1974 年，旧金山华裔学生告赢了学区。最高法院说：只发一样的课本，不算平等。",
+    "d": "写信给学校：“请评估孩子的英语，并提供英语辅导。”",
+    "o": "最高法院刘诉尼科尔斯案判决"
+   },
+   "en": {
+    "t": "If your child is still learning English, the school must help.",
+    "s": "In 1974, Chinese American students in San Francisco beat their school district. The Supreme Court said that handing out the same textbooks is not equal treatment.",
+    "d": "Write to the school: “Please assess my child’s English and provide language support.”",
+    "o": "Supreme Court, Lau v. Nichols"
+   },
+   "lesson": "m10"
+  }
+ }
+}
