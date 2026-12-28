@@ -43,7 +43,28 @@
   /* 图片：木框、象牙纸、朱红印章，右下角二维码 */
   const SERIF = '"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif', SANS = '"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
   function lines(g, t, w, max) { const out = []; let s = ""; const parts = zh ? [...t] : t.split(/(?<= )/); for (const c of parts) { if (g.measureText(s + c).width > w && s) { if (/^[，。、；：？！”）》]/.test(c)) { s += c; continue; } out.push(s); s = c.trimStart(); if (out.length === max) break; } else s += c; } if (out.length < max && s) out.push(s); else if (out.length === max && s) out[max - 1] = out[max - 1].replace(/.$/, "…"); return out; }
+  /* 反亚裔案件逐年图：数据由追踪页读进来，放在 window.FBI_YEARS */
+  function hateCard(o, ys) {
+    const c = el("canvas"), W = c.width = 1080, H = c.height = 1440, g = c.getContext("2d"), last = ys[ys.length - 1], top = Math.max(...ys.map(r => r.incidents));
+    g.fillStyle = "#16382c"; g.fillRect(0, 0, W, H); g.strokeStyle = "#d4ac5a"; g.lineWidth = 3; g.strokeRect(30, 30, W - 60, H - 60); g.lineWidth = 1; g.strokeRect(40, 40, W - 80, H - 80);
+    g.fillStyle = "#fbf7ec"; g.fillRect(58, 58, W - 116, H - 116);
+    g.fillStyle = "#a4372c"; g.fillRect(110, 106, 56, 92); g.strokeStyle = "rgba(246,234,210,.7)"; g.lineWidth = 2; g.strokeRect(114, 110, 48, 84);
+    g.fillStyle = "#f6ead2"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `700 34px ${SERIF}`; g.fillText("挺", 138, 133); g.fillText("身", 138, 172);
+    g.textAlign = "left"; g.fillStyle = "#1e2a26"; g.font = `700 36px ${SERIF}`; g.fillText(L("亚裔挺身学院", "Asians Stand Up"), 190, 134); g.fillStyle = "#55645c"; g.font = `400 26px ${SANS}`; g.fillText("asiansstandup.org", 190, 176);
+    g.fillStyle = "#16382c"; let size = 66, ls; for (; size > 44; size -= 2) { g.font = `700 ${size}px ${SERIF}`; ls = lines(g, o.title, 860, 4); if (ls.length <= 2) break; }
+    let y = 282; for (const t of ls.slice(0, 3)) { g.fillText(t, 110, y); y += size * 1.34; }
+    g.fillStyle = "#a4372c"; g.font = `700 38px ${SERIF}`; for (const t of lines(g, o.lead, 860, 2)) { g.fillText(t, 110, y + 6); y += 54; }
+    const x0 = 110, x1 = 970, base = 1010, h = base - 92 - y, st = (x1 - x0) / ys.length, bw = 74;
+    g.strokeStyle = "#cfc6b0"; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, base); g.lineTo(x1, base); g.stroke(); g.textAlign = "center";
+    ys.forEach((r, i) => { const x = x0 + st * i + st / 2, k = r.incidents / top * h, on = r === last; g.fillStyle = on ? "#a4372c" : "#2f6b5b"; g.fillRect(x - bw / 2, base - k, bw, k); g.fillStyle = on ? "#a4372c" : "#1e2a26"; g.font = `700 ${on ? 40 : 34}px ${SERIF}`; g.fillText(r.incidents, x, base - k - 28); g.fillStyle = "#55645c"; g.font = `400 28px ${SANS}`; g.fillText(r.year, x, base + 34); });
+    g.textAlign = "left"; g.fillStyle = "#55645c"; g.font = `400 25px ${SANS}`; let n = 1092; for (const t of lines(g, L("来源：FBI 犯罪数据网站，2019 至 2025 年，含同时有别种偏见的案件。警察局自愿上报，数字低不等于安全。", "Source: FBI Crime Data Explorer, 2019–2025, including multiple-bias incidents. Police reporting is voluntary, so low numbers do not mean safe."), 860, 3)) { g.fillText(t, 110, n); n += 36; }
+    g.strokeStyle = "#d4ac5a"; g.lineWidth = 2; g.beginPath(); g.moveTo(110, 1178); g.lineTo(970, 1178); g.stroke();
+    const m = qr(o.url); if (m) drawQR(g, m, 800, 1196, 166);
+    g.fillStyle = "#1e2a26"; g.font = `700 40px ${SERIF}`; g.fillText(L("让更多人看见这张图", "Help more people see this"), 110, 1242); g.fillStyle = "#55645c"; g.font = `400 27px ${SANS}`; g.fillText(L("扫码看全部数据和来源", "Scan for the full data and sources"), 110, 1292); g.fillText("#WeAreJacky", 110, 1334);
+    return c;
+  }
   function card(o) {
+    if (o.chart === "hate" && window.FBI_YEARS) return hateCard(o, window.FBI_YEARS);
     const c = el("canvas"), W = c.width = 1080, H = c.height = 1440, g = c.getContext("2d");
     const wall = getComputedStyle(document.body).getPropertyValue("--bg").trim() || "#16382c";
     g.fillStyle = wall; g.fillRect(0, 0, W, H); g.fillStyle = "#3a2417"; g.fillRect(48, 48, W - 96, H - 96); g.fillStyle = "#f4ecd8"; g.fillRect(66, 66, W - 132, H - 132);
@@ -74,6 +95,13 @@
     [L("发朋友圈、小红书", "To post publicly"), o => L(`一个人的力气很小，但每一子都看得见。\n今天我转一页：《${o.title}》\n遇到了，别一个人扛。也请你转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `One person can only do so much, but it adds up when people can see it.\nToday I'm passing on: ${o.title}\nIf it happens to you, you don't have to carry it alone.\n${o.url}\n#AsiansStandUp #WeAreJacky`)],
     [L("英文版", "In Chinese"), o => L(`Asians Stand Up is a free site on what to say, how to report and how to look out for each other when Asians are targeted.\n${o.url}\n#AsiansStandUp #WeAreJacky`, `亚裔挺身学院：遇到歧视和暴力时怎么说、怎么取证、怎么求助。免费，不用登录。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`)]
   ];
+  /* 分享反亚裔案件逐年图时用的话 */
+  const HATE = [
+    o => L(`你看看这张图：${o.title}，${o.lead}\n图里是 FBI 从 2019 到 2025 年的数字，来源都在这一页。\n${o.url}`, `Take a look at this chart. ${o.title}. ${o.lead}\nThese are FBI numbers from 2019 to 2025, with sources on the page.\n${o.url}`),
+    o => L(`各位家长，这张图值得看一眼：${o.title}，${o.lead}\n也和孩子说一声：遇到了别忍着，先告诉大人，记下来，报上去。\n${o.url}`, `Parents, this chart is worth a minute. ${o.title}. ${o.lead}\nPlease tell your kids: if it happens, tell an adult, write it down, and report it.\n${o.url}`),
+    o => L(`${o.title}，${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `${o.title}. ${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n${o.url}\n#AsiansStandUp #WeAreJacky`),
+    o => L(`In 2025, the FBI recorded 357 anti-Asian hate crime incidents, 1.8 times the 2019 count.\n${o.url.replace("/tracker/", "/en/tracker/")}\n#AsiansStandUp #WeAreJacky`, `2025 年，FBI 记录了 357 起反亚裔案件，是 2019 年的 1.8 倍。\n${o.url.replace("/en/tracker/", "/tracker/")}\n#亚裔挺身学院 #WeAreJacky`)
+  ];
   function build() {
     const say = el("p", {className: "sh2-m", role: "status"}), ta = el("textarea", {rows: 6, "aria-label": L("要发的话，可以自己改", "Your message. Edit it if you like")});
     const tones = el("div", {className: "sh2-t", role: "group", "aria-label": L("发给谁", "Who is it for")}, ...TONES.map((t, i) => el("button", {type: "button", textContent: t[0], onclick() { tone = i; fill(); }})));
@@ -93,11 +121,11 @@
         el("div", {}, tones, ta, el("div", {className: "sh2-a"}, send, el("button", {className: "btn", type: "button", textContent: L("复制文字", "Copy the text"), async onclick() { say.textContent = await copy() ? L("复制好了，去粘贴吧。", "Copied. Paste it anywhere.") : L("请长按文字手动复制。", "Select the text and copy it."); }}), el("button", {className: "btn", type: "button", textContent: L("存图片", "Save picture"), async onclick() { await save(); say.textContent = L("图片存好了。", "Picture saved."); }})),
           el("p", {className: "sh2-w"}, L("也可以打开：", "Or open: "), link("WhatsApp", t => "https://wa.me/?text=" + t), link("X", t => "https://x.com/intent/post?text=" + t), link("Facebook", (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + u), link(L("邮件", "Email"), (t, u, n) => "mailto:?subject=" + n + "&body=" + t)), say)));
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = TONES[tone][1](cur); };
-    dlg.fill = t => { say.textContent = ""; tone = +t || 0; fill(); img.src = card(cur).toDataURL("image/png"); };
+    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = (cur.chart === "hate" ? HATE[tone] : TONES[tone][1])(cur); };
+    dlg.fill = t => { say.textContent = ""; dlg.querySelector("h2").textContent = cur.chart ? L("把这张图发出去", "Share this chart") : L("发给一个用得上的人", "Pass this on to one person"); tone = +t || 0; fill(); img.src = card(cur).toDataURL("image/png"); };
     document.body.append(dlg);
   }
   function open(o = {}) { cur = {...here(), ...Object.fromEntries(Object.entries(o).filter(([, v]) => v))}; cur.url = clean(cur.url); if (!dlg) build(); dlg.fill(o.tone); dlg.showModal(); }
-  document.addEventListener("click", e => { const b = e.target.closest("[data-share]"); if (!b) return; e.preventDefault(); open({title: b.dataset.title, url: b.dataset.url, lead: b.dataset.lead, tone: b.dataset.tone}); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-share]"); if (!b) return; e.preventDefault(); open({title: b.dataset.title, url: b.dataset.url, lead: b.dataset.lead, tone: b.dataset.tone, chart: b.dataset.chart}); });
   window.Share = {open, qr, card, here};
 })();
