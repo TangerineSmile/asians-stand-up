@@ -21,12 +21,13 @@
 <meta name="twitter:image" content="https://asiansstandup.org/assets/share-card.png">
 <link rel="alternate" hreflang="zh-Hans" href="./">
 <link rel="alternate" hreflang="en" href="./en/">
-<link rel="stylesheet" href="./assets/site.css?v=1228m">
+<link rel="stylesheet" href="./assets/site.css?v=1228v2">
+<link rel="stylesheet" href="./tracker/tracker.css?v=1228v2">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<link rel="stylesheet" href="./assets/design.css"><link rel="stylesheet" href="./assets/merge.css">
-<link rel="stylesheet" href="./assets/beasts.css">
+<link rel="stylesheet" href="./assets/design.css?v=1228v2"><link rel="stylesheet" href="./assets/merge.css?v=1228v2">
+<link rel="stylesheet" href="./assets/beasts.css?v=1228v9">
 <link rel="stylesheet" href="./assets/zhuang.css"></head>
-<body data-sec="home">
+<body data-sec="home" data-data-base="./tracker/data/" data-site-root="./" data-media-base="./assets/media/">
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">亚裔挺身学院</a>
   <nav class="nav" id="nav" aria-label="主菜单"><a href="./tracker/" data-b="track">追踪</a><a href="./academy/" data-b="learn">学院</a><a href="./law/" data-b="law">法律</a><a href="./ask/" data-b="ask">问 AI 助手</a><a href="./contribute/" data-b="write">投稿</a><a href="#support" data-b="give">支持</a><a href="#about" data-b="about">关于</a></nav>
@@ -56,9 +57,35 @@
       <p class="fnum"><b id="fn">17</b><span class="fnum-t"><strong>个北美州省</strong><em>已有亚裔站出来</em></span></p>
       <dl class="key"><div><dt><i class="pg"></i>金子</dt><dd>这个州或省有人站出来，已经核实</dd></div><div><dt><i class="pp"></i>空圈</dt><dd>有活动预告，还没核实</dd></div><div><dt><i class="pr"></i>红点</dt><dd>已核实的仇恨事件，数字是几起</dd></div></dl></div>
     <a class="fb1" href="./tracker/" aria-label="打开追踪页：北美各州省有没有人站出来"><div class="boardframe"><div class="tiles" id="hb"></div></div></a>
-    <div class="bdd"><h3>每天的局势</h3><p>金柱是当天有几场行动，红点是当天的仇恨事件。</p><a class="fdays" id="fdays" href="./tracker/#momentum" aria-label="打开局势图：每天有多少场行动、多少起仇恨事件"></a></div>
     <div class="bda"><a class="btn gold" href="./tracker/">打开追踪页</a><button class="btn leaf" type="button" id="fplay" hidden>重看落子</button><button class="btn leaf" type="button" data-share data-title="有人站出来，我们就落下一子" data-url="https://asiansstandup.org/tracker/" data-lead="梁杰财遇害以后，北美哪些地方有人站出来，一张棋盘看清楚。你也可以落下一子。">发给朋友</button></div>
   </div></div>
+
+  <!-- 首页完整交互地图组件（与追踪页共用同一份代码，滚到附近再加载数据） -->
+  <div class="band home-map-band" id="map"><div class="wrap">
+    <h2 id="boardh">梁杰财遇害以后，谁站了出来</h2>
+    <p class="mute" id="boardp">正在载入 31 天北美局势地图……</p>
+    <div class="ctl">
+      <div class="seg" id="modes" role="group" aria-label="看法"><button type="button" data-m="map" aria-pressed="true">地图</button><button type="button" data-m="tiles">棋盘</button></div>
+      <div class="seg seg-time" id="layers" role="group" aria-label="时间"><button type="button" data-l="now" aria-pressed="true">26年11月25日以来</button><button type="button" data-l="past">2019–25 官方记录</button></div>
+      <div class="seg" id="zooms" role="group" aria-label="放大"><button type="button" data-z="all" aria-pressed="true">全图</button><button type="button" data-z="ny">纽约新泽西</button><button type="button" data-z="bay">湾区</button><button type="button" data-z="la">洛杉矶</button><button type="button" data-z="sea">西雅图</button></div>
+    </div>
+    <div class="meter" id="meter" aria-hidden="true"></div>
+    <div class="meterlab" id="meterlab"></div>
+    <div class="mapgrid home-mapgrid">
+      <div class="g-b">
+        <div class="boardframe" id="boardbox" hidden><div class="tiles" id="tiles" role="group" aria-label="州省棋盘，点一格看详情"></div></div>
+        <div class="boardframe" id="mapbox"><svg id="mapsvg" viewBox="0 0 960 600" role="img" aria-label="北美地图，点一颗子看详情"></svg></div>
+        <div class="legend" id="legend"></div>
+        <div class="replay"><button class="btn gold" id="play" type="button">复盘 31 天</button><input type="range" id="slider" min="0" max="31" value="31" aria-label="选择日期"><span class="date" id="dlab"></span><button class="yrshare" id="yrshare" type="button" data-share data-chart="days" data-video="./assets/media/map-days-zh" data-title="梁杰财遇害以后，谁站了出来" data-lead="31 天，北美 55 场有人站出来，17 起仇恨事件。看它一天一天发生。" data-url="https://asiansstandup.org/share/days/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7h14v-7"/></svg></i>分享这段动画</button></div>
+        <p class="note" id="offmap"></p>
+        <div class="cta" style="margin-top:16px"><a class="btn gold" href="./tracker/#momentum">看每一天发生了什么 →</a></div>
+      </div>
+      <aside class="detail paper g-d" id="detail" aria-live="polite" tabindex="0" aria-label="详情"></aside>
+    </div>
+  </div></div>
+
+  <!-- 首页：网上怎么说（精简版，数据读自 voices.json） -->
+  <section class="band home-voices-band" id="home-voices"><div class="wrap" id="home-voices-mount"></div></section>
 
   <div class="band soft fwb" data-pf="刚出事、不确定算不算、想帮别人，各有一条路"><i class="fw fw-yun" aria-hidden="true"></i><div class="wrap">
     <h2>你现在是哪种情况？</h2>
@@ -391,15 +418,35 @@
   // 每个州省第一次有核实行动的那天，就是落子的日子；日期柱往上是行动，往下的红点是已核实的仇恨事件
   const S="2026-11-25",st={},days=[],by={};for(let x=new Date(S+"T12:00Z"),e=new Date(j.asof+"T12:00Z");x<=e;x.setUTCDate(x.getUTCDate()+1)){const k=x.toISOString().slice(0,10);days.push(k);by[k]={a:0,h:0}}
   for(const e of j.events){const x=st[e.r]||(st[e.r]={v:"",p:0,h:[]}),ok=e.g==="A"||e.g==="B",d=e.d<S?S:e.d;if(e.s==="a"){if(ok){if(!x.v||d<x.v)x.v=d;if(by[d])by[d].a++}else x.p++}else if(ok){x.h.push(d);if(by[d])by[d].h++}}
-  const T=[...document.querySelectorAll("#hb [data-c]")].filter(e=>st[e.dataset.c]),mx=Math.max(...days.map(d=>by[d].a)),pk=days.find(d=>by[d].a===mx),cn=d=>+d.slice(5,7)+" 月 "+ +d.slice(8)+" 日";
-  $("fdays").innerHTML=days.map((d,i)=>`<i style="--h:${by[d].a/mx}" data-i="${i}"${by[d].a?"":' class="z"'}><u></u><s>${"<b></b>".repeat(by[d].h)}</s></i>`).join("")+`<em style="left:0">11 月 25 日</em><em class="pk" style="left:${(days.indexOf(pk)+.5)/days.length*100}%">${cn(pk)}，${mx} 场</em><em style="right:0">${cn(j.asof)}</em>`;
-  const bars=[...$("fdays").querySelectorAll("[data-i]")],N=T.filter(e=>st[e.dataset.c].v).length;
-  const at=(k,end)=>{let n=0;const day=days[k];T.forEach(e=>{const x=st[e.dataset.c],on=x.v&&x.v<=day;if(on)n++;e.classList.toggle("v",!!on);e.classList.toggle("p",end&&!x.v&&x.p>0);if(G[e.dataset.c])G[e.dataset.c].classList.toggle("v",!!on);const h=x.h.filter(d=>d<=day).length;let b=e.querySelector("b");if(h){if(!b)e.append(b=document.createElement("b"));b.textContent=h}else if(b)b.remove()});bars.forEach((b,i)=>b.classList.toggle("on",i<=k));$("fn").textContent=n};
+  const T=[...document.querySelectorAll("#hb [data-c]")].filter(e=>st[e.dataset.c]),N=T.filter(e=>st[e.dataset.c].v).length;
+  const at=(k,end)=>{let n=0;const day=days[k];T.forEach(e=>{const x=st[e.dataset.c],on=x.v&&x.v<=day;if(on)n++;e.classList.toggle("v",!!on);e.classList.toggle("p",end&&!x.v&&x.p>0);if(G[e.dataset.c])G[e.dataset.c].classList.toggle("v",!!on);const h=x.h.filter(d=>d<=day).length;let b=e.querySelector("b");if(h){if(!b)e.append(b=document.createElement("b"));b.textContent=h}else if(b)b.remove()});$("fn").textContent=n};
   let tm=0;const play=()=>{clearInterval(tm);let k=0;at(0,false);tm=setInterval(()=>{k++;at(k,k>=days.length-1);if(k>=days.length-1)clearInterval(tm)},95)};
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;let seen=calm;try{seen=seen||sessionStorage.getItem("asu-play");sessionStorage.setItem("asu-play","1")}catch{}
   at(days.length-1,true);$("fn").textContent=N;if(!calm){$("fplay").hidden=false;$("fplay").onclick=play}
   if(!seen&&document.visibilityState==="visible"&&!location.hash)setTimeout(play,350);
  }).catch(()=>{});
+ // 首页地图组件按需懒加载：滚到附近才加载 d3 和地图数据，保证首屏速度
+ const mapEl=$("map");
+ if(mapEl){
+  let loaded=false;
+  const loadScript=u=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.append(s)});
+  const boot=()=>{
+   if(loaded)return;loaded=true;
+   const esc=s=>s==null?"":String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+   const files=["duel","map-events","basemap","official","landmarks"];
+   Promise.all([
+    loadScript("./tracker/vendor/d3-array.min.js?v=1226n").then(()=>loadScript("./tracker/vendor/d3-geo.min.js?v=1226n")).then(()=>loadScript("./tracker/board.js?v=1228v3")),
+    Promise.all(files.map(f=>fetch("./tracker/data/"+f+".json",{cache:"no-cache"}).then(r=>r.json())))
+   ]).then(([,arr])=>{
+    const D={};files.forEach((f,i)=>D[f]=arr[i]);
+    if(window.Board)window.Board(D,{esc,homeMode:true,siteRoot:"./",mediaBase:"./assets/media/"});
+   }).catch(()=>{$("boardp").textContent="地图载入失败，请直接打开追踪页。"});
+  };
+  if("IntersectionObserver" in window){
+   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();boot();}},{rootMargin:"360px 0px"});
+   io.observe(mapEl);
+  }else boot();
+ }
 })();
 </script>
 <script>
@@ -458,8 +505,9 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.count
 })();
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
+<script src="./tracker/four-steps.js?v=1228v4" defer></script>
 <script defer src="./assets/chatbot.js?v=1228e"></script>
-<script src="./assets/share.js?v=1226n" defer></script>
+<script src="./assets/share.js?v=1228v3" defer></script>
 <script src="./assets/ui.js?v=1226n" defer></script>
 <script src="./assets/design.js"></script><script src="./assets/merge.js"></script>
 <script src="./assets/bells.js"></script><script src="./assets/beasts.js"></script><script src="./assets/learn.js?v=1226n"></script>
