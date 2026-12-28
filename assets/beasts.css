@@ -1195,3 +1195,5 @@ section.view[id^="v-"]:not(.on){display:none}
   html[lang^=en] #map #layers button{font-size:14px;padding-inline:9px}
 }
 .top .brand::before{flex:none}
+#join .join{align-items:start!important}
+#join .acts,#join .share.paper{justify-content:flex-start;gap:12px}
