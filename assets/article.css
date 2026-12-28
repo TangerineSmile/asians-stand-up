@@ -1,0 +1,50 @@
+/* ===== 文章页：六种纹样做底，字写在一张近白的纸上。颜色已经在图里调淡，这里不再叠透明度 ===== */
+html:root:root:has(>body.art){color-scheme:light;--bg:#F7F8F6;--soft:#EFF3F0;--deep:#E4E9E5;--base:#E1EAE5;--ink:#1E2A26;--mute:#55645c;--line:#d3dbd6;--gold:#2F6B5B;--gold2:#c9d3cd;--goldink:#fff;--leaf:#dbe5e0;--leafink:#1E2A26;--ivory:#fff;--link:#2F6B5B;--accent:#2F6B5B;--tint:#e3ebe6;--glow:transparent}
+html:root:root:has(>body.art-kqg){--bg:#fff;--soft:#F3F4F4;--deep:#E9EBEB;--ink:#17191a;--mute:#54595b;--line:#d5d8d8;--gold:#24282a;--gold2:#cfd3d3;--leaf:#e6e8e8;--link:#24282a;--accent:#24282a;--tint:#eceeee}
+body.art{background:var(--pb)}
+.art main{background:var(--pb) var(--pu) 50% var(--py,0px)/var(--ps) auto}
+.art-yun{--pb:#F8F8F6;--pu:url(patterns/yunfeng.svg);--ps:400px;--pl:#C6C7CE}
+.art-kq{--pb:#F6EEE4;--pu:url(patterns/kongque.svg);--ps:290px;--pl:#DCC9B0}
+.art-kqg{--pb:#EFF1F0;--pu:url(patterns/kongque-g.svg);--ps:290px;--pl:#24282a}
+.art-ren{--pb:#FBF6EC;--pu:url(patterns/renwuniaoshou.svg);--ps:250px;--pl:#E3CFB0}
+.art-mei{--pb:#FCF9EC;--pu:url(patterns/meique.svg);--ps:540px;--py:-12px;--pl:#DCCFBF}
+.art-tuan{--pb:#F0F6F4;--pu:url(patterns/tuanfeng.svg);--ps:430px;--pl:#DCCBA0}
+.art-jihe{--pb:#FBF3F3;--pu:url(patterns/jihetuanfeng.svg);--ps:320px;--pl:#EACFD1}
+.art main .band.band{background:none;padding-block:clamp(40px,5vw,76px)}
+/* 纸 */
+.art .lesson.lesson,.art .zhi{background:rgba(255,255,255,.93);border:0;border-radius:3px;box-shadow:0 0 0 1px var(--pl),0 18px 44px rgba(60,60,50,.08);color:var(--ink)}
+.art .lesson.lesson{--bg:#fff;--soft:#EFF3F0;--ink:#1E2A26;--mute:#55645c;--line:#d3dbd6;--accent:#2F6B5B;--link:#2F6B5B;--gold:#2F6B5B;--tint:#e3ebe6}
+.art-kqg .lesson.lesson{--soft:#F3F4F4;--ink:#17191a;--mute:#54595b;--line:#d5d8d8;--accent:#24282a;--link:#24282a;--gold:#24282a;--tint:#eceeee}
+.art .lesson::before{border:0;inset:9px;box-shadow:inset 0 0 0 1px var(--pl)}.art .lesson::after{display:none}
+.art :is(.lesson,.zhi) :is(.tldr,.card,.paper,.steps>li,.say,.go a,.quickfacts){background:var(--soft);border:1px solid var(--line);box-shadow:none;border-radius:2px}
+.art :is(.lesson,.zhi) .go a:is(:hover,:focus-visible){background:#2F6B5B;border-color:#2F6B5B;color:#fff}.art-kqg .lesson .go a:is(:hover,:focus-visible){background:#24282a;border-color:#24282a}
+.art .lesson.lesson :is(select,input,textarea){background:#fff!important}
+@media(min-width:900px){.art-jihe .lesson td{word-break:normal}.art-jihe .lesson :is(td,th):is(:first-child,:nth-child(4):last-child){white-space:nowrap}}
+.art .btn.gold.gold.gold{background:#2F6B5B;border-color:#2F6B5B;color:#fff}.art-kqg .btn.gold.gold.gold{background:#24282a;border-color:#24282a}
+.art footer .rib{margin:0}
+.art .quickfacts.quickfacts{padding:16px 20px}
+.art .tldr.tldr{--bg:var(--soft);--ink:#1E2A26;--mute:#55645c;--link:#2F6B5B;color:var(--ink);border-left:3px solid #2F6B5B}.art .tldr.tldr>b{color:#2F6B5B}.art-kqg .tldr.tldr{border-left-color:#24282a}.art-kqg .tldr.tldr>b{color:#17191a}
+/* 不在纸上的段落也垫一张纸，字不直接压在花纹上 */
+.art main .band>.wrap:not(.lesson,.zhi){background:rgba(255,255,255,.93);box-shadow:0 0 0 1px var(--pl);border-radius:3px;padding:clamp(22px,3.4vw,48px)}
+.art main .band+.band.band{padding-top:0}
+/* 投稿、讨论 */
+.art-tuan main .band>.wrap:not(.lesson,.zhi){max-width:900px}
+.art .letterwrap{padding:clamp(24px,4.4vw,56px)}
+.art .kinds button{background:var(--soft);color:var(--ink)}.art .kinds button[aria-pressed=true]{background:#2F6B5B;color:#fff}.art .kinds .ic{color:#2F6B5B}.art .kinds button[aria-pressed=true] :is(.ic,small){color:#fff}
+.art .letter{--ink:#1E2A26;--mute:#55645c;--line:#d3dbd6;--link:#2F6B5B;background:#fff;box-shadow:inset 0 0 0 1px var(--pl)}
+.art .letter textarea{background:repeating-linear-gradient(#fff 0 33px,#dfe6e1 33px 34px) local!important;border-color:#b9c6be!important;color:#1E2A26!important}
+.art .letter :is(input:not([type=radio],[type=checkbox]),select){background:#fff!important;border-color:#b9c6be!important;color:#1E2A26!important}
+/* 视频库 */
+.art .vhead.vhead{padding-bottom:24px!important}
+.art main .vhead.vhead>.wrap{background:linear-gradient(90deg,rgba(255,255,255,.95) 52%,rgba(255,255,255,0) 74%);box-shadow:none;min-height:230px;display:flex;flex-direction:column;justify-content:center}.art .vhead :is(h1,.lede){max-width:600px}
+.art .vgrid li{--link:#2F6B5B;--accent:#2F6B5B}.art main #vids.band{padding-top:24px}
+.art .vbarbox{background:rgba(255,255,255,.96);border-block:1px solid var(--pl)}
+.art .vgrid li{box-shadow:0 0 0 1px var(--line);background:#fff;color:var(--ink)}
+@media(max-width:720px){
+ .art-yun{--ps:270px}.art-kq,.art-kqg{--ps:200px}.art-ren{--ps:180px}.art-mei{--ps:400px}.art-tuan{--ps:270px}.art-jihe{--ps:220px}
+ /* 手机：标题上面露出一截完整的纹样，正文的纸几乎不透 */
+ .art main .band.band{padding:92px 8px 56px}.art main .band.band+.band{padding-top:12px}
+ .art .lesson.lesson,.art .zhi{background:rgba(255,255,255,.965)}.art .lesson.lesson{padding:26px 18px}.art .lesson::before{inset:5px}
+ .art .letterwrap{padding:22px 14px}.art main .vhead.vhead>.wrap{min-height:0;display:block;box-shadow:0 0 0 1px var(--pl);background:rgba(255,255,255,.965)}.art main .band>.wrap:not(.lesson,.zhi){padding:20px 12px;background:rgba(255,255,255,.965)}
+}
+@media print{.art main{background:none}}

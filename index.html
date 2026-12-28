@@ -23,7 +23,9 @@
 <link rel="alternate" hreflang="en" href="./en/">
 <link rel="stylesheet" href="./assets/site.css?v=1226n">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
+<link rel="stylesheet" href="./assets/design.css"><link rel="stylesheet" href="./assets/merge.css">
+<link rel="stylesheet" href="./assets/beasts.css">
+<link rel="stylesheet" href="./assets/zhuang.css"></head>
 <body data-sec="home">
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">亚裔挺身学院</a>
@@ -34,21 +36,25 @@
 
 <main>
 <section class="view" id="v-home">
-  <div class="band fs"><div class="wrap">
+  <div class="band fs"><div class="ghost" aria-hidden="true"><div class="tiles" id="gb"></div></div><div class="wrap">
     <h1><span>有人站出来，</span><span>我们就落下一子</span></h1>
     <div class="fsay">
-      <p>2026 年 11 月 25 日，42 岁的华人厨师梁杰财在纽约地铁遇袭，后来去世。<span class="nb">从那天起，</span>哪里有亚裔站出来，不分来自哪一国，我们就在棋盘上落下一子。</p>
-      <p class="fnum wide"><b id="fn">17</b><span>个州省，已经<br>有人站出来</span></p>
-      <div class="fact"><a class="btn gold" href="./tracker/#join">我也落一子</a><a class="btn red" href="#help">刚被欺负，怎么办</a><a class="btn wide" href="./academy/">开始上课</a></div>
+      <p class="motto"><span>有人动手，我们记录。</span><span>有人受欺，我们教你</span><span>怎么保护自己。</span></p>
+      <div class="fact"><a class="btn gold" href="./tracker/#join">我也落一子</a><a class="btn red" href="#help">刚被欺负，怎么办</a><a class="btn leaf wide" href="./academy/">开始上课</a></div>
     </div>
-    <div class="fboard">
-      <a class="fb1" href="./tracker/" aria-label="打开追踪页：北美各州省有没有人站出来"><div class="boardframe"><div class="tiles" id="hb"></div></div></a>
-      <a class="fdays" id="fdays" href="./tracker/#momentum" aria-label="打开局势图：每天有多少场行动、多少起仇恨事件"></a>
-      <div class="fleg"><p id="hbcap"><span><i class="pg"></i>有人站出来</span><span><i class="pp"></i>只有预告</span><span><i class="pr"></i>仇恨事件</span></p><button class="btn wide" type="button" id="fplay" hidden>重看落子</button><button class="btn gold wide" type="button" data-share data-title="有人站出来，我们就落下一子" data-url="https://asiansstandup.org/tracker/" data-lead="梁杰财遇害以后，北美哪些地方有人站出来，一张棋盘看清楚。你也可以落下一子。">发给朋友</button></div>
-    </div>
+  </div><div class="rib" aria-hidden="true"></div></div>
+
+  <div class="band brd fwb" id="board"><i class="fw fw-suo" aria-hidden="true"></i><i class="fw fw-jiao" aria-hidden="true"></i><div class="wrap">
+    <div class="bdh"><h2>这盘棋怎么看</h2>
+      <p>2026 年 11 月 25 日，42 岁的华人厨师梁杰财在纽约地铁遇袭，后来去世。从那天起，哪里有亚裔站出来，不分来自哪一国，我们就在棋盘上落下一子。</p>
+      <p class="fnum"><b id="fn">17</b><span>个州省，已经<br>有人站出来</span></p>
+      <dl class="key"><div><dt><i class="pg"></i>金子</dt><dd>这个州或省有人站出来，已经核实</dd></div><div><dt><i class="pp"></i>空圈</dt><dd>有活动预告，还没核实</dd></div><div><dt><i class="pr"></i>红点</dt><dd>已核实的仇恨事件，数字是几起</dd></div></dl></div>
+    <a class="fb1" href="./tracker/" aria-label="打开追踪页：北美各州省有没有人站出来"><div class="boardframe"><div class="tiles" id="hb"></div></div></a>
+    <div class="bdd"><h3>每天的局势</h3><p>金柱是当天有几场行动，红点是当天的仇恨事件。</p><a class="fdays" id="fdays" href="./tracker/#momentum" aria-label="打开局势图：每天有多少场行动、多少起仇恨事件"></a></div>
+    <div class="bda"><a class="btn gold" href="./tracker/">打开追踪页</a><button class="btn leaf" type="button" id="fplay" hidden>重看落子</button><button class="btn leaf" type="button" data-share data-title="有人站出来，我们就落下一子" data-url="https://asiansstandup.org/tracker/" data-lead="梁杰财遇害以后，北美哪些地方有人站出来，一张棋盘看清楚。你也可以落下一子。">发给朋友</button></div>
   </div></div>
 
-  <div class="band soft" data-pf="刚出事、不确定算不算、想帮别人，各有一条路"><div class="wrap">
+  <div class="band soft fwb" data-pf="刚出事、不确定算不算、想帮别人，各有一条路"><i class="fw fw-yun" aria-hidden="true"></i><div class="wrap">
     <h2>你现在是哪种情况？</h2>
     <div class="sec">
       <a href="#first-step"><b>刚刚出事了</b><span>先确认安全，用 2 分钟做三件事。</span></a>
@@ -71,29 +77,43 @@
     </ol>
   </div></div>
 
-  <div class="band" id="today"><div class="wrap">
+  <div class="band herd" id="beasts"><div class="wrap">
+  <h2>学完一课，点亮一只</h2>
+  <p class="hsay">十一课，每课十分钟左右。图案来自中国古建筑：前四只在汉代的瓦当上，后七只在故宫太和殿的屋脊上。<a class="btn gold" href="./academy/">去学院</a></p>
+</div><div class="gwall"><div class="wrap"><div class="gods" id="gods"></div><div class="ridge" id="ridge"></div></div></div></div>
+<div class="band fwb" id="today"><i class="fw fw-chan" aria-hidden="true"></i><div class="wrap">
     <h2>今天要知道的</h2><p class="mute" id="td-asof">正在读取……</p>
     <div class="tcards three3" id="td-news"></div>
     <div class="cta"><a class="btn gold" href="./tracker/#today">今天的五件事都看完</a></div>
     <div class="card today1"><div><h3 id="td-lt" style="margin-top:0">今天学一课</h3><p id="td-lp"></p><p><b>练一练：</b><span id="td-lq"></span></p></div><a class="btn" id="td-ll" href="./academy/">去上这一课</a></div>
   </div></div>
 
-  <div class="band soft"><div class="wrap">
+  <div class="band soft fwb ry"><i class="fw fw-ruyi" aria-hidden="true"></i><div class="wrap">
     <h2>接下来的日子</h2>
     <div class="dates"><a class="card hasfig" data-cal="2027-01-03" data-ic="shield" href="#help"><span class="when">1 月 3 日</span><h3>纽约 SafeWalks NYC 暂停陪走服务</h3><p>恢复时间未公布，需要陪同的长辈请提前安排。</p><span class="left" data-date="2027-01-03"></span></a><a class="card hasfig" data-cal="2027-01-11" data-ic="court" href="./tracker/#case"><span class="when">1 月 11 日</span><h3>梁杰财案家事法庭</h3><p>MIN-P-20261125-02 上午 10:30（美东）本人到庭；-03 的程序同日继续。</p><span class="left" data-date="2027-01-11"></span></a><a class="card hasfig" data-cal="2027-01-12" data-ic="mic" href="./tracker/#case"><span class="when">1 月 12 日</span><h3>纽约市议会地铁安全听证会</h3><p>市议会表示会听取公众意见，具体时间和报名方式待公布。</p><span class="left" data-date="2027-01-12"></span></a><a class="card hasfig" data-cal="2027-01-24" data-ic="bill" href="#reform"><span class="when">1 月 24 日</span><h3>司法部示范州法截止</h3><p>白宫行政令 14443 要求司法部在这一天前拿出示范州法。</p><span class="left" data-date="2027-01-24"></span></a><a class="card hasfig" data-cal="2027-02-08" data-ic="court" href="./tracker/#case"><span class="when">2 月 8 日</span><h3>梁杰财案成人法院庭期</h3><p>MIN-P-20261125-01 在布鲁克林最高法院出庭，钟点未公开。</p><span class="left" data-date="2027-02-08"></span></a></div>
     <p class="note" style="margin-top:14px">日期按美东时间。庭期以法院公告为准，有变化会写进更正记录。</p>
   </div></div>
 
-  <div class="band"><div class="wrap"><section class="paper creed">
+  <div class="band fwb"><i class="fw fw-yun" aria-hidden="true"></i><i class="fw fw-yun fw-yun2" aria-hidden="true"></i><div class="wrap"><section class="paper creed">
      <h2>我们的家在这里，我们只代表自己</h2>
      <div>
     <p>我们在美国生活、工作、养育孩子，守这里的法律，也受这里的法律保护。有人刚来不久，有人早已入籍，有人就在这里出生。可别人往往只看一眼长相，就喊一声“中国人”。</p>
     <p>被这样喊的，有从中国大陆来的，也有从台湾、香港、新加坡、马来西亚来的，说着差不多的话，不一定叫自己中国人；还有韩裔、日裔、菲律宾裔、越南裔、缅甸裔、柬埔寨裔、老挝裔、泰裔、印尼裔、苗族、印度裔、尼泊尔裔的邻居。喊的人分不清，也不打算分清。所以这里是大家的地方。</p>
     <p>“中国人”这个词，连着很多人的家人、语言和文化，我们不丢掉它；你怎么称呼自己，由你自己定。只是有一点要说清：中国人不代表中国政府的任何观点，也不该为任何政府的事受气、挨打。</p>
     <p class="reply">谁把国家之间的账算到你头上，你可以这样回：<q>我住在这里，我只代表我自己。</q><a href="./scenarios/china-proxy/">这种场合怎么说</a></p></div>
+   </section>
+   <section class="nm" id="naming" aria-labelledby="nmh">
+    <h2 id="nmh">说的是政府，就写明政府</h2>
+    <p>百人会和 NORC 在 2025 年的全美调查里做过一个对照：同一条知识产权失窃的新闻，一组人读到的是“中国”做的，另一组读到的是“中国政府”做的。只差两个字，读者对身边华人的看法就不一样。</p>
+    <div class="nmt">
+      <div><h3>对华人移民“非常有好感”</h3><p class="nb a"><span>写“中国政府”</span><i style="--w:28"></i><b>28%</b></p><p class="nb"><span>写“中国”</span><i style="--w:14"></i><b>14%</b></p></div>
+      <div><h3>认为华裔更忠于美国</h3><p class="nb a"><span>写“中国政府”</span><i style="--w:21"></i><b>21%</b></p><p class="nb"><span>写“中国”</span><i style="--w:11"></i><b>11%</b></p></div>
+    </div>
+    <dl class="nms"><div><dt>说政策</dt><dd>写明是哪国政府、哪个部门，不写“中国人”。</dd></div><div><dt>说案件</dt><dd>写明是哪家公司、哪个被告，不连带一个族裔。</dd></div><div><dt>说身边的人</dt><dd>先问对方怎么称呼自己。华裔、台湾人、新加坡人，各有各的答案。</dd></div></dl>
+    <p class="note">这个实验只测了一条新闻，不能说明换个说法就能消除歧视。来源：<a href="https://www.committee100.org/wp-content/uploads/2026/03/Where-are-you-really-from-State-of-Chinese-Americans-survey-1.pdf">百人会调查报告（英文）</a>。更多研究见<a href="./research/r1/">研究 1</a>。</p>
    </section></div></div>
 
-   <div class="band" data-pf="四件真事，四个族裔"><div class="wrap">
+   <div class="band fwb" data-pf="四件真事，四个族裔"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap">
     <h2>他们看的是长相，不问你从哪里来</h2>
     <div class="tcards four4">
       <div class="tc"><div class="pic fig2 n"><span class="pn">商店</span><span data-ic="shop"></span></div><div class="tb"><div class="num">2020</div><h3>缅甸裔一家，被当成中国人</h3><p>德州米德兰，父亲和 6 岁、2 岁的两个孩子在超市被刀砍伤。凶手承认，他以为他们是中国人，在传播病毒。判 25 年。</p><p class="src2"><a href="https://www.justice.gov/archives/opa/pr/texas-man-sentenced-hate-crime-charges-attacking-asian-family">司法部</a>、<a href="https://www.pbs.org/newshour/nation/victims-of-anti-asian-attacks-reflect-a-year-into-pandemic">PBS</a></p></div></div>
@@ -105,22 +125,33 @@
     <div class="cta"><a class="btn gold" href="./contribute/">写下你们家的经历</a><a class="btn" href="#resources">找自己社区的组织</a></div>
   </div></div>
 
-   <div class="band soft" data-pf="四个数字"><div class="wrap">
+   <div class="band bells" id="bells"><div class="wrap">
+  <h2>你敲一声，就多一个人听见</h2>
+  <p class="hsay">编钟要很多口一起响，才成一首曲子。三句话也可以，不用写真名。</p>
+  <div class="rack">
+    <div class="beam up"><div class="hang"><button type="button" class="bl sm" data-n="0" aria-label="敲第 1 口小钟"></button><button type="button" class="bl sm" data-n="1" aria-label="敲第 2 口小钟"></button><button type="button" class="bl sm" data-n="2" aria-label="敲第 3 口小钟"></button><button type="button" class="bl sm" data-n="3" aria-label="敲第 4 口小钟"></button><button type="button" class="bl sm" data-n="4" aria-label="敲第 5 口小钟"></button><button type="button" class="bl sm" data-n="5" aria-label="敲第 6 口小钟"></button><button type="button" class="bl sm" data-n="6" aria-label="敲第 7 口小钟"></button></div></div>
+    <div class="beam low"><div class="hang"><a class="bl" href="./contribute/"><span class="bo"><b aria-hidden="true">我的经历</b></span><small><strong>我的经历</strong>发生在你或家人身上的事</small></a><a class="bl" href="./contribute/?k=lead"><span class="bo"><b aria-hidden="true">一条线索</b></span><small><strong>一条线索</strong>你看到的事件、视频、报道</small></a><a class="bl" href="./contribute/?k=help"><span class="bo"><b aria-hidden="true">我能出力</b></span><small><strong>我能出力</strong>专业、时间、学习资料</small></a><a class="bl" href="./contribute/?k=fix"><span class="bo"><b aria-hidden="true">指出错误</b></span><small><strong>指出错误</strong>哪一页，哪一句</small></a></div></div>
+  </div>
+  <p class="bnote">大钟点进去就能写。上面的小钟可以敲，会出声。投稿通道还没开通，写下的先存在你自己的设备上。</p>
+</div></div>
+<div class="band soft why" data-pf="三个数字"><div class="wrap lu"><div>
     <h2>为什么需要这所学院</h2>
-    <div class="grid">
-      <div class="fig"><div class="big">519 条</div><p>学院事件总表收录的美加反亚裔事件（2020 至 2026 年），其中 445 条有两个以上来源或官方文件。</p></div>
-      <div class="fig"><div class="big">77%</div><p>2024 年遭遇过仇恨行为的亚太裔成年人中，没有正式报告的比例（Stop AAPI Hate 委托 NORC 的全国调查）。</p></div>
-      <div class="fig"><div class="big">57.8%</div><p>2024 年大选亚裔投票率，白人是 70.4%（美国人口普查局）。</p></div>
-      <div class="fig"><div class="big">12 岁</div><p>纽约法律的缺口：梁案中案发时 12 岁的男孩只能进家事法庭，初次安置最长 18 个月，可以逐年延长，过了 18 岁再延长须本人同意，一般最迟到 21 岁。</p></div>
+    <p class="say">遇事才学，往往来不及。我们把怎么应对、怎么报警、怎么推动修法，先教给你。</p>
+    <div class="grid whyg">
+      <div class="fig"><div class="big">77%</div><p><b>受了欺负，多数人没有报告。</b>2024 年遇到过仇恨行为的亚太裔成年人里，77% 没有向任何正式机构报告。来源：Stop AAPI Hate 委托 NORC 的全国调查。</p></div>
+      <div class="fig"><div class="big">57.8%</div><p><b>投票的人还不够多。</b>2024 年大选，亚裔投票率 57.8%，白人 70.4%。来源：美国人口普查局。</p></div>
+      <div class="fig"><div class="big">12 岁</div><p><b>法律有缺口，要有人推动修改。</b>梁杰财案中，案发时 12 岁的男孩依纽约法律只能进家事法庭。</p></div>
     </div>
+  </div>
+    <figure><picture><source media="(max-width:720px)" srcset="./assets/scenes/boshanlu-s.svg"><img src="./assets/scenes/boshanlu.svg" width="640" height="870" alt="错金铜博山炉：炉盖作层叠的山峰，炉身饰错金云纹" loading="lazy"></picture><figcaption>西汉错金铜博山炉，1968 年出土于河北满城，重绘</figcaption></figure>
   </div></div>
 
-  <div class="band" data-pf="六个数字，都有官方来源"><div class="wrap">
+  <div class="band fwb" data-pf="六个数字，都有官方来源"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap">
     <h2>未成年人：受到的伤害，和法律怎么处理</h2>
     <div class="grid g3"> <div class="fig"><div class="big">437,300</div><p>2021 年全美少年法院处理的违法案件，比 2005 年少 73%。</p></div> <div class="fig"><div class="big">42,300</div><p>其中的暴力犯罪案件，包括 1,500 件刑事杀人。</p></div> <div class="fig"><div class="big">34.0%</div><p>12 到 17 岁的孩子，过去一年被欺凌过的比例。另一项只问校内的调查里，全体学生是 19.2%，亚裔学生是 9.0%，有 7.2% 的亚裔学生在学校被人用仇恨字眼称呼。两项调查问法不同，不能直接比。</p></div> <div class="fig"><div class="big">411,350</div><p>2019 到 2023 年，凶杀、绑架和重伤害三类案件里报给 FBI 的未成年受害者。已知双方关系的，82% 是家人或认识的人。</p></div> <div class="fig"><div class="big">65%</div><p>2021 年被少年法院裁定有违法行为的案件里，最重的处分是缓刑的比例；28% 送进机构安置。只看暴力案件，37% 被安排离家安置。</p></div> <div class="fig"><div class="big">2,800</div><p>2021 年由少年法院法官移送成人法院的案件，占正式立案的 1%。</p></div> </div><p class="note">案件数不等于人数，一个孩子可能有几个案件。FBI 这份数据平均只覆盖全国 64.7% 的人口。亚裔学生报告得少，不等于受到的伤害少。来源：<a href="https://ojjdp.ojp.gov/publications/delinquency-cases-in-juvenile-court-2021.pdf">少年法院案件</a>、<a href="https://www.ojp.gov/library/publications/violent-crime-cases-juvenile-court-2021">少年法院暴力案件</a>、<a href="https://www.cdc.gov/nchs/products/databriefs/db514.htm">疾控中心欺凌调查</a>、校内调查<a href="https://nces.ed.gov/programs/crime/tables/SCS_2022_Table_01.asp">表 1</a>和<a href="https://nces.ed.gov/programs/crime/tables/SCS_2022_Table_04.asp">表 4</a>、<a href="https://cde.ucr.cjis.gov/LATEST/resources/reports/Child%20Victimization%202019-2023.pdf">FBI 未成年受害者报告</a>。2026 年 12 月 26 日核对。</p>
   </div></div>
 
-  <div class="band soft" data-pf="话术、小练习、研究简报、资源目录"><div class="wrap">
+  <div class="band soft fwb ry" data-pf="话术、小练习、研究简报、资源目录"><i class="fw fw-ruyi" aria-hidden="true"></i><div class="wrap">
     <h2>随手能用的</h2>
     <div class="sec">
       <a href="#playbook"><b>应对话术</b><span>当场、报警、学校、职场、议员、媒体，每一句都能照着说。</span></a>
@@ -174,7 +205,9 @@
 </section>
 
 <section class="view" id="v-playbook">
-  <div class="band"><div class="wrap">
+  <div class="wen wen-hunt" aria-hidden="true"><i></i></div>
+
+  <div class="band fwb"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap">
     <h2>应对话术：每一句都能照着说</h2>
     <p class="lede">先点你现在遇到的事，直接看怎么说。</p>
     <h3 class="gh">街头和公共场所</h3><div class="go"><a href="./scenarios/street-slur/">街头种族辱骂（“滚回中国去”）</a><a href="./scenarios/followed/">被跟随、被逼近</a><a href="./scenarios/transit/">地铁、公交上被辱骂或挑衅</a><a href="./scenarios/pushed/">被推搡、拦路、故意撞</a><a href="./scenarios/teens-filming/">青少年当面挑衅、起哄、拍摄</a><a href="./scenarios/teens-surround/">被一群人围住、堵住出口</a><a href="./scenarios/service/">餐厅、商店、酒店被区别对待</a><a href="./scenarios/accent-service/">客服或柜台轻视口音、临时改规则</a></div><h3 class="gh">学校和孩子</h3><div class="go"><a href="./scenarios/child-self/">孩子自己面对欺负（7 岁以上）</a><a href="./scenarios/child-groupchat/">孩子在群聊或社交媒体被围攻</a><a href="./scenarios/school-parent/">学校（家长为孩子出面）</a><a href="./scenarios/parent-counteraccuse/">对方家长反咬：“是你家孩子先动手”</a><a href="./scenarios/parent-calls-police-first/">对方家长抢先报警，想用“先报”定故事</a><a href="./scenarios/principal-minimizes/">校长淡化：“没有证据”“孩子太敏感”</a><a href="./scenarios/parents-meeting/">学校主持的双方家长会面</a></div><h3 class="gh">职场</h3><div class="go"><a href="./scenarios/workplace/">职场：被打断、被抢功</a><a href="./scenarios/excluded/">被排除在会议、信息和关键任务之外</a><a href="./scenarios/racist-joke/">种族“玩笑”</a><a href="./scenarios/culture-excuse/">“文化差异”“我们这儿就这样”被拿来开脱</a></div><h3 class="gh">邻居和房东</h3><div class="go"><a href="./scenarios/neighbor/">邻居（噪音、停车、挑衅）</a><a href="./scenarios/landlord/">房东（押金、维修、区别对待）</a></div><h3 class="gh">警察</h3><div class="go"><a href="./scenarios/police/">和警察打交道（只用正式版）</a><a href="./scenarios/police-questions-you/">警察开始问你本人或孩子做了什么（只用正式版）</a></div><h3 class="gh">网上和家里</h3><div class="go"><a href="./scenarios/online/">网络骚扰</a><a href="./scenarios/china-proxy/">被当成中国政府的代言人</a><a href="./scenarios/family-says-endure/">亲友劝“别惹事，忍一忍”</a></div><h3 class="gh">识破套路</h3><div class="go"><a href="./scenarios/tactics/">套路拆解和社会经验</a></div>
@@ -211,7 +244,9 @@
 </section>
 
 <section class="view" id="v-resources">
-  <div class="band"><div class="wrap">
+  <div class="wen wen-shiliu" aria-hidden="true"></div>
+
+  <div class="band fwb"><i class="fw fw-chan" aria-hidden="true"></i><div class="wrap">
     <h2>资源目录</h2>
     <p class="lede">先列美国的机构。能不能帮到你、说不说你的语言，请先打电话或看官网确认。网址 2026 年 12 月 26 日打开过。</p>
     <div class="scroll"><table class="stack">
@@ -238,13 +273,13 @@
 </section>
 
 <section class="view" id="v-reform">
-  <div class="band"><div class="wrap">
+  <div class="band fwb"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
     <h2>修法追踪：让法律跟上现实</h2>
     <p class="lede">涉谋杀的未成年人最早几岁可以进成人法院，各州差别很大。纽约 12 岁是缺口，加州更严，14 和 15 岁几乎不能转。</p>
     <div class="bars" id="bars"></div>
     <p class="note">数字越小，越早可以按成人审。宾州的“谋杀”不算少年违法行为，10 岁以上一律从成人法院开始；佛州经大陪审团起诉不限年龄，这里按 0 画。来源：各州法典，学院 juvenile-law 研究，2026 年 12 月 25 日。</p>
   </div></div>
-  <div class="band soft"><div class="wrap two">
+  <div class="band soft fwb ry"><i class="fw fw-ruyi" aria-hidden="true"></i><div class="wrap two">
     <div>
       <h2>学院的五条诉求</h2>
       <ol class="steps">
@@ -271,30 +306,32 @@
 </section>
 <!-- SUPPORT -->
 <section class="view" id="v-support">
-  <div class="band"><div class="wrap">
-    <h1>这盘棋，<span class="nb">要很多人一起下</span></h1>
-    <p class="lede">最有用的支持，是让多一个人看见。其次是把你知道的写下来，把你会的拿出来。钱排在最后。</p>
-    <div class="give3">
+  <div class="band fwb"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
+    <div class="gtop"><div><h1>这盘棋，<span class="nb">要很多人一起下</span></h1>
+    <p class="lede">最有用的支持，是让多一个人看见。其次是把你知道的写下来，把你会的拿出来。钱排在最后。</p></div><figure class="scn"><img src="./assets/scenes/langqiao.svg" width="1600" height="520" alt="闽浙木拱廊桥" loading="lazy"><figcaption>闽浙木拱廊桥，一根根木头互相撑着，才架得起一座桥</figcaption></figure></div>
+  <div class="give3">
       <div class="paper gbig"><h2>先发给三个人</h2><p>一个家人，一个同事，一位别的族裔的朋友。图片带二维码，一扫就打开。</p>
         <div class="cta"><button class="btn gold" type="button" data-share data-tone="0" data-url="https://asiansstandup.org/" data-title="遇到歧视和暴力，先看这里" data-lead="怎么说、怎么留证据、打给谁，中文写清楚，免费，不用登录。">发给家人</button><button class="btn" type="button" data-share data-tone="1" data-url="https://asiansstandup.org/academy/m07/" data-title="孩子在学校被欺负，家长怎么做" data-lead="给学校的邮件怎么写，孩子当场怎么说，一步一步来。">发家长群</button><button class="btn" type="button" data-share data-tone="3" data-url="https://asiansstandup.org/en/" data-title="What to do when it happens to you" data-lead="What to say, how to save evidence, who to call. Free, no sign-up.">发给孩子，英文版</button></div></div>
       <div class="paper gbig"><h2>写给我们</h2><p>你经历过的，你看到的，我们写错的，都算。不用真名。</p>
         <div class="cta"><a class="btn gold" href="./contribute/">写下我的经历</a><a class="btn" href="./contribute/?k=lead">报一条线索</a><a class="btn" href="./contribute/?k=fix">指出一处错误</a></div></div>
     </div>
   </div></div>
-  <div class="band soft"><div class="wrap">
-    <h2>我们在找这些人</h2>
-    <p class="mute">每个位子坐一个小时也算数。点你能坐的那一个，写一句你能做什么。</p>
+  <div class="band peak"><img class="hsimg" src="./assets/scenes/huangshan.svg" width="1600" height="700" alt="安徽黄山：奇峰、松树和云海" loading="lazy"><div class="wrap"><div class="pkh"><h2>我们在找这些人</h2><p>每个位子坐一个小时也算数。点你能坐的那一个，写一句你能做什么。</p><small class="plc">安徽黄山</small></div>
     <div class="seats"><a class="seat" href="./contribute/?k=help&amp;role=ally"><span class="si" data-ic="crowd"></span><b>每一个亚裔社区的朋友</b><p>韩裔、日裔、菲律宾裔、越南裔、缅甸裔，台湾、新加坡、马来西亚来的，你们的经历也要写进来。</p><small>讲一个你们社区的故事就有用</small></a><a class="seat" href="./contribute/?k=help&amp;role=law"><span class="si" data-ic="scale"></span><b>律师和法律学生</b><p>每个州的期限和条文，需要真正的律师看过一遍。也缺愿意接一次免费咨询的人。</p><small>每月 1 小时就有用</small></a><a class="seat" href="./contribute/?k=help&amp;role=care"><span class="si" data-ic="heart"></span><b>心理咨询师和社工</b><p>创伤和孩子被欺凌的课，需要专业的人把关。</p><small>看一节课就有用</small></a><a class="seat" href="./contribute/?k=help&amp;role=teach"><span class="si" data-ic="school"></span><b>老师和研究者</b><p>校园欺凌、未成年人犯罪、反华法案的来龙去脉，都要做深。</p><small>认一个题目就有用</small></a><a class="seat" href="./contribute/?k=help&amp;role=material"><span class="si" data-ic="book"></span><b>有学习资料的人</b><p>论文、书单、档案、讲座、老照片，凡是能让大家学得更深的，都想要。</p><small>发一个链接就有用</small></a><a class="seat" href="./contribute/?k=help&amp;role=lang"><span class="si" data-ic="pen"></span><b>会两种语言的人</b><p>英文版要像孩子自己说的话。韩语、越南语、他加禄语、缅甸语的求助卡，也等着有人写。</p><small>改一页就有用</small></a><a class="seat" href="./contribute/?k=help&amp;role=media"><span class="si" data-ic="mic"></span><b>记者和自媒体</b><p>把核实过的事讲给更多人听，也帮我们找到漏掉的新闻。</p><small>转一条就有用</small></a><a class="seat" href="./contribute/?k=help&amp;role=tech"><span class="si" data-ic="online"></span><b>工程师和设计师</b><p>让网站更快、更好看，手机上更顺手。</p><small>修一处就有用</small></a><a class="seat" href="./contribute/?k=help&amp;role=org"><span class="si" data-ic="home"></span><b>社区组织、学校和商家</b><p>办一次课，贴一张求助卡，借一间教室。</p><small>一个下午就有用</small></a></div>
   </div></div>
-  <div class="band"><div class="wrap">
-    <h2>没有专长，也有五分钟</h2>
+  <div class="band"><div class="wrap hold"><div>
+    <h2>首尾相连，<span class="nb">合成一个圆</span></h2>
+    <p class="rdp">有同样想法的人，一个接着一个，把反歧视、反暴力这件事做到完满。没有专长也能加进来，五分钟就够：</p>
     <ul class="five"><li>把<a href="./academy/m03/">第 1 课</a>念给家里老人听。</li><li>给<a href="./tracker/#join">你的州议员写一封信</a>。</li><li>帮忙看<a href="./tracker/#cases">事件档案</a>里少了哪一件。</li><li>在<a href="./discuss/">大家讨论</a>里回一句“我也遇到过”。</li></ul>
-    <p class="money">也可以出一点钱，用来付网站和核实的开销：<a href="https://buy.stripe.com/8x26oJ2N8a2x9pv4UE7g403" target="_blank" rel="noopener">$3</a><a href="https://buy.stripe.com/6oUcN72N8caFeJPfzi7g404" target="_blank" rel="noopener">$5</a><a href="https://buy.stripe.com/bJeaEZfzU5Mh317aeY7g405" target="_blank" rel="noopener">$10</a><a href="https://buy.stripe.com/aFafZj0F0gqV45bcn67g406" target="_blank" rel="noopener">$20</a><a href="https://donate.stripe.com/9B67sKbuddBk08I5DP3F600" target="_blank" rel="noopener">自己定金额</a><span>会打开 Stripe 的付款页面。</span></p>
+    <p class="money">也可以出一点钱，用来付网站和核实的开销：<a href="https://buy.stripe.com/8x26oJ2N8a2x9pv4UE7g403" target="_blank" rel="noopener">$3</a><a href="https://buy.stripe.com/6oUcN72N8caFeJPfzi7g404" target="_blank" rel="noopener">$5</a><a href="https://buy.stripe.com/bJeaEZfzU5Mh317aeY7g405" target="_blank" rel="noopener">$10</a><a href="https://buy.stripe.com/aFafZj0F0gqV45bcn67g406" target="_blank" rel="noopener">$20</a><a href="https://donate.stripe.com/9B67sKbuddBk08I5DP3F600" target="_blank" rel="noopener">自己定金额</a><span>会打开 Stripe 的付款页面。</span></p></div>
+    <figure><img src="./assets/patterns/yunlong.svg" width="1248" height="1248" alt="西汉云龙纹漆盘：三条云龙首尾相接，盘成一个圆" loading="lazy"><figcaption>西汉漆盘上的云龙纹，重绘</figcaption></figure>
   </div></div>
 </section>
 
 <section class="view" id="v-about">
-  <div class="band colophon"><div class="wrap">
+  <div class="wen wen-shiliu" aria-hidden="true"></div>
+
+  <div class="band colophon fwb"><i class="fw fw-chan" aria-hidden="true"></i><div class="wrap">
     <h1>关于亚裔挺身学院</h1>
     <p class="intro">这个网站从梁杰财遇害以后开始做。它记下发生过的事，教人怎么应对，也把想出力的人聚到一起。它从中文写起，但为在美国的每一个亚裔而做：只要有人因为你的长相欺负你，这里就有你的位置。内容由人和 AI 一起整理，每一条都要能查到出处。</p>
     <dl class="facts4"><div><dt>怎么核实</dt><dd>公开页面只放官方文件，或两个独立可靠来源印证过的事。只有一个来源的，只计数，不展示。</dd></div><div><dt>保护谁</dt><dd>未成年人和私人不写姓名、照片、学校、住处和账号。</dd></div><div><dt>代表谁</dt><dd>中国人不代表中国政府的任何观点，本站也不替任何政府说话。</dd></div><div><dt>错了怎么办</dt><dd>公开改，留编号。<a href="./contribute/?k=fix">告诉我们哪里错了</a>。</dd></div></dl>
@@ -350,7 +387,7 @@
  fetch("./tracker/data/daily.json").then(r=>r.json()).then(j=>{$("td-asof").textContent="更新到 "+j.as_of;const e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));$("td-news").innerHTML=(j.cards||[]).slice(0,3).map(c=>`<a class="tc" href="./tracker/${c.go&&c.go[0]==="#"?c.go:"#today"}">${Pic.fig(c)}<div class="tb">${c.big?`<div class="num">${e(c.big)}</div>`:""}<h3>${e(c.ti)}</h3><p>${e(c.tx)}</p></div></a>`).join("")}).catch(()=>{$("td-asof").textContent="今天的更新没读到，请直接打开追踪页。"});
  document.querySelectorAll("[data-cal]").forEach(a=>a.insertAdjacentHTML("afterbegin",Pic.fig({cal:a.dataset.cal,ic:a.dataset.ic,side:"n"})));
  new IntersectionObserver(e=>document.body.classList.toggle("atop",e[0].isIntersecting),{threshold:.35}).observe(document.querySelector(".fs"));
- Tiles.build($("hb"),"span");$("hb").querySelector(".gap").textContent="上面是加拿大，下面是美国";
+ Tiles.build($("hb"),"span");Tiles.build($("gb"),"span");const G=Object.fromEntries([...document.querySelectorAll("#gb [data-c]")].map(e=>[e.dataset.c,e]));$("hb").querySelector(".gap").textContent="上面是加拿大，下面是美国";
  fetch("./tracker/data/duel.json").then(r=>r.json()).then(j=>{
   // 每个州省第一次有核实行动的那天，就是落子的日子；日期柱往上是行动，往下的红点是已核实的仇恨事件
   const S="2026-11-25",st={},days=[],by={};for(let x=new Date(S+"T12:00Z"),e=new Date(j.asof+"T12:00Z");x<=e;x.setUTCDate(x.getUTCDate()+1)){const k=x.toISOString().slice(0,10);days.push(k);by[k]={a:0,h:0}}
@@ -358,7 +395,7 @@
   const T=[...document.querySelectorAll("#hb [data-c]")].filter(e=>st[e.dataset.c]),mx=Math.max(...days.map(d=>by[d].a)),pk=days.find(d=>by[d].a===mx),cn=d=>+d.slice(5,7)+" 月 "+ +d.slice(8)+" 日";
   $("fdays").innerHTML=days.map((d,i)=>`<i style="--h:${by[d].a/mx}" data-i="${i}"${by[d].a?"":' class="z"'}><u></u><s>${"<b></b>".repeat(by[d].h)}</s></i>`).join("")+`<em style="left:0">11 月 25 日</em><em class="pk" style="left:${(days.indexOf(pk)+.5)/days.length*100}%">${cn(pk)}，${mx} 场</em><em style="right:0">${cn(j.asof)}</em>`;
   const bars=[...$("fdays").querySelectorAll("[data-i]")],N=T.filter(e=>st[e.dataset.c].v).length;
-  const at=(k,end)=>{let n=0;const day=days[k];T.forEach(e=>{const x=st[e.dataset.c],on=x.v&&x.v<=day;if(on)n++;e.classList.toggle("v",!!on);e.classList.toggle("p",end&&!x.v&&x.p>0);const h=x.h.filter(d=>d<=day).length;let b=e.querySelector("b");if(h){if(!b)e.append(b=document.createElement("b"));b.textContent=h}else if(b)b.remove()});bars.forEach((b,i)=>b.classList.toggle("on",i<=k));$("fn").textContent=n};
+  const at=(k,end)=>{let n=0;const day=days[k];T.forEach(e=>{const x=st[e.dataset.c],on=x.v&&x.v<=day;if(on)n++;e.classList.toggle("v",!!on);e.classList.toggle("p",end&&!x.v&&x.p>0);G[e.dataset.c].classList.toggle("v",!!on);const h=x.h.filter(d=>d<=day).length;let b=e.querySelector("b");if(h){if(!b)e.append(b=document.createElement("b"));b.textContent=h}else if(b)b.remove()});bars.forEach((b,i)=>b.classList.toggle("on",i<=k));$("fn").textContent=n};
   let tm=0;const play=()=>{clearInterval(tm);let k=0;at(0,false);tm=setInterval(()=>{k++;at(k,k>=days.length-1);if(k>=days.length-1)clearInterval(tm)},95)};
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;let seen=calm;try{seen=seen||sessionStorage.getItem("asu-play");sessionStorage.setItem("asu-play","1")}catch{}
   at(days.length-1,true);$("fn").textContent=N;if(!calm){$("fplay").hidden=false;$("fplay").onclick=play}
@@ -417,5 +454,7 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.count
 <script defer src="./assets/chatbot.js?v=1226n"></script>
 <script src="./assets/share.js?v=1226n" defer></script>
 <script src="./assets/ui.js?v=1226n" defer></script>
+<script src="./assets/design.js"></script><script src="./assets/merge.js"></script>
+<script src="./assets/bells.js"></script><script src="./assets/beasts.js"></script><script src="./assets/learn.js?v=1226n"></script>
 </body>
 </html>
