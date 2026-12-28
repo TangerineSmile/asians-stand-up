@@ -70,6 +70,8 @@
   }
   function draw(){
     const rs=D.items.filter(match).sort((a,b)=>(zh?0:(b.en||0)-(a.en||0))||TYPES.indexOf(a.type)-TYPES.indexOf(b.type));
+    // 课里点名的那几条排最前
+    const top=st.page&&(byId['PAGE-'+st.page]||{}).top; if(top){const w=i=>(top.indexOf(i.id)+1)||99;rs.sort((a,b)=>w(a)-w(b))}
     $('#count').textContent=zh
       ?((st.q&&!ALLdone?'正在载入全部内容来搜索… ':'')+`找到 ${rs.length} 条`+(st.q?`，搜的是“${st.q}”`:''))
       :((st.q&&!ALLdone?'Loading full index to search… ':'')+`${rs.length} ${rs.length===1?'entry':'entries'} found`+(st.q?` for “${st.q}”`:''));
@@ -84,7 +86,7 @@
   document.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||d.dataset.c===undefined)return;const id=d.dataset.id;
     loadChunk(+d.dataset.c).then(()=>{const sec=document.getElementById(id);if(!sec)return;sec.outerHTML=card(byId[id]);const n=document.getElementById(id);const nd=n&&n.querySelector('details');if(nd)nd.open=true})},true);
   Promise.all([fetch(BASE+'kb-index.json?v=1228m').then(r=>r.json()),zh?null:fetch(BASE+'en/manifest.json').then(r=>r.json()).catch(()=>null)]).then(async([d,m])=>{
-    D=d; d.items.forEach(i=>byId[i.id]=i); if(m)EN=m; if(!zh&&EN.ready.length){await enTitles();const n=$('#kb-lang');if(n){if(EN.ready.length>=EN.all.length)n.remove();else n.textContent='We are translating every entry into English. Translated entries come first; the rest are still in Chinese.'}} d.topics.forEach(t=>TZ[t.id]=zh?t.zh:(TOPIC_EN[t.id]||t.zh));
+    D=d; d.items.forEach(i=>{byId[i.id]=i;if(!zh&&i.te)i.title=i.te}); if(m)EN=m; if(!zh&&EN.ready.length){await enTitles();const n=$('#kb-lang');if(n){if(EN.ready.length>=EN.all.length)n.remove();else n.textContent='We are translating every entry into English. Translated entries come first; the rest are still in Chinese.'}} d.topics.forEach(t=>TZ[t.id]=zh?t.zh:(TOPIC_EN[t.id]||t.zh));
     chips($('#f-topic'),d.topics.map(t=>[t.id,TZ[t.id]]),'topic');
     chips($('#f-type'),TYPES.filter(t=>d.items.some(i=>i.type===t)).map(t=>[t,tr(TYPE_EN,t)]),'type');
     d.audiences.forEach(a=>$('#f-aud').insertAdjacentHTML('beforeend',`<option value="${esc(a)}">${esc(tr(AUD_EN,a))}</option>`));
