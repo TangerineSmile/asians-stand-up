@@ -66,3 +66,24 @@
  html[lang^=en] .top .brand{font-size:0}
 }
 @media print{.art main :is(.lesson,.zhi){background:none!important}}
+
+/* ===== 收色：文章页同一种宣纸底；底纹只在页面上头极淡露一段，往下像雾一样化进纸里；锦边收窄且淡化，只留团花一样醒目 ===== */
+html:root:root:has(>body.art:not(.art-kqg)){--bg:#FAF7EF;--soft:#F3EEE1;--deep:#EBE4D3;--line:#ddd6c4;--gold:#2F6B5B;--link:#2F6B5B;--accent:#2F6B5B}
+.art-yun{--pb:#F5F2E8;--pl:#ddd5c2}.art-kq{--pb:#F6F1E5;--pl:#ddd3bd}.art-ren{--pb:#FAF6EA;--pl:#e2d8c0}.art-mei{--pb:#FBF8EE;--pl:#ded6c2}.art-tuan{--pb:#F2F2E7;--pl:#dbd4bd}.art-jihe{--pb:#F8F4E9;--pl:#ded5c1}.art-suo{--pb:#F0F1E8;--pl:#d3d5c6}
+.art main{--sw:10px;background:linear-gradient(rgba(250,247,239,.62),var(--pb) 480px),var(--pb) var(--pu) 50% var(--py,0px)/var(--ps) auto}
+.art.art-kqg main{background:linear-gradient(rgba(239,241,240,.55),var(--pb) 480px),var(--pb) var(--pu) 50% var(--py,0px)/var(--ps) auto}
+.art[class*=zm-] main :is(.lesson,.zhi,.band:first-child>.wrap)>:first-child::before{width:104px;height:104px;opacity:.88}
+.art :is(.lesson,.zhi) .tldr.tldr{background:var(--soft)}
+.zb-juancao main .lesson.lesson{background-size:auto 36px,auto;padding-top:96px}.zb-guaizi main .lesson.lesson{background-size:auto 34px,auto;padding-top:96px}
+.art .lesson>.pager{background-size:auto 14px}
+.zt-shuixiang main .lesson.lesson::after,.zt-lijiang main .lesson.lesson::after{content:"";display:block;position:absolute;border:0;inset:0 0 auto var(--sw);height:calc(var(--zh) + 2px);background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.38) 45%,#fff);pointer-events:none}
+.zt-shuixiang main .lesson.lesson,.zt-lijiang main .lesson.lesson{position:relative}
+@media(max-width:720px){.art main{--sw:0px;background:linear-gradient(rgba(250,247,239,.65),var(--pb) 340px),var(--pb) var(--pu) 50% var(--py,0px)/var(--ps) auto}
+ .art.art-kqg main{background:linear-gradient(rgba(239,241,240,.6),var(--pb) 340px),var(--pb) var(--pu) 50% var(--py,0px)/var(--ps) auto}
+ .art[class*=zm-] main .lesson>h1::before{opacity:.88}.art[class*=zm-] main :is(.lesson,.zhi,.band:first-child>.wrap)>:first-child::before{width:64px;height:64px}
+ .zb-juancao main .lesson.lesson,.zb-guaizi main .lesson.lesson{padding-top:60px;background-size:auto 30px,auto}
+ :is(.zs-chan,.zs-qiequ,.zs-hui,.zs-fangsheng,.zs-suozi,.zs-shiliu,.zs-suocai) main :is(.lesson.lesson,.zhi.zhi){background-size:auto 12px,auto}
+ .art main,.art main .band.band,.art .lesson.lesson,.art .zhi,.art .wrap{box-sizing:border-box!important;max-width:100%!important;width:100%!important;min-width:0!important}
+ .art .lesson.lesson :is(p,li,h1,h2,h3,div,figure,img,code){max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+ .art .mist,.art .two{grid-template-columns:minmax(0,1fr)!important}
+}

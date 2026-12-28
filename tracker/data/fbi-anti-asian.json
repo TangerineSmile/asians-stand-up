@@ -1,0 +1,14 @@
+{
+  "source": "FBI 犯罪数据网站 (https://cde.ucr.cjis.gov/) 原始数据",
+  "note": "案件数包含同时有别种偏见的案子；占比只算年龄有记录的加害者；警察局自愿上报，每年上报的单位不一样。",
+  "updated": "2026-12-28",
+  "years": [
+    { "year": 2019, "incidents": 199, "minor_anti_asian_pct": 23.3, "minor_all_hate_pct": 17.1 },
+    { "year": 2020, "incidents": 358, "minor_anti_asian_pct": 13.4, "minor_all_hate_pct": 12.2 },
+    { "year": 2021, "incidents": 781, "minor_anti_asian_pct": 9.8, "minor_all_hate_pct": 15.5 },
+    { "year": 2022, "incidents": 531, "minor_anti_asian_pct": 15.8, "minor_all_hate_pct": 19.4 },
+    { "year": 2023, "incidents": 442, "minor_anti_asian_pct": 15.4, "minor_all_hate_pct": 22.2 },
+    { "year": 2024, "incidents": 403, "minor_anti_asian_pct": 17.1, "minor_all_hate_pct": 21.3 },
+    { "year": 2025, "incidents": 357, "minor_anti_asian_pct": 21.6, "minor_all_hate_pct": 17.0 }
+  ]
+}

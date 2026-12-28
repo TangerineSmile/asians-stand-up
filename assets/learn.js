@@ -20,7 +20,10 @@
     const paint = () => {
       herd(); const n = doneN(), d = get(), last = A.filter(([s]) => d[s]?.p && !d[s].done).sort((a, b) => d[b[0]].at - d[a[0]].at)[0], nx = last || next("") || A[0], i = A.indexOf(nx), go = $("#goon");
       $("#howfar").textContent = n === 11 ? "十一只都点亮了。现在可以去教别人。" : n || last ? `已经点亮 ${n} 只，还有 ${11 - n} 只在等你。` : "还没点亮。学完第 1 课，先点亮青龙。";
-      $("#prize").innerHTML = BST.coin(i) + `<figcaption><b>${BST.name(i)}</b><span>${BST.say(i)}</span><span>学完第${"一二三四五六七八九十"[i] || "十一"}课，点亮它</span></figcaption>`;
+      const pz = $("#prize");
+      if (pz) pz.innerHTML = BST.coin(i) + `<figcaption><b>${BST.name(i)}</b><span>${BST.say(i)}</span><span>学完第${"一二三四五六七八九十"[i] || "十一"}课，点亮它</span></figcaption>`;
+      const pm = $("#prize-mini");
+      if (pm) pm.innerHTML = `<span class="pm-ic" aria-hidden="true">${BST.coin(i)}</span><span>学完一课点亮一只：下一只是<b>${BST.name(i)}</b>（第 ${i + 1} 课）</span>`;
       go.href = url(nx[0]) + (last && d[nx[0]].h ? "#" + encodeURIComponent(d[nx[0]].h) : ""); go.textContent = last ? `接着学第 ${i + 1} 课：${d[nx[0]].t || nx[1]}` : n === 11 ? "再看一遍第 1 课" : `从第 ${i + 1} 课开始`;
       all("[data-lesson]").forEach(e => { const x = st(e.dataset.lesson); e.classList.toggle("done", !!x.done); const s = e.querySelector(".st0"); if (s) s.textContent = x.done ? "学完了" : x.p ? `读到 ${x.p}%` : ""; });
       $("#wipe").hidden = !Object.keys(d).length;
