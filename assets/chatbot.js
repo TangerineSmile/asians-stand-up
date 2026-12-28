@@ -9,6 +9,8 @@
   const root = new URL('..', document.currentScript.src);
   const pageZh = !/^en/i.test(document.documentElement.lang || 'zh');
   const href = p => new URL(p, root).href;
+  // 中英文页面一一对应：英文就在前面加 en/
+  const loc = (p, zh) => zh ? p : 'en/' + p, bareP = p => p.replace(/^en\//, '');
   const isZh = s => /[\u3400-\u9fff]/.test(s);
 
   /* ---------- 判断 ---------- */
@@ -62,7 +64,7 @@
     soft: 'If anyone is in danger now, call 911 first. If you or someone near you is thinking about suicide, call or text 988.', lawyer: 'Please contact a licensed lawyer or legal aid first, before you decide, sign, or answer questions. What follows is general information only.',
     verdict: 'Whether you have a case, whether something counts as a hate crime, and how it would turn out are questions for a lawyer who knows your facts. I can\'t decide that for you. Here is where this site explains the general rules.',
     none: 'I could not find this on the website, and I don\'t want to guess. Try asking another way, or see the numbers under Get help.',
-    help: 'Get help and phone numbers', rel: 'Pages on this topic. Most are in Chinese; the "what to say" pages include English lines.', near: 'Closest passages on this site:', more: 'Read the page', law: s => `${s} law page (in Chinese)`,
+    help: 'Get help and phone numbers', rel: 'Pages on this topic:', near: 'Closest passages on this site:', more: 'Read the page', law: s => `${s} law page`,
     askLimit: 'Deadlines and amounts depend on three things. Missing any one can make the answer wrong. Please choose:',
     st: 'State', other: 'Another state', when: 'Date it happened', who: 'Who was affected', whos: ['An adult', 'A child under 18', 'A family member of a victim'], go: 'See general deadlines',
     need: 'Please fill in all three.', due: 'Matters like this usually have deadlines, and some are short. They depend on the state, the date, and who was affected.', dueGo: 'What are the deadlines?',
@@ -110,13 +112,13 @@
   // 问的是网站上的某个地方：直接给链接
   const PLACES = [
     [/翻译|说我的语言|我的语言|(韩|越南|缅甸|泰|老挝|高棉|他加禄|菲律宾|印尼|马来)(语|文).{0,6}(帮助|电话|服务|资料)|interpret(er|ation)|translator|(in|speak|speaks) (my|our) language|help in (korean|vietnamese|tagalog|burmese|khmer|lao|thai|hmong|hindi|japanese)/i, '#help', '紧急求助：点你的语言，要翻译', 'Ask for an interpreter in your language', 'en/#help'],
-    [/(哪些|什么|有没有|找).{0,8}(组织|社团|协会)|community (group|organi[sz]ation)s?|organi[sz]ations? (for|that)/i, '#resources', '按社区找组织', 'Groups by community', '#resources'],
-    [/捐款|捐钱|赞助|支持你们|donat|support (you|the site)/i, '#support', '支持我们', 'Support us (in Chinese)'],
-    [/投稿|讲我的故事|分享经历|submit|share my story/i, 'contribute/', '投稿和纠错', 'Contribute (in Chinese)'],
-    [/视频|\bvideos?\b/i, 'videos/', '视频库', 'Video library (in Chinese)'],
-    [/梁杰财|梁案|\bliang\b/i, 'tracker/', '案件追踪', 'Case tracker', 'tracker/en/']
+    [/(哪些|什么|有没有|找).{0,8}(组织|社团|协会)|community (group|organi[sz]ation)s?|organi[sz]ations? (for|that)/i, '#resources', '按社区找组织', 'Groups by community'],
+    [/捐款|捐钱|赞助|支持你们|donat|support (you|the site)/i, '#support', '支持我们', 'Support us'],
+    [/投稿|讲我的故事|分享经历|submit|share my story/i, 'contribute/', '投稿和纠错', 'Contribute'],
+    [/视频|\bvideos?\b/i, 'videos/', '视频库', 'Video library'],
+    [/梁杰财|梁案|\bliang\b/i, 'tracker/', '案件追踪', 'Case tracker']
   ];
-  const places = (q, zh) => PLACES.filter(x => x[0].test(q)).map(x => [zh ? x[1] : x[4] || x[1], x[zh ? 2 : 3]]);
+  const places = (q, zh) => PLACES.filter(x => x[0].test(q)).map(x => [loc(x[1], zh), x[zh ? 2 : 3]]);
 
   /* ---------- 查本站内容 ---------- */
   const STOP = new Set('the a an and or but of to in on at for with is are was were be been it this that i my me you your he she they we do did does have has had what how can could should would if so as from by not no about when who which there their them our us am will'.split(' '));
@@ -161,7 +163,7 @@
     const xml = await fetch(href('sitemap.xml')).then(r => r.ok ? r.text() : '').catch(() => '');
     const found = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => { try { return new URL(m[1]).pathname.replace(/^\/asians-stand-up\//, '').replace(/^\//, ''); } catch { return null; } }).filter(p => p !== null);
     if (found.length) paths = [...new Set(found)];
-    paths = paths.filter(p => /^(en\/|tracker\/en\/)/.test(p) !== zh && !SKIP.test(p)).slice(0, 120);
+    paths = paths.filter(p => /^(en\/|tracker\/en\/)/.test(p) !== zh && !SKIP.test(bareP(p))).slice(0, 120);
     const items = [];
     await Promise.all(paths.map(async p => {
       try {
@@ -184,13 +186,13 @@
   async function find(q, st, zh, lawOnly) {
     const {items, df, avg} = await load(zh), n = items.length, ws = [...new Set(toks(widen(q)))], own = new Set(toks(q)), used = {}, pick = topic(q).map(x => x[0]);
     return items.map(x => {
-      const law = /^law\/(\w+)\//.exec(x.p);
-      if (law && law[1] !== st && !(law[1] === 'tx' && pick.includes(x.p))) return {x, s: 0};          // 没说是哪个州，或说的是别的州，就不拿州法律来答
+      const kp = bareP(x.p), law = /^law\/(\w+)\//.exec(kp);
+      if (law && law[1] !== st && !(law[1] === 'tx' && pick.includes(kp))) return {x, s: 0};          // 没说是哪个州，或说的是别的州，就不拿州法律来答
       if (lawOnly && !law) return {x, s: 0};
       let s = 0, hit = 0;
       for (const w of ws) { const f = x.t[w]; if (f) { s += (own.has(w) ? 1 : .5) * Math.log(1 + (n - df[w] + .5) / (df[w] + .5)) * f * 2.2 / (f + 1.2 * (.25 + .75 * x.len / avg)); if (own.has(w)) hit++; } }
       if (!hit) s = 0; if (law) s *= 1.3; if (THIN.test(x.h)) s *= .3; if (x.h === x.title || !x.h) s *= .6;
-      const at = pick.indexOf(x.p); if (at >= 0) s *= 3.2 - at * .3; else if (pick.length && !law) s *= .7;
+      const at = pick.indexOf(kp); if (at >= 0) s *= 3.2 - at * .3; else if (pick.length && !law) s *= .7;
       return {x, s};
     }).filter(r => r.s > (zh ? 8 : 5)).sort((a, b) => b.s - a.s).filter(r => (used[r.x.p] = (used[r.x.p] || 0) + 1) <= (lawOnly ? 3 : 1)).slice(0, 4).map(r => r.x);
   }
@@ -272,7 +274,7 @@
   const hide = h => { const a = h.x.split(/(?<=[。；¦])|(?<=\.\s)/), b = a.filter(x => !DUE.test(x)); return b.length === a.length ? h : {...h, x: b.join('').trim(), due: true}; };
   const quote = (h, zh, cut = zh ? 220 : 420) => { return el('div', {className: 'asu-q'}, link(h.p + (h.id ? '#' + encodeURIComponent(h.id) : ''), h.title + (h.h && h.h !== h.title ? (zh ? '：' : ': ') + h.h : '')), P((h.x.slice(0, cut) + (h.x.length > cut ? '…' : '')).replace(/\s*¦[\s¦]*/g, '\n').trim())); };
   const help = (zh, t) => el('p', {}, link(zh ? '#help' : 'en/#help', t.help));
-  const related = (q, zh, t, hits) => { const a = topic(q).filter(x => !hits.some(h => h.p === x[0])); return a.length ? [P(t.rel), el('ul', {}, ...a.map(x => el('li', {}, link(x[0], x[zh ? 1 : 2]))))] : []; };
+  const related = (q, zh, t, hits) => { const a = topic(q).filter(x => !hits.some(h => bareP(h.p) === x[0])); return a.length ? [P(t.rel), el('ul', {}, ...a.map(x => el('li', {}, link(loc(x[0], zh), x[zh ? 1 : 2]))))] : []; };
   const seen = d => { const e = (d.previousElementSibling?.classList.contains('asu-u') ? d.previousElementSibling : d); msgs.scrollTop += e.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 12; };
   const tries = zh => el('div', {className: 'asu-try'}, ...TRY[zh ? 0 : 1].map(x => el('button', {type: 'button', textContent: x, onclick: () => send(x)})));
   let state = '', consent = '', busy = false;
@@ -289,7 +291,7 @@
       try {
         // 州法律页目前只有中文。英文提问只给链接，不自己翻译期限。
         const hits = zh ? (await find(q + ' 期限 期限总表 投诉 起诉 补偿', st, true, true)).filter(h => /期限|路|投诉|补偿|学校/.test(h.h)) : [];
-        d.replaceChildren(...[P(t.limit(name)), old ? P(t.late) : null, W.value === '2' ? P(t.child) : null, ...hits.slice(0, 2).map(h => quote(h, zh, 420)), el('p', {}, link(`law/${st}/`, t.law(name))), P(t.end, 'asu-end')].filter(Boolean));
+        d.replaceChildren(...[P(t.limit(name)), old ? P(t.late) : null, W.value === '2' ? P(t.child) : null, ...hits.slice(0, 2).map(h => quote(h, zh, 420)), el('p', {}, link(loc(`law/${st}/`, zh), t.law(name))), P(t.end, 'asu-end')].filter(Boolean));
       } catch { d.replaceChildren(P(t.fail)); }
       seen(d);
     };
@@ -308,11 +310,11 @@
     if (c) { const z = zh || (pageZh && c === 'hi'); seen(add(...[P(SAY[c][z ? 0 : 1]), z && !zh ? P('You can also ask in English.') : null, c === 'thanks' ? null : tries(z)].filter(Boolean))); return; }
     const go = places(q, zh).map(x => el('p', {}, link(x[0], x[1])));
     state = stateIn(q) || state;
-    if (IDENT.test(q) && !LIMIT.test(q) && !LAWYER.test(q) && !/打|推|踢|开除|解雇|辞退|赶|威胁|跟踪|不让|不准|拒绝|学校|老师|同学|公司|老板|同事|房东|警察|school|teacher|boss|landlord|police|\b(hit|push|kick|fire|attack|threat|follow|evict)/i.test(q)) { seen(add(...SAYID(zh).map(x => P(x)), el('p', {}, link('scenarios/china-proxy/', zh ? '这种场合怎么说' : 'What to say in this situation')), P(t.end, 'asu-end'))); return; }
+    if (IDENT.test(q) && !LIMIT.test(q) && !LAWYER.test(q) && !/打|推|踢|开除|解雇|辞退|赶|威胁|跟踪|不让|不准|拒绝|学校|老师|同学|公司|老板|同事|房东|警察|school|teacher|boss|landlord|police|\b(hit|push|kick|fire|attack|threat|follow|evict)/i.test(q)) { seen(add(...SAYID(zh).map(x => P(x)), el('p', {}, link(loc('scenarios/china-proxy/', zh), zh ? '这种场合怎么说' : 'What to say in this situation')), P(t.end, 'asu-end'))); return; }
     if (LIMIT.test(q)) { const d = add(...[P(t.soft, 'asu-soft'), LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null, P(t.askLimit), limitForm(q, zh, t), P(t.end, 'asu-end')].filter(Boolean)); seen(d); return; }
     const d = add(P(t.busy)); seen(d);
     try {
-      const hits = (await find(q, state, zh)).filter(h => !/期限/.test(h.h)).map(hide).filter(h => h.x.replace(/[¦\s]/g, '').length > 20), due = hits.some(h => h.due) || /投诉|起诉|补偿|申请|complain|sue|compensat|appl(y|ication)/i.test(q);
+      const hits = (await find(q, state, zh)).filter(h => !/期限|deadline|time limit/i.test(h.h)).map(hide).filter(h => h.x.replace(/[¦\s]/g, '').length > 20), due = hits.some(h => h.due) || /投诉|起诉|补偿|申请|complain|sue|compensat|appl(y|ication)/i.test(q);
       const top = [P(t.soft, 'asu-soft'), LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null].filter(Boolean);
       if (!hits.length) {
         const rel = related(q, zh, t, []); let gen = '';
@@ -328,6 +330,6 @@
   const send = async q => { if (!q || busy) return; busy = true; input.value = ''; try { await answer(q); } finally { busy = false; } };
   form.onsubmit = e => { e.preventDefault(); send(input.value.trim()); };
   document.querySelectorAll('[data-ask]').forEach(b => b.onclick = () => { box.scrollIntoView({block: 'nearest'}); send(b.textContent.trim()); });
-  add(P(pageZh ? '你好。可以问求助、学校欺负、报警、投诉这些事。我从本站找资料给你看，每条都有原文链接。' : 'Hi. You can ask about getting help, school bullying, reporting to police, or filing complaints. I look things up on this site and link every source. Most detailed pages are in Chinese for now.'), tries(pageZh));
+  add(P(pageZh ? '你好。可以问求助、学校欺负、报警、投诉这些事。我从本站找资料给你看，每条都有原文链接。' : 'Hi. You can ask about getting help, school bullying, reporting to police, or filing complaints. I look things up on this site and link every source.'), tries(pageZh));
   if (/[?&]asutest\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__asu = {urgent, norm, hide, find, topic, scrub, checkAI, checkGeneral, IDENT, places, answer, LAWYER, LIMIT, VERDICT, stateIn}; // 只在本机测试时开放
 })();
