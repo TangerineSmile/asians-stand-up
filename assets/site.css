@@ -540,3 +540,5 @@ footer .cite{display:none}footer.band{padding-block:22px;font-size:13.5px}
 #v-home .four4 .tb p{display:block}.four4{grid-template-columns:minmax(0,1fr)}.four4 .tc>.pic{padding-top:30px}
 .lgs{gap:6px}.lgs button{padding:6px 12px;font-size:15px}.ogs{grid-template-columns:1fr 1fr;gap:8px}.og{padding:12px 13px}.og b{font-size:16.5px}.og span{font-size:14px}.og small{font-size:13px}
 }
+.mailbox{border:1px solid var(--line);border-left:3px solid #b08d4a;border-radius:3px;background:#fbf6ea;padding:18px 20px;margin:16px 0}
+.mailbox h3{margin:0 0 6px}.mailbox .tk-act{display:flex;flex-wrap:wrap;gap:10px}.mailbox [role=status]:empty{display:none}.mailaddr{display:block;font-size:min(1em,4.1vw);overflow-wrap:anywhere;user-select:all}
