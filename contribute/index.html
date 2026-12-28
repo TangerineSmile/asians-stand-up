@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://asiansstandup.org/assets/share-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<link rel="stylesheet" href="../assets/site.css?v=1226n">
+<link rel="stylesheet" href="../assets/site.css?v=1228m">
 <link rel="stylesheet" href="../assets/design.css">
 <link rel="stylesheet" href="../assets/merge.css">
 <link rel="stylesheet" href="../assets/beasts.css">
@@ -44,7 +44,7 @@
    <button type="button" data-k="fix"><span class="ki" data-ic="scale"></span><b>指出一处错误</b><small>哪一页，哪一句</small></button>
   </div>
   <form class="form letter" id="form">
-   <p id="off" class="tk-empty">投稿通道还没开通，现在写的只存在你自己的浏览器里，开通后回到这一页就能发。</p>
+   <p id="off" class="tk-empty">投稿已经开放。写好后点“发给我们”，会帮你填好一封邮件，寄到 <a href="mailto:asiansstandup.org@gmail.com">asiansstandup.org@gmail.com</a>。也可以直接写信到这个邮箱。没寄出之前，内容只在你自己的浏览器里。</p>
    <label data-for="help">你是哪一种<select name="role"><option value="">选一个</option><option value="law">律师和法律学生</option><option value="care">心理咨询师和社工</option><option value="teach">老师和研究者</option><option value="material">有学习资料的人</option><option value="ally">每一个亚裔社区的朋友</option><option value="lang">会两种语言的人</option><option value="media">记者和自媒体</option><option value="tech">工程师和设计师</option><option value="org">社区组织、学校和商家</option><option value="other">别的</option></select></label>
    <label><span id="lb">发生了什么</span><textarea name="body" rows="7" maxlength="6000" required></textarea></label>
    <label data-for="lead help fix">链接（可以不填）<input name="url" inputmode="url" maxlength="600" autocomplete="off" placeholder="https://"></label>
@@ -60,7 +60,7 @@
     <label class="ck"><input type="radio" name="age" value="13-17">13 到 17 岁</label>
     <label class="ck"><input type="radio" name="age" value="under13">13 岁以下</label>
     <p id="u13" class="note" hidden>请让爸爸妈妈或信得过的大人来写，这样能保护你。现在很难受，可以打电话或发短信给 988。</p>
-    <p id="teen" class="note" hidden>你可以写。请不要留联系方式，也不要写学校名字。最好让一个信得过的大人知道这件事。</p>
+    <p id="teen" class="note" hidden>你可以写。请不要写学校名字。邮件会带上你的邮箱地址，最好请一个信得过的大人帮你寄。</p>
    </fieldset>
    <fieldset data-for="story"><legend>可以公开到什么程度</legend>
     <label class="ck"><input type="radio" name="consent" value="stats" required>只算进数字，不公开内容</label>
@@ -68,10 +68,10 @@
     <label class="ck"><input type="radio" name="consent" value="contact">公开之前先联系我</label>
    </fieldset>
    <label class="ck" data-for="help"><input type="checkbox" name="adult" value="yes" required>我满 18 岁</label>
-   <label id="ct" hidden>怎么联系你（不会公开）<input name="contact" maxlength="120" autocomplete="off"></label>
+   <label id="ct" hidden>怎么联系你（不会公开，不写就回到你的邮箱）<input name="contact" maxlength="120" autocomplete="off"></label>
    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
    <label class="ck"><input type="checkbox" name="agree" required>我没有写任何人的真名、学校、住址，也没有写未成年人的身份信息。新闻里已经公开的成年人除外。</label>
-   <p class="tk-act"><button class="btn gold" type="submit">存成草稿</button><button class="btn" type="button" id="look">先看一眼</button><button class="btn" type="button" id="cp">复制全文</button><button class="btn" type="button" id="wipe">删掉草稿</button><span role="status"></span></p>
+   <p class="tk-act"><button class="btn gold" type="submit">发给我们</button><button class="btn" type="button" id="look">先看一眼</button><button class="btn" type="button" id="cp">复制全文</button><button class="btn" type="button" id="wipe">删掉草稿</button><span role="status"></span></p>
    <div class="prev" id="prev" hidden></div>
   </form>
  </div></div>
@@ -81,7 +81,7 @@
    <li><div><b>有人读</b>去掉能认出你或对方的细节。</div></li>
    <li><div><b>问你</b>选了“先联系我”的，你点头才公开。</div></li>
    <li><div><b>放上来</b>经历放在<a href="../stories/">亲历案例</a>，标明“据当事人说”，不算进核实过的事件数字。</div></li>
-   <li><div><b>随时能撤</b>凭编号要求修改或撤下。</div></li>
+   <li><div><b>随时能撤</b>回复同一封邮件，就能要求修改或撤下。</div></li>
   </ol>
   <p class="note">先把证据存好：视频和照片存两份，写下时间、地点、原话、谁在场。做法见<a href="../academy/m04/">取证和报警</a>，期限见<a href="../facts/">期限和电话</a>。</p>
  </div></div>
@@ -93,8 +93,8 @@
   <div class="cite"><span>引用本页：</span><code>亚裔挺身学院.《写下你的经历》. 更新于 2026-12-26. https://asiansstandup.org/contribute/</code></div>
 </div></footer>
 <script src="../assets/pic.js?v=1226n"></script>
-<script src="../assets/api.js?v=1228e"></script>
-<script src="../assets/story.js?v=1226n"></script>
+<script src="../assets/api.js?v=1228m"></script>
+<script src="../assets/story.js?v=1228m"></script>
 <script src="../assets/share.js?v=1226n" defer></script>
 <script src="../assets/ui.js?v=1226n" defer></script>
 <script src="../assets/design.js" defer></script>
