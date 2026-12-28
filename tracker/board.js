@@ -222,6 +222,11 @@ window.Board = function (D, h) {
     S.mode = "map"; S.layer = "past"; S.sel = "CA";
     const io = new IntersectionObserver(a => { if (a.some(x => x.isIntersecting)) { io.disconnect(); setTimeout(() => { if (!timer && S.layer === "past") run(); }, 700); } }, {threshold: .5}); io.observe($("mapbox"));
   }
+  document.querySelectorAll("[data-play-years]").forEach(btn => btn.addEventListener("click", () => {
+    stop(); S.mode = "map"; S.layer = "past"; S.ev = S.city = null; S.sel = "CA"; paint();
+    const m = $("map"); if (m) m.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    setTimeout(() => { if (!timer && S.layer === "past") run(); }, 380);
+  }));
 
   /* 事件档案：一张表 */
   const tr = /地铁|公交|Caltrain|MBTA|D 线|车站|站台|列车|subway|transit|\bbus\b|station|platform|train\b/i;
