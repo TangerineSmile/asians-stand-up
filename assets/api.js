@@ -2,7 +2,7 @@
    空字符串 = 后台还没接上，页面会明说，不会假装发出去了。本机预览自动用 /api。 */
 window.Site = (() => {
   "use strict";
-  const SITE_API = "";
+  const SITE_API = "", MAIL = "asiansstandup.org@gmail.com";
   const ROOT = new URL("../", document.currentScript.src), zh = document.documentElement.lang.startsWith("zh");
   const base = SITE_API || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ROOT.href + "api" : "");
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -16,5 +16,5 @@ window.Site = (() => {
     return j;
   }
   const status = base ? call("/status").catch(() => ({})) : Promise.resolve({});
-  return {ROOT, zh, esc, L, page, store, call, status};
+  return {MAIL, ROOT, zh, esc, L, page, store, call, status};
 })();

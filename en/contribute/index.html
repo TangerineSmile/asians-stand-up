@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://asiansstandup.org/assets/share-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<link rel="stylesheet" href="../../assets/site.css?v=1226n">
+<link rel="stylesheet" href="../../assets/site.css?v=1228m">
 <link rel="stylesheet" href="../../assets/design.css">
 <link rel="stylesheet" href="../../assets/merge.css">
 <link rel="stylesheet" href="../../assets/beasts.css">
@@ -44,7 +44,7 @@
    <button type="button" data-k="fix"><span class="ki" data-ic="scale"></span><b>Flag an Error</b><small>Which page and which line</small></button>
   </div>
   <form class="form letter" id="form">
-   <p id="off" class="tk-empty">Direct submissions are not open yet. Anything you write now stays saved in your own browser; come back once submissions open to send it.</p>
+   <p id="off" class="tk-empty">Submissions are open. When you’re done, press “Send to us” and we’ll fill in an email to <a href="mailto:asiansstandup.org@gmail.com">asiansstandup.org@gmail.com</a> for you. You can also write to that address directly. Until you send it, your text stays in your own browser.</p>
    <label data-for="help">How you’d like to help<select name="role"><option value="">Choose one</option><option value="law">Lawyer or law student</option><option value="care">Therapist or social worker</option><option value="teach">Teacher or researcher</option><option value="material">Study materials</option><option value="ally">Friend from an Asian community</option><option value="lang">Bilingual editor</option><option value="media">Journalist or creator</option><option value="tech">Engineer or designer</option><option value="org">Community group, school, or business</option><option value="other">Other</option></select></label>
    <label><span id="lb">What happened</span><textarea name="body" rows="7" maxlength="6000" required></textarea></label>
    <label data-for="lead help fix">Link (optional)<input name="url" inputmode="url" maxlength="600" autocomplete="off" placeholder="https://"></label>
@@ -60,7 +60,7 @@
     <label class="ck"><input type="radio" name="age" value="13-17">13 to 17</label>
     <label class="ck"><input type="radio" name="age" value="under13">Under 13</label>
     <p id="u13" class="note" hidden>Please ask a parent or trusted adult to submit for you so we can protect your privacy. If you’re hurting right now, call or text 988.</p>
-    <p id="teen" class="note" hidden>You’re welcome to write. Please do not include contact info or your school’s name, and let a trusted adult know what happened.</p>
+    <p id="teen" class="note" hidden>You’re welcome to write. Please leave out your school’s name. An email shows your address, so it’s best to ask a trusted adult to send it for you.</p>
    </fieldset>
    <fieldset data-for="story"><legend>How much can be made public?</legend>
     <label class="ck"><input type="radio" name="consent" value="stats" required>Count in statistics only; do not publish the text</label>
@@ -68,10 +68,10 @@
     <label class="ck"><input type="radio" name="consent" value="contact">Contact me before publishing</label>
    </fieldset>
    <label class="ck" data-for="help"><input type="checkbox" name="adult" value="yes" required>I am 18 or older</label>
-   <label id="ct" hidden>How to reach you (never published)<input name="contact" maxlength="120" autocomplete="off"></label>
+   <label id="ct" hidden>How to reach you (never published; if blank, we’ll reply to your email)<input name="contact" maxlength="120" autocomplete="off"></label>
    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
    <label class="ck"><input type="checkbox" name="agree" required>I have not included anyone’s real name, school, address, or any identifying details of a minor (except adults already named in public news reports).</label>
-   <p class="tk-act"><button class="btn gold" type="submit">Save as draft</button><button class="btn" type="button" id="look">Preview</button><button class="btn" type="button" id="cp">Copy full text</button><button class="btn" type="button" id="wipe">Delete draft</button><span role="status"></span></p>
+   <p class="tk-act"><button class="btn gold" type="submit">Send to us</button><button class="btn" type="button" id="look">Preview</button><button class="btn" type="button" id="cp">Copy full text</button><button class="btn" type="button" id="wipe">Delete draft</button><span role="status"></span></p>
    <div class="prev" id="prev" hidden></div>
   </form>
  </div></div>
@@ -81,7 +81,7 @@
    <li><div><b>A person reads it</b>and removes details that could identify you or others.</div></li>
    <li><div><b>We check with you</b>If you chose “Contact me first,” nothing goes public until you say yes.</div></li>
    <li><div><b>Published with context</b>Stories appear in <a href="../stories/">Real Stories</a> labeled “as reported by the contributor” and are kept separate from verified incident counts.</div></li>
-   <li><div><b>Withdraw anytime</b>Use your reference code to request edits or removal.</div></li>
+   <li><div><b>Withdraw anytime</b>Reply to the same email to request edits or removal.</div></li>
   </ol>
   <p class="note">Save your evidence first: keep two copies of photos and videos, and write down the time, place, exact words, and witnesses. See <a href="../academy/m04/">Documenting &amp; Reporting</a> and <a href="../facts/">Deadlines &amp; Hotlines</a>.</p>
  </div></div>
@@ -93,8 +93,8 @@
   <div class="cite"><span>Cite this page: </span><code>Asians Stand Up. "Write to Us." Updated 2026-12-26. https://asiansstandup.org/en/contribute/</code></div>
 </div></footer>
 <script src="../../assets/pic.js?v=1226n"></script>
-<script src="../../assets/api.js?v=1228e"></script>
-<script src="../../assets/story.js?v=1226n"></script>
+<script src="../../assets/api.js?v=1228m"></script>
+<script src="../../assets/story.js?v=1228m"></script>
 <script src="../../assets/share.js?v=1226n" defer></script>
 <script src="../../assets/ui.js?v=1228e" defer></script>
 <script src="../../assets/design.js" defer></script>
