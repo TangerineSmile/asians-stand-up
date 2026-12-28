@@ -20,9 +20,13 @@
    "src": [
     {
      "title": "美国司法部",
-     "url": "https://www.justice.gov/archives/opa/pr/texas-man-sentenced-hate-crime-charges-attacking-asian-family"
+     "url": "https://www.justice.gov/archives/opa/pr/texas-man-sentenced-hate-crime-charges-attacking-asian-family",
+     "title_en": "U.S. Department of Justice"
     }
-   ]
+   ],
+   "city_en": "Midland",
+   "ti_en": "A man attacked an Asian family with a knife inside a store; victims included 6-year-old and 2-year-old children",
+   "st_en": "Pleaded guilty to federal hate crimes; sentenced to 25 years in Aug 2022"
   },
   {
    "id": "LM-20200714-02",
@@ -41,13 +45,17 @@
    "src": [
     {
      "title": "ABC7 纽约",
-     "url": "https://abc7ny.com/13-year-old-boys-arrested-in-case-of-89-year-old-woman-set-on-fire/6414330/"
+     "url": "https://abc7ny.com/13-year-old-boys-arrested-in-case-of-89-year-old-woman-set-on-fire/6414330/",
+     "title_en": "ABC7 New York"
     },
     {
      "title": "Brooklyn Paper",
      "url": "https://www.brooklynpaper.com/arrest-teenagers-89-woman-fire-bensonhurst"
     }
-   ]
+   ],
+   "city_en": "New York City",
+   "ti_en": "In Bensonhurst, Brooklyn, two boys slapped an 89-year-old Chinese woman and set her clothes on fire",
+   "st_en": "Two 13-year-old boys arrested and charged with third-degree assault in Family Court; no hate crime charge"
   },
   {
    "id": "LM-20210128-03",
@@ -66,13 +74,17 @@
    "src": [
     {
      "title": "ABC7 旧金山",
-     "url": "https://abc7news.com/18781405/"
+     "url": "https://abc7news.com/18781405/",
+     "title_en": "ABC7 San Francisco"
     },
     {
      "title": "KTVU",
      "url": "https://www.ktvu.com/news/grandpa-vicha-sentencing-san-francisco"
     }
-   ]
+   ],
+   "city_en": "San Francisco",
+   "ti_en": "84-year-old Thai American elder Vicha Ratanapakdee was shoved to the ground on his morning walk and died two days later, sparking #StopAsianHate nationwide",
+   "st_en": "Jury convicted of involuntary manslaughter; on Mar 26, 2026 sentenced to 8 years suspended with probation; never charged as a hate crime"
   },
   {
    "id": "LM-20210309-04",
@@ -91,9 +103,13 @@
    "src": [
     {
      "title": "阿拉米达县地检署",
-     "url": "https://da.alamedacountyca.gov/?p=2070"
+     "url": "https://da.alamedacountyca.gov/?p=2070",
+     "title_en": "Alameda County DA's Office"
     }
-   ]
+   ],
+   "city_en": "Oakland",
+   "ti_en": "A 75-year-old Asian man was robbed and beaten to death during his morning walk",
+   "st_en": "Convicted of felony murder; no hate crime charge"
   },
   {
    "id": "LM-20210316-05",
@@ -112,13 +128,17 @@
    "src": [
     {
      "title": "WHYY / 美联社",
-     "url": "https://whyy.org/articles/man-pleads-guilty-to-4-asian-spa-killings-sentenced-to-life/"
+     "url": "https://whyy.org/articles/man-pleads-guilty-to-4-asian-spa-killings-sentenced-to-life/",
+     "title_en": "WHYY / AP"
     },
     {
      "title": "Atlanta News First",
      "url": "https://www.atlantanewsfirst.com/2026/06/29/judge-get-update-atlanta-spa-shooting-case-fulton-da-seeks-death-penalty/"
     }
-   ]
+   ],
+   "city_en": "Atlanta",
+   "ti_en": "Shootings at three spas killed 8 people, including 6 Asian women",
+   "st_en": "Pleaded guilty in Cherokee County and was sentenced to life without parole; Fulton County seeking the death penalty, still awaiting trial as of June 2026"
   },
   {
    "id": "LM-20210321-06",
@@ -137,9 +157,13 @@
    "src": [
     {
      "title": "联邦检察官，加州中区",
-     "url": "https://www.justice.gov/usao-cdca/pr/diamond-bar-man-sentenced-one-year-federal-prison-driving-his-car-through"
+     "url": "https://www.justice.gov/usao-cdca/pr/diamond-bar-man-sentenced-one-year-federal-prison-driving-his-car-through",
+     "title_en": "U.S. Attorney's Office, Central District of California"
     }
-   ]
+   ],
+   "city_en": "Diamond Bar",
+   "ti_en": "At a 'Stop Asian Hate' rally, a man ran a red light and drove through the crowd while yelling slurs",
+   "st_en": "Pleaded guilty to a federal bias-motivated interference charge; sentenced to 12 months in May 2024"
   },
   {
    "id": "LM-202104-07",
@@ -158,9 +182,13 @@
    "src": [
     {
      "title": "联邦检察官，华盛顿特区",
-     "url": "https://www.justice.gov/usao-dc/pr/district-woman-sentenced-prison-hate-crime-targeting-member-asian-community"
+     "url": "https://www.justice.gov/usao-dc/pr/district-woman-sentenced-prison-hate-crime-targeting-member-asian-community",
+     "title_en": "U.S. Attorney's Office, District of Columbia"
     }
-   ]
+   ],
+   "city_en": "Washington, D.C.",
+   "ti_en": "A woman threatened an Asian person with a knife and yelled 'Go back to China'",
+   "st_en": "Sentenced to 270 days (180 days suspended) for bias-enhanced threats"
   },
   {
    "id": "LM-20210423-08",
@@ -180,9 +208,13 @@
    "src": [
     {
      "title": "曼哈顿地检署",
-     "url": "https://manhattanda.org/d-a-bragg-announces-sentencing-of-jarrod-powell-for-hate-crime-killing-of-yao-pan-ma/"
+     "url": "https://manhattanda.org/d-a-bragg-announces-sentencing-of-jarrod-powell-for-hate-crime-killing-of-yao-pan-ma/",
+     "title_en": "Manhattan DA's Office"
     }
-   ]
+   ],
+   "city_en": "New York City",
+   "ti_en": "In East Harlem, 61-year-old Chinese American Yao Pan Ma was knocked down and repeatedly stomped on the head while collecting cans; he died 8 months later",
+   "st_en": "Pleaded guilty to first-degree manslaughter as a hate crime; sentenced to 22 years in Mar 2023"
   },
   {
    "id": "LM-20210614-09",
@@ -201,9 +233,13 @@
    "src": [
     {
      "title": "联邦检察官，加州中区",
-     "url": "https://www.justice.gov/usao-cdca/pr/violent-recidivist-sentenced-more-4-years-federal-prison-racially-motivated-attack"
+     "url": "https://www.justice.gov/usao-cdca/pr/violent-recidivist-sentenced-more-4-years-federal-prison-racially-motivated-attack",
+     "title_en": "U.S. Attorney's Office, Central District of California"
     }
-   ]
+   ],
+   "city_en": "Culver City",
+   "ti_en": "An Asian woman was yelled at and assaulted on the street",
+   "st_en": "Federal hate crime conviction; sentenced to 51 months in Mar 2025"
   },
   {
    "id": "LM-20210807-10",
@@ -222,9 +258,13 @@
    "src": [
     {
      "title": "联邦检察官，华盛顿特区",
-     "url": "https://www.justice.gov/usao-dc/pr/district-man-pleads-guilty-bias-related-attack-family-northwest-washington"
+     "url": "https://www.justice.gov/usao-dc/pr/district-man-pleads-guilty-bias-related-attack-family-northwest-washington",
+     "title_en": "U.S. Attorney's Office, District of Columbia"
     }
-   ]
+   ],
+   "city_en": "Washington, D.C.",
+   "ti_en": "A family of three speaking Chinese on the street was chased and pushed down by a man yelling 'You're not American' and 'Go back to your country'",
+   "st_en": "Pleaded guilty to assault, including one bias-related count; sentenced to 630 days, with 210 days to serve"
   },
   {
    "id": "LM-20210817-11",
@@ -243,9 +283,13 @@
    "src": [
     {
      "title": "联邦检察官，俄亥俄南区",
-     "url": "https://www.justice.gov/usao-sdoh/pr/cincinnati-man-pleads-guilty-committing-federal-hate-crime-physically-assaulting-asian"
+     "url": "https://www.justice.gov/usao-sdoh/pr/cincinnati-man-pleads-guilty-committing-federal-hate-crime-physically-assaulting-asian",
+     "title_en": "U.S. Attorney's Office, Southern District of Ohio"
     }
-   ]
+   ],
+   "city_en": "Cincinnati",
+   "ti_en": "Near the University of Cincinnati, an Asian student was called 'Kung Flu' and struck in the head, knocked to the ground",
+   "st_en": "Pleaded guilty to a federal hate crime in Feb 2024; previously sentenced to 360 days in state court"
   },
   {
    "id": "LM-20211117-12",
@@ -273,7 +317,10 @@
      "title": "6ABC",
      "url": "https://6abc.com/septa-police-philly-train-assault-video-broad-street-line-race-relations/11250209/"
     }
-   ]
+   ],
+   "city_en": "Philadelphia",
+   "ti_en": "Four Asian high school students were surrounded and attacked by a group of teens on a subway train",
+   "st_en": "Four teens aged 13 to 16 charged with ethnic intimidation and related offenses in juvenile court"
   },
   {
    "id": "LM-20211126-13",
@@ -292,9 +339,13 @@
    "src": [
     {
      "title": "皇后区地检署",
-     "url": "https://queensda.org/brooklyn-man-sentenced-to-prison-for-fatal-assault-with-a-rock-on-a-woman-in-corona"
+     "url": "https://queensda.org/brooklyn-man-sentenced-to-prison-for-fatal-assault-with-a-rock-on-a-woman-in-corona",
+     "title_en": "Queens DA's Office"
     }
-   ]
+   ],
+   "city_en": "New York City",
+   "ti_en": "In Corona, Queens, 61-year-old Chinese American GuiYing Ma was struck in the head with a rock while sweeping the sidewalk and later died",
+   "st_en": "First-degree manslaughter; sentenced to 20 years; press release did not mention a hate crime charge"
   },
   {
    "id": "LM-20220115-14",
@@ -314,13 +365,18 @@
    "src": [
     {
      "title": "ABC7 纽约",
-     "url": "https://abc7ny.com/woman-pushed-in-front-of-subway-times-square-murder-michelle-go-simon-martial/11770725/"
+     "url": "https://abc7ny.com/woman-pushed-in-front-of-subway-times-square-murder-michelle-go-simon-martial/11770725/",
+     "title_en": "ABC7 New York"
     },
     {
      "title": "CBS 纽约",
-     "url": "https://www.cbsnews.com/amp/newyork/news/deadly-subway-shove-suspect-simon-martial-placed-indefinitely-in-psychiatric-facility"
+     "url": "https://www.cbsnews.com/amp/newyork/news/deadly-subway-shove-suspect-simon-martial-placed-indefinitely-in-psychiatric-facility",
+     "title_en": "CBS New York"
     }
-   ]
+   ],
+   "city_en": "New York City",
+   "ti_en": "At Times Square station, Chinese American woman Michelle Go was pushed from behind onto the tracks and killed by an oncoming train",
+   "st_en": "Charged with second-degree murder; found unfit to stand trial in 2022 and committed to a psychiatric facility"
   },
   {
    "id": "LM-20220213-15",
@@ -339,9 +395,13 @@
    "src": [
     {
      "title": "曼哈顿地检署",
-     "url": "https://manhattanda.org/d-a-bragg-announces-sentencing-of-assamad-nash-for-murder-of-christina-yuna-lee/"
+     "url": "https://manhattanda.org/d-a-bragg-announces-sentencing-of-assamad-nash-for-murder-of-christina-yuna-lee/",
+     "title_en": "Manhattan DA's Office"
     }
-   ]
+   ],
+   "city_en": "New York City",
+   "ti_en": "In Manhattan Chinatown, 35-year-old Korean American woman Christina Yuna Lee was followed into her apartment and murdered",
+   "st_en": "Sentenced to 30 years to life; not convicted of a hate crime"
   },
   {
    "id": "LM-20220311-16",
@@ -360,13 +420,18 @@
    "src": [
     {
      "title": "CBS 纽约",
-     "url": "https://www.cbsnews.com/newyork/news/tammel-esco-convicted-in-savage-attack-on-filipino-woman-in-yonkers-apartment-building-sentenced-to-17-12-years/"
+     "url": "https://www.cbsnews.com/newyork/news/tammel-esco-convicted-in-savage-attack-on-filipino-woman-in-yonkers-apartment-building-sentenced-to-17-12-years/",
+     "title_en": "CBS New York"
     },
     {
      "title": "ABC7 纽约",
-     "url": "https://abc7ny.com/post/hate-crime-yonkers-asian-woman-punched/12506532/"
+     "url": "https://abc7ny.com/post/hate-crime-yonkers-asian-woman-punched/12506532/",
+     "title_en": "ABC7 New York"
     }
-   ]
+   ],
+   "city_en": "Yonkers",
+   "ti_en": "In an apartment lobby, a 67-year-old Filipino American woman was punched more than 100 times",
+   "st_en": "Convicted of first-degree assault as a hate crime; sentenced to 17.5 years"
   },
   {
    "id": "LM-20220511-17",
@@ -391,7 +456,10 @@
      "title": "KERA",
      "url": "https://www.keranews.org/news/2026-07-09/dallas-man-sentenced-after-admitting-anti-asian-bias-motivated-2022-salon-shooting"
     }
-   ]
+   ],
+   "city_en": "Dallas",
+   "ti_en": "Shooting at a Korean-owned hair salon injured three women",
+   "st_en": "Pleaded guilty on June 30, 2026; ruled a hate crime; sentenced to 15 years"
   },
   {
    "id": "LM-20221119-18",
@@ -411,13 +479,17 @@
    "src": [
     {
      "title": "雅虎新闻转载",
-     "url": "https://news.yahoo.com/woman-charged-hate-crime-anti-001500420.html"
+     "url": "https://news.yahoo.com/woman-charged-hate-crime-anti-001500420.html",
+     "title_en": "Yahoo News (republished)"
     },
     {
      "title": "NextShark",
      "url": "https://nextshark.com/woman-hate-crime-charge-nyc-asian-pig"
     }
-   ]
+   ],
+   "city_en": "New York City",
+   "ti_en": "On the Times Square Shuttle, three people argued over a seat, called an Asian man 'Asian pig,' and punched and kicked him",
+   "st_en": "A 19-year-old woman was charged with a hate crime"
   },
   {
    "id": "LM-20221202-19",
@@ -437,9 +509,13 @@
    "src": [
     {
      "title": "联邦检察官，马萨诸塞",
-     "url": "https://www.justice.gov/usao-ma/pr/quincy-man-sentenced-over-one-year-prison-hate-crime"
+     "url": "https://www.justice.gov/usao-ma/pr/quincy-man-sentenced-over-one-year-prison-hate-crime",
+     "title_en": "U.S. Attorney's Office, District of Massachusetts"
     }
-   ]
+   ],
+   "city_en": "Quincy",
+   "ti_en": "Outside a post office, a man yelled 'Go back to China' at a Vietnamese American family with three children and hit them with his car twice",
+   "st_en": "Pleaded guilty to federal hate crimes; sentenced to 18 months in Sept 2024"
   },
   {
    "id": "LM-20230111-20",
@@ -459,9 +535,13 @@
    "src": [
     {
      "title": "联邦检察官，印第安纳南区",
-     "url": "https://www.justice.gov/usao-sdin/pr/bloomington-woman-sentenced-six-years-federal-prison-racially-motivated-stabbing-18"
+     "url": "https://www.justice.gov/usao-sdin/pr/bloomington-woman-sentenced-six-years-federal-prison-racially-motivated-stabbing-18",
+     "title_en": "U.S. Attorney's Office, Southern District of Indiana"
     }
-   ]
+   ],
+   "city_en": "Bloomington",
+   "ti_en": "On a bus, an 18-year-old Chinese American college student was stabbed multiple times in the head because she was Chinese",
+   "st_en": "Pleaded guilty to a federal hate crime; sentenced to 6 years in Dec 2024"
   },
   {
    "id": "LM-20251029-21",
@@ -487,7 +567,10 @@
      "title": "Manhattan Voice",
      "url": "https://manhattanvoiceny.blogspot.com/2025/12/nyc-local-news-bronx-man-indicted-for-string-hate-crimes-in-chinatown.html"
     }
-   ]
+   ],
+   "city_en": "New York City",
+   "ti_en": "One suspect attacked five Asian people in Chinatown in a single day; the last victim was kicked on the Bowery platform and jumped onto the tracks to escape, suffering jaw and cheekbone fractures",
+   "st_en": "Indicted on hate crime charges by a Manhattan grand jury"
   },
   {
    "id": "LM-20260220-22",
@@ -514,7 +597,10 @@
      "title": "CTV",
      "url": "https://www.ctvnews.ca/toronto/article/two-girls-12-and-14-charged-in-suspected-anti-east-asian-assaults-in-downtown-toronto/"
     }
-   ]
+   ],
+   "city_en": "Toronto",
+   "ti_en": "Downtown, three pedestrians were kicked from behind, some yelled at with racial slurs, and one was hit in the head on a subway escalator",
+   "st_en": "Two girls aged 12 and 14 charged with assault; investigated by police as an anti-East Asian hate crime"
   },
   {
    "id": "LM-20261120-23",
@@ -533,9 +619,14 @@
    "src": [
     {
      "title": "曼哈顿地检署",
-     "url": "https://manhattanda.org/d-a-bragg-announces-upgraded-charges-in-chinatown-murder-burglary/"
+     "url": "https://manhattanda.org/d-a-bragg-announces-upgraded-charges-in-chinatown-murder-burglary/",
+     "title_en": "Manhattan DA's Office"
     }
-   ]
+   ],
+   "city_en": "New York City",
+   "ti_en": "In Manhattan Chinatown, 62-year-old Jin Yu was killed in his home and a friend who arrived was injured",
+   "st_en": "A 25-year-old man was charged with first-degree murder and other counts; no hate crime charge"
   }
- ]
+ ],
+ "note_en": "Major cases since 2020 backed by official records or two reliable sources. Whether a case was handled as a hate crime follows prosecutors and courts and is noted on every entry."
 }

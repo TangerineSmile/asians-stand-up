@@ -3,7 +3,7 @@
   "use strict";
   const zh = document.documentElement.lang.startsWith("zh");
   // 已经有英文页的课和页面。每做完一页英文，把代号加进来，链接就会指到英文页
-  const EN_READY = ["m03"], cn = s => EN_READY.includes(s) ? "" : " (in Chinese)", L = (a, b) => zh ? a : b;
+  const EN_READY = ["m03", "m04", "m04q", "m06", "m07", "m01", "m02", "m05", "m08", "m10", "m09", "practice"], cn = s => EN_READY.includes(s) ? "" : " (in Chinese)", L = (a, b) => zh ? a : b;
   const A = [
     ["m03", zh ? "当场怎么办" : "First Seconds", 7],
     ["m04", zh ? "取证和报警" : "Evidence & Police", 12],
