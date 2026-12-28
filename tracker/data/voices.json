@@ -1,0 +1,89 @@
+{
+ "as_of": "2026-12-27",
+ "total": 288,
+ "in_person": 11,
+ "method_zh": "2026 年 11 月 25 日到 12 月 25 日，我们按关键词查找和梁杰财案有关的攻击、威胁、开脱和轻贱的话，收录 288 条，每条都能对上原帖、视频或新闻报道。样本是按关键词找的，不能当成全网的比例。看不出发帖人的年龄和身份，所以不对任何族裔下结论。",
+ "method_en": "From November 25 to December 25, 2026, we searched by keyword for attacks, threats, excuses, and contempt tied to the Jacky Liang case. We logged 288 remarks, each matched to an original post, video, or news report. This is a keyword sample, not a share of everything posted online. We cannot tell the age or identity of most posters, so we draw no conclusion about any ethnic group.",
+ "headline_zh": "他们说了 288 句，我们一句一句记了下来",
+ "headline_en": "They said it 288 times. We wrote down every one.",
+ "lead_zh": "一个人被打死了，还有人说“下一个就是你”。这些话不是吵架，是在试探我们会不会沉默。",
+ "lead_en": "A man was beaten to death, and people wrote “you’re next.” This is not an argument. It is a test of whether we stay silent.",
+ "cards": [
+  {
+   "id": "PH-01",
+   "count": 39,
+   "quote": "You’re going to be the next one.",
+   "label_zh": "你会是下一个",
+   "label_en": "You’re next",
+   "note_zh": "不只在网上。12 月 10 日加州 Caltrain 列车上，一名成年女子踢了亚裔乘客三次，当面说了这句话。",
+   "note_en": "Not only online. On December 10, a woman on a Caltrain train in California kicked an Asian passenger three times and said this to his face.",
+   "answer_zh": "记下原话、时间、车次，报警时一字不改地说出来。",
+   "answer_en": "Write down the exact words, the time, and the train. Repeat them word for word when you report it.",
+   "link": "scenarios/transit/",
+   "link_zh": "地铁公交上怎么办",
+   "link_en": "What to do on transit"
+  },
+  {
+   "id": "PH-14",
+   "count": 46,
+   "quote": "He deserved it.",
+   "label_zh": "他活该",
+   "label_en": "He deserved it",
+   "note_zh": "一个下班回家的厨师，被打死以后还要被骂活该。",
+   "note_en": "A chef on his way home from work was beaten to death, then blamed for it.",
+   "answer_zh": "别陪他吵。截图，举报，再把事实发出去。",
+   "answer_en": "Don’t trade insults. Screenshot it, report it, then post the facts.",
+   "link": "scenarios/online/",
+   "link_zh": "网上被攻击怎么办",
+   "link_en": "What to do online"
+  },
+  {
+   "id": "PH-09",
+   "count": 82,
+   "quote": "He started it.",
+   "label_zh": "是他先动手",
+   "label_en": "He started it",
+   "note_zh": "82 条里，72 条出现在 12 月 15 日以后，也就是检方公开监控画面之后。",
+   "note_en": "Of 82 remarks, 72 came on or after December 15, once prosecutors had released the surveillance video.",
+   "answer_zh": "法医认定是他杀，17 岁被告被控谋杀。先后顺序由法庭看证据，不由评论区判决。",
+   "answer_en": "The medical examiner ruled it a homicide, and a 17-year-old is charged with murder. A court will weigh the evidence. A comment section will not.",
+   "link": "tracker/#step1",
+   "link_zh": "看案子走到哪一步",
+   "link_en": "See where the case stands"
+  },
+  {
+   "id": "PH-03",
+   "count": 44,
+   "quote": "Stomped out.",
+   "label_zh": "踩头威胁",
+   "label_en": "Stomping threats",
+   "note_zh": "12 月 12 日，波士顿一位刚参加完悼念的华人女士，在地铁站被当面这样威胁。警方已经立案。",
+   "note_en": "On December 12, a Chinese woman leaving a vigil in Boston was threatened this way to her face in a subway station. Police opened an investigation.",
+   "answer_zh": "散场以后结伴走。有人威胁你，先离开，再报警。",
+   "answer_en": "Leave vigils in pairs. If someone threatens you, get away first, then call the police.",
+   "link": "scenarios/street-slur/",
+   "link_zh": "当面被威胁怎么办",
+   "link_en": "What to do face to face"
+  },
+  {
+   "id": "PH-05",
+   "count": 6,
+   "quote": "Go back to your country.",
+   "label_zh": "滚回你的国家",
+   "label_en": "Go back to your country",
+   "note_zh": "条数最少，却最常当面发生：6 条里有 3 条是当面喊的，三次都动了手。",
+   "note_en": "The fewest remarks, but the most often said in person: 3 of 6 were shouted face to face, and all three came with violence.",
+   "answer_zh": "这里就是我们的家。把带种族的原话告诉警察，它是认定仇恨犯罪的重要证据。",
+   "answer_en": "This is our home. Tell the police the exact racial words. They are key evidence of a hate crime.",
+   "link": "academy/m03/",
+   "link_zh": "学第一课：当场怎么说",
+   "link_en": "Lesson 1: what to say in the moment"
+  }
+ ],
+ "support": {
+  "zh": "站在我们这边的人，比你想的多。我们看了三个大频道视频下点赞最高的 165 条评论：117 条要求追责、支持家属，没有一条替凶手叫好。",
+  "en": "More people stand with us than you may think. We read the 165 most-liked comments under videos on three major channels: 117 backed the family or demanded accountability, and none cheered the attackers.",
+  "note_zh": "样本：Asmongold TV、Piers Morgan Uncensored、Breakfast Club 各一段视频，每段点赞最高的 55 条，2026 年 12 月 25 日读取。其余 48 条是中立或别的话题，其中有针对别的族裔的攻击，我们同样反对。",
+  "note_en": "Sample: the 55 most-liked comments under one video each from Asmongold TV, Piers Morgan Uncensored, and the Breakfast Club, read December 25, 2026. The other 48 were neutral or on other topics, and some attacked other ethnic groups, which we also reject."
+ }
+}
