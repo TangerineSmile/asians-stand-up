@@ -15,28 +15,77 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="../assets/site.css?v=1226n">
-</head>
+<link rel="stylesheet" href="../assets/design.css"><link rel="stylesheet" href="../assets/merge.css">
+<link rel="stylesheet" href="../assets/beasts.css"></head>
 <body data-sec="law">
 <header class="top"><div class="wrap">
   <a class="brand" href="../">亚裔挺身学院</a>
-  <nav class="nav" aria-label="主菜单"><a href="../tracker/">追踪</a><a href="../academy/">学院</a><a href="../law/" aria-current="page">法律</a><a href="../ask/">问助手</a><a href="../contribute/">投稿</a><a href="../#support">支持</a><a href="../#about">关于</a></nav>
-  <button class="shr" type="button" data-share>分享</button><a class="sos" href="../#help">紧急求助</a>
+  <nav class="nav" aria-label="主菜单"><a href="../tracker/">追踪</a><a href="../academy/">学院</a><a href="../law/" aria-current="page">法律</a><a href="../ask/">问 AI 助手</a><a href="../contribute/">投稿</a><a href="../#support">支持</a><a href="../#about">关于</a></nav>
+  <a class="lang-btn" href="../en/" lang="en">English</a><button class="shr" type="button" data-share>分享</button><a class="sos" href="../#help">紧急求助</a>
 </div></header>
 <nav class="sub" aria-label="本栏目页面"><div class="wrap"><a href="../law/" aria-current="page">法律库</a><a href="../#reform">修法追踪</a><a href="../facts/">期限和电话</a></div></nav>
 <main>
-<div class="band"><div class="wrap lawtop">
+<div class="band lawhero"><div class="wrap lawtop">
   <div>
-    <h1>先选你在哪个州</h1>
-    <p class="lede">同一件事，换一个州，罪名、期限和能走的路都不一样。抽一支竹简，再点你要办的事。</p>
+    <h1>拿法律护身，也拿法律反击</h1>
+    <p class="lede">同一件事，各州的罪名和期限不一样。选你的州，看自己能走哪条路。</p>
+    <div class="inkstick-wrap">
+      <div class="inkstick">
+        <b>别等吃亏了才翻法条。</b>
+        <span>知道哪条法律能罚对方 25,000 美元、哪条路不用警察报告也能拿州政府补偿、哪一天截止，你就不会任人拿捏。抽一支竹简，直接看你所在州的实操清单。</span>
+      </div>
+      <svg class="ink-wash" viewBox="0 0 180 132" aria-hidden="true">
+        <defs>
+          <!-- 撕裂感宣纸水墨晕染滤镜：低频拉扯 + 高频纤维毛边 -->
+          <filter id="xuan-tear" x="-30%" y="-30%" width="160%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04 0.11" numOctaves="5" seed="11" result="t1"/>
+            <feDisplacementMap in="SourceGraphic" in2="t1" scale="18" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+            <feGaussianBlur in="d1" stdDeviation="1.6"/>
+          </filter>
+          <filter id="xuan-fiber" x="-25%" y="-25%" width="150%" height="150%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.075 0.14" numOctaves="4" seed="27" result="t2"/>
+            <feDisplacementMap in="SourceGraphic" in2="t2" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <radialGradient id="ink-bleed-outer" cx="44%" cy="52%" r="56%">
+            <stop offset="0%" stop-color="#141719" stop-opacity=".36"/>
+            <stop offset="52%" stop-color="#282d30" stop-opacity=".18"/>
+            <stop offset="84%" stop-color="#3c4347" stop-opacity=".07"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ink-core-wash" cx="42%" cy="48%" r="54%">
+            <stop offset="0%" stop-color="#0b0d0e" stop-opacity=".95"/>
+            <stop offset="48%" stop-color="#191d1f" stop-opacity=".8"/>
+            <stop offset="78%" stop-color="#2f3538" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- 外层被水冲开、撕裂拉扯的淡墨晕染 -->
+        <path d="M18 68 C14 38, 46 16, 92 24 C132 30, 162 44, 158 72 C154 98, 114 114, 72 108 C38 103, 22 90, 18 68 Z" fill="url(#ink-bleed-outer)" filter="url(#xuan-tear)"/>
+        <!-- 横向撕裂墨丝与水痕拉扯 -->
+        <path d="M24 58 Q74 42, 146 56 Q118 74, 42 78 Z" fill="#1e2224" opacity=".28" filter="url(#xuan-tear)"/>
+        <!-- 主滩浓墨（边缘呈宣纸纤维撕裂毛边） -->
+        <path d="M36 64 C32 46, 56 32, 86 36 C112 39, 128 54, 120 72 C112 88, 86 94, 62 88 C44 84, 39 76, 36 64 Z" fill="url(#ink-core-wash)" filter="url(#xuan-fiber)"/>
+        <!-- 浓墨破开的一道清白水裂（黑白张力：法律是护身的白） -->
+        <path d="M84 44 C98 52, 116 56, 140 52 C122 62, 102 64, 86 58 Z" fill="#ffffff" opacity=".42" filter="url(#xuan-tear)"/>
+        <!-- 中心重墨核 -->
+        <path d="M52 62 C52 50, 68 44, 84 48 C96 51, 98 64, 88 73 C78 81, 60 79, 54 70 Z" fill="#0d0f10" opacity=".76" filter="url(#xuan-fiber)"/>
+        <!-- 飞溅小墨星与拖尾 -->
+        <path d="M16 44 C20 39, 28 42, 26 47 C24 51, 14 49, 16 44 Z" fill="#181b1d" opacity=".58" filter="url(#xuan-fiber)"/>
+        <path d="M138 34 C144 31, 152 36, 148 41 C144 45, 134 40, 138 34 Z" fill="#1f2326" opacity=".46" filter="url(#xuan-fiber)"/>
+        <path d="M126 92 C132 88, 141 92, 138 98 C134 103, 122 99, 126 92 Z" fill="#181b1d" opacity=".52" filter="url(#xuan-fiber)"/>
+        <path d="M28 96 C32 93, 38 96, 36 100 C33 103, 25 100, 28 96 Z" fill="#23272a" opacity=".38"/>
+      </svg>
+    </div>
+    <div class="cta" style="margin:14px 0"><a class="btn gold" href="#lawps">选你的州，看实操清单</a><a class="btn" href="../#reform">推动修法：补上 12 岁缺口 →</a></div>
     <p class="note">正在危险中，先打 911。警察要问话，先看<a href="../academy/m04q/">第 3 课：先要律师</a>。</p>
   </div>
   <div class="slips" role="group" aria-label="选州"><button type="button" class="slip" data-st="ny" aria-pressed="true"><b>纽约州</b></button><button type="button" class="slip" data-st="ca" aria-pressed="false"><b>加州</b></button><button type="button" class="slip" data-st="tx" aria-pressed="false"><b>德州</b></button><button type="button" class="slip" data-st="wa" aria-pressed="false"><b>华盛顿州</b></button><button type="button" class="slip oth" data-st="xx" aria-pressed="false"><b>别的州</b></button></div>
-</div></div>
-<div class="band soft"><div class="wrap" id="lawps">
+</div><figure class="town"><img src="../assets/scenes/sanfang.svg" width="1600" height="520" alt="福州三坊七巷：黑瓦、白墙和翘起的墙角"><figcaption class="plc">福州三坊七巷</figcaption></figure></div>
+<div class="band soft fwb"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap" id="lawps">
   <section class="lawp" data-p="ny"><h2>纽约州：你要办哪件事</h2><p class="note">刑事、民事、家事法庭和学校的路都写全了。</p><div class="qs"><a href="./ny/#二仇恨犯罪刑法-48505"><span data-ic="scale"></span><b>这算不算仇恨犯罪</b></a><a href="./ny/#一哪些行为是犯罪"><span data-ic="hurt"></span><b>他做的事本身犯不犯法</b></a><a href="./ny/#三未成年人家事法庭还是成人法院"><span data-ic="school"></span><b>对方是未成年人</b></a><a href="./ny/#四受害人自己可以走的路"><span data-ic="court"></span><b>我自己还能走哪些路</b></a><a href="./ny/#五保护令"><span data-ic="shield"></span><b>想让他别再靠近我</b></a><a href="./ny/#六学校全体学生尊严法dasa"><span data-ic="book"></span><b>孩子在学校被欺负</b></a><a href="./ny/#七期限总表"><span data-ic="day"></span><b>最晚哪天要办</b></a></div><p class="cta"><a class="btn gold" href="./ny/">从头读纽约州这一页</a></p></section><section class="lawp" data-p="ca" hidden><h2>加州：你要办哪件事</h2><p class="note">仇恨犯罪、限制令、学校和 7 年的补偿申请。</p><div class="qs"><a href="./ca/#二仇恨犯罪"><span data-ic="scale"></span><b>这算不算仇恨犯罪</b></a><a href="./ca/#一哪些行为是犯罪"><span data-ic="hurt"></span><b>他做的事本身犯不犯法</b></a><a href="./ca/#三未成年人"><span data-ic="school"></span><b>对方是未成年人</b></a><a href="./ca/#五受害人自己可以走的路"><span data-ic="court"></span><b>我自己还能走哪些路</b></a><a href="./ca/#四民事限制令civil-harassment-restraining-order"><span data-ic="shield"></span><b>想让他别再靠近我</b></a><a href="./ca/#六学校安全学习法和塞斯法"><span data-ic="book"></span><b>孩子在学校被欺负</b></a><a href="./ca/#七期限总表"><span data-ic="day"></span><b>最晚哪天要办</b></a></div><p class="cta"><a class="btn gold" href="./ca/">从头读加州这一页</a></p></section><section class="lawp" data-p="tx" hidden><h2>德州：你要办哪件事</h2><p class="note">仇恨犯罪怎么认定，还有买地法 SB 17。</p><div class="qs"><a href="./tx/#一仇恨犯罪判决里的偏见认定"><span data-ic="scale"></span><b>这算不算仇恨犯罪</b></a><a href="./tx/#二未成年人14-岁起可以转到成人法院"><span data-ic="school"></span><b>对方是未成年人</b></a><a href="./tx/#三受害人自己可以走的路"><span data-ic="court"></span><b>我自己还能走哪些路</b></a><a href="./tx/#四买地法sb-17"><span data-ic="home"></span><b>买房买地受不受限</b></a><a href="./tx/#五期限总表"><span data-ic="day"></span><b>最晚哪天要办</b></a></div><p class="cta"><a class="btn gold" href="./tx/">从头读德州这一页</a></p></section><section class="lawp" data-p="wa" hidden><h2>华盛顿州：你要办哪件事</h2><p class="note">有独立的仇恨犯罪罪名，受害人可以直接告。</p><div class="qs"><a href="./wa/#一仇恨犯罪独立罪名rcw-9a36080"><span data-ic="scale"></span><b>这算不算仇恨犯罪</b></a><a href="./wa/#三未成年人"><span data-ic="school"></span><b>对方是未成年人</b></a><a href="./wa/#四受害人自己可以走的路"><span data-ic="court"></span><b>我自己还能走哪些路</b></a><a href="./wa/#二受害人可以直接告rcw-9a36083"><span data-ic="pen"></span><b>我想直接告他</b></a><a href="./wa/#五期限总表"><span data-ic="day"></span><b>最晚哪天要办</b></a></div><p class="cta"><a class="btn gold" href="./wa/">从头读华盛顿州这一页</a></p></section>
   <section class="lawp" data-p="xx" hidden><h2>你的州还没有写到</h2><p>已覆盖 4 州：纽约、加州、德州、华盛顿州。请不要把这四个州的期限套到别的州。</p><div class="qs"><a href="../academy/m02/"><span data-ic="book"></span><b>先看各州通用的法律常识</b></a><a href="../facts/"><span data-ic="day"></span><b>查联邦的电话和期限</b></a><a href="../academy/m05/"><span data-ic="court"></span><b>怎么找免费的法律援助</b></a><a href="../contribute/?k=lead"><span data-ic="pen"></span><b>告诉我们你在哪个州</b></a></div><p class="note">下一批按亚裔人口和案件集中度排：新泽西、伊利诺伊、马萨诸塞、弗吉尼亚、宾夕法尼亚、佛罗里达、乔治亚、马里兰。逐项核对完才放上来。</p></section>
 </div></div>
-<div class="band" data-pf="刑事案、民事案、偏见事件"><div class="wrap">
+<div class="band fwb" data-pf="刑事案、民事案、偏见事件"><i class="fw fw-yun" aria-hidden="true"></i><div class="wrap">
   <h2>先分清三件事</h2>
   <div class="tri">
     <div><span data-ic="court"></span><h3>刑事案</h3><p class="who">检察官去告，为了惩罚</p><p>你是证人和受害人，不需要自己请律师，但可以请律师代表你和检方沟通。</p><a href="../academy/m04/">第一步：报警，要报告编号</a></div>
@@ -44,7 +93,7 @@
     <div><span data-ic="mic"></span><h3>偏见事件</h3><p class="who">向人权机构报告，为了留下记录</p><p>辱骂本身通常不是犯罪。袭击、威胁、毁物加上偏见动机，才可能是仇恨犯罪，并加重刑罚。</p><a href="../facts/">第一步：查该打哪个电话</a></div>
   </div>
 </div></div>
-<div class="band" data-pf="一张表看两边哪里不同"><div class="wrap lesson">
+<div class="band fwb" data-pf="一张表看两边哪里不同"><i class="fw fw-hui" aria-hidden="true"></i><div class="wrap lesson">
   <h2>纽约和加州对照</h2>
   <div class="scroll"><table class="stack">
       <thead><tr><th>问题</th><th>纽约</th><th>加州</th></tr></thead>
@@ -59,9 +108,9 @@
       </tbody>
     </table></div>
   <p>所有期限、电话和金额集中在<a href="../facts/">事实表</a>，写明核对日期。法律正在怎么改，看<a href="../#reform">修法追踪</a>。</p>
-  <p class="note">这里是法律常识，不是法律意见。具体案件请咨询执业律师。法律内容还没有经执业律师审阅，以法条原文和官方页面为准，尤其是各项诉讼时效。各州针对中国公民的土地法指南整理后发布。来源：各州法典和州政府网站，学院 civil-remedies 研究，2026 年 12 月 25 日。</p>
+  <p class="note">这里是法律常识，不是法律意见。具体案件请咨询执业律师。法律内容还没有经执业律师审阅，以法条原文和官方页面为准，尤其是各项诉讼时效。各州限制外国人持有房产的法律，指南整理后发布。来源：各州法典和州政府网站，学院 civil-remedies 研究，2026 年 12 月 25 日。</p>
 </div></div>
-<div class="band soft"><div class="wrap lawask"><div><h2>这些法律页，还缺一位律师看过</h2><p>你是执业律师或法律学生？一个月看一页，读到它的家庭就能少走错一步。</p></div><p class="cta"><a class="btn gold" href="../contribute/?k=help&amp;role=law">我来看一页</a><a class="btn" href="../contribute/?k=fix">我发现一处错误</a></p></div></div>
+<div class="band soft fwb ry"><i class="fw fw-ruyi" aria-hidden="true"></i><div class="wrap lawask"><div><h2>这些法律页，还缺一位律师看过</h2><p>你是执业律师或法律学生？一个月看一页，读到它的家庭就能少走错一步。</p></div><p class="cta"><a class="btn gold" href="../contribute/?k=help&amp;role=law">我来看一页</a><a class="btn" href="../contribute/?k=fix">我发现一处错误</a></p></div></div>
 </main>
 <footer class="band"><div class="wrap">
   <p><b>亚裔挺身学院</b>，法律库，更新于 2026-12-26</p>
@@ -77,5 +126,6 @@ b.forEach(x=>x.addEventListener("click",()=>{go(x.dataset.st,true);history.repla
 </script>
 <script src="../assets/share.js?v=1226n" defer></script>
 <script src="../assets/ui.js?v=1226n" defer></script>
-</body>
+<script src="../assets/design.js"></script><script src="../assets/merge.js"></script>
+<script src="../assets/beasts.js"></script></body>
 </html>

@@ -54,21 +54,42 @@
   var files = ["daily", "liang", "map-events", "rhetoric", "sentiment", "basemap", "manifest", "duel", "duel-extra", "official", "landmarks"];
   Promise.all(files.map(function (f) { return fetch("data/" + f + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }))
     .then(function (a) { files.forEach(function (f, i) { D[f] = /^(liang|map-events|rhetoric|sentiment)$/.test(f) ? tidy(a[i]) : a[i]; }); init(); })
-    .catch(function (e) { $("#statusbar").textContent = say("数据载入失败（" + e.message + "），请稍后刷新。", "The data did not load (" + e.message + "). Please refresh in a moment."); });
+    .catch(function (e) { if ($("#statusbar")) $("#statusbar").textContent = say("数据载入失败（" + e.message + "），请稍后刷新。", "The data did not load (" + e.message + "). Please refresh in a moment."); });
 
   var BOARD, VIEWS = ["board", "case", "talk", "data"];
   // 老链接还能用：#map、#today、#rhetoric 等都转到合并后的栏目
   var OLD = { today: ["board", "today"], map: ["board", "map"], liang: ["case"], opinion: ["talk"], rhetoric: ["talk"], debate: ["talk"], track: ["board"], cases: ["board", "cases"], momentum: ["board", "momentum"], rounds: ["board", "rounds"], join: ["board", "join"], discuss: ["talk", "discuss"], soonb: ["board", "soonb"] };
 
   function init() {
-    status(); BOARD = window.Board(D, { esc: esc, upcoming: upcoming, daysUntil: daysUntil });
-    signals(); rhetoric(); opinion(); caseView(); dataView();
+    if ($("#statusbar")) status();
+    BOARD = window.Board(D, { esc: esc, upcoming: upcoming, daysUntil: daysUntil });
+    if ($("#signals")) signals();
+    if ($("#rhNotes") && $("#rhTable")) { rhetoric(); } else if ($("#rhNotes")) {
+      var r = D.rhetoric || {};
+      $("#rhNotes").innerHTML = (r.notes_zh || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
+      if ($("#rhOffline")) {
+        var off = (r.entries || []).filter(function (e) { return e.channel === "offline" && (e.verification === "A" || e.verification === "B") && !e.context_only; });
+        $("#rhOffline").innerHTML = off.slice(0, 8).map(function (e) { return "<li><b>" + esc(e.date) + "</b> <span>" + esc(e.location || "") + "：" + esc(e.summary_zh || e.quote_masked || "") + "</span></li>"; }).join("");
+      }
+    }
+    if ($("#opAssess")) opinion();
+    if ($("#defs")) caseView();
+    if ($("#downloads")) dataView();
     window.addEventListener("hashchange", route); route();
   }
 
   function route() {
+    var views = document.querySelectorAll(".view");
+    if (!views.length) {
+      BOARD.show();
+      var h0 = (location.hash || "").slice(1);
+      var alias = { case: "step1", liang: "step1", cases: "step2", talk: "step2", rhetoric: "step2", data: "sources" };
+      var target = document.getElementById(alias[h0] || h0);
+      if (target) target.scrollIntoView();
+      return;
+    }
     var h = (location.hash || "#board").slice(1).split("/")[0], to = OLD[h], v = to ? to[0] : VIEWS.indexOf(h) < 0 ? "board" : h;
-    document.querySelectorAll(".view").forEach(function (x) { x.hidden = x.dataset.view !== v; });
+    views.forEach(function (x) { x.hidden = x.dataset.view !== v; });
     var tab = document.querySelector('#tabs a[href="#' + h + '"]') ? h : v;
     document.querySelectorAll("#tabs a").forEach(function (a) { if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (v === "board") BOARD.show(h === "map" ? "map" : null, h === "cases" ? null : null);
