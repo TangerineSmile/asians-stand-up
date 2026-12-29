@@ -27,7 +27,8 @@
   /* 图案：学完一课点亮一只，读到几成，釉色填到几成 */
   const pct0 = s => { const x = st(s); return x.done ? 100 : Math.min(95, x.p || 0); }, no = s => A.findIndex(([k]) => k === s);
   const withBeasts = cb => { if (window.BST) return cb(); const l = document.createElement("link"); l.rel = "stylesheet"; l.href = root + "assets/beasts.css"; document.head.append(l); const s = document.createElement("script"); s.src = root + "assets/beasts.js"; s.onload = cb; document.head.append(s); };
-  const seat = i => { const [s, t] = A[i], x = st(s); return `<a class="bst${x.done ? " got" : ""}" href="${url(s)}" aria-label="${zh ? `第 ${i + 1} 课 ${t}，${BST.name(i)}：${x.done ? "点亮了" : x.p ? "读到 " + x.p + "%" : "还没点亮"}` : `Lesson ${i + 1}: ${t}${cn(s)}, ${BST.name(i)}: ${x.done ? "lit" : x.p ? x.p + "% read" : "not lit yet"}`}">${BST.coin(i, pct0(s))}<b${i < 4 ? ' class="plate"' : ""}>${BST.name(i)}</b><small>${zh ? `第 ${i + 1} 课` : `Lesson ${i + 1}`}</small><small>${t}</small></a>`; };
+  const isHome = document.body.dataset.sec === "home";
+  const seat = i => { const [s, t] = A[i], x = st(s); return `<a class="bst${x.done ? " got" : ""}" href="${url(s)}" aria-label="${zh ? `第 ${i + 1} 课 ${t}，${BST.name(i)}：${x.done ? "点亮了" : x.p ? "读到 " + x.p + "%" : "还没点亮"}` : `Lesson ${i + 1}: ${t}${cn(s)}, ${BST.name(i)}: ${x.done ? "lit" : x.p ? x.p + "% read" : "not lit yet"}`}">${BST.coin(i, isHome ? 100 : pct0(s))}<b${i < 4 ? ' class="plate"' : ""}>${BST.name(i)}</b><small>${zh ? `第 ${i + 1} 课` : `Lesson ${i + 1}`}</small><small>${t}</small></a>`; };
   const herd = () => { const g = $("#gods"), r = $("#ridge"); if (!g) return; g.innerHTML = [0, 1, 2, 3].map(seat).join(""); r.innerHTML = [4, 5, 6, 7, 8, 9, 10].map(seat).join(""); };
   if ($("#gods") && !$("#goon")) withBeasts(() => { herd(); addEventListener("pageshow", herd); });
   const home = $("#goon");
