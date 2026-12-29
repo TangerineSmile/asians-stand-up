@@ -256,8 +256,8 @@
   const clean = u => { try { const x = new URL(u); return x.href; } catch { return u; } };
   const here = () => { const c = document.querySelector('link[rel="canonical"]'), v = document.querySelector(".view.on:not(#v-home)"), h = (v || document).querySelector("h1,h2"), l = (v || document).querySelector(".lede");
     const home = c && /^\/(en\/)?$/.test(new URL(c.href).pathname) && !v;
-    return {title: (document.querySelector('meta[property="og:title"]')?.content && home) ? L("有人站出来，我们就落下一子", document.querySelector('meta[property="og:title"]').content) : (h?.textContent || document.title).trim().replace(/\s+/g, " "),
-      url: (c ? c.href : location.origin + location.pathname) + (v ? location.hash : ""), lead: (home ? L("看北美哪些地方已经有人站出来；遇到歧视和暴力时怎么说、怎么取证、怎么求助，这里都有。", "") : l?.textContent || "").trim().replace(/\s+/g, " ") || document.querySelector('meta[name="description"]')?.content || ""}; };
+    return {title: (document.querySelector('meta[property="og:title"]')?.content && home) ? L("有人站出来，我们就落下一子", "Someone Stood Up. We Place a Stone.") : (h?.textContent || document.title).trim().replace(/\s+/g, " "),
+      url: (c ? c.href : location.origin + location.pathname) + (v ? location.hash : ""), lead: (home ? L("看北美哪些地方已经有人站出来；遇到歧视和暴力时怎么说、怎么取证、怎么求助，这里都有。", "See where people have stood up across North America. Learn what to say, how to keep evidence, and where to get help.") : l?.textContent || "").trim().replace(/\s+/g, " ") || document.querySelector('meta[name="description"]')?.content || ""}; };
   const first = s => (s.match(/^.*?[。！？.!?](?=\s|$|[^\d])/) || [s])[0];
   const TONES = [
     [L("发给朋友家人", "To a friend"), o => L(`我刚看到这个，觉得你也用得上：《${o.title}》\n${first(o.lead)}\n${o.url}`, `Thought of you when I saw this: ${o.title}\n${first(o.lead)}\n${o.url}`)],

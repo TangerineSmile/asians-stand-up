@@ -1295,3 +1295,5 @@ html[lang^=en] .bl.sm .bl-lb{font-size:14px;letter-spacing:.01em}
   .askl .askq button{width:100%!important;flex:none!important}
   html[lang^=en] .fact-v2 :is(.btn-cin,.btn-bone){font-size:16px;letter-spacing:.01em;padding-inline:12px;line-height:1.25;text-align:center;justify-content:center}
 }
+/* 小神兽一排对齐：英文说明有长有短，按图章顶端对齐 */
+.gwall .ridge{align-items:start}.gwall .ridge .bst{justify-content:flex-start}
