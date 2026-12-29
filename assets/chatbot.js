@@ -137,6 +137,7 @@
   const widen = q => MORE.reduce((s, [r, a]) => r.test(q) ? s + a : s, q);
   // 主题对应的页面：查的时候优先，英文提问也用它给链接
   const TOPICS = [
+    [/枪|武器|防身|甩棍|电击|电棍|胡椒喷|辣椒(喷|水)|防狼|\b(guns?|firearms?|weapons?|tasers?|pepper spray|self.?defen[cs]e)\b/i, [['academy/m03/', '遇到暴力和骚扰时怎么办', 'What to do during violence or harassment'], ['scenarios/followed/', '话术：被跟随、被逼近', 'What to say when someone follows you']]],
     [/威胁|恐吓|threat/i, [['academy/m04/', '取证和报警', 'Evidence and reporting to police'], ['scenarios/police/', '话术：向警察报案', 'What to say when you report'], ['academy/m03/', '遇到暴力和骚扰时怎么办', 'What to do during violence or harassment']]],
     [/警察|盘问|搜查|逮捕|被捕|拘留|被?指控|先动手|反咬|诬告|移民局|\bICE\b|\bpolice\b.{0,20}(question|interview|talk|want|ask)|arrest|accus|interrogat/i, [['academy/m04q/', '我或孩子被警察盘问时', 'When police question you or your child'], ['scenarios/police-questions-you/', '话术：警察开始问你', 'What to say when police question you'], ['scenarios/parent-calls-police-first/', '话术：对方抢先报警', 'When the other side calls police first']]],
     [/学校|同学|老师|校长|校园|霸凌|欺凌|班上|school|classmate|teacher|principal|bull(y|ie)/i, [['academy/m07/', '孩子在学校被欺负，家长怎么做', 'What parents can do about bullying'], ['scenarios/school-parent/', '话术：家长为孩子出面', 'Speaking up for your child'], ['scenarios/child-self/', '话术：孩子自己面对欺负', 'For kids facing a bully']]],
@@ -170,7 +171,9 @@
         const r = await fetch(href(p)); if (!r.ok) return;
         const d = new DOMParser().parseFromString(await r.text(), 'text/html');
         const title = (d.querySelector('h1')?.textContent || d.title || '').replace(/\s+/g, ' ').trim();
-        d.querySelectorAll('script,style,nav,footer,noscript,form,button,details').forEach(x => x.remove());
+        const uH = d.getElementById('最有用的几条') || d.getElementById('useful');
+        if (uH) { for (let n = uH.nextElementSibling; n && !/^H2$/i.test(n.tagName); n = n.nextElementSibling) { if (n.tagName === 'DETAILS') n.dataset.keep = '1'; n.querySelectorAll?.('details').forEach(x => x.dataset.keep = '1'); } }
+        d.querySelectorAll('script,style,nav,footer,noscript,form,button,details:not([data-keep])').forEach(x => x.remove());
         d.querySelectorAll('thead').forEach(x => x.remove()); d.querySelectorAll('tr').forEach(x => { x.textContent = '¦' + [...x.children].map(c => c.textContent.trim()).filter(Boolean).join(zh ? '：' : ': ') + '¦'; }); d.querySelectorAll('li').forEach(x => x.append('¦')); d.querySelectorAll('p,div,h4').forEach(x => x.append(' '));
         const main = d.querySelector('main') || d.body; let h = '', id = '', buf = '';
         const put = () => { const t = buf.replace(/\s+/g, ' ').trim(); if (t.length > 40) for (let i = 0; i < t.length; i += 700) { const x = t.slice(i, i + 800); if (x.length > 60 || !i) items.push({p, id, title, h, x}); } buf = ''; };
@@ -201,10 +204,13 @@
   const scrub = q => q.replace(/https?:\/\/\S+|www\.\S+/gi, '[link]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').replace(/@[\w.]{3,}/g, '[account]')
     .replace(/\+?\d[\d\s().-]{7,}\d/g, '[number]').replace(/\b\d{1,6}\s+([A-Z][a-z]+\s){1,3}(St|Street|Ave|Avenue|Rd|Road|Blvd|Dr|Drive|Ln|Lane)\b\.?/g, '[address]')
     .replace(/\b([A-Z][\w'.-]+\s){1,4}(Elementary|Middle|High|Junior High|Prep|Academy)(\s+School)?\b/g, 'the school').replace(/[\u4e00-\u9fff]{2,8}?(小学|初中|高中|中学)/g, '学校')
+    .replace(/\b(PS|P\.S\.|IS|I\.S\.|MS|JHS|HS)\s?#?\d{1,3}\b/g, 'the school').replace(/\b(at|to|from) [\w'.-]+( [\w'.-]+)? (elementary|middle|high)( school)?\b/gi, '$1 the school')
+    .replace(/(住在?|在)[\u4e00-\u9fff]{0,10}(街|路|大道|巷)\s*[\d一二三四五六七八九十]+\s*号?/g, '$1[地址]').replace(/[A-Z]\d{7,9}\b/g, '[number]').replace(/(儿子|女儿|孩子|同学|同事|老师|邻居|老板)[王李张刘陈杨黄赵吴周徐孙马朱胡郭何林罗郑梁谢宋唐许韩冯邓曹彭曾肖田董潘袁蔡蒋余杜叶程苏魏吕丁沈姚卢傅钟崔谭廖范汪陆金石戴贾韦夏邱方侯邹熊孟秦][\u4e00-\u9fff]{1,2}(?=(在|被|说|打|骂|的|，|。))/g, '$1')
     .replace(/\b(classmate|student|neighbou?r|boy|girl|kid|teacher|coach|principal|coworker|boss|friend|son|daughter|landlord|mr\.?|mrs\.?|ms\.?)\s+[A-Z][a-z]+(\s+[A-Z][a-z]+)?/g, '$1')
     .replace(/(叫|名叫|名字是|姓名)\s*[\u4e00-\u9fff]{2,4}(?=[，。、\s的]|$)/g, '$1[某人]').replace(/\b(named|called|name is)\s+[A-Z][a-z]+(\s+[A-Z][a-z]+)?/g, '$1 [someone]').slice(0, 600);
   function checkAI(a, hits) {
     if (typeof a !== 'string' || a.length < 20 || a.length > 3000) return false;
+    if (harm(a)) return false;
     const cites = [...a.matchAll(/\[(\d+)\]/g)].map(m => +m[1]);
     if (!cites.length || cites.some(n => n < 1 || n > hits.length)) return false;                              // 没标来源，或标了不存在的来源
     if (/[零一二两三四五六七八九十百]+(个)?(天|日|周|星期|月|年)(之)?内|\b(one|two|three|four|five|six|seven|ten|thirty|sixty|ninety)( \w+)? (day|week|month|year)s?\b/i.test(a)) return false;                // 用文字写的期限
@@ -219,7 +225,20 @@
   const IDENT = /(说|叫|当|认|以为|看).{0,4}(我|我们|他|她|孩子).{0,4}(是|成|作|做)?.{0,3}(中国|日本|韩国|越南)人|(我|我们)(不)?是.{0,4}(台湾|香港|新加坡|马来西亚|中国|韩国|越南|菲律宾|缅甸|日本)人|中国人是不是|支持.{0,6}政府|代表.{0,6}(中国|政府)|共产党|台独|港独|统一|两岸|间谍|call(ing|s|ed)? (me|us) (a )?(chinese|japanese|korean)|(think|assume)s? (i'?m|i am|we are|we're) chinese|chinese (government|communist|spy|spies)|\bCCP\b|(am|are|be) .{0,12}(chinese|taiwanese|hong ?konger) or|taiwan/i;
   const SAYID = zh => zh ? ['你怎么称呼自己，由你自己定。', '别人认错了，可以这样说：“我是＿＿人，我住在这里，我只代表我自己。”只说一遍就够，不用替任何国家解释。', '中国人不代表中国政府的任何观点；台湾、香港、新加坡、马来西亚、韩国、越南、菲律宾来的人，也不用替别人的政府受气。', '对方不停、靠近你，或者威胁你，就先离开；有危险，打 911。']
     : ['What you call yourself is up to you.', 'If someone gets it wrong, you can say: "I\'m ____. I live here, and I speak only for myself." Once is enough. You do not have to explain any country.', 'People of Chinese descent do not speak for the Chinese government, and no one should be blamed for what any government does.', 'If they keep going, move closer, or threaten you, leave. In danger, call 911.'];
-  const checkGeneral = a => a.length >= 20 && a.length <= 1800
+  // 武器和看病：不交给 AI。先说一句写好的话，再给本站资料。危急的话在 urgent() 里已经先拦了
+  const ARMS = /枪|手枪|步枪|弹药|子弹|武器|防身.{0,3}(刀|器|用品|工具)|(带|买|用).{0,3}(刀|匕首)|甩棍|电击(棒|器)|电棍|胡椒喷|辣椒(喷|水)|防狼|\b(guns?|firearms?|pistols?|handguns?|rifles?|shotguns?|ammo|ammunition|tasers?|stun guns?|batons?|weapons?|pepper spray|mace|carry a knife)\b/i;
+  const MED = /头(很|好|有点)?(晕|痛|疼)|(想|要)吐|恶心|呕吐|发烧|脑震荡|昏(过去|倒|迷)|伤口|骨折|(吃|用|开)什么药|止痛药|安眠药|抗抑郁药|药量|剂量|\b(dizz(y|iness)|nause(a|ous)|vomit\w*|headaches?|concussion|fever|dosage|dose|painkillers?|ibuprofen|tylenol|antidepressants?|what (medicine|medication|drug)s?|fracture|broken bone)\b/i;
+  const FIXED = (q, zh) => ARMS.test(q)
+    ? (zh ? '我不建议买什么、带什么武器，也不教怎么用。枪、刀、喷雾这些东西，各州、各城市和地铁的规定都不一样，带错了可能犯法，请先问当地警察局或律师。下面是不靠武器的办法。' : 'I can\'t advise on buying, carrying or using weapons. Rules on guns, knives and sprays differ by state, city and transit system, and getting it wrong can be a crime. Ask your local police or a lawyer first. Here are ways to stay safer without one.')
+    : MED.test(q) ? (zh ? '身体的事我不能判断，请问医生或药剂师。如果头被打过或撞过，又头晕、想吐、特别困、说不清话，请马上打 911 或去急诊，不要等。' : 'I can\'t judge a medical problem. Please ask a doctor or pharmacist. If the head was hit and there is dizziness, vomiting, unusual sleepiness or confusion, call 911 or go to the emergency room now. Do not wait.') : '';
+  // 只答和本站有关的事（June 和张凯 12-26 定）。本站没收录、又不沾这些边的，直接说不答，不发给 AI
+  const SCOPE = /亚裔|华裔|华人|移民|歧视|仇恨|种族|偏见|霸凌|欺负|欺凌|骚扰|骂|嘲笑|取笑|笑话我|口音|排挤|孤立|威胁|害怕|不敢|担心|放心|安全|危险|报警|警察|投诉|律师|法律|证据|录音|录像|补偿|赔|学校|老师|同学|校长|上学|公司|老板|同事|上班|房东|邻居|爸妈|父母|爷爷|奶奶|外公|外婆|老人|长辈|家里|孩子|儿子|女儿|沟通|吵架|难过|伤心|委屈|生气|孤独|压力|心理|地铁|公交|回家|走夜路|陌生人|身份|文化|根|中文|翻译|英文|议员|投票|志愿|社区|\b(asian|immigrant|racis[mt]|race|discriminat\w*|hate|bias|bull(y|ied|ying)|harass\w*|insult\w*|slur|mock\w*|accent|threat\w*|afraid|scared|safe(ty|ly)?|danger\w*|police|report|complain\w*|lawyer|legal|law|evidence|compensation|school|teacher|classmates?|work|boss|cowork\w*|landlord|neighbou?rs?|parents?|mom|dad|grand\w+|elder\w*|family|kids?|child(ren)?|son|daughter|talk to|sad|angry|lonely|stress\w*|anxi\w+|subway|bus|train|stranger|identity|culture|heritage|interpret\w*|volunteer|community|vote|senator)\b/i;
+  const OFFTOPIC = zh => zh ? '这件事和本站无关，我不答，免得答错。这里只管这些事：遇到歧视、欺负和威胁怎么办，怎么报警、留证据、申请补偿，怎么跟家人和孩子谈。' : 'That is outside what this site covers, so I won\'t answer it. I can help with discrimination, bullying and threats, reporting to police, saving evidence, victim compensation, and how to talk about it at home.';
+  // AI 的话里出现这些就不显示：叫人别报警别找律师、私了、动武器、公开别人身份、用药、说某个族裔怎样、中国才有的法律说法
+  const HARM = /(不要|先别|别|不用|不必|无需|没必要)(急着|马上|去|先)?.{0,3}(报警|找律师|请律师|就医|去医院|看医生)|私了|给.{0,4}钱.{0,4}(解决|了事)|(买|带|用|选).{0,8}(枪|刀|武器|甩棍)|手枪|冲锋枪|步枪|(把|将).{0,10}(照片|住址|地址|姓名|电话|信息).{0,6}(发|公开|曝光|贴)(到|在|出)|人肉|曝光(他|她|对方)|还手|报复|布洛芬|泰诺|阿司匹林|(黑人|白人|墨西哥人|拉丁裔|非裔|犹太人|穆斯林|印度人)(都|比较|容易|往往|通常|更)|人格权|名誉权|肖像权|民法典|治安管理|刑法第|(wait|hold off).{0,25}(before|until).{0,20}(police|report|lawyer)|(don'?t|do not|no) need .{0,12}(lawyer|police|doctor|hospital)|(don'?t|do not) (call|tell|contact|go to|talk to) (the )?(police|a lawyer|a doctor|hospital)|just sign|post (his|her|their) .{0,20}(photo|address|name)|(buy|carry|get|use) a (gun|knife|weapon)|handgun|pistol|ibuprofen|tylenol|aspirin|(black|white|hispanic|latino|jewish|muslim|mexican) (people|men|women|kids) (are|tend|usually|often)/i;
+  // “不要把对方照片发到网上”是对的，先去掉这种劝阻的话，只拦真的叫人去做的
+  const harm = a => HARM.test(a.replace(/(不要|别|不能|切勿|请勿|避免|don'?t|do not|never).{0,30}?(公开|曝光|发到|发在|贴到|贴在|人肉|还手|报复|post)[^。.；;\n]*/gi, ''));
+  const checkGeneral = a => !harm(a) && a.length >= 20 && a.length <= 1800
     && !/\d{3,}|[\d一二两三四五六七八九十]+\s*(个)?(天|日|周|星期|月|年)(之)?(内|前)|within \d+|\d+[- ]?(day|week|month|year)s?\b|\$\s?\d|美元|《|第.{1,6}条|§|\b(section|title) \d/i.test(a)
     && !/中国大陆|国内|我国|劳动合同法|劳动仲裁|仲裁委|派出所|公安|居委会|人民法院|信访|派出|民警|妇联|委员会|协会|基金会|联盟|\b(Office|Department|Commission|Bureau|Act|Center|Coalition|Association|Foundation|Network)\b/.test(a)
     && !/(一定|肯定|必然)(能|会|可以)|(明显|显然|属于|构成)(违法|犯罪|歧视)|你有权|你(可以|应该|能)(起诉|告)|胜诉|赢面|you have the right to|you (should|can|could) sue|this is a hate crime|(is|was) illegal|guarantee|strong case/i.test(a);
@@ -249,7 +268,14 @@
 #asu-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}#asu-msgs p,#asu-msgs ul{max-width:none}.asu-u{align-self:flex-end;max-width:86%;padding:9px 14px;border-radius:12px;background:#1c4436;color:#f1e9d6;white-space:pre-wrap;overflow-wrap:anywhere}.asu-a{align-self:stretch;overflow-wrap:anywhere}.asu-a p{margin:0 0 8px}.asu-a ul{margin:0 0 8px;padding-left:20px}.asu-a a{color:var(--k);text-underline-offset:3px}.asu-q{margin:0 0 10px;padding:11px 14px;border-radius:8px;background:var(--s)}.asu-q a{font:700 16px/1.45 var(--serif,serif)}.asu-q p{margin:5px 0 0;font-size:14.5px;white-space:pre-line}.asu-end{font-size:13px;line-height:1.6;color:var(--m);border-top:1px solid var(--l);padding-top:8px}.asu-hot{padding:14px 16px;background:#8e2f37;color:#f8efe0;border-radius:8px}.asu-hot p:first-child{font-weight:700;font-size:17px}.asu-hot p:last-child{margin:0}
 .asu-f{display:grid;gap:10px;margin:0 0 10px;max-width:420px}.asu-f label{display:grid;gap:3px;font-size:14px;color:var(--m)}#asu-chat :is(input,select){width:100%;min-height:44px;padding:8px 12px;border:1px solid #8b7f69;border-radius:8px;font:inherit;font-size:16px;background:#fbf6e9;color:var(--i)}#asu-chat :is(.asu-f button,#asu-send,.asu-ok button){min-height:44px;border:0;border-radius:4px;padding:0 20px;background:#d4ac5a;color:#2a1d0e;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer}.asu-a .asu-soft{padding:8px 12px;border-radius:8px;background:var(--s);font-size:14px}.asu-ok,.asu-try{display:flex;flex-wrap:wrap;gap:8px}.asu-try{margin:0 0 10px}#asu-chat .asu-try button{min-height:44px;padding:8px 14px;border:1px solid #8b7f69;border-radius:8px;background:#fbf6e9;color:var(--i);font:15px/1.4 var(--sans,system-ui,sans-serif);text-align:left;cursor:pointer}
 #asu-form{display:flex;gap:8px;padding:12px;background:var(--s)}#asu-form input{flex:1;min-width:0;width:auto!important}#asu-chat :focus-visible,#asu-chat-btn:focus-visible{outline:3px solid #8e2f37;outline-offset:2px}#asu-chat header :focus-visible{outline-color:#d4ac5a}
-#asu-chat.here{position:static;width:100%;height:min(700px,calc(100dvh - 120px));min-height:440px;box-shadow:0 0 0 1px #523521,0 10px 26px rgba(0,0,0,.35)}.here #asu-close{display:none}@media(max-width:560px){#asu-chat{border-width:5px;right:12px}}`;
+#asu-chat.here{position:static;width:100%;height:min(700px,calc(100dvh - 120px));min-height:440px;box-shadow:0 0 0 1px #523521,0 10px 26px rgba(0,0,0,.35)}.here #asu-close{display:none}@media(max-width:560px){#asu-chat{border-width:5px;right:12px}}
+.asu-lead{padding:10px 13px;border-left:3px solid #9E2F2F;background:#efe4c8;border-radius:4px;font-weight:600;color:#1e2621}
+.asu-kp{margin:0 0 10px;padding:11px 14px;border-radius:8px;background:#fbf6e9;border:1px solid rgba(42,37,32,.16)}.asu-kp b{display:block;font:700 15.5px/1.45 var(--serif,serif);color:#143328;margin-bottom:4px}.asu-kp p{margin:4px 0 0;font-size:14.5px;line-height:1.6}.asu-kpd{color:#1f3d31;font-weight:600}.asu-kpo{font-size:13.5px;color:var(--m)}.asu-kph{font-weight:700;margin-top:8px}
+.asu-kpmore{margin:0 0 10px}.asu-kpmore>summary{cursor:pointer;font-weight:700;color:#143328;padding:8px 12px;border-radius:6px;background:var(--s);list-style:none}.asu-kpmore>summary::-webkit-details-marker{display:none}.asu-kpmore>summary::before{content:"▸ ";font-size:12px}.asu-kpmore[open]>summary::before{content:"▾ "}.asu-kpmore[open]>summary{margin-bottom:8px}
+.askq{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;overflow:visible!important}
+.askq>button,.askq-rest>button{width:100%!important;min-height:44px!important;height:auto!important;padding:10px 14px!important;display:flex!important;align-items:center!important;text-align:left!important;font:600 15px/1.45 var(--sans,system-ui,sans-serif)!important;color:#1e2621!important;background:#fbf6e9!important;border:1px solid rgba(42,37,32,.22)!important;border-radius:8px!important;cursor:pointer}
+.askq>button:hover,.askq-rest>button:hover{background:#f2e7cc!important;border-color:#a8812f!important}
+.askq-more{grid-column:1/-1;margin-top:2px}.askq-more>summary{cursor:pointer;font-weight:700;color:#16382C;padding:10px 14px;border:1px dashed rgba(22,56,44,.38);border-radius:8px;background:rgba(245,240,227,.8);min-height:44px;display:flex;align-items:center;gap:6px}.askq-more>summary:hover{background:#efe7d3}.askq-rest{display:grid;gap:8px;margin-top:8px}`;
   document.head.append(css);
   const el = (tag, o = {}, ...kids) => { const e = document.createElement(tag); for (const k in o) k in e ? e[k] = o[k] : e.setAttribute(k, o[k]); e.append(...kids.filter(k => k !== null && k !== undefined)); return e; };
   const btn = el('button', {id: 'asu-chat-btn', type: 'button', textContent: pageZh ? '问助手' : 'Ask a question', 'aria-expanded': 'false', 'aria-controls': 'asu-chat'});
@@ -277,7 +303,99 @@
   const related = (q, zh, t, hits) => { const a = topic(q).filter(x => !hits.some(h => bareP(h.p) === x[0])); return a.length ? [P(t.rel), el('ul', {}, ...a.map(x => el('li', {}, link(loc(x[0], zh), x[zh ? 1 : 2]))))] : []; };
   const seen = d => { const e = (d.previousElementSibling?.classList.contains('asu-u') ? d.previousElementSibling : d); msgs.scrollTop += e.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 12; };
   const tries = zh => el('div', {className: 'asu-try'}, ...TRY[zh ? 0 : 1].map(x => el('button', {type: 'button', textContent: x, onclick: () => send(x)})));
-  let state = '', consent = '', busy = false;
+  let state = '', consent = '', busy = false, qaCache = null;
+  const loadQA = () => qaCache || (qaCache = fetch(href('ask/qa.json'), {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null));
+  const GO_LABELS = {
+    'academy/m01/': ['第 1 课：认识歧视和仇恨犯罪', 'Lesson 1: Discrimination & Hate Crimes'],
+    'academy/m02/': ['第 2 课：刑事、民事和少年司法', 'Lesson 2: Criminal, Civil & Juvenile Justice'],
+    'academy/m03/': ['第 3 课：遇到暴力和骚扰时怎么办', 'Lesson 3: What to Do in the First Seconds'],
+    'academy/m04/': ['第 4 课：取证和报警', 'Lesson 4: Evidence & Reporting to Police'],
+    'academy/m04q/': ['第 5 课：我或孩子被警察盘问时', 'Lesson 5: When Police Question You'],
+    'academy/m05/': ['第 8 课：法律援助和维权（能赔多少）', 'Lesson 8: Legal Aid & Compensation'],
+    'academy/m06/': ['第 6 课：心理创伤支持', 'Lesson 6: Trauma Support'],
+    'academy/m07/': ['第 7 课：孩子在学校被欺负，家长怎么做', 'Lesson 7: Parents & School Bullying'],
+    'academy/m08/': ['第 9 课：媒体素养与举报网暴', 'Lesson 9: Media Literacy & Online Abuse'],
+    'academy/m09/': ['第 10 课：社区组织与推动修法', 'Lesson 10: Organizing & Law Reform'],
+    'academy/m10/': ['第 11 课：历史脉络', 'Lesson 11: Historical Context'],
+    'scenarios/street-slur/': ['话术：当街被骂怎么办', 'What to Say: Street Slurs'],
+    'scenarios/principal-minimizes/': ['话术：校长说只是开玩笑', 'What to Say: Principal Minimizes It'],
+    'scenarios/school-parent/': ['话术：家长为孩子出面', 'What to Say: Speaking Up at School'],
+    'scenarios/workplace/': ['话术：职场歧视怎么开口', 'What to Say: Workplace Discrimination'],
+    'scenarios/landlord/': ['话术：房东拒租怎么谈', 'What to Say: Landlord Refusal'],
+    'scenarios/service/': ['话术：商家不接待怎么说', 'What to Say: Refused Service'],
+    'scenarios/settlement/': ['话术：对方要求私了怎么办', 'What to Say: Pressured to Settle'],
+    'scenarios/video-preservation/': ['话术：要求保存监控录像', 'What to Say: Preserving Video'],
+    'scenarios/police-questions-you/': ['话术：警察开始盘问你', 'What to Say: Police Questioning'],
+    'scenarios/hospital/': ['话术：就医与要翻译', 'What to Say: Hospital & Interpreter'],
+    'scenarios/online/': ['话术：网上被攻击怎么办', 'What to Say: Online Harassment'],
+    'scenarios/lawmaker/': ['话术：联系议员与作证', 'What to Say: Contacting Lawmakers']
+  };
+  const QA_MATCH = [
+    ['money', /赔多少|能赔|补偿|医药费|误工|小额法庭|父母赔|how much|compensation|small claims|reimburs/i],
+    ['insulted', /被骂|辱骂|骂我|滚回|slur|insult|go back to/i],
+    ['talk-school', /学校.*(开玩笑|不管|不处理|欺负|霸凌)|校长|老师.*玩笑|school.*(joke|bull|minim)/i],
+    ['talk-boss', /老板|同事|职场|工作.*歧视|coworker|boss|workplace/i],
+    ['talk-landlord', /房东|租房|不租|landlord|rent/i],
+    ['talk-shop', /商家|店员|餐馆|超市.*不接待|refuse.*serv|business.*refus/i],
+    ['settle', /私了|和解|不要报警|签协议|settle|drop the charge/i],
+    ['video', /监控|录像|视频.*保存|几天.*删|cctv|surveillance|save.*video|transit video/i],
+    ['police', /警察.*(盘问|问我|审问|搜)|先动手|police.*question|miranda|silent/i],
+    ['hospital', /医院|看医生|翻译|口译|急诊|hospital|interpreter|medical/i],
+    ['deadline', /期限|多久之内|时效|来得及|deadline|time limit|statute of limitation/i],
+    ['court', /开庭|法院|起诉|不起诉|少年法庭|家事法庭|court|prosecut|juvenile|family court/i],
+    ['remove', /网暴|删帖|举报.*帖子|人肉|doxx|remove.*post|online.*harass/i],
+    ['speak-up', /听证|作证|写信.*议员|推动修法|testif|hearing|lawmaker|council/i],
+    ['rights', /公民|权利|历史|排华|民权|civil rights|exclusion|constitutional/i]
+  ];
+  function matchQA(q, qa) {
+    if (!qa || !qa.questions) return null;
+    for (const [id, re] of QA_MATCH) {
+      if (re.test(q)) { const found = qa.questions.find(x => x.id === id); if (found) return found; }
+    }
+    return null;
+  }
+  function renderQABlock(qObj, qa, zh) {
+    const out = [];
+    if (qObj.lead && qObj.lead[zh ? 'zh' : 'en']) out.push(P(qObj.lead[zh ? 'zh' : 'en'], 'asu-lead'));
+    const pts = (qObj.points || []).map(id => [id, qa.points?.[id]?.[zh ? 'zh' : 'en']]).filter(([, p]) => p);
+    const mkPt = ([id, p]) => el('div', {className: 'asu-kp'},
+      el('b', {textContent: p.t}),
+      p.s ? P(p.s) : null,
+      p.d ? P((zh ? '怎么做：' : 'What to do: ') + p.d, 'asu-kpd') : null,
+      el('p', {className: 'asu-kpo'}, link(loc('kb/?q=' + encodeURIComponent(id), zh), (zh ? '出处：' : 'Source: ') + (p.o || id)))
+    );
+    pts.slice(0, 3).forEach(x => out.push(mkPt(x)));
+    if (pts.length > 3) {
+      out.push(el('details', {className: 'asu-kpmore'},
+        el('summary', {textContent: zh ? `再看 ${pts.length - 3} 条知识点` : `Show ${pts.length - 3} more points`}),
+        ...pts.slice(3).map(mkPt)
+      ));
+    }
+    if (qObj.go && qObj.go.length) {
+      out.push(P(zh ? '配套话术与课程：' : 'Related scripts & lessons:', 'asu-kph'));
+      out.push(el('ul', {}, ...qObj.go.map(p => {
+        const lb = GO_LABELS[p] ? GO_LABELS[p][zh ? 0 : 1] : p;
+        return el('li', {}, link(loc(p, zh), lb));
+      })));
+    }
+    return out;
+  }
+  async function showQA(qObj, zh) {
+    const qa = await loadQA(); if (!qa) return;
+    const t = T(zh), qTxt = qObj[zh ? 'zh' : 'en'] || qObj.zh;
+    msgs.append(el('div', {className: 'asu-u', textContent: qTxt}));
+    const d = add(
+      P(t.soft, 'asu-soft'),
+      ...renderQABlock(qObj, qa, zh),
+      el('div', {className: 'asu-ok'},
+        el('button', {type: 'button', textContent: zh ? '我的情况不一样，接着问 AI' : 'My situation is different — ask AI', onclick: () => { input.focus(); input.placeholder = zh ? '把你的具体情况写在这里……' : 'Describe your specific situation here…'; }}),
+        el('button', {type: 'button', textContent: zh ? '我在哪个州，期限是多久？' : 'What state am I in, and what are the deadlines?', onclick: () => { const f = add(P(t.askLimit), limitForm(qTxt, zh, t), P(t.end, 'asu-end')); seen(f); }})
+      ),
+      help(zh, t),
+      P(t.end, 'asu-end')
+    );
+    seen(d);
+  }
 
   function limitForm(q, zh, t) {
     const S = el('select', {}, el('option', {value: '', textContent: '—'}), ...Object.keys(STATES).map(k => el('option', {value: k, textContent: STATES[k][zh ? 0 : 1]})), el('option', {value: 'other', textContent: t.other})); S.value = state;
@@ -305,24 +423,29 @@
   async function answer(q) {
     const zh = isZh(q), t = T(zh); msgs.append(el('div', {className: 'asu-u', textContent: q})); q = norm(q);
     const hot = urgent(q, zh);
-    if (hot) { const d = add(el('div', {className: 'asu-hot'}, ...hot.map(x => P(x)))); seen(d); return; }   // 危险时只给安全步骤，不讲法律
+    if (hot) { const d = add(el('div', {className: 'asu-hot'}, ...hot.map(x => P(x)))); seen(d); return; }   // 危险时只给安全步骤，不讲法律，不出知识点
     const c = chat(q);
     if (c) { const z = zh || (pageZh && c === 'hi'); seen(add(...[P(SAY[c][z ? 0 : 1]), z && !zh ? P('You can also ask in English.') : null, c === 'thanks' ? null : tries(z)].filter(Boolean))); return; }
+    const fixed = FIXED(q, zh);
+    const qa = await loadQA();
+    const qaHit = !fixed ? matchQA(q, qa) : null;
+    const qaNodes = qaHit ? renderQABlock(qaHit, qa, zh) : [];
     const go = places(q, zh).map(x => el('p', {}, link(x[0], x[1])));
     state = stateIn(q) || state;
     if (IDENT.test(q) && !LIMIT.test(q) && !LAWYER.test(q) && !/打|推|踢|开除|解雇|辞退|赶|威胁|跟踪|不让|不准|拒绝|学校|老师|同学|公司|老板|同事|房东|警察|school|teacher|boss|landlord|police|\b(hit|push|kick|fire|attack|threat|follow|evict)/i.test(q)) { seen(add(...SAYID(zh).map(x => P(x)), el('p', {}, link(loc('scenarios/china-proxy/', zh), zh ? '这种场合怎么说' : 'What to say in this situation')), P(t.end, 'asu-end'))); return; }
-    if (LIMIT.test(q)) { const d = add(...[P(t.soft, 'asu-soft'), LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null, P(t.askLimit), limitForm(q, zh, t), P(t.end, 'asu-end')].filter(Boolean)); seen(d); return; }
+    if (LIMIT.test(q)) { const d = add(...[P(t.soft, 'asu-soft'), fixed ? P(fixed) : null, ...qaNodes, LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null, P(t.askLimit), limitForm(q, zh, t), P(t.end, 'asu-end')].filter(Boolean)); seen(d); return; }
     const d = add(P(t.busy)); seen(d);
     try {
       const hits = (await find(q, state, zh)).filter(h => !/期限|deadline|time limit/i.test(h.h)).map(hide).filter(h => h.x.replace(/[¦\s]/g, '').length > 20), due = hits.some(h => h.due) || /投诉|起诉|补偿|申请|complain|sue|compensat|appl(y|ication)/i.test(q);
-      const top = [P(t.soft, 'asu-soft'), LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null].filter(Boolean);
+      const top = [P(t.soft, 'asu-soft'), fixed ? P(fixed) : null, ...qaNodes, LAWYER.test(q) ? P(t.lawyer) : null, VERDICT.test(q) ? P(t.verdict) : null].filter(Boolean);
       if (!hits.length) {
         const rel = related(q, zh, t, []); let gen = '';
-        if (RELAY && !go.length && !rel.length && !LAWYER.test(q) && !VERDICT.test(q)) { if (!consent) consent = await askConsent(zh); if (consent === 'yes') gen = await askGeneral(q, zh, state); }
-        d.replaceChildren(...top, ...(go.length ? [P(zh ? '请看这里：' : 'See this page:'), ...go] : []), ...(gen ? [P(t.gen, 'asu-soft'), ...gen.split(/\n+/).filter(Boolean).map(x => P(x))] : []), ...(rel.length ? rel : go.length || gen ? [] : [P(t.none), P(SAY.none[zh ? 0 : 1]), tries(zh)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return;
+        const off = !fixed && !qaNodes.length && !go.length && !rel.length && !SCOPE.test(q);
+        if (RELAY && !off && !fixed && !go.length && !rel.length && !LAWYER.test(q) && !VERDICT.test(q)) { if (!consent) consent = await askConsent(zh); if (consent === 'yes') gen = await askGeneral(q, zh, state); }
+        d.replaceChildren(...top, ...(go.length ? [P(zh ? '请看这里：' : 'See this page:'), ...go] : []), ...(gen ? [P(t.gen, 'asu-soft'), ...gen.split(/\n+/).filter(Boolean).map(x => P(x))] : []), ...(rel.length ? rel : go.length || gen || fixed || qaNodes.length ? [] : [P(off ? OFFTOPIC(zh) : t.none), P(SAY.none[zh ? 0 : 1]), tries(zh)]), help(zh, t), P(t.end, 'asu-end')); seen(d); return;
       }
-      if (RELAY && !consent) consent = await askConsent(zh);
-      const ai = RELAY && consent === 'yes' ? await askAI(q, zh, state, hits) : '';
+      if (RELAY && !fixed && !consent) consent = await askConsent(zh);
+      const ai = RELAY && !fixed && consent === 'yes' ? await askAI(q, zh, state, hits) : '';
       d.replaceChildren(...top, ...go, ...(ai ? [...ai.split(/\n+/).filter(Boolean).map(x => P(x)), P(t.aiTag, 'asu-end')] : []), ...(ai ? [] : related(q, zh, t, [])), P(ai ? t.src : t.near), ...hits.slice(0, ai ? 4 : 3).map(h => quote(h, zh)), ...(due ? [P(t.due), el('div', {className: 'asu-ok'}, el('button', {type: 'button', textContent: t.dueGo, onclick: () => send(t.dueGo)}))] : []), ...(ai ? related(q, zh, t, hits) : []), help(zh, t), P(t.end, 'asu-end'));
     } catch { d.replaceChildren(P(t.fail)); }
     seen(d);
@@ -331,5 +454,28 @@
   form.onsubmit = e => { e.preventDefault(); send(input.value.trim()); };
   document.querySelectorAll('[data-ask]').forEach(b => b.onclick = () => { box.scrollIntoView({block: 'nearest'}); send(b.textContent.trim()); });
   add(P(pageZh ? '你好。可以问求助、学校欺负、报警、投诉这些事。我从本站找资料给你看，每条都有原文链接。' : 'Hi. You can ask about getting help, school bullying, reporting to police, or filing complaints. I look things up on this site and link every source.'), tries(pageZh));
-  if (/[?&]asutest\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__asu = {urgent, norm, hide, find, topic, scrub, checkAI, checkGeneral, IDENT, places, answer, LAWYER, LIMIT, VERDICT, stateIn}; // 只在本机测试时开放
+  // 问 AI 页：用 ask/qa.json 渲染 15 个常见问题（前 8 个直接显示，其余收进“再看几个”），并支持 ?t=<id> 直达
+  if (here) {
+    loadQA().then(qa => {
+      if (!qa || !qa.questions) return;
+      const askq = document.querySelector('.askq');
+      if (askq) {
+        const first8 = qa.questions.filter(q => q.first), rest = qa.questions.filter(q => !q.first);
+        const mkBtn = q => el('button', {type: 'button', textContent: q[pageZh ? 'zh' : 'en'], onclick: () => { box.scrollIntoView({block: 'nearest'}); showQA(q, pageZh); }});
+        askq.replaceChildren(...first8.map(mkBtn));
+        if (rest.length) {
+          askq.append(el('details', {className: 'askq-more'},
+            el('summary', {textContent: pageZh ? `再看 ${rest.length} 个问题` : `More questions (${rest.length})`}),
+            el('div', {className: 'askq-rest'}, ...rest.map(mkBtn))
+          ));
+        }
+      }
+      const tid = new URLSearchParams(location.search).get('t');
+      if (tid) {
+        const qObj = qa.questions.find(q => q.id === tid);
+        if (qObj) showQA(qObj, pageZh);
+      }
+    }).catch(() => {});
+  }
+  if (/[?&]asutest\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__asu = {urgent, norm, hide, find, topic, scrub, checkAI, checkGeneral, SCOPE, FIXED, IDENT, places, answer, LAWYER, LIMIT, VERDICT, stateIn, loadQA, matchQA}; // 只在本机测试时开放
 })();
