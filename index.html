@@ -507,7 +507,7 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.count
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
 <script src="./tracker/four-steps.js?v=1228v4" defer></script>
 <script defer src="./assets/chatbot.js?v=1228e"></script>
-<script src="./assets/share.js?v=1228v3" defer></script>
+<script src="./assets/share.js?v=1229a" defer></script>
 <script src="./assets/ui.js?v=1226n" defer></script>
 <script src="./assets/design.js"></script><script src="./assets/merge.js"></script>
 <script src="./assets/bells.js"></script><script src="./assets/beasts.js"></script><script src="./assets/learn.js?v=1226n"></script>
