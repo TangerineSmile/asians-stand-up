@@ -63,21 +63,133 @@
     g.fillStyle = "#1e2a26"; g.font = `700 40px ${SERIF}`; g.fillText(L("让更多人看见这张图", "Help more people see this"), 110, 1242); g.fillStyle = "#55645c"; g.font = `400 27px ${SANS}`; g.fillText(L("扫码看全部数据和来源", "Scan for the full data and sources"), 110, 1292); g.fillText("#WeAreJacky", 110, 1334);
     return c;
   }
+  const SCRIPT_SRC = document.currentScript && document.currentScript.src;
+  const BG_URL = SCRIPT_SRC ? new URL("share-bg.jpg", SCRIPT_SRC).href : "/assets/share-bg.jpg";
+  let bgImg = null;
+  /* 打开分享框时才下载底图，平时看页面不多费流量 */
+  let bgP = null;
+  const bgReady = () => bgP || (bgP = new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => { bgImg = im; resolve(im); };
+    im.onerror = () => { bgP = null; resolve(null); };
+    im.src = BG_URL;
+  }));
+
+  function drawSeal(g, x, y, w, h) {
+    g.save();
+    g.shadowColor = "rgba(32,12,8,.28)"; g.shadowBlur = 10; g.shadowOffsetY = 4;
+    const rg = g.createLinearGradient(x, y, x + w, y + h);
+    rg.addColorStop(0, "#b83c30"); rg.addColorStop(0.55, "#9a2a20"); rg.addColorStop(1, "#7b1e16");
+    g.fillStyle = rg;
+    g.beginPath(); g.roundRect(x, y, w, h, 5); g.fill();
+    g.shadowColor = "transparent";
+    g.strokeStyle = "rgba(248,236,208,.78)"; g.lineWidth = 2.2;
+    g.beginPath(); g.roundRect(x + 5, y + 5, w - 10, h - 10, 3); g.stroke();
+    g.fillStyle = "#faf0d8"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = `700 38px ${SERIF}`;
+    g.fillText("挺", x + w / 2, y + h * 0.31);
+    g.fillText("身", x + w / 2, y + h * 0.71);
+    g.restore();
+  }
+
+  function drawJadeTitle(g, text, x, y, size) {
+    g.save();
+    g.font = `700 ${size}px ${SERIF}`;
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    // 极轻暖影托出立体感
+    g.shadowColor = "rgba(10,36,26,.24)"; g.shadowBlur = 7; g.shadowOffsetX = 0; g.shadowOffsetY = 3;
+    const gr = g.createLinearGradient(x, y - size * 0.88, x, y + size * 0.14);
+    gr.addColorStop(0.00, "#2d7c60");
+    gr.addColorStop(0.24, "#15513c");
+    gr.addColorStop(0.54, "#0a3325");
+    gr.addColorStop(0.84, "#185942");
+    gr.addColorStop(1.00, "#08271c");
+    g.fillStyle = gr;
+    g.fillText(text, x, y);
+    // 宝石油光高光刃（极细、不糊字）
+    g.shadowColor = "transparent";
+    g.strokeStyle = "rgba(224,252,240,.34)"; g.lineWidth = 1.15;
+    g.strokeText(text, x, y - 0.8);
+    g.strokeStyle = "rgba(7,30,22,.32)"; g.lineWidth = 0.8;
+    g.strokeText(text, x, y);
+    g.restore();
+  }
+
   function card(o) {
     if (o.chart === "hate" && window.FBI_YEARS) return hateCard(o, window.FBI_YEARS);
-    const c = el("canvas"), W = c.width = 1080, H = c.height = 1440, g = c.getContext("2d");
-    const wall = getComputedStyle(document.body).getPropertyValue("--bg").trim() || "#16382c";
-    g.fillStyle = wall; g.fillRect(0, 0, W, H); g.fillStyle = "#3a2417"; g.fillRect(48, 48, W - 96, H - 96); g.fillStyle = "#f4ecd8"; g.fillRect(66, 66, W - 132, H - 132);
-    g.strokeStyle = "rgba(58,36,23,.45)"; g.lineWidth = 4; g.strokeRect(88, 88, W - 176, H - 176); g.lineWidth = 1.5; g.strokeRect(99, 99, W - 198, H - 198);
-    g.fillStyle = "#a4372c"; g.fillRect(150, 158, 66, 108); g.strokeStyle = "rgba(246,234,210,.7)"; g.lineWidth = 2; g.strokeRect(155, 163, 56, 98);
-    g.fillStyle = "#f6ead2"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `700 40px ${SERIF}`; g.fillText("挺", 183, 190); g.fillText("身", 183, 236);
-    g.textAlign = "left"; g.fillStyle = "#2a2520"; g.font = `700 40px ${SERIF}`; g.fillText(L("亚裔挺身学院", "Asians Stand Up"), 242, 192); g.fillStyle = "#645b4b"; g.font = `400 27px ${SANS}`; g.fillText(L("免费，不用登录", "Free, no sign-up"), 242, 240);
-    g.fillStyle = "#2a2520"; let size = 74, ls; for (; size > 46; size -= 4) { g.font = `700 ${size}px ${SERIF}`; ls = lines(g, o.title, 770, 9); if (ls.length <= 5) break; }
-    let y = 372; for (const t of ls.slice(0, 5)) { g.fillText(t, 150, y); y += size * 1.42; }
-    y += 14; g.fillStyle = "#4d4537"; g.font = `400 34px ${SANS}`; for (const t of lines(g, o.lead, 780, Math.max(2, Math.floor((1010 - y) / 56)))) { g.fillText(t, 150, y); y += 56; }
-    g.strokeStyle = "rgba(42,37,32,.25)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(150, 1068); g.lineTo(930, 1068); g.stroke();
-    const m = qr(o.url); if (m) drawQR(g, m, 716, 1096, 214);
-    g.fillStyle = "#2a2520"; g.font = `700 42px ${SERIF}`; g.fillText(L("发给一个用得上的人", "Pass this on"), 150, 1158); g.fillStyle = "#645b4b"; g.font = `400 29px ${SANS}`; g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 150, 1216); g.fillText("#WeAreJacky", 150, 1262);
+    const c = el("canvas"), W = c.width = 1080, H = c.height = 1472, g = c.getContext("2d");
+    if (bgImg) {
+      g.drawImage(bgImg, 0, 0, W, H);
+    } else {
+      const wall = getComputedStyle(document.body).getPropertyValue("--bg").trim() || "#16382c";
+      g.fillStyle = wall; g.fillRect(0, 0, W, H); g.fillStyle = "#3a2417"; g.fillRect(48, 48, W - 96, H - 96); g.fillStyle = "#f4ecd8"; g.fillRect(66, 66, W - 132, H - 132);
+    }
+
+    // 1. 左上角：首页同款朱砂「挺身」印章 + 学院名称
+    drawSeal(g, 150, 128, 64, 106);
+    g.save();
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.shadowColor = "rgba(255,250,238,.75)"; g.shadowBlur = 4; g.shadowOffsetY = 1;
+    g.fillStyle = "#123428"; g.font = `700 ${zh ? 42 : 38}px ${SERIF}`;
+    g.fillText(L("亚裔挺身学院", "Asians Stand Up"), 234, 174);
+    g.fillStyle = "#4b4335"; g.font = `500 25px ${SANS}`;
+    g.fillText(L("免费，不用登录", "Free, no sign-up"), 236, 218);
+    g.restore();
+
+    // 2. 主标题：墨绿宝石油光润泽字体
+    let size = zh ? 68 : 56, ls;
+    for (; size > 40; size -= 3) {
+      g.font = `700 ${size}px ${SERIF}`;
+      ls = lines(g, o.title, 796, 5);
+      if (ls.length <= (zh ? 3 : 4)) break;
+    }
+    let y = 344;
+    for (const t of ls.slice(0, 4)) {
+      drawJadeTitle(g, t, 142, y, size);
+      y += size * 1.38;
+    }
+
+    // 3. 正文小字：端庄宋体、宽舒行距、自动避让右下角玉石棋子
+    y += 18;
+    const leadSize = zh ? 35 : 31, leadLh = zh ? 58 : 48;
+    g.save();
+    g.font = `600 ${leadSize}px ${SERIF}`;
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    const leadMaxW = 600; // 避开右下角玉石棋子
+    const maxLines = Math.max(2, Math.min(7, Math.floor((1160 - y) / leadLh)));
+    for (const t of lines(g, o.lead, leadMaxW, maxLines)) {
+      g.lineJoin = "round";
+      g.strokeStyle = "rgba(248,242,226,.78)"; g.lineWidth = 5;
+      g.strokeText(t, 144, y);
+      g.fillStyle = "#1b2b24";
+      g.fillText(t, 144, y);
+      y += leadLh;
+    }
+    g.restore();
+
+    // 4. 底部古法螺钿雕刻书签牌匾：左侧雕琢分享文案 + 右侧动态更新二维码
+    const m = qr(o.url);
+    if (m) {
+      const qx = 648, qy = 1283, qs = 128;
+      g.save();
+      g.shadowColor = "rgba(28,20,12,.16)"; g.shadowBlur = 6; g.shadowOffsetY = 2;
+      g.fillStyle = "#fffdf8";
+      g.fillRect(qx - 4, qy - 4, qs + 8, qs + 8);
+      g.shadowColor = "transparent";
+      drawQR(g, m, qx, qy, qs);
+      g.strokeStyle = "rgba(18,52,40,.42)"; g.lineWidth = 1.6;
+      g.strokeRect(qx - 4, qy - 4, qs + 8, qs + 8);
+      g.restore();
+    }
+    g.save();
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#12382b"; g.font = `700 ${zh ? 30 : 27}px ${SERIF}`;
+    g.fillText(L("发给一个用得上的人", "Pass this on"), 312, 1326);
+    g.fillStyle = "#3f382d"; g.font = `500 ${zh ? 22 : 20}px ${SANS}`;
+    g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 312, 1364);
+    g.fillStyle = "#1a523e"; g.font = `700 23px ${SERIF}`;
+    g.fillText("#WeAreJacky", 312, 1402);
+    g.restore();
     return c;
   }
 
@@ -120,7 +232,7 @@
     const say = el("p", {className: "sh2-m", role: "status"}), ta = el("textarea", {rows: 6, "aria-label": L("要发的话，可以自己改", "Your message. Edit it if you like")});
     const tones = el("div", {className: "sh2-t", role: "group", "aria-label": L("发给谁", "Who is it for")}, ...TONES.map((t, i) => el("button", {type: "button", textContent: t[0], onclick() { tone = i; fill(); }})));
     const img = el("img", {alt: L("可以存下来发出去的图片，右下角有二维码", "A picture you can save and send, with a QR code")});
-    const blob = () => new Promise(r => card(cur).toBlob(r, "image/png"));
+    const blob = async () => { await bgReady(); return new Promise(r => card(cur).toBlob(r, "image/png")); };
     const vid = el("video", {muted: true, loop: true, playsInline: true, controls: true, hidden: true, "aria-label": L("地图动画", "Map animation")});
     /* 先把视频取好：手机要求点了按钮马上就分享，等下载会失败 */
     let clip = null, clipOf = "";
@@ -160,7 +272,7 @@
       send.textContent = cur.video ? L("发视频", "Send video") : L("直接发出去", "Share now");
       saveB.textContent = cur.video ? L("存视频", "Save video") : L("存图片", "Save picture");
       tip.textContent = cur.video ? L("发链接点开就能直接播放；发视频适合朋友圈、小红书；存动图可直接发微信群。", "Send the link so friends play it with one tap; video works for social posts and GIF for group chats.") : L("微信里长按图片，就能打开这一页。", "The QR code opens this page.");
-      if (cur.video) { loadClip(cur.video); vid.muted = true; vid.src = cur.video + ".mp4"; vid.play().catch(() => {}); } else img.src = card(cur).toDataURL("image/png"); };
+      if (cur.video) { loadClip(cur.video); vid.muted = true; vid.src = cur.video + ".mp4"; vid.play().catch(() => {}); } else { img.src = card(cur).toDataURL("image/png"); if (!bgImg) bgReady().then(() => { if (!cur.video && dlg.open) img.src = card(cur).toDataURL("image/png"); }); } };
     dlg.addEventListener("close", () => vid.pause());
     document.body.append(dlg);
   }
