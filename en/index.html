@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../tracker/tracker.css?v=1228v2">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="../assets/design.css?v=1228v2"><link rel="stylesheet" href="../assets/merge.css?v=1228v2">
-<link rel="stylesheet" href="../assets/beasts.css?v=1228v9">
+<link rel="stylesheet" href="../assets/beasts.css?v=1229f">
 <link rel="stylesheet" href="../assets/zhuang.css"></head>
 <body data-sec="home" data-data-base="../tracker/data/" data-site-root="./" data-media-base="../assets/media/">
 <header class="top"><div class="wrap">
@@ -181,10 +181,10 @@
   <h2>Strike One Bell, and One More Person Hears</h2>
   <p class="hsay">A chime rack takes many bells ringing together to make music. Three sentences are enough, and you never need to use your real name.</p>
   <div class="rack">
-    <div class="beam up"><div class="hang"><button type="button" class="bl sm" data-n="0" aria-label="Strike small bell 1"></button><button type="button" class="bl sm" data-n="1" aria-label="Strike small bell 2"></button><button type="button" class="bl sm" data-n="2" aria-label="Strike small bell 3"></button><button type="button" class="bl sm" data-n="3" aria-label="Strike small bell 4"></button><button type="button" class="bl sm" data-n="4" aria-label="Strike small bell 5"></button><button type="button" class="bl sm" data-n="5" aria-label="Strike small bell 6"></button><button type="button" class="bl sm" data-n="6" aria-label="Strike small bell 7"></button></div></div>
-    <div class="beam low"><div class="hang"><a class="bl" href="./contribute/"><span class="bo"><b aria-hidden="true">My Story</b></span><small><strong>My Story</strong>What happened to you or your family</small></a><a class="bl" href="./contribute/?k=lead"><span class="bo"><b aria-hidden="true">A Lead</b></span><small><strong>A Lead</strong>An incident, video, or news report</small></a><a class="bl" href="./contribute/?k=help"><span class="bo"><b aria-hidden="true">I Can Help</b></span><small><strong>I Can Help</strong>Skills, time, or study materials</small></a><a class="bl" href="./contribute/?k=fix"><span class="bo"><b aria-hidden="true">Flag an Error</b></span><small><strong>Flag an Error</strong>Which page and which line</small></a></div></div>
+    <div class="beam up"><div class="hang"><a class="bl sm" data-bell="do" href="./scenarios/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Speak</span></a><a class="bl sm" data-bell="re" href="./academy/m04/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Report</span></a><a class="bl sm" data-bell="mi" href="./contribute/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Write</span></a><a class="bl sm" data-bell="fa" href="./ask/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Ask AI</span></a><a class="bl sm" data-bell="sol" href="./academy/m09/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Act</span></a><button type="button" class="bl sm" data-bell="la" data-share><span class="bs" aria-hidden="true"></span><span class="bl-lb">Share</span></button><a class="bl sm" data-bell="si" href="./contribute/?k=fix"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Correct</span></a></div></div>
+    <div class="beam low"><div class="hang"><a class="bl" data-bell="mi" href="./contribute/"><span class="bo"><b aria-hidden="true">My Story</b></span><small><strong>My Story</strong>What happened to you or your family</small></a><a class="bl" data-bell="mi" href="./contribute/?k=lead"><span class="bo"><b aria-hidden="true">A Lead</b></span><small><strong>A Lead</strong>An incident, video, or news report</small></a><a class="bl" data-bell="mi" href="./contribute/?k=help"><span class="bo"><b aria-hidden="true">I Can Help</b></span><small><strong>I Can Help</strong>Skills, time, or study materials</small></a><a class="bl" data-bell="si" href="./contribute/?k=fix"><span class="bo"><b aria-hidden="true">Flag an Error</b></span><small><strong>Flag an Error</strong>Which page and which line</small></a></div></div>
   </div>
-  <p class="bnote">Tap any large bell to write. Tap the small bells above to hear them ring. Submissions are open. When you’re done, email it to us: <a href="mailto:asiansstandup.org@gmail.com">asiansstandup.org@gmail.com</a>.</p>
+  <p class="bnote">Each bell is a way to speak up. Strike one and go. When you’re done, email it to us: <a href="mailto:asiansstandup.org@gmail.com">asiansstandup.org@gmail.com</a>.</p>
 </div></div>
 
 <div class="band soft why" data-pf="Three numbers"><div class="wrap lu"><div>
@@ -377,7 +377,7 @@
     <p class="note" id="covasof"></p>
     <p class="note">The Law Library currently covers New York, California, Texas, and Washington. For other states, check the <a href="./facts/">Deadlines &amp; Hotlines</a> table first—do not apply another state’s deadlines.</p></div></details>
     <details><summary>Corrections Log</summary><div><p>Full bilingual log on the <a href="./corrections/">Corrections page</a>.</p><div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>What changed</th></tr></thead><tbody id="cor"></tbody></table></div></div></details>
-    <details><summary>Privacy</summary><div><p>No analytics trackers, no cookies. The stones you place and drafts you write stay in your own browser. Submissions and discussion posts only reach us when you click Send, and a human reviews them before anything goes public; we do not store your IP address. The AI Assistant searches this site inside your browser first; only if you opt in is your question sent to Cloudflare or Groq AI services, with names, phone numbers, and schools stripped before sending where possible. Video thumbnails come from YouTube; the video loads only when you press play, in privacy-enhanced mode; from that point on, YouTube handles data under its own rules. Our hosting provider keeps standard server access logs.</p></div></details>
+    <details><summary>Privacy</summary><div><p>No analytics trackers, no cookies. The stones you place and drafts you write stay in your own browser. Submissions and discussion posts only reach us when you click Send, and a human reviews them before anything goes public; we do not store your IP address. The AI Assistant searches this site inside your browser first; only if you opt in is your question sent to Cloudflare or Groq AI services, with names, phone numbers, and schools stripped before sending where possible. It can miss some, so please leave them out. Video thumbnails come from YouTube; the video loads only when you press play, in privacy-enhanced mode; from that point on, YouTube handles data under its own rules. Our hosting provider keeps standard server access logs.</p></div></details>
     <details><summary>Citations, Downloads, and Copyright</summary><div><p>Every page has a “Copy citation” button at the bottom. We publish redacted CSV and JSON datasets—no usernames, screenshots, or minor info, locations at city level only—for journalism, research, and teaching with attribution and data date; they may not be used to harass anyone or incite hatred against any group. <a href="./tracker/#sources">Download data</a></p><p>All illustrations are original to this site; we do not repost news photos or videos. Cited reports and public filings are linked directly, and copyright remains with their original authors.</p></div></details>
     <details><summary>ID Prefixes and Data Version</summary><div><div class="scroll"><table class="stack">
       <thead><tr><th>Prefix</th><th>Meaning</th><th>Example</th></tr></thead>
@@ -534,11 +534,11 @@ fetch("../tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.coun
 })();
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
-<script src="../tracker/four-steps.js?v=1228v4" defer></script>
-<script defer src="../assets/chatbot.js?v=1228e"></script>
-<script src="../assets/share.js?v=1229c" defer></script>
+<script src="../tracker/four-steps.js?v=1229a" defer></script>
+<script defer src="../assets/chatbot.js?v=1229b"></script>
+<script src="../assets/share.js?v=1229d" defer></script>
 <script src="../assets/ui.js?v=1228e" defer></script>
 <script src="../assets/design.js"></script><script src="../assets/merge.js"></script>
-<script src="../assets/bells.js"></script><script src="../assets/beasts.js"></script><script src="../assets/learn.js?v=1226n"></script>
+<script src="../assets/bells.js?v=1229a"></script><script src="../assets/beasts.js"></script><script src="../assets/learn.js?v=1226n"></script>
 </body>
 </html>

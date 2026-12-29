@@ -35,7 +35,7 @@
     () => L(`为梁杰财，我想请你们三位各落一子，做一件五分钟的小事就行：\n1. @\n2. @\n3. @\n从这里开始：`, `For Jacky Liang, I'm asking three of you to make one five-minute move:\n1. @\n2. @\n3. @\nStart here:`),
     () => zh ? "Since Jacky Liang was killed, people across North America have been standing up. This board keeps track. Your move:" : "梁杰财遇害以后，北美很多地方有人站出来。请你也落下一子："
   ];
-  const text = () => (done.length ? TONES[tone][1]() : START[tone]()) + "\n" + link() + "\n#WeAreJacky";
+  const text = () => (done.length ? TONES[tone][1]() : START[tone]()) + "\n" + link() + "\n#WeAreJackies";
 
   /* 图片：把自己的一子画在棋盘上 */
   function card() {
@@ -50,7 +50,7 @@
     g.fillStyle = "#f4ecd8"; g.font = `400 33px ${sans}`; y += 66;
     const items = done.slice(-3).map(i => L(...by[i][1])); if (region) items.unshift(L("我在", "From ") + place(region));
     for (const t of items) { g.fillText(t, W / 2, y); y += 47; }
-    g.fillStyle = "#e8c877"; g.font = `700 36px ${serif}`; g.fillText(L("轮到你落子", "Your move"), W / 2, H - 116); g.fillStyle = "#c3bca7"; g.font = `400 25px ${sans}`; g.fillText(L("亚裔挺身学院  #WeAreJacky", "Asians Stand Up  #WeAreJacky"), W / 2, H - 70);
+    g.fillStyle = "#e8c877"; g.font = `700 36px ${serif}`; g.fillText(L("轮到你落子", "Your move"), W / 2, H - 116); g.fillStyle = "#c3bca7"; g.font = `400 25px ${sans}`; g.fillText(L("亚裔挺身学院  #WeAreJackies", "Asians Stand Up  #WeAreJackies"), W / 2, H - 70);
     return c;
   }
   const blob = () => new Promise(r => card().toBlob(r, "image/png"));
