@@ -185,6 +185,7 @@
             `<p class="v-sup-main">${esc(zh ? sup.zh : sup.en)}</p>` +
             `<p class="v-sup-note">${esc(zh ? sup.note_zh : sup.note_en)}</p>` +
           `</div>` +
+          `<p style="margin:14px 0 0"><button type="button" class="btn gold bell-btn" data-bell="la" data-share>${zh ? "分享这些一线记录" : "Share these first-hand records"}</button></p>` +
           `<p class="v-method">${esc(zh ? V.method_zh : V.method_en)}</p>`;
       }
 
