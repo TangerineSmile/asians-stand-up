@@ -76,41 +76,69 @@
 
   function drawSeal(g, x, y, w, h) {
     g.save();
-    g.shadowColor = "rgba(32,12,8,.28)"; g.shadowBlur = 10; g.shadowOffsetY = 4;
+    // 复刻首页 .top .brand::before：外金边 + 朱砂漆面渐变 + 左上高光 + 凹槽内金线 + 鎏金「挺身」
+    g.shadowColor = "rgba(38,14,8,.34)"; g.shadowBlur = 12; g.shadowOffsetY = 5;
     const rg = g.createLinearGradient(x, y, x + w, y + h);
-    rg.addColorStop(0, "#b83c30"); rg.addColorStop(0.55, "#9a2a20"); rg.addColorStop(1, "#7b1e16");
+    rg.addColorStop(0.00, "#be3e33");
+    rg.addColorStop(0.50, "#92261e");
+    rg.addColorStop(1.00, "#611510");
     g.fillStyle = rg;
     g.beginPath(); g.roundRect(x, y, w, h, 5); g.fill();
     g.shadowColor = "transparent";
-    g.strokeStyle = "rgba(248,236,208,.78)"; g.lineWidth = 2.2;
+    // 左上角漆面温润高光
+    const sp = g.createRadialGradient(x + w * 0.28, y + h * 0.18, 2, x + w * 0.28, y + h * 0.18, w * 0.72);
+    sp.addColorStop(0, "rgba(255,224,204,.28)"); sp.addColorStop(1, "rgba(255,224,204,0)");
+    g.fillStyle = sp;
+    g.beginPath(); g.roundRect(x, y, w, h, 5); g.fill();
+    // 外古金细边
+    g.strokeStyle = "rgba(226,191,116,.88)"; g.lineWidth = 2.2;
+    g.beginPath(); g.roundRect(x + 1, y + 1, w - 2, h - 2, 5); g.stroke();
+    // 内朱红凹槽 + 内鎏金双线
+    g.strokeStyle = "#791d17"; g.lineWidth = 3;
     g.beginPath(); g.roundRect(x + 5, y + 5, w - 10, h - 10, 3); g.stroke();
-    g.fillStyle = "#faf0d8"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = `700 38px ${SERIF}`;
+    g.strokeStyle = "rgba(246,227,178,.82)"; g.lineWidth = 1.6;
+    g.beginPath(); g.roundRect(x + 7.5, y + 7.5, w - 15, h - 15, 2.5); g.stroke();
+    // 鎏金竖排「挺身」
+    const tg = g.createLinearGradient(x, y + 14, x, y + h - 14);
+    tg.addColorStop(0, "#fff8e3"); tg.addColorStop(0.6, "#f2dca2"); tg.addColorStop(1, "#d4ae5a");
+    g.fillStyle = tg;
+    g.shadowColor = "rgba(40,6,4,.65)"; g.shadowBlur = 3; g.shadowOffsetY = 1.5;
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = `700 35px ${SERIF}`;
     g.fillText("挺", x + w / 2, y + h * 0.31);
-    g.fillText("身", x + w / 2, y + h * 0.71);
+    g.fillText("身", x + w / 2, y + h * 0.70);
     g.restore();
+  }
+
+  function drawSpacedText(g, text, x, y, extraPx) {
+    if (!extraPx) { g.fillText(text, x, y); return; }
+    let cx = x;
+    for (const ch of [...text]) {
+      g.fillText(ch, cx, y);
+      cx += g.measureText(ch).width + extraPx;
+    }
   }
 
   function drawJadeTitle(g, text, x, y, size) {
     g.save();
     g.font = `700 ${size}px ${SERIF}`;
     g.textAlign = "left"; g.textBaseline = "alphabetic";
-    // 极轻暖影托出立体感
-    g.shadowColor = "rgba(10,36,26,.24)"; g.shadowBlur = 7; g.shadowOffsetX = 0; g.shadowOffsetY = 3;
+    const gap = zh ? size * 0.04 : 0;
+    // 温润立体浮雕影
+    g.shadowColor = "rgba(8,30,22,.22)"; g.shadowBlur = 6; g.shadowOffsetX = 0; g.shadowOffsetY = 3;
     const gr = g.createLinearGradient(x, y - size * 0.88, x, y + size * 0.14);
-    gr.addColorStop(0.00, "#2d7c60");
-    gr.addColorStop(0.24, "#15513c");
-    gr.addColorStop(0.54, "#0a3325");
-    gr.addColorStop(0.84, "#185942");
-    gr.addColorStop(1.00, "#08271c");
+    gr.addColorStop(0.00, "#246e54");
+    gr.addColorStop(0.26, "#114634");
+    gr.addColorStop(0.55, "#082d20");
+    gr.addColorStop(0.84, "#154f3b");
+    gr.addColorStop(1.00, "#062117");
     g.fillStyle = gr;
-    g.fillText(text, x, y);
-    // 宝石油光高光刃（极细、不糊字）
+    drawSpacedText(g, text, x, y, gap);
+    // 极细玉石高光刃，透出油润宝石感而不发糊
     g.shadowColor = "transparent";
-    g.strokeStyle = "rgba(224,252,240,.34)"; g.lineWidth = 1.15;
-    g.strokeText(text, x, y - 0.8);
-    g.strokeStyle = "rgba(7,30,22,.32)"; g.lineWidth = 0.8;
-    g.strokeText(text, x, y);
+    g.strokeStyle = "rgba(220,248,236,.30)"; g.lineWidth = 1.0;
+    if (!gap) g.strokeText(text, x, y - 0.7);
+    else { let cx = x; for (const ch of [...text]) { g.strokeText(ch, cx, y - 0.7); cx += g.measureText(ch).width + gap; } }
     g.restore();
   }
 
@@ -124,44 +152,56 @@
       g.fillStyle = wall; g.fillRect(0, 0, W, H); g.fillStyle = "#3a2417"; g.fillRect(48, 48, W - 96, H - 96); g.fillStyle = "#f4ecd8"; g.fillRect(66, 66, W - 132, H - 132);
     }
 
-    // 1. 左上角：首页同款朱砂「挺身」印章 + 学院名称
-    drawSeal(g, 150, 128, 64, 106);
+    // 1. 左上角：留足与木框雕花的安全距离，复刻首页朱砂鎏金印章 + 端庄宽字距站名
+    const padX = 166;
+    drawSeal(g, padX, 178, 66, 102);
     g.save();
     g.textAlign = "left"; g.textBaseline = "alphabetic";
-    g.shadowColor = "rgba(255,250,238,.75)"; g.shadowBlur = 4; g.shadowOffsetY = 1;
-    g.fillStyle = "#123428"; g.font = `700 ${zh ? 42 : 38}px ${SERIF}`;
-    g.fillText(L("亚裔挺身学院", "Asians Stand Up"), 234, 174);
-    g.fillStyle = "#4b4335"; g.font = `500 25px ${SANS}`;
-    g.fillText(L("免费，不用登录", "Free, no sign-up"), 236, 218);
+    g.fillStyle = "#113327";
+    g.font = `700 ${zh ? 46 : 42}px ${SERIF}`;
+    drawSpacedText(g, L("亚裔挺身学院", "Asians Stand Up"), padX + 88, 224, zh ? 5 : 0.8);
+    g.fillStyle = "#4d4537";
+    g.font = `500 ${zh ? 26 : 24}px ${SERIF}`;
+    drawSpacedText(g, L("免费，不用登录 · asiansstandup.org", "Free, no sign-up · asiansstandup.org"), padX + 90, 268, zh ? 1.5 : 0);
+    // 细雅古金分隔骨线
+    const lg = g.createLinearGradient(padX, 0, W - padX, 0);
+    lg.addColorStop(0, "rgba(176,138,66,.55)"); lg.addColorStop(0.65, "rgba(176,138,66,.28)"); lg.addColorStop(1, "rgba(176,138,66,0)");
+    g.strokeStyle = lg; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(padX, 314); g.lineTo(W - padX, 314); g.stroke();
     g.restore();
 
-    // 2. 主标题：墨绿宝石油光润泽字体
-    let size = zh ? 68 : 56, ls;
-    for (; size > 40; size -= 3) {
+    // 2. 主标题：居中偏稳位置，字号更大更大气，墨绿宝石油光润泽字体；带冒号时优先在冒号后自然断行
+    const titleMaxW = W - padX * 2;
+    const titleLines = (t, w) => {
+      if (zh && t.includes("：")) {
+        const [a, b] = t.split(/：(.*)/s);
+        return [...lines(g, a + "：", w, 2), ...lines(g, b, w, 3)];
+      }
+      return lines(g, t, w, 4);
+    };
+    let size = zh ? 72 : 60, ls;
+    for (; size > 46; size -= 3) {
       g.font = `700 ${size}px ${SERIF}`;
-      ls = lines(g, o.title, 796, 5);
+      ls = titleLines(o.title, zh ? titleMaxW * 0.94 : titleMaxW);
       if (ls.length <= (zh ? 3 : 4)) break;
     }
-    let y = 344;
+    let y = 434;
     for (const t of ls.slice(0, 4)) {
-      drawJadeTitle(g, t, 142, y, size);
-      y += size * 1.38;
+      drawJadeTitle(g, t, padX, y, size);
+      y += size * 1.42;
     }
 
-    // 3. 正文小字：端庄宋体、宽舒行距、自动避让右下角玉石棋子
-    y += 18;
-    const leadSize = zh ? 35 : 31, leadLh = zh ? 58 : 48;
+    // 3. 正文小字：加大字号、端庄宋体纯墨黑字（无白边），宽舒行距，优雅避开右下角玉石棋子
+    y += 28;
+    const leadSize = zh ? 41 : 35, leadLh = zh ? 68 : 54;
     g.save();
     g.font = `600 ${leadSize}px ${SERIF}`;
     g.textAlign = "left"; g.textBaseline = "alphabetic";
-    const leadMaxW = 600; // 避开右下角玉石棋子
-    const maxLines = Math.max(2, Math.min(7, Math.floor((1160 - y) / leadLh)));
+    g.fillStyle = "#171715";
+    const leadMaxW = 610; // 避让右下角玉石棋子
+    const maxLines = Math.max(2, Math.min(6, Math.floor((1185 - y) / leadLh)));
     for (const t of lines(g, o.lead, leadMaxW, maxLines)) {
-      g.lineJoin = "round";
-      g.strokeStyle = "rgba(248,242,226,.78)"; g.lineWidth = 5;
-      g.strokeText(t, 144, y);
-      g.fillStyle = "#1b2b24";
-      g.fillText(t, 144, y);
+      drawSpacedText(g, t, padX, y, zh ? 1.2 : 0);
       y += leadLh;
     }
     g.restore();
@@ -182,12 +222,12 @@
     }
     g.save();
     g.textAlign = "left"; g.textBaseline = "alphabetic";
-    g.fillStyle = "#12382b"; g.font = `700 ${zh ? 30 : 27}px ${SERIF}`;
-    g.fillText(L("发给一个用得上的人", "Pass this on"), 312, 1326);
-    g.fillStyle = "#3f382d"; g.font = `500 ${zh ? 22 : 20}px ${SANS}`;
-    g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 312, 1364);
-    g.fillStyle = "#1a523e"; g.font = `700 23px ${SERIF}`;
-    g.fillText("#WeAreJackies", 312, 1402);
+    g.fillStyle = "#0f3528"; g.font = `700 ${zh ? 31 : 28}px ${SERIF}`;
+    drawSpacedText(g, L("发给一个用得上的人", "Pass this on"), 312, 1326, zh ? 1.5 : 0);
+    g.fillStyle = "#2b2822"; g.font = `500 ${zh ? 22 : 20}px ${SERIF}`;
+    g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 312, 1365);
+    g.fillStyle = "#164d3a"; g.font = `700 23px ${SERIF}`;
+    g.fillText("#WeAreJackies", 312, 1403);
     g.restore();
     return c;
   }
