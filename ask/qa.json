@@ -39,7 +39,8 @@
     "KP-GR-02116",
     "KP-CX01-010",
     "KP-LH01-016",
-    "KP-GR-00972"
+    "KP-GR-00972",
+    "KP-N28-095"
    ],
    "go": [
     "academy/m05/"
@@ -371,6 +372,21 @@
     "s": "An individual can sue for up to $12,500 in California and $10,000 in New York City.",
     "d": "Bring bills, photos and your report number.",
     "o": "California Courts"
+   },
+   "lesson": "m05"
+  },
+  "KP-N28-095": {
+   "zh": {
+    "t": "亲友捐的钱，纽约以后不再扣你的补偿。",
+    "s": "2027 年 4 月 18 日起生效。亲友捐款、网上众筹，都不能再从州补偿里扣。也不再因为“你自己也有责任”少给。",
+    "d": "照常申请，不要因为有人捐款就放弃。生效前递交的怎么算，先问受害者服务办公室：1-800-247-8035。",
+    "o": "纽约州议会，2026 年第 566 章"
+   },
+   "en": {
+    "t": "In New York, donations will no longer cut your compensation.",
+    "s": "Starting April 18, 2027, money from friends or crowdfunding cannot be deducted from state compensation. The rule that cut payments because “you were partly to blame” is gone too.",
+    "d": "Apply anyway, even if people have donated. If you file before that date, ask the Office of Victim Services how it applies: 1-800-247-8035.",
+    "o": "New York State Assembly, Chapter 566 of 2026"
    },
    "lesson": "m05"
   },

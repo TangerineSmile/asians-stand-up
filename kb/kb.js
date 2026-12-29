@@ -85,7 +85,7 @@
     st.limit=9999;draw();const el=document.getElementById(id);if(el){el.scrollIntoView({block:'start'});const d=el.querySelector('details');if(d)d.open=true}});
   document.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||d.dataset.c===undefined)return;const id=d.dataset.id;
     loadChunk(+d.dataset.c).then(()=>{const sec=document.getElementById(id);if(!sec)return;sec.outerHTML=card(byId[id]);const n=document.getElementById(id);const nd=n&&n.querySelector('details');if(nd)nd.open=true})},true);
-  Promise.all([fetch(BASE+'kb-index.json?v=1228o').then(r=>r.json()),zh?null:fetch(BASE+'en/manifest.json').then(r=>r.json()).catch(()=>null)]).then(async([d,m])=>{
+  Promise.all([fetch(BASE+'kb-index.json?v=1229a').then(r=>r.json()),zh?null:fetch(BASE+'en/manifest.json').then(r=>r.json()).catch(()=>null)]).then(async([d,m])=>{
     D=d; d.items.forEach(i=>{byId[i.id]=i;if(!zh&&i.te)i.title=i.te}); if(m)EN=m; if(!zh&&EN.ready.length){await enTitles();const n=$('#kb-lang');if(n){if(EN.ready.length>=EN.all.length)n.remove();else n.textContent='We are translating every entry into English. Translated entries come first; the rest are still in Chinese.'}} d.topics.forEach(t=>TZ[t.id]=zh?t.zh:(TOPIC_EN[t.id]||t.zh));
     chips($('#f-topic'),d.topics.map(t=>[t.id,TZ[t.id]]),'topic');
     chips($('#f-type'),TYPES.filter(t=>d.items.some(i=>i.type===t)).map(t=>[t,tr(TYPE_EN,t)]),'type');
