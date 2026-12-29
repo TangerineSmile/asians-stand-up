@@ -152,22 +152,31 @@
       g.fillStyle = wall; g.fillRect(0, 0, W, H); g.fillStyle = "#3a2417"; g.fillRect(48, 48, W - 96, H - 96); g.fillStyle = "#f4ecd8"; g.fillRect(66, 66, W - 132, H - 132);
     }
 
-    // 1. 左上角：留足与木框雕花的安全距离，复刻首页朱砂鎏金印章 + 端庄宽字距站名
-    const padX = 166;
-    drawSeal(g, padX, 178, 66, 102);
+    // 1. 左上角：大幅内收避开木框与青龙雕花，复刻首页朱砂鎏金印章 + 加粗大号端庄「亚裔挺身学院」
+    const padX = 186;
+    drawSeal(g, padX, 194, 78, 120);
     g.save();
     g.textAlign = "left"; g.textBaseline = "alphabetic";
-    g.fillStyle = "#113327";
-    g.font = `700 ${zh ? 46 : 42}px ${SERIF}`;
-    drawSpacedText(g, L("亚裔挺身学院", "Asians Stand Up"), padX + 88, 224, zh ? 5 : 0.8);
-    g.fillStyle = "#4d4537";
-    g.font = `500 ${zh ? 26 : 24}px ${SERIF}`;
-    drawSpacedText(g, L("免费，不用登录 · asiansstandup.org", "Free, no sign-up · asiansstandup.org"), padX + 90, 268, zh ? 1.5 : 0);
+    const bx = padX + 102, by = 250;
+    const bSize = zh ? 58 : 48;
+    g.font = `900 ${bSize}px ${SERIF}`;
+    const bGr = g.createLinearGradient(bx, by - bSize, bx, by + 6);
+    bGr.addColorStop(0.0, "#1d5b45"); bGr.addColorStop(0.52, "#0b3022"); bGr.addColorStop(1.0, "#072017");
+    g.shadowColor = "rgba(10,28,20,.22)"; g.shadowBlur = 5; g.shadowOffsetY = 2;
+    g.fillStyle = bGr;
+    drawSpacedText(g, L("亚裔挺身学院", "Asians Stand Up"), bx, by, zh ? 6 : 1.0);
+    // 加厚笔锋，让院名端庄厚重不单薄
+    g.shadowColor = "transparent";
+    g.strokeStyle = "#0b3022"; g.lineWidth = zh ? 1.4 : 0.8;
+    { const gap = zh ? 6 : 1.0; let cx = bx; for (const ch of [...L("亚裔挺身学院", "Asians Stand Up")]) { g.strokeText(ch, cx, by); cx += g.measureText(ch).width + gap; } }
+    g.fillStyle = "#3f382b";
+    g.font = `600 ${zh ? 28 : 25}px ${SERIF}`;
+    drawSpacedText(g, L("免费，不用登录 · asiansstandup.org", "Free, no sign-up · asiansstandup.org"), bx + 2, 298, zh ? 1.5 : 0);
     // 细雅古金分隔骨线
     const lg = g.createLinearGradient(padX, 0, W - padX, 0);
-    lg.addColorStop(0, "rgba(176,138,66,.55)"); lg.addColorStop(0.65, "rgba(176,138,66,.28)"); lg.addColorStop(1, "rgba(176,138,66,0)");
-    g.strokeStyle = lg; g.lineWidth = 1.5;
-    g.beginPath(); g.moveTo(padX, 314); g.lineTo(W - padX, 314); g.stroke();
+    lg.addColorStop(0, "rgba(176,138,66,.65)"); lg.addColorStop(0.7, "rgba(176,138,66,.32)"); lg.addColorStop(1, "rgba(176,138,66,0)");
+    g.strokeStyle = lg; g.lineWidth = 1.8;
+    g.beginPath(); g.moveTo(padX, 344); g.lineTo(W - padX, 344); g.stroke();
     g.restore();
 
     // 2. 主标题：居中偏稳位置，字号更大更大气，墨绿宝石油光润泽字体；带冒号时优先在冒号后自然断行
@@ -179,27 +188,27 @@
       }
       return lines(g, t, w, 4);
     };
-    let size = zh ? 72 : 60, ls;
+    let size = zh ? 72 : 58, ls;
     for (; size > 46; size -= 3) {
       g.font = `700 ${size}px ${SERIF}`;
       ls = titleLines(o.title, zh ? titleMaxW * 0.94 : titleMaxW);
       if (ls.length <= (zh ? 3 : 4)) break;
     }
-    let y = 434;
+    let y = 466;
     for (const t of ls.slice(0, 4)) {
       drawJadeTitle(g, t, padX, y, size);
-      y += size * 1.42;
+      y += size * 1.44;
     }
 
-    // 3. 正文小字：加大字号、端庄宋体纯墨黑字（无白边），宽舒行距，优雅避开右下角玉石棋子
-    y += 28;
-    const leadSize = zh ? 41 : 35, leadLh = zh ? 68 : 54;
+    // 3. 正文小字：加大字号、端庄宋体纯墨黑字（零白边），宽舒行距，优雅避开右下角玉石棋子
+    y += 32;
+    const leadSize = zh ? 43 : 36, leadLh = zh ? 70 : 56;
     g.save();
     g.font = `600 ${leadSize}px ${SERIF}`;
     g.textAlign = "left"; g.textBaseline = "alphabetic";
-    g.fillStyle = "#171715";
-    const leadMaxW = 610; // 避让右下角玉石棋子
-    const maxLines = Math.max(2, Math.min(6, Math.floor((1185 - y) / leadLh)));
+    g.fillStyle = "#111110";
+    const leadMaxW = 580; // 留足右边距并避让玉石棋子
+    const maxLines = Math.max(2, Math.min(6, Math.floor((1190 - y) / leadLh)));
     for (const t of lines(g, o.lead, leadMaxW, maxLines)) {
       drawSpacedText(g, t, padX, y, zh ? 1.2 : 0);
       y += leadLh;
