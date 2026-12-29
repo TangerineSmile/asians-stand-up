@@ -218,7 +218,7 @@ svg.chart{height:auto;touch-action:manipulation}.chart .hit{cursor:pointer}.char
 .pstep,.pnext,.dx,.slimb,.dmore{display:none}
 @media(max-width:720px){
 .statusbar,.loop,.thead .lede,#boardp,.g-c>.mute,.g-c>.legend{display:none}
-.off{display:none!important}
+[data-step].off{display:none!important}
 /* 五步：一次只看一步 */
 .pstep{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;top:57px;z-index:14;background:var(--deep);border-bottom:1px solid var(--line)}
 .pstep a{display:grid;justify-items:center;gap:4px;padding:9px 0 8px;color:var(--mute);text-decoration:none;font-size:13.5px;line-height:1.2;position:relative}
