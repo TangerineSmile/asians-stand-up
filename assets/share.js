@@ -60,24 +60,194 @@
     g.textAlign = "left"; g.fillStyle = "#55645c"; g.font = `400 25px ${SANS}`; let n = 1092; for (const t of lines(g, L("来源：FBI 犯罪数据网站，2019 至 2025 年，含同时有别种偏见的案件。警察局自愿上报，数字低不等于安全。", "Source: FBI Crime Data Explorer, 2019–2025, including multiple-bias incidents. Police reporting is voluntary, so low numbers do not mean safe."), 860, 3)) { g.fillText(t, 110, n); n += 36; }
     g.strokeStyle = "#d4ac5a"; g.lineWidth = 2; g.beginPath(); g.moveTo(110, 1178); g.lineTo(970, 1178); g.stroke();
     const m = qr(o.url); if (m) drawQR(g, m, 800, 1196, 166);
-    g.fillStyle = "#1e2a26"; g.font = `700 40px ${SERIF}`; g.fillText(L("让更多人看见这张图", "Help more people see this"), 110, 1242); g.fillStyle = "#55645c"; g.font = `400 27px ${SANS}`; g.fillText(L("扫码看全部数据和来源", "Scan for the full data and sources"), 110, 1292); g.fillText("#WeAreJacky", 110, 1334);
+    g.fillStyle = "#1e2a26"; g.font = `700 40px ${SERIF}`; g.fillText(L("让更多人看见这张图", "Help more people see this"), 110, 1242); g.fillStyle = "#55645c"; g.font = `400 27px ${SANS}`; g.fillText(L("扫码看全部数据和来源", "Scan for the full data and sources"), 110, 1292); g.fillText("#WeAreJackies", 110, 1334);
     return c;
   }
+  const SCRIPT_SRC = document.currentScript && document.currentScript.src;
+  const BG_URL = SCRIPT_SRC ? new URL("share-bg.jpg", SCRIPT_SRC).href : "/assets/share-bg.jpg";
+  let bgImg = null;
+  /* 打开分享框时才下载底图，平时看页面不多费流量 */
+  let bgP = null;
+  const bgReady = () => bgP || (bgP = new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => { bgImg = im; resolve(im); };
+    im.onerror = () => { bgP = null; resolve(null); };
+    im.src = BG_URL;
+  }));
+
+  function drawSeal(g, x, y, w, h) {
+    g.save();
+    // 复刻首页 .top .brand::before：外金边 + 朱砂漆面渐变 + 左上高光 + 凹槽内金线 + 鎏金「挺身」
+    g.shadowColor = "rgba(38,14,8,.34)"; g.shadowBlur = 12; g.shadowOffsetY = 5;
+    const rg = g.createLinearGradient(x, y, x + w, y + h);
+    rg.addColorStop(0.00, "#be3e33");
+    rg.addColorStop(0.50, "#92261e");
+    rg.addColorStop(1.00, "#611510");
+    g.fillStyle = rg;
+    g.beginPath(); g.roundRect(x, y, w, h, 5); g.fill();
+    g.shadowColor = "transparent";
+    // 左上角漆面温润高光
+    const sp = g.createRadialGradient(x + w * 0.28, y + h * 0.18, 2, x + w * 0.28, y + h * 0.18, w * 0.72);
+    sp.addColorStop(0, "rgba(255,224,204,.28)"); sp.addColorStop(1, "rgba(255,224,204,0)");
+    g.fillStyle = sp;
+    g.beginPath(); g.roundRect(x, y, w, h, 5); g.fill();
+    // 外古金细边
+    g.strokeStyle = "rgba(226,191,116,.88)"; g.lineWidth = 2.2;
+    g.beginPath(); g.roundRect(x + 1, y + 1, w - 2, h - 2, 5); g.stroke();
+    // 内朱红凹槽 + 内鎏金双线
+    g.strokeStyle = "#791d17"; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(x + 5, y + 5, w - 10, h - 10, 3); g.stroke();
+    g.strokeStyle = "rgba(246,227,178,.82)"; g.lineWidth = 1.6;
+    g.beginPath(); g.roundRect(x + 7.5, y + 7.5, w - 15, h - 15, 2.5); g.stroke();
+    // 鎏金竖排「挺身」
+    const tg = g.createLinearGradient(x, y + 14, x, y + h - 14);
+    tg.addColorStop(0, "#fff8e3"); tg.addColorStop(0.6, "#f2dca2"); tg.addColorStop(1, "#d4ae5a");
+    g.fillStyle = tg;
+    g.shadowColor = "rgba(40,6,4,.65)"; g.shadowBlur = 3; g.shadowOffsetY = 1.5;
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = `700 35px ${SERIF}`;
+    g.fillText("挺", x + w / 2, y + h * 0.31);
+    g.fillText("身", x + w / 2, y + h * 0.70);
+    g.restore();
+  }
+
+  function drawSpacedText(g, text, x, y, extraPx) {
+    if (!extraPx) { g.fillText(text, x, y); return; }
+    let cx = x;
+    for (const ch of [...text]) {
+      g.fillText(ch, cx, y);
+      cx += g.measureText(ch).width + extraPx;
+    }
+  }
+
+  function drawJadeTitle(g, text, x, y, size) {
+    g.save();
+    g.font = `700 ${size}px ${SERIF}`;
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    const gap = zh ? size * 0.04 : 0;
+    // 温润立体浮雕影
+    g.shadowColor = "rgba(8,30,22,.22)"; g.shadowBlur = 6; g.shadowOffsetX = 0; g.shadowOffsetY = 3;
+    const gr = g.createLinearGradient(x, y - size * 0.88, x, y + size * 0.14);
+    gr.addColorStop(0.00, "#246e54");
+    gr.addColorStop(0.26, "#114634");
+    gr.addColorStop(0.55, "#082d20");
+    gr.addColorStop(0.84, "#154f3b");
+    gr.addColorStop(1.00, "#062117");
+    g.fillStyle = gr;
+    drawSpacedText(g, text, x, y, gap);
+    // 极细玉石高光刃，透出油润宝石感而不发糊
+    g.shadowColor = "transparent";
+    g.strokeStyle = "rgba(220,248,236,.30)"; g.lineWidth = 1.0;
+    if (!gap) g.strokeText(text, x, y - 0.7);
+    else { let cx = x; for (const ch of [...text]) { g.strokeText(ch, cx, y - 0.7); cx += g.measureText(ch).width + gap; } }
+    g.restore();
+  }
+
   function card(o) {
     if (o.chart === "hate" && window.FBI_YEARS) return hateCard(o, window.FBI_YEARS);
-    const c = el("canvas"), W = c.width = 1080, H = c.height = 1440, g = c.getContext("2d");
-    const wall = getComputedStyle(document.body).getPropertyValue("--bg").trim() || "#16382c";
-    g.fillStyle = wall; g.fillRect(0, 0, W, H); g.fillStyle = "#3a2417"; g.fillRect(48, 48, W - 96, H - 96); g.fillStyle = "#f4ecd8"; g.fillRect(66, 66, W - 132, H - 132);
-    g.strokeStyle = "rgba(58,36,23,.45)"; g.lineWidth = 4; g.strokeRect(88, 88, W - 176, H - 176); g.lineWidth = 1.5; g.strokeRect(99, 99, W - 198, H - 198);
-    g.fillStyle = "#a4372c"; g.fillRect(150, 158, 66, 108); g.strokeStyle = "rgba(246,234,210,.7)"; g.lineWidth = 2; g.strokeRect(155, 163, 56, 98);
-    g.fillStyle = "#f6ead2"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `700 40px ${SERIF}`; g.fillText("挺", 183, 190); g.fillText("身", 183, 236);
-    g.textAlign = "left"; g.fillStyle = "#2a2520"; g.font = `700 40px ${SERIF}`; g.fillText(L("亚裔挺身学院", "Asians Stand Up"), 242, 192); g.fillStyle = "#645b4b"; g.font = `400 27px ${SANS}`; g.fillText(L("免费，不用登录", "Free, no sign-up"), 242, 240);
-    g.fillStyle = "#2a2520"; let size = 74, ls; for (; size > 46; size -= 4) { g.font = `700 ${size}px ${SERIF}`; ls = lines(g, o.title, 770, 9); if (ls.length <= 5) break; }
-    let y = 372; for (const t of ls.slice(0, 5)) { g.fillText(t, 150, y); y += size * 1.42; }
-    y += 14; g.fillStyle = "#4d4537"; g.font = `400 34px ${SANS}`; for (const t of lines(g, o.lead, 780, Math.max(2, Math.floor((1010 - y) / 56)))) { g.fillText(t, 150, y); y += 56; }
-    g.strokeStyle = "rgba(42,37,32,.25)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(150, 1068); g.lineTo(930, 1068); g.stroke();
-    const m = qr(o.url); if (m) drawQR(g, m, 716, 1096, 214);
-    g.fillStyle = "#2a2520"; g.font = `700 42px ${SERIF}`; g.fillText(L("发给一个用得上的人", "Pass this on"), 150, 1158); g.fillStyle = "#645b4b"; g.font = `400 29px ${SANS}`; g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 150, 1216); g.fillText("#WeAreJacky", 150, 1262);
+    const c = el("canvas"), W = c.width = 1080, H = c.height = 1472, g = c.getContext("2d");
+    if (bgImg) {
+      g.drawImage(bgImg, 0, 0, W, H);
+    } else {
+      const wall = getComputedStyle(document.body).getPropertyValue("--bg").trim() || "#16382c";
+      g.fillStyle = wall; g.fillRect(0, 0, W, H); g.fillStyle = "#3a2417"; g.fillRect(48, 48, W - 96, H - 96); g.fillStyle = "#f4ecd8"; g.fillRect(66, 66, W - 132, H - 132);
+    }
+
+    // 1. 左上角：大幅内收避开木框与青龙雕花，复刻首页朱砂鎏金印章 + 加粗大号端庄「亚裔挺身学院」
+    const padX = 186;
+    drawSeal(g, padX, 194, 78, 120);
+    g.save();
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    const bx = padX + 102, by = 250;
+    const bSize = zh ? 58 : 48;
+    g.font = `900 ${bSize}px ${SERIF}`;
+    const bGr = g.createLinearGradient(bx, by - bSize, bx, by + 6);
+    bGr.addColorStop(0.0, "#1d5b45"); bGr.addColorStop(0.52, "#0b3022"); bGr.addColorStop(1.0, "#072017");
+    g.shadowColor = "rgba(10,28,20,.22)"; g.shadowBlur = 5; g.shadowOffsetY = 2;
+    g.fillStyle = bGr;
+    drawSpacedText(g, L("亚裔挺身学院", "Asians Stand Up"), bx, by, zh ? 6 : 1.0);
+    // 加厚笔锋，让院名端庄厚重不单薄
+    g.shadowColor = "transparent";
+    g.strokeStyle = "#0b3022"; g.lineWidth = zh ? 1.4 : 0.8;
+    { const gap = zh ? 6 : 1.0; let cx = bx; for (const ch of [...L("亚裔挺身学院", "Asians Stand Up")]) { g.strokeText(ch, cx, by); cx += g.measureText(ch).width + gap; } }
+    g.fillStyle = "#3f382b";
+    g.font = `600 ${zh ? 28 : 25}px ${SERIF}`;
+    drawSpacedText(g, L("免费，不用登录 · asiansstandup.org", "Free, no sign-up · asiansstandup.org"), bx + 2, 298, zh ? 1.5 : 0);
+    // 细雅古金分隔骨线
+    const lg = g.createLinearGradient(padX, 0, W - padX, 0);
+    lg.addColorStop(0, "rgba(176,138,66,.65)"); lg.addColorStop(0.7, "rgba(176,138,66,.32)"); lg.addColorStop(1, "rgba(176,138,66,0)");
+    g.strokeStyle = lg; g.lineWidth = 1.8;
+    g.beginPath(); g.moveTo(padX, 344); g.lineTo(W - padX, 344); g.stroke();
+    g.restore();
+
+    // 2. 主标题：居中偏稳位置，字号更大更大气，墨绿宝石油光润泽字体；带冒号时优先在冒号后自然断行
+    const titleMaxW = W - padX * 2;
+    const titleLines = (t, w) => {
+      if (zh && t.includes("：")) {
+        const [a, b] = t.split(/：(.*)/s);
+        return [...lines(g, a + "：", w, 2), ...lines(g, b, w, 3)];
+      }
+      return lines(g, t, w, 4);
+    };
+    let size = zh ? 72 : 58, ls;
+    for (; size > 46; size -= 3) {
+      g.font = `700 ${size}px ${SERIF}`;
+      ls = titleLines(o.title, zh ? titleMaxW * 0.94 : titleMaxW);
+      if (ls.length <= (zh ? 3 : 4)) break;
+    }
+    let y = 466;
+    for (const t of ls.slice(0, 4)) {
+      drawJadeTitle(g, t, padX, y, size);
+      y += size * 1.44;
+    }
+
+    // 3. 正文小字：加大字号、端庄宋体纯墨黑字（零白边），宽舒行距，优雅避开右下角玉石棋子
+    y += 32;
+    const leadSize = zh ? 43 : 36, leadLh = zh ? 70 : 56;
+    g.save();
+    g.font = `600 ${leadSize}px ${SERIF}`;
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#111110";
+    const leadMaxW = 580; // 留足右边距并避让玉石棋子
+    const maxLines = Math.max(2, Math.min(6, Math.floor((1190 - y) / leadLh)));
+    // 放不下时停在一句话的末尾，不把话说一半
+    let say = lines(g, o.lead, leadMaxW, maxLines);
+    if (/(…|\.\.\.)$/.test(say[say.length - 1] || "")) {
+      const parts = o.lead.match(/[^。！？.!?]+[。！？.!?]+[”"）)]*\s*/g) || [];
+      for (let k = parts.length - 1; k > 0; k--) {
+        const q = lines(g, parts.slice(0, k).join("").trim(), leadMaxW, maxLines + 1);
+        if (q.length <= maxLines) { say = q; break; }
+      }
+    }
+    for (const t of say) {
+      drawSpacedText(g, t, padX, y, zh ? 1.2 : 0);
+      y += leadLh;
+    }
+    g.restore();
+
+    // 4. 底部古法螺钿雕刻书签牌匾：左侧雕琢分享文案 + 右侧动态更新二维码
+    const m = qr(o.url);
+    if (m) {
+      const qx = 648, qy = 1283, qs = 128;
+      g.save();
+      g.shadowColor = "rgba(28,20,12,.16)"; g.shadowBlur = 6; g.shadowOffsetY = 2;
+      g.fillStyle = "#fffdf8";
+      g.fillRect(qx - 4, qy - 4, qs + 8, qs + 8);
+      g.shadowColor = "transparent";
+      drawQR(g, m, qx, qy, qs);
+      g.strokeStyle = "rgba(18,52,40,.42)"; g.lineWidth = 1.6;
+      g.strokeRect(qx - 4, qy - 4, qs + 8, qs + 8);
+      g.restore();
+    }
+    g.save();
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#0f3528"; g.font = `700 ${zh ? 31 : 28}px ${SERIF}`;
+    drawSpacedText(g, L("发给一个用得上的人", "Pass this on"), 312, 1326, zh ? 1.5 : 0);
+    g.fillStyle = "#2b2822"; g.font = `500 ${zh ? 22 : 20}px ${SERIF}`;
+    g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 312, 1365);
+    g.fillStyle = "#164d3a"; g.font = `700 23px ${SERIF}`;
+    g.fillText("#WeAreJackies", 312, 1403);
+    g.restore();
     return c;
   }
 
@@ -86,35 +256,42 @@
   const clean = u => { try { const x = new URL(u); return x.href; } catch { return u; } };
   const here = () => { const c = document.querySelector('link[rel="canonical"]'), v = document.querySelector(".view.on:not(#v-home)"), h = (v || document).querySelector("h1,h2"), l = (v || document).querySelector(".lede");
     const home = c && /^\/(en\/)?$/.test(new URL(c.href).pathname) && !v;
-    return {title: (document.querySelector('meta[property="og:title"]')?.content && home) ? L("有人站出来，我们就落下一子", document.querySelector('meta[property="og:title"]').content) : (h?.textContent || document.title).trim().replace(/\s+/g, " "),
-      url: (c ? c.href : location.origin + location.pathname) + (v ? location.hash : ""), lead: (home ? L("看北美哪些地方已经有人站出来；遇到歧视和暴力时怎么说、怎么取证、怎么求助，这里都有。", "") : l?.textContent || "").trim().replace(/\s+/g, " ") || document.querySelector('meta[name="description"]')?.content || ""}; };
+    return {title: (document.querySelector('meta[property="og:title"]')?.content && home) ? L("有人站出来，我们就落下一子", "Someone Stood Up. We Place a Stone.") : (h?.textContent || document.title).trim().replace(/\s+/g, " "),
+      url: (c ? c.href : location.origin + location.pathname) + (v ? location.hash : ""), lead: (home ? L("看北美哪些地方已经有人站出来；遇到歧视和暴力时怎么说、怎么取证、怎么求助，这里都有。", "See where people have stood up across North America. Learn what to say, how to keep evidence, and where to get help.") : l?.textContent || "").trim().replace(/\s+/g, " ") || document.querySelector('meta[name="description"]')?.content || ""}; };
   const first = s => (s.match(/^.*?[。！？.!?](?=\s|$|[^\d])/) || [s])[0];
   const TONES = [
     [L("发给朋友家人", "To a friend"), o => L(`我刚看到这个，觉得你也用得上：《${o.title}》\n${first(o.lead)}\n${o.url}`, `Thought of you when I saw this: ${o.title}\n${first(o.lead)}\n${o.url}`)],
     [L("发家长群", "To a parent group"), o => L(`各位家长，分享一页：《${o.title}》\n孩子和老人遇到歧视、欺负的时候，可以照着说、照着做。免费，不用登录，中文写的。\n${o.url}`, `Parents, sharing this page: ${o.title}\nPlain steps for when our kids or elders are targeted. Free, no sign-up.\n${o.url}`)],
-    [L("发朋友圈、小红书", "To post publicly"), o => L(`一个人的力气很小，但每一子都看得见。\n今天我转一页：《${o.title}》\n遇到了，别一个人扛。也请你转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `One person can only do so much, but it adds up when people can see it.\nToday I'm passing on: ${o.title}\nIf it happens to you, you don't have to carry it alone.\n${o.url}\n#AsiansStandUp #WeAreJacky`)],
-    [L("英文版", "In Chinese"), o => L(`Asians Stand Up is a free site on what to say, how to report and how to look out for each other when Asians are targeted.\n${o.url}\n#AsiansStandUp #WeAreJacky`, `亚裔挺身学院：遇到歧视和暴力时怎么说、怎么取证、怎么求助。免费，不用登录。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`)]
+    [L("发朋友圈、小红书", "To post publicly"), o => L(`一个人的力气很小，但每一子都看得见。\n今天我转一页：《${o.title}》\n遇到了，别一个人扛。也请你转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJackies`, `One person can only do so much, but it adds up when people can see it.\nToday I'm passing on: ${o.title}\nIf it happens to you, you don't have to carry it alone.\n${o.url}\n#AsiansStandUp #WeAreJackies`)],
+    [L("英文版", "In Chinese"), o => L(`Asians Stand Up is a free site on what to say, how to report and how to look out for each other when Asians are targeted.\n${o.url}\n#AsiansStandUp #WeAreJackies`, `亚裔挺身学院：遇到歧视和暴力时怎么说、怎么取证、怎么求助。免费，不用登录。\n${o.url}\n#亚裔挺身学院 #WeAreJackies`)]
   ];
   /* 分享反亚裔案件逐年图时用的话 */
   const HATE = [
     o => L(`你看看这张图：${o.title}，${o.lead}\n图里是 FBI 从 2019 到 2025 年的数字，来源都在这一页。\n${o.url}`, `Take a look at this chart. ${o.title}. ${o.lead}\nThese are FBI numbers from 2019 to 2025, with sources on the page.\n${o.url}`),
     o => L(`各位家长，这张图值得看一眼：${o.title}，${o.lead}\n也和孩子说一声：遇到了别忍着，先告诉大人，记下来，报上去。\n${o.url}`, `Parents, this chart is worth a minute. ${o.title}. ${o.lead}\nPlease tell your kids: if it happens, tell an adult, write it down, and report it.\n${o.url}`),
-    o => L(`${o.title}，${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `${o.title}. ${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n${o.url}\n#AsiansStandUp #WeAreJacky`),
-    o => L(`In 2025, the FBI recorded 357 anti-Asian hate crime incidents, 1.8 times the 2019 count.\n${o.url.replace("/tracker/", "/en/tracker/")}\n#AsiansStandUp #WeAreJacky`, `2025 年，FBI 记录了 357 起反亚裔案件，是 2019 年的 1.8 倍。\n${o.url.replace("/en/tracker/", "/tracker/")}\n#亚裔挺身学院 #WeAreJacky`)
+    o => L(`${o.title}，${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJackies`, `${o.title}. ${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n${o.url}\n#AsiansStandUp #WeAreJackies`),
+    o => L(`In 2025, the FBI recorded 357 anti-Asian hate crime incidents, 1.8 times the 2019 count.\n${o.url.replace("/tracker/", "/en/tracker/")}\n#AsiansStandUp #WeAreJackies`, `2025 年，FBI 记录了 357 起反亚裔案件，是 2019 年的 1.8 倍。\n${o.url.replace("/en/tracker/", "/tracker/")}\n#亚裔挺身学院 #WeAreJackies`)
   ];
-  /* 分享逐年地图动画时用的话 */
+  /* 分享 31 天地图复盘动画时用的话（最后单独一行放完整网址，前后不加标点） */
+  const DAYS = [
+    o => L(`你看看这段 31 天复盘动画：${o.title}\n${o.lead}\n点开就能直接播放：\n${o.url}`, `Watch this 31-day replay: ${o.title}\n${o.lead}\nOpen to play it right away:\n${o.url}`),
+    o => L(`各位家长，这段十几秒的动画值得看一眼：${o.title}\n${o.lead}\n点开直接播放：\n${o.url}`, `Parents, these 19 seconds are worth a look: ${o.title}\n${o.lead}\nOpen to play:\n${o.url}`),
+    o => L(`${o.title}\n${o.lead}\n#亚裔挺身学院 #WeAreJackies\n${o.url}`, `${o.title}\n${o.lead}\n#AsiansStandUp #WeAreJackies\n${o.url}`),
+    o => L(`After Jacky Liang, Who Stood Up? Watch 31 days across North America unfold day by day.\n#AsiansStandUp #WeAreJackies\n${o.url.replace("/share/days/", "/en/share/days/")}`, `梁杰财遇害以后，谁站了出来？看北美 31 天一天一天发生。\n#亚裔挺身学院 #WeAreJackies\n${o.url.replace("/en/share/days/", "/share/days/")}`)
+  ];
+  /* 分享逐年地图动画时用的话（最后单独一行放完整网址，前后不加标点） */
   const YEARS = [
     o => L(`你看看这段动画：美国反亚裔仇恨犯罪，从 2019 到 2025，一年一年在地图上变化。\n${o.lead}\n点开可以自己看每个城市：\n${o.url}`, `Watch this: anti-Asian hate crimes on the U.S. map, year by year from 2019 to 2025.\n${o.lead}\nOpen it to look up any city:\n${o.url}`),
     o => L(`各位家长，这段十几秒的动画值得看一眼：美国反亚裔仇恨犯罪，一年一年在地图上变化。\n${o.lead}\n也和孩子说一声：遇到了别忍着，先告诉大人，记下来，报上去。\n${o.url}`, `Parents, these 15 seconds are worth your time: anti-Asian hate crimes on the U.S. map, year by year.\n${o.lead}\nPlease tell your kids: if it happens, tell an adult, write it down, and report it.\n${o.url}`),
-    o => L(`七年，一张地图。\n${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `Seven years, one map.\n${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n${o.url}\n#AsiansStandUp #WeAreJacky`),
-    o => L(`Seven years, one map: 199 anti-Asian hate crime incidents reported to the FBI in 2019, 781 in 2021, 357 in 2025.\n${o.url.replace("/tracker/", "/en/tracker/")}\n#AsiansStandUp #WeAreJacky`, `七年，一张地图：警方上报给 FBI 的反亚裔案件，2019 年 199 起，2021 年 781 起，2025 年 357 起。\n${o.url.replace("/en/tracker/", "/tracker/")}\n#亚裔挺身学院 #WeAreJacky`)
+    o => L(`七年，一张地图。\n${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n#亚裔挺身学院 #WeAreJackies\n${o.url}`, `Seven years, one map.\n${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n#AsiansStandUp #WeAreJackies\n${o.url}`),
+    o => L(`Seven years, one map: 199 anti-Asian hate crime incidents reported to the FBI in 2019, 781 in 2021, 357 in 2025.\n#AsiansStandUp #WeAreJackies\n${o.url.replace("/share/years/", "/en/share/years/").replace("/tracker/", "/en/tracker/")}`, `七年，一张地图：警方上报给 FBI 的反亚裔案件，2019 年 199 起，2021 年 781 起，2025 年 357 起。\n#亚裔挺身学院 #WeAreJackies\n${o.url.replace("/en/share/years/", "/share/years/").replace("/en/tracker/", "/tracker/")}`)
   ];
   function build() {
     const say = el("p", {className: "sh2-m", role: "status"}), ta = el("textarea", {rows: 6, "aria-label": L("要发的话，可以自己改", "Your message. Edit it if you like")});
     const tones = el("div", {className: "sh2-t", role: "group", "aria-label": L("发给谁", "Who is it for")}, ...TONES.map((t, i) => el("button", {type: "button", textContent: t[0], onclick() { tone = i; fill(); }})));
     const img = el("img", {alt: L("可以存下来发出去的图片，右下角有二维码", "A picture you can save and send, with a QR code")});
-    const blob = () => new Promise(r => card(cur).toBlob(r, "image/png"));
-    const vid = el("video", {muted: true, loop: true, playsInline: true, controls: true, hidden: true, "aria-label": L("逐年变化的地图动画", "The year-by-year map animation")});
+    const blob = async () => { await bgReady(); return new Promise(r => card(cur).toBlob(r, "image/png")); };
+    const vid = el("video", {muted: true, loop: true, playsInline: true, controls: true, hidden: true, "aria-label": L("地图动画", "Map animation")});
     /* 先把视频取好：手机要求点了按钮马上就分享，等下载会失败 */
     let clip = null, clipOf = "";
     const loadClip = u => { if (clipOf === u && clip) return; clipOf = u; clip = null; fetch(u + ".mp4").then(r => r.ok ? r.blob() : null).then(b => { if (clipOf === u) clip = b; }).catch(() => { clipOf = ""; }); };
@@ -122,26 +299,38 @@
     const save = async () => { if (cur.video) { get(".mp4"); return; } const a = el("a", {href: URL.createObjectURL(await blob()), download: "asians-stand-up.png"}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
     const copy = async () => { try { await navigator.clipboard.writeText(ta.value); return true; } catch { ta.focus(); ta.select(); return document.execCommand && document.execCommand("copy"); } };
     const link = (t, f) => el("a", {textContent: t, target: "_blank", rel: "noopener", href: "#", onclick() { const e = encodeURIComponent; this.href = f(e(ta.value), e(cur.url), e(cur.title)); }});
+    /* 网址另外交给系统分享，文字里就不再重复一遍 */
+    const noUrl = s => s.split(cur.url).join("").replace(/\n[^\n]*[：:]\s*$/, "").trim();
+    const sendLink = el("button", {className: "btn gold", type: "button", hidden: true, textContent: L("发链接（点开就播放）", "Send the link (plays on open)"), async onclick() {
+      try {
+        if (navigator.share) { await navigator.share({title: cur.title, text: noUrl(ta.value), url: cur.url}); say.textContent = L("谢谢你。又多一个人看见了。", "Thank you. One more person will see this."); }
+        else { await copy(); say.textContent = L("链接和文字复制好了，贴到聊天里就能点开播放。", "Link and text copied. Paste into any chat to play on open."); }
+      } catch (x) { if (x.name !== "AbortError") { await copy(); say.textContent = L("链接和文字复制好了，贴到聊天里就能点开播放。", "Link and text copied. Paste into any chat."); } }
+    }});
     const send = el("button", {className: "btn gold", type: "button", textContent: L("直接发出去", "Share now"), async onclick() {
       try { if (cur.video && !clip) { say.textContent = L("动画还在准备，过几秒再点一次。", "The animation is still loading. Try again in a few seconds."); loadClip(cur.video); return; }
         const file = cur.video ? new File([clip], "asians-stand-up-map.mp4", {type: "video/mp4"}) : new File([await blob()], "asians-stand-up.png", {type: "image/png"}), d = {text: ta.value, files: [file]};
-        if (navigator.canShare?.(d)) await navigator.share(d); else if (navigator.share) await navigator.share({text: ta.value}); else { await copy(); await save(); say.textContent = cur.video ? L("文字复制好了，视频也存好了，打开微信就能发。", "Text copied and video saved. Open a chat and send them.") : L("文字复制好了，图片也存好了，打开微信就能发。", "Text copied and picture saved. Open a chat and send them."); return; }
+        if (navigator.canShare?.(d)) await navigator.share(d); else if (navigator.share) await navigator.share({text: noUrl(ta.value), url: cur.url}); else { await copy(); await save(); say.textContent = cur.video ? L("文字复制好了，视频也存好了，打开微信就能发。", "Text copied and video saved. Open a chat and send them.") : L("文字复制好了，图片也存好了，打开微信就能发。", "Text copied and picture saved. Open a chat and send them."); return; }
         say.textContent = L("谢谢你。又多一个人看见了。", "Thank you. One more person will see this.");
-      } catch (x) { if (x.name !== "AbortError") say.textContent = L("没打开分享，可以用“复制文字”和“存图片”。", "Sharing didn't open. Use copy and save instead."); } }});
+      } catch (x) { if (x.name !== "AbortError") say.textContent = L("没打开分享，可以用“复制文字”和“存视频/存图片”。", "Sharing didn't open. Use copy and save instead."); } }});
     const saveB = el("button", {className: "btn", type: "button", async onclick() { await save(); say.textContent = cur.video ? L("视频开始下载了。", "The video is downloading.") : L("图片存好了。", "Picture saved."); }});
     const gifB = el("button", {className: "btn", type: "button", textContent: L("存动图", "Save GIF"), onclick() { get(".gif"); say.textContent = L("动图开始下载了。", "The GIF is downloading."); }});
+    const copyB = el("button", {className: "btn", type: "button", textContent: L("复制文字", "Copy the text"), async onclick() { say.textContent = await copy() ? L("复制好了，去粘贴吧。", "Copied. Paste it anywhere.") : L("请长按文字手动复制。", "Select the text and copy it."); }});
     const tip = el("p", {className: "note"});
     dlg = el("dialog", {className: "sh2", "aria-label": L("分享这一页", "Share this page")},
       el("div", {className: "sh2-h"}, el("h2", {textContent: L("发给一个用得上的人", "Pass this on to one person")}), el("button", {type: "button", className: "sh2-x", textContent: L("关上", "Close"), onclick() { dlg.close(); }})),
       el("div", {className: "sh2-b"}, el("div", {className: "sh2-p"}, img, vid, tip),
-        el("div", {}, tones, ta, el("div", {className: "sh2-a"}, send, el("button", {className: "btn", type: "button", textContent: L("复制文字", "Copy the text"), async onclick() { say.textContent = await copy() ? L("复制好了，去粘贴吧。", "Copied. Paste it anywhere.") : L("请长按文字手动复制。", "Select the text and copy it."); }}), saveB, gifB),
+        el("div", {}, tones, ta, el("div", {className: "sh2-a"}, sendLink, send, gifB, copyB, saveB),
           el("p", {className: "sh2-w"}, L("也可以打开：", "Or open: "), link("WhatsApp", t => "https://wa.me/?text=" + t), link("X", t => "https://x.com/intent/post?text=" + t), link("Facebook", (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + u), link(L("邮件", "Email"), (t, u, n) => "mailto:?subject=" + n + "&body=" + t)), say)));
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = (cur.chart === "years" ? YEARS[tone] : cur.chart === "hate" ? HATE[tone] : TONES[tone][1])(cur); };
+    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = (cur.chart === "days" ? DAYS[tone] : cur.chart === "years" ? YEARS[tone] : cur.chart === "hate" ? HATE[tone] : TONES[tone][1])(cur); };
     dlg.fill = t => { say.textContent = ""; dlg.querySelector("h2").textContent = cur.video ? L("把这段动画发出去", "Share this animation") : cur.chart ? L("把这张图发出去", "Share this chart") : L("发给一个用得上的人", "Pass this on to one person"); tone = +t || 0; fill();
-      img.hidden = !!cur.video; vid.hidden = gifB.hidden = !cur.video; saveB.textContent = cur.video ? L("存视频", "Save video") : L("存图片", "Save picture");
-      tip.textContent = cur.video ? L("视频适合朋友圈、小红书；动图可以直接发微信群。", "Use the video for social posts and the GIF for group chats.") : L("微信里长按图片，就能打开这一页。", "The QR code opens this page.");
-      if (cur.video) { loadClip(cur.video); vid.muted = true; vid.src = cur.video + ".mp4"; vid.play().catch(() => {}); } else img.src = card(cur).toDataURL("image/png"); };
+      img.hidden = !!cur.video; vid.hidden = gifB.hidden = sendLink.hidden = !cur.video;
+      send.className = cur.video ? "btn" : "btn gold";
+      send.textContent = cur.video ? L("发视频", "Send video") : L("直接发出去", "Share now");
+      saveB.textContent = cur.video ? L("存视频", "Save video") : L("存图片", "Save picture");
+      tip.textContent = cur.video ? L("发链接点开就能直接播放；发视频适合朋友圈、小红书；存动图可直接发微信群。", "Send the link so friends play it with one tap; video works for social posts and GIF for group chats.") : L("微信里长按图片，就能打开这一页。", "The QR code opens this page.");
+      if (cur.video) { loadClip(cur.video); vid.muted = true; vid.src = cur.video + ".mp4"; vid.play().catch(() => {}); } else { img.src = card(cur).toDataURL("image/png"); if (!bgImg) bgReady().then(() => { if (!cur.video && dlg.open) img.src = card(cur).toDataURL("image/png"); }); } };
     dlg.addEventListener("close", () => vid.pause());
     document.body.append(dlg);
   }

@@ -21,12 +21,13 @@
 <meta name="twitter:image" content="https://asiansstandup.org/assets/share-card.png">
 <link rel="alternate" hreflang="zh-Hans" href="https://asiansstandup.org/">
 <link rel="alternate" hreflang="en" href="https://asiansstandup.org/en/">
-<link rel="stylesheet" href="../assets/site.css?v=1228m">
+<link rel="stylesheet" href="../assets/site.css?v=1228v2">
+<link rel="stylesheet" href="../tracker/tracker.css?v=1229a">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<link rel="stylesheet" href="../assets/design.css"><link rel="stylesheet" href="../assets/merge.css">
-<link rel="stylesheet" href="../assets/beasts.css">
+<link rel="stylesheet" href="../assets/design.css?v=1228v2"><link rel="stylesheet" href="../assets/merge.css?v=1228v2">
+<link rel="stylesheet" href="../assets/beasts.css?v=1229g">
 <link rel="stylesheet" href="../assets/zhuang.css"></head>
-<body data-sec="home">
+<body data-sec="home" data-data-base="../tracker/data/" data-site-root="./" data-media-base="../assets/media/">
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">Asians Stand Up</a>
   <nav class="nav" aria-label="Main menu"><a href="./tracker/" data-b="track">Tracker</a><a href="./academy/" data-b="learn">Academy</a><a href="./law/" data-b="law">Law</a><a href="./ask/" data-b="ask">Ask AI</a><a href="./contribute/" data-b="write">Write</a><a href="#support" data-b="give">Support</a><a href="#about" data-b="about">About</a></nav>
@@ -55,9 +56,35 @@
       <p class="fnum"><b id="fn">17</b><span class="fnum-t"><strong>North American states &amp; provinces</strong><em>where Asians have stood up</em></span></p>
       <dl class="key"><div><dt><i class="pg"></i>Gold stone</dt><dd>Verified community action in this state or province</dd></div><div><dt><i class="pp"></i>Hollow ring</dt><dd>Event announced by organizers, not yet verified</dd></div><div><dt><i class="pr"></i>Red dot</dt><dd>Verified hate incidents; the number is the count</dd></div></dl></div>
     <a class="fb1" href="./tracker/" aria-label="Open Tracker: where people have stood up across North America"><div class="boardframe"><div class="tiles" id="hb"></div></div></a>
-    <div class="bdd"><h3>Daily Momentum</h3><p>Gold bars show how many actions happened that day; red dots show verified hate incidents that day.</p><a class="fdays" id="fdays" href="./tracker/#momentum" aria-label="Open daily momentum chart: daily actions and hate incidents"></a></div>
     <div class="bda"><a class="btn gold" href="./tracker/">Open Tracker</a><button class="btn leaf" type="button" id="fplay" hidden>Replay Stones</button><button class="btn leaf" type="button" data-share data-title="Whenever someone stands up, we place a stone" data-url="https://asiansstandup.org/en/tracker/" data-lead="See on one board where people across North America have stood up since Jacky Liang was killed—and place your own stone.">Send to a Friend</button></div>
   </div></div>
+
+  <!-- Shared Interactive Map Component (lazy-loaded near viewport) -->
+  <div class="band home-map-band" id="map"><div class="wrap">
+    <h2 id="boardh">After Jacky Liang, Who Stood Up?</h2>
+    <p class="mute" id="boardp">Loading the 31-day North America map…</p>
+    <div class="ctl">
+      <div class="seg" id="modes" role="group" aria-label="View"><button type="button" data-m="map" aria-pressed="true">Map</button><button type="button" data-m="tiles">Board</button></div>
+      <div class="seg seg-time" id="layers" role="group" aria-label="Timeframe"><button type="button" data-l="now" aria-pressed="true">Since Nov 25, 2026</button><button type="button" data-l="past">2019–25 Official Records</button></div>
+      <div class="seg" id="zooms" role="group" aria-label="Zoom"><button type="button" data-z="all" aria-pressed="true">All</button><button type="button" data-z="ny">NY / NJ</button><button type="button" data-z="bay">Bay Area</button><button type="button" data-z="la">Los Angeles</button><button type="button" data-z="sea">Seattle</button></div>
+    </div>
+    <div class="meter" id="meter" aria-hidden="true"></div>
+    <div class="meterlab" id="meterlab"></div>
+    <div class="mapgrid home-mapgrid">
+      <div class="g-b">
+        <div class="boardframe" id="boardbox" hidden><div class="tiles" id="tiles" role="group" aria-label="State and province board; tap a square for details"></div></div>
+        <div class="boardframe" id="mapbox"><svg id="mapsvg" viewBox="0 0 960 600" role="img" aria-label="North America map; tap a marker for details"></svg></div>
+        <div class="legend" id="legend"></div>
+        <div class="replay"><button class="btn gold" id="play" type="button">Replay 31 days</button><input type="range" id="slider" min="0" max="31" value="31" aria-label="Choose date"><span class="date" id="dlab"></span><button class="yrshare" id="yrshare" type="button" data-share data-chart="days" data-video="../assets/media/map-days-en" data-title="After Jacky Liang, Who Stood Up?" data-lead="In 31 days, people across North America stood up 55 times, against 17 hate incidents. Watch it unfold day by day." data-url="https://asiansstandup.org/en/share/days/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7h14v-7"/></svg></i>Share this animation</button></div>
+        <p class="note" id="offmap"></p>
+        <div class="cta" style="margin-top:16px"><a class="btn gold" href="./tracker/#momentum">See what happened each day →</a></div>
+      </div>
+      <aside class="detail paper g-d" id="detail" aria-live="polite" tabindex="0" aria-label="Details"></aside>
+    </div>
+  </div></div>
+
+  <!-- Compact Online Voices Preview (from voices.json) -->
+  <section class="band home-voices-band" id="home-voices"><div class="wrap" id="home-voices-mount"></div></section>
 
   <div class="band soft fwb" data-pf="Just happened, unsure what counts, or helping someone else"><i class="fw fw-yun" aria-hidden="true"></i><div class="wrap">
     <h2>What Situation Are You In Right Now?</h2>
@@ -154,10 +181,10 @@
   <h2>Strike One Bell, and One More Person Hears</h2>
   <p class="hsay">A chime rack takes many bells ringing together to make music. Three sentences are enough, and you never need to use your real name.</p>
   <div class="rack">
-    <div class="beam up"><div class="hang"><button type="button" class="bl sm" data-n="0" aria-label="Strike small bell 1"></button><button type="button" class="bl sm" data-n="1" aria-label="Strike small bell 2"></button><button type="button" class="bl sm" data-n="2" aria-label="Strike small bell 3"></button><button type="button" class="bl sm" data-n="3" aria-label="Strike small bell 4"></button><button type="button" class="bl sm" data-n="4" aria-label="Strike small bell 5"></button><button type="button" class="bl sm" data-n="5" aria-label="Strike small bell 6"></button><button type="button" class="bl sm" data-n="6" aria-label="Strike small bell 7"></button></div></div>
-    <div class="beam low"><div class="hang"><a class="bl" href="./contribute/"><span class="bo"><b aria-hidden="true">My Story</b></span><small><strong>My Story</strong>What happened to you or your family</small></a><a class="bl" href="./contribute/?k=lead"><span class="bo"><b aria-hidden="true">A Lead</b></span><small><strong>A Lead</strong>An incident, video, or news report</small></a><a class="bl" href="./contribute/?k=help"><span class="bo"><b aria-hidden="true">I Can Help</b></span><small><strong>I Can Help</strong>Skills, time, or study materials</small></a><a class="bl" href="./contribute/?k=fix"><span class="bo"><b aria-hidden="true">Flag an Error</b></span><small><strong>Flag an Error</strong>Which page and which line</small></a></div></div>
+    <div class="beam up"><div class="hang"><a class="bl sm" data-bell="do" href="./scenarios/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Speak</span></a><a class="bl sm" data-bell="re" href="./academy/m04/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Report</span></a><a class="bl sm" data-bell="mi" href="./contribute/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Write</span></a><a class="bl sm" data-bell="fa" href="./ask/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Ask AI</span></a><a class="bl sm" data-bell="sol" href="./academy/m09/"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Act</span></a><button type="button" class="bl sm" data-bell="la" data-share><span class="bs" aria-hidden="true"></span><span class="bl-lb">Share</span></button><a class="bl sm" data-bell="si" href="./contribute/?k=fix"><span class="bs" aria-hidden="true"></span><span class="bl-lb">Correct</span></a></div></div>
+    <div class="beam low"><div class="hang"><a class="bl" data-bell="mi" href="./contribute/"><span class="bo"><b aria-hidden="true">My Story</b></span><small><strong>My Story</strong>What happened to you or your family</small></a><a class="bl" data-bell="mi" href="./contribute/?k=lead"><span class="bo"><b aria-hidden="true">A Lead</b></span><small><strong>A Lead</strong>An incident, video, or news report</small></a><a class="bl" data-bell="mi" href="./contribute/?k=help"><span class="bo"><b aria-hidden="true">I Can Help</b></span><small><strong>I Can Help</strong>Skills, time, or study materials</small></a><a class="bl" data-bell="si" href="./contribute/?k=fix"><span class="bo"><b aria-hidden="true">Flag an Error</b></span><small><strong>Flag an Error</strong>Which page and which line</small></a></div></div>
   </div>
-  <p class="bnote">Tap any large bell to write. Tap the small bells above to hear them ring. Submissions are open. When you’re done, email it to us: <a href="mailto:asiansstandup.org@gmail.com">asiansstandup.org@gmail.com</a>.</p>
+  <p class="bnote">Each bell is a way to speak up. Strike one and go. When you’re done, email it to us: <a href="mailto:asiansstandup.org@gmail.com">asiansstandup.org@gmail.com</a>.</p>
 </div></div>
 
 <div class="band soft why" data-pf="Three numbers"><div class="wrap lu"><div>
@@ -350,7 +377,7 @@
     <p class="note" id="covasof"></p>
     <p class="note">The Law Library currently covers New York, California, Texas, and Washington. For other states, check the <a href="./facts/">Deadlines &amp; Hotlines</a> table first—do not apply another state’s deadlines.</p></div></details>
     <details><summary>Corrections Log</summary><div><p>Full bilingual log on the <a href="./corrections/">Corrections page</a>.</p><div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>What changed</th></tr></thead><tbody id="cor"></tbody></table></div></div></details>
-    <details><summary>Privacy</summary><div><p>No analytics trackers, no cookies. The stones you place and drafts you write stay in your own browser. Submissions and discussion posts only reach us when you click Send, and a human reviews them before anything goes public; we do not store your IP address. The AI Assistant searches this site inside your browser first; only if you opt in is your question sent to Cloudflare or Groq AI services, with names, phone numbers, and schools stripped before sending where possible. Video thumbnails come from YouTube; the video loads only when you press play, in privacy-enhanced mode; from that point on, YouTube handles data under its own rules. Our hosting provider keeps standard server access logs.</p></div></details>
+    <details><summary>Privacy</summary><div><p>No analytics trackers, no cookies. The stones you place and drafts you write stay in your own browser. Submissions and discussion posts only reach us when you click Send, and a human reviews them before anything goes public; we do not store your IP address. The AI Assistant searches this site inside your browser first; only if you opt in is your question sent to Cloudflare or Groq AI services, with names, phone numbers, and schools stripped before sending where possible. It can miss some, so please leave them out. Video thumbnails come from YouTube; the video loads only when you press play, in privacy-enhanced mode; from that point on, YouTube handles data under its own rules. Our hosting provider keeps standard server access logs.</p></div></details>
     <details><summary>Citations, Downloads, and Copyright</summary><div><p>Every page has a “Copy citation” button at the bottom. We publish redacted CSV and JSON datasets—no usernames, screenshots, or minor info, locations at city level only—for journalism, research, and teaching with attribution and data date; they may not be used to harass anyone or incite hatred against any group. <a href="./tracker/#sources">Download data</a></p><p>All illustrations are original to this site; we do not repost news photos or videos. Cited reports and public filings are linked directly, and copyright remains with their original authors.</p></div></details>
     <details><summary>ID Prefixes and Data Version</summary><div><div class="scroll"><table class="stack">
       <thead><tr><th>Prefix</th><th>Meaning</th><th>Example</th></tr></thead>
@@ -405,16 +432,34 @@
  fetch("../tracker/data/duel.json").then(r=>r.json()).then(j=>{
   const S="2026-11-25",st={},days=[],by={};for(let x=new Date(S+"T12:00Z"),e=new Date(j.asof+"T12:00Z");x<=e;x.setUTCDate(x.getUTCDate()+1)){const k=x.toISOString().slice(0,10);days.push(k);by[k]={a:0,h:0}}
   for(const e of j.events){const x=st[e.r]||(st[e.r]={v:"",p:0,h:[]}),ok=e.g==="A"||e.g==="B",d=e.d<S?S:e.d;if(e.s==="a"){if(ok){if(!x.v||d<x.v)x.v=d;if(by[d])by[d].a++}else x.p++}else if(ok){x.h.push(d);if(by[d])by[d].h++}}
-  const MON="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-  const T=[...document.querySelectorAll("#hb [data-c]")].filter(e=>st[e.dataset.c]),mx=Math.max(...days.map(d=>by[d].a)),pk=days.find(d=>by[d].a===mx),enD=d=>MON[+d.slice(5,7)-1]+" "+ +d.slice(8);
-  $("fdays").innerHTML=days.map((d,i)=>`<i style="--h:${by[d].a/mx}" data-i="${i}"${by[d].a?"":' class="z"'}><u></u><s>${"<b></b>".repeat(by[d].h)}</s></i>`).join("")+`<em style="left:0">Nov 25</em><em class="pk" style="left:${(days.indexOf(pk)+.5)/days.length*100}%">${enD(pk)}, ${mx} actions</em><em style="right:0">${enD(j.asof)}</em>`;
-  const bars=[...$("fdays").querySelectorAll("[data-i]")],N=T.filter(e=>st[e.dataset.c].v).length;
-  const at=(k,end)=>{let n=0;const day=days[k];T.forEach(e=>{const x=st[e.dataset.c],on=x.v&&x.v<=day;if(on)n++;e.classList.toggle("v",!!on);e.classList.toggle("p",end&&!x.v&&x.p>0);if(G[e.dataset.c])G[e.dataset.c].classList.toggle("v",!!on);const h=x.h.filter(d=>d<=day).length;let b=e.querySelector("b");if(h){if(!b)e.append(b=document.createElement("b"));b.textContent=h}else if(b)b.remove()});bars.forEach((b,i)=>b.classList.toggle("on",i<=k));$("fn").textContent=n};
+  const T=[...document.querySelectorAll("#hb [data-c]")].filter(e=>st[e.dataset.c]),N=T.filter(e=>st[e.dataset.c].v).length;
+  const at=(k,end)=>{let n=0;const day=days[k];T.forEach(e=>{const x=st[e.dataset.c],on=x.v&&x.v<=day;if(on)n++;e.classList.toggle("v",!!on);e.classList.toggle("p",end&&!x.v&&x.p>0);if(G[e.dataset.c])G[e.dataset.c].classList.toggle("v",!!on);const h=x.h.filter(d=>d<=day).length;let b=e.querySelector("b");if(h){if(!b)e.append(b=document.createElement("b"));b.textContent=h}else if(b)b.remove()});$("fn").textContent=n};
   let tm=0;const play=()=>{clearInterval(tm);let k=0;at(0,false);tm=setInterval(()=>{k++;at(k,k>=days.length-1);if(k>=days.length-1)clearInterval(tm)},95)};
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;let seen=calm;try{seen=seen||sessionStorage.getItem("asu-play");sessionStorage.setItem("asu-play","1")}catch{}
   at(days.length-1,true);$("fn").textContent=N;if(!calm){$("fplay").hidden=false;$("fplay").onclick=play}
   if(!seen&&document.visibilityState==="visible"&&!location.hash)setTimeout(play,350);
  }).catch(()=>{});
+ const mapEl=$("map");
+ if(mapEl){
+  let loaded=false;
+  const loadScript=u=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.append(s)});
+  const boot=()=>{
+   if(loaded)return;loaded=true;
+   const esc=s=>s==null?"":String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+   const files=["duel","map-events","basemap","official","landmarks"];
+   Promise.all([
+    loadScript("../tracker/vendor/d3-array.min.js?v=1226n").then(()=>loadScript("../tracker/vendor/d3-geo.min.js?v=1226n")).then(()=>loadScript("../tracker/board.js?v=1228v3")),
+    Promise.all(files.map(f=>fetch("../tracker/data/"+f+".json",{cache:"no-cache"}).then(r=>r.json())))
+   ]).then(([,arr])=>{
+    const D={};files.forEach((f,i)=>D[f]=arr[i]);
+    if(window.Board)window.Board(D,{esc,homeMode:true,siteRoot:"./",mediaBase:"../assets/media/"});
+   }).catch(()=>{$("boardp").textContent="Map did not load—please open the Tracker page.";});
+  };
+  if("IntersectionObserver" in window){
+   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();boot();}},{rootMargin:"360px 0px"});
+   io.observe(mapEl);
+  }else boot();
+ }
 })();
 </script>
 <script>
@@ -489,10 +534,11 @@ fetch("../tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.coun
 })();
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
-<script defer src="../assets/chatbot.js?v=1228e"></script>
-<script src="../assets/share.js?v=1226n" defer></script>
+<script src="../tracker/four-steps.js?v=1229a" defer></script>
+<script defer src="../assets/chatbot.js?v=1229b"></script>
+<script src="../assets/share.js?v=1229e" defer></script>
 <script src="../assets/ui.js?v=1228e" defer></script>
 <script src="../assets/design.js"></script><script src="../assets/merge.js"></script>
-<script src="../assets/bells.js"></script><script src="../assets/beasts.js"></script><script src="../assets/learn.js?v=1226n"></script>
+<script src="../assets/bells.js?v=1229a"></script><script src="../assets/beasts.js"></script><script src="../assets/learn.js?v=1226n"></script>
 </body>
 </html>
