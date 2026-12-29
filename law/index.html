@@ -126,7 +126,7 @@ for(const s of document.querySelectorAll("[data-ic]"))s.innerHTML=Pic.icon(s.dat
 (()=>{const b=[...document.querySelectorAll(".slip")],p=[...document.querySelectorAll(".lawp")],go=(k,m)=>{b.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.st===k)));p.forEach(x=>{x.hidden=x.dataset.p!==k});if(m)document.getElementById("lawps").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 b.forEach(x=>x.addEventListener("click",()=>{go(x.dataset.st,true);history.replaceState(null,"","#"+x.dataset.st)}));const h=location.hash.slice(1);if(p.some(x=>x.dataset.p===h))go(h)})();
 </script>
-<script src="../assets/share.js?v=1229b" defer></script>
+<script src="../assets/share.js?v=1229c" defer></script>
 <script src="../assets/ui.js?v=1226n" defer></script>
 <script src="../assets/design.js"></script><script src="../assets/merge.js"></script>
 <script src="../assets/beasts.js"></script></body>
