@@ -60,7 +60,7 @@
     g.textAlign = "left"; g.fillStyle = "#55645c"; g.font = `400 25px ${SANS}`; let n = 1092; for (const t of lines(g, L("来源：FBI 犯罪数据网站，2019 至 2025 年，含同时有别种偏见的案件。警察局自愿上报，数字低不等于安全。", "Source: FBI Crime Data Explorer, 2019–2025, including multiple-bias incidents. Police reporting is voluntary, so low numbers do not mean safe."), 860, 3)) { g.fillText(t, 110, n); n += 36; }
     g.strokeStyle = "#d4ac5a"; g.lineWidth = 2; g.beginPath(); g.moveTo(110, 1178); g.lineTo(970, 1178); g.stroke();
     const m = qr(o.url); if (m) drawQR(g, m, 800, 1196, 166);
-    g.fillStyle = "#1e2a26"; g.font = `700 40px ${SERIF}`; g.fillText(L("让更多人看见这张图", "Help more people see this"), 110, 1242); g.fillStyle = "#55645c"; g.font = `400 27px ${SANS}`; g.fillText(L("扫码看全部数据和来源", "Scan for the full data and sources"), 110, 1292); g.fillText("#WeAreJackies", 110, 1334);
+    g.fillStyle = "#1e2a26"; g.font = `700 40px ${SERIF}`; g.fillText(L("让更多人看见这张图", "Help more people see this"), 110, 1242); g.fillStyle = "#55645c"; g.font = `400 27px ${SANS}`; g.fillText(L("扫码看全部数据和来源", "Scan for the full data and sources"), 110, 1292); g.fillText("#WeAreJacky", 110, 1334);
     return c;
   }
   const SCRIPT_SRC = document.currentScript && document.currentScript.src;
@@ -246,7 +246,7 @@
     g.fillStyle = "#2b2822"; g.font = `500 ${zh ? 22 : 20}px ${SERIF}`;
     g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 312, 1365);
     g.fillStyle = "#164d3a"; g.font = `700 23px ${SERIF}`;
-    g.fillText("#WeAreJackies", 312, 1403);
+    g.fillText("#WeAreJacky", 312, 1403);
     g.restore();
     return c;
   }
@@ -262,29 +262,29 @@
   const TONES = [
     [L("发给朋友家人", "To a friend"), o => L(`我刚看到这个，觉得你也用得上：《${o.title}》\n${first(o.lead)}\n${o.url}`, `Thought of you when I saw this: ${o.title}\n${first(o.lead)}\n${o.url}`)],
     [L("发家长群", "To a parent group"), o => L(`各位家长，分享一页：《${o.title}》\n孩子和老人遇到歧视、欺负的时候，可以照着说、照着做。免费，不用登录，中文写的。\n${o.url}`, `Parents, sharing this page: ${o.title}\nPlain steps for when our kids or elders are targeted. Free, no sign-up.\n${o.url}`)],
-    [L("发朋友圈、小红书", "To post publicly"), o => L(`一个人的力气很小，但每一子都看得见。\n今天我转一页：《${o.title}》\n遇到了，别一个人扛。也请你转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJackies`, `One person can only do so much, but it adds up when people can see it.\nToday I'm passing on: ${o.title}\nIf it happens to you, you don't have to carry it alone.\n${o.url}\n#AsiansStandUp #WeAreJackies`)],
-    [L("英文版", "In Chinese"), o => L(`Asians Stand Up is a free site on what to say, how to report and how to look out for each other when Asians are targeted.\n${o.url}\n#AsiansStandUp #WeAreJackies`, `亚裔挺身学院：遇到歧视和暴力时怎么说、怎么取证、怎么求助。免费，不用登录。\n${o.url}\n#亚裔挺身学院 #WeAreJackies`)]
+    [L("发朋友圈、小红书", "To post publicly"), o => L(`一个人的力气很小，但每一子都看得见。\n今天我转一页：《${o.title}》\n遇到了，别一个人扛。也请你转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `One person can only do so much, but it adds up when people can see it.\nToday I'm passing on: ${o.title}\nIf it happens to you, you don't have to carry it alone.\n${o.url}\n#AsiansStandUp #WeAreJacky`)],
+    [L("英文版", "In Chinese"), o => L(`Asians Stand Up is a free site on what to say, how to report and how to look out for each other when Asians are targeted.\n${o.url}\n#AsiansStandUp #WeAreJacky`, `亚裔挺身学院：遇到歧视和暴力时怎么说、怎么取证、怎么求助。免费，不用登录。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`)]
   ];
   /* 分享反亚裔案件逐年图时用的话 */
   const HATE = [
     o => L(`你看看这张图：${o.title}，${o.lead}\n图里是 FBI 从 2019 到 2025 年的数字，来源都在这一页。\n${o.url}`, `Take a look at this chart. ${o.title}. ${o.lead}\nThese are FBI numbers from 2019 to 2025, with sources on the page.\n${o.url}`),
     o => L(`各位家长，这张图值得看一眼：${o.title}，${o.lead}\n也和孩子说一声：遇到了别忍着，先告诉大人，记下来，报上去。\n${o.url}`, `Parents, this chart is worth a minute. ${o.title}. ${o.lead}\nPlease tell your kids: if it happens, tell an adult, write it down, and report it.\n${o.url}`),
-    o => L(`${o.title}，${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJackies`, `${o.title}. ${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n${o.url}\n#AsiansStandUp #WeAreJackies`),
-    o => L(`In 2025, the FBI recorded 357 anti-Asian hate crime incidents, 1.8 times the 2019 count.\n${o.url.replace("/tracker/", "/en/tracker/")}\n#AsiansStandUp #WeAreJackies`, `2025 年，FBI 记录了 357 起反亚裔案件，是 2019 年的 1.8 倍。\n${o.url.replace("/en/tracker/", "/tracker/")}\n#亚裔挺身学院 #WeAreJackies`)
+    o => L(`${o.title}，${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `${o.title}. ${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n${o.url}\n#AsiansStandUp #WeAreJacky`),
+    o => L(`In 2025, the FBI recorded 357 anti-Asian hate crime incidents, 1.8 times the 2019 count.\n${o.url.replace("/tracker/", "/en/tracker/")}\n#AsiansStandUp #WeAreJacky`, `2025 年，FBI 记录了 357 起反亚裔案件，是 2019 年的 1.8 倍。\n${o.url.replace("/en/tracker/", "/tracker/")}\n#亚裔挺身学院 #WeAreJacky`)
   ];
   /* 分享 31 天地图复盘动画时用的话（最后单独一行放完整网址，前后不加标点） */
   const DAYS = [
     o => L(`你看看这段 31 天复盘动画：${o.title}\n${o.lead}\n点开就能直接播放：\n${o.url}`, `Watch this 31-day replay: ${o.title}\n${o.lead}\nOpen to play it right away:\n${o.url}`),
     o => L(`各位家长，这段十几秒的动画值得看一眼：${o.title}\n${o.lead}\n点开直接播放：\n${o.url}`, `Parents, these 19 seconds are worth a look: ${o.title}\n${o.lead}\nOpen to play:\n${o.url}`),
-    o => L(`${o.title}\n${o.lead}\n#亚裔挺身学院 #WeAreJackies\n${o.url}`, `${o.title}\n${o.lead}\n#AsiansStandUp #WeAreJackies\n${o.url}`),
-    o => L(`After Jacky Liang, Who Stood Up? Watch 31 days across North America unfold day by day.\n#AsiansStandUp #WeAreJackies\n${o.url.replace("/share/days/", "/en/share/days/")}`, `梁杰财遇害以后，谁站了出来？看北美 31 天一天一天发生。\n#亚裔挺身学院 #WeAreJackies\n${o.url.replace("/en/share/days/", "/share/days/")}`)
+    o => L(`${o.title}\n${o.lead}\n#亚裔挺身学院 #WeAreJacky\n${o.url}`, `${o.title}\n${o.lead}\n#AsiansStandUp #WeAreJacky\n${o.url}`),
+    o => L(`After Jacky Liang, Who Stood Up? Watch 31 days across North America unfold day by day.\n#AsiansStandUp #WeAreJacky\n${o.url.replace("/share/days/", "/en/share/days/")}`, `梁杰财遇害以后，谁站了出来？看北美 31 天一天一天发生。\n#亚裔挺身学院 #WeAreJacky\n${o.url.replace("/en/share/days/", "/share/days/")}`)
   ];
   /* 分享逐年地图动画时用的话（最后单独一行放完整网址，前后不加标点） */
   const YEARS = [
     o => L(`你看看这段动画：美国反亚裔仇恨犯罪，从 2019 到 2025，一年一年在地图上变化。\n${o.lead}\n点开可以自己看每个城市：\n${o.url}`, `Watch this: anti-Asian hate crimes on the U.S. map, year by year from 2019 to 2025.\n${o.lead}\nOpen it to look up any city:\n${o.url}`),
     o => L(`各位家长，这段十几秒的动画值得看一眼：美国反亚裔仇恨犯罪，一年一年在地图上变化。\n${o.lead}\n也和孩子说一声：遇到了别忍着，先告诉大人，记下来，报上去。\n${o.url}`, `Parents, these 15 seconds are worth your time: anti-Asian hate crimes on the U.S. map, year by year.\n${o.lead}\nPlease tell your kids: if it happens, tell an adult, write it down, and report it.\n${o.url}`),
-    o => L(`七年，一张地图。\n${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n#亚裔挺身学院 #WeAreJackies\n${o.url}`, `Seven years, one map.\n${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n#AsiansStandUp #WeAreJackies\n${o.url}`),
-    o => L(`Seven years, one map: 199 anti-Asian hate crime incidents reported to the FBI in 2019, 781 in 2021, 357 in 2025.\n#AsiansStandUp #WeAreJackies\n${o.url.replace("/share/years/", "/en/share/years/").replace("/tracker/", "/en/tracker/")}`, `七年，一张地图：警方上报给 FBI 的反亚裔案件，2019 年 199 起，2021 年 781 起，2025 年 357 起。\n#亚裔挺身学院 #WeAreJackies\n${o.url.replace("/en/share/years/", "/share/years/").replace("/en/tracker/", "/tracker/")}`)
+    o => L(`七年，一张地图。\n${o.lead}\n别习惯，别沉默。看见了，就转给一个人。\n#亚裔挺身学院 #WeAreJacky\n${o.url}`, `Seven years, one map.\n${o.lead}\nDon't get used to it. Don't stay quiet. Pass it on to one person.\n#AsiansStandUp #WeAreJacky\n${o.url}`),
+    o => L(`Seven years, one map: 199 anti-Asian hate crime incidents reported to the FBI in 2019, 781 in 2021, 357 in 2025.\n#AsiansStandUp #WeAreJacky\n${o.url.replace("/share/years/", "/en/share/years/").replace("/tracker/", "/en/tracker/")}`, `七年，一张地图：警方上报给 FBI 的反亚裔案件，2019 年 199 起，2021 年 781 起，2025 年 357 起。\n#亚裔挺身学院 #WeAreJacky\n${o.url.replace("/en/share/years/", "/share/years/").replace("/en/tracker/", "/tracker/")}`)
   ];
   function build() {
     const say = el("p", {className: "sh2-m", role: "status"}), ta = el("textarea", {rows: 6, "aria-label": L("要发的话，可以自己改", "Your message. Edit it if you like")});
