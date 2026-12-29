@@ -188,7 +188,7 @@
     g.fillStyle = "#3f382d"; g.font = `500 ${zh ? 22 : 20}px ${SANS}`;
     g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 312, 1364);
     g.fillStyle = "#1a523e"; g.font = `700 23px ${SERIF}`;
-    g.fillText("#WeAreJackies", 312, 1402);
+    g.fillText("#WeAreJacky", 312, 1402);
     g.restore();
     return c;
   }
@@ -204,8 +204,8 @@
   const TONES = [
     [L("发给朋友家人", "To a friend"), o => L(`我刚看到这个，觉得你也用得上：《${o.title}》\n${first(o.lead)}\n${o.url}`, `Thought of you when I saw this: ${o.title}\n${first(o.lead)}\n${o.url}`)],
     [L("发家长群", "To a parent group"), o => L(`各位家长，分享一页：《${o.title}》\n孩子和老人遇到歧视、欺负的时候，可以照着说、照着做。免费，不用登录，中文写的。\n${o.url}`, `Parents, sharing this page: ${o.title}\nPlain steps for when our kids or elders are targeted. Free, no sign-up.\n${o.url}`)],
-    [L("发朋友圈、小红书", "To post publicly"), o => L(`一个人的力气很小，但每一子都看得见。\n今天我转一页：《${o.title}》\n遇到了，别一个人扛。也请你转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJackies`, `One person can only do so much, but it adds up when people can see it.\nToday I'm passing on: ${o.title}\nIf it happens to you, you don't have to carry it alone.\n${o.url}\n#AsiansStandUp #WeAreJackies`)],
-    [L("英文版", "In Chinese"), o => L(`Asians Stand Up is a free site on what to say, how to report and how to look out for each other when Asians are targeted.\n${o.url}\n#AsiansStandUp #WeAreJackies`, `亚裔挺身学院：遇到歧视和暴力时怎么说、怎么取证、怎么求助。免费，不用登录。\n${o.url}\n#亚裔挺身学院 #WeAreJackies`)]
+    [L("发朋友圈、小红书", "To post publicly"), o => L(`一个人的力气很小，但每一子都看得见。\n今天我转一页：《${o.title}》\n遇到了，别一个人扛。也请你转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `One person can only do so much, but it adds up when people can see it.\nToday I'm passing on: ${o.title}\nIf it happens to you, you don't have to carry it alone.\n${o.url}\n#AsiansStandUp #WeAreJacky`)],
+    [L("英文版", "In Chinese"), o => L(`Asians Stand Up is a free site on what to say, how to report and how to look out for each other when Asians are targeted.\n${o.url}\n#AsiansStandUp #WeAreJacky`, `亚裔挺身学院：遇到歧视和暴力时怎么说、怎么取证、怎么求助。免费，不用登录。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`)]
   ];
   /* 分享反亚裔案件逐年图时用的话 */
   const HATE = [
