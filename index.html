@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="./tracker/tracker.css?v=1229a">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="./assets/design.css?v=1228v2"><link rel="stylesheet" href="./assets/merge.css?v=1228v2">
-<link rel="stylesheet" href="./assets/beasts.css?v=1230a">
+<link rel="stylesheet" href="./assets/beasts.css?v=1230b">
 <link rel="stylesheet" href="./assets/zhuang.css"></head>
 <body data-sec="home" data-data-base="./tracker/data/" data-site-root="./" data-media-base="./assets/media/">
 <header class="top"><div class="wrap">
@@ -49,6 +49,22 @@
         <a class="lnk-quiet" href="./academy/">进入学院，先学一招</a>
       </div>
     </div>
+  </div></div>
+
+  <div class="band petb" id="petition"><div class="wrap">
+    <div class="petb-g">
+      <div>
+        <p class="petb-k">学院发起的请愿</p>
+        <h2>抓到人以后呢？</h2>
+        <p class="petb-s">仇恨犯罪的结果，必须公开。一起签名，要求纽约市议会通过 165 号法案。</p>
+        <div class="cta"><a class="petb-go" href="./petition/#sign">签上你的名字</a><button class="petb-sh" type="button" data-share data-title="抓到人以后呢？仇恨犯罪的结果，必须公开" data-url="https://asiansstandup.org/petition/" data-lead="纽约市 2025 年结了 200 起仇恨犯罪案件，有几起针对亚裔？没有写。一起签名，要市议会把结果公开。">发给朋友</button></div>
+      </div>
+      <div><ol class="petb-n"><li><b>200</b><span>起仇恨犯罪案件，2025 年在纽约市结案</span></li><li><b>117</b><span>起到最后还按仇恨犯罪算</span></li><li><b>45</b><span>起定罪或有条件撤案</span></li><li><b>？</b><span>里面有几起针对亚裔，报告没有写</span></li></ol>
+      <p class="petb-c">出处：<a href="https://www.nyc.gov/assets/stophate/downloads/pdf/OPHC-2025-Annual-Report.pdf" target="_blank" rel="noopener">纽约市防止仇恨犯罪办公室年度报告</a></p></div>
+    </div>
+    <p class="petb-r"><b>遇到仇恨犯罪，要及时报案，一定要求写进记录。</b> 没有报案，官方数字里就没有这件事。<a href="./petition/#report">怎么说，照着念</a></p>
+    <p class="petb-w">我们已经向纽约州和 FBI 申请公开这些数据，正在等答复。一收到，第一时间更新到网站上。<a href="./tracker/#ledger">看进度</a></p>
+    <p class="petb-x">也请支持：<a href="https://www.change.org/p/enough-is-enough-justice-for-jie-cai-liang-stop-the-violence-against-asian-americans" target="_blank" rel="noopener">ENOUGH IS ENOUGH，为梁杰财讨公道</a>（Change.org）</p>
   </div></div>
 
   <div class="band brd fwb" id="board"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
@@ -134,7 +150,7 @@
       <a class="btn" href="#reform">进入修法追踪 →</a>
     </div>
   <div class="reform-callout">
-      <div><b>信写好了，签个名就能寄</b><span>寄给检察官、州长和你的议员，可以交给你的 AI 助手一次寄完。还有一份请愿书可以签。</span></div>
+      <div><b>信写好了，签个名就能寄</b><span>寄给检察官、州长和你的议员，可以交给你的 AI 助手一次寄完。</span></div>
       <a class="btn" href="./letters/together/">去签名 →</a>
     </div>
   </div></div>
@@ -463,7 +479,7 @@ document.getElementById("bars").innerHTML=states.map(([n,a])=>`<div class="bar">
 const views=["home","help","reform","resources","support","about"];
 // 这些栏目已经合并到各自的目录页，老链接自动转过去
 const moved={track:"tracker/",liang:"tracker/#step1",cases:"tracker/#step2",academy:"academy/",law:"law/",research:"research/",playbook:"scenarios/"};
-const blocks={learn:[["./academy/","课程"],["./academy/practice/","情境小练习"],["./scenarios/","情景话术库"],["./letters/","写信工具"],["./videos/","视频库"],["./research/","研究"],["./kb/","知识库"],["resources","资源"]],law:[["./law/","法律库"],["reform","修法追踪"],["./facts/","期限和电话"]],about:[["about","关于我们"],["./verify/","我们怎么核实"],["./corrections/","更正记录"]]};
+const blocks={learn:[["./academy/","课程"],["./academy/practice/","情境小练习"],["./scenarios/","情景话术库"],["./petition/","请愿"],["./letters/","写信工具"],["./videos/","视频库"],["./research/","研究"],["./kb/","知识库"],["resources","资源"]],law:[["./law/","法律库"],["reform","修法追踪"],["./facts/","期限和电话"]],about:[["about","关于我们"],["./verify/","我们怎么核实"],["./corrections/","更正记录"]]};
 const blockOf=v=>Object.keys(blocks).find(k=>blocks[k].some(([x])=>x===v))||"";
 const titles={home:"首页",help:"紧急求助",support:"支持我们"};for(const k in blocks)for(const [x,t] of blocks[k])titles[x]=t;
 const cor=[
@@ -515,7 +531,7 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.count
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
 <script src="./tracker/four-steps.js?v=1229z" defer></script>
-<script defer src="./assets/chatbot.js?v=1230a"></script>
+<script defer src="./assets/chatbot.js?v=1230b"></script>
 <script src="./assets/share.js?v=1229g" defer></script>
 <script src="./assets/ui.js?v=1226n" defer></script>
 <script src="./assets/design.js"></script><script src="./assets/merge.js"></script>

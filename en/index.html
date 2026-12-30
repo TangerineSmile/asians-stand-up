@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../tracker/tracker.css?v=1229a">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="../assets/design.css?v=1228v2"><link rel="stylesheet" href="../assets/merge.css?v=1228v2">
-<link rel="stylesheet" href="../assets/beasts.css?v=1230a">
+<link rel="stylesheet" href="../assets/beasts.css?v=1230b">
 <link rel="stylesheet" href="../assets/zhuang.css"></head>
 <body data-sec="home" data-data-base="../tracker/data/" data-site-root="./" data-media-base="../assets/media/">
 <header class="top"><div class="wrap">
@@ -48,6 +48,22 @@
         <a class="lnk-quiet" href="./academy/">Enter the Academy</a>
       </div>
     </div>
+  </div></div>
+
+  <div class="band petb" id="petition"><div class="wrap">
+    <div class="petb-g">
+      <div>
+        <p class="petb-k">Our Petition</p>
+        <h2>After the Arrest, Then What?</h2>
+        <p class="petb-s">The outcome of every hate crime case must be public. Sign with us and ask the New York City Council to pass Intro 165.</p>
+        <div class="cta"><a class="petb-go" href="./petition/#sign">Sign the Petition</a><button class="petb-sh" type="button" data-share data-title="After the Arrest, Then What?" data-url="https://asiansstandup.org/en/petition/" data-lead="New York City resolved 200 hate crime cases in 2025. How many victims were Asian? The report does not say. Sign with us.">Share</button></div>
+      </div>
+      <div><ol class="petb-n"><li><b>200</b><span>hate crime cases resolved in New York City in 2025</span></li><li><b>117</b><span>were still hate crime cases at the end</span></li><li><b>45</b><span>ended in a conviction or a conditional dismissal</span></li><li><b>?</b><span>had Asian victims. The report does not say</span></li></ol>
+      <p class="petb-c">Source: <a href="https://www.nyc.gov/assets/stophate/downloads/pdf/OPHC-2025-Annual-Report.pdf" target="_blank" rel="noopener">NYC Office for the Prevention of Hate Crimes annual report</a></p></div>
+    </div>
+    <p class="petb-r"><b>If it happens to you, report it right away and insist that it goes on the record.</b> If it is never reported, the official numbers will never show it. <a href="./petition/#report">What to say</a></p>
+    <p class="petb-w">We have asked New York State and the FBI for this data and are waiting for answers. We will post them here as soon as they arrive. <a href="./tracker/#ledger">See the progress</a></p>
+    <p class="petb-x">Please also support: <a href="https://www.change.org/p/enough-is-enough-justice-for-jie-cai-liang-stop-the-violence-against-asian-americans" target="_blank" rel="noopener">ENOUGH IS ENOUGH: Justice for Jie Cai Liang</a> (Change.org)</p>
   </div></div>
 
   <div class="band brd fwb" id="board"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
@@ -134,7 +150,7 @@
       <a class="btn" href="#reform">Open Law Reform Tracker →</a>
     </div>
   <div class="reform-callout">
-      <div><b>The Letters Are Written. Just Sign and Send</b><span>To the District Attorney, the Governor, and your own legislators. Your AI assistant can send them all. There is one petition to sign, too.</span></div>
+      <div><b>The Letters Are Written. Just Sign and Send</b><span>To the District Attorney, the Governor, and your own legislators. Your AI assistant can send them all.</span></div>
       <a class="btn" href="./letters/together/">Sign now →</a>
     </div>
   </div></div>
@@ -475,7 +491,7 @@ const states=[["Pennsylvania",10],["Florida",0],["Hawaii",0],["Washington",0],["
 document.getElementById("bars").innerHTML=states.map(([n,a])=>`<div class="bar"><span>${esc(n)}</span><i class="${n==="New York"||n==="California"?"r":""}" style="width:${Math.max(4,a/18*100)}%"></i><b>${a===0?"No floor":"Age "+a}</b></div>`).join("");
 const views=["home","help","reform","resources","support","about"];
 const moved={track:"tracker/",liang:"tracker/#step1",cases:"tracker/#step2",academy:"academy/",law:"law/",research:"research/",playbook:"scenarios/"};
-const blocks={learn:[["academy/","Lessons"],["./academy/practice/","Practice"],["./scenarios/","What to Say"],["./letters/","Letter Tools"],["./videos/","Videos"],["./research/","Research"],["./kb/","Knowledge Base"],["resources","Resources"]],law:[["./law/","Law Library"],["reform","Law Reform Tracker"],["./facts/","Deadlines & Hotlines"]],about:[["about","About Us"],["./verify/","How We Verify"],["./corrections/","Corrections"]]};
+const blocks={learn:[["academy/","Lessons"],["./academy/practice/","Practice"],["./scenarios/","What to Say"],["./petition/","Petition"],["./letters/","Letter Tools"],["./videos/","Videos"],["./research/","Research"],["./kb/","Knowledge Base"],["resources","Resources"]],law:[["./law/","Law Library"],["reform","Law Reform Tracker"],["./facts/","Deadlines & Hotlines"]],about:[["about","About Us"],["./verify/","How We Verify"],["./corrections/","Corrections"]]};
 const blockOf=v=>Object.keys(blocks).find(k=>blocks[k].some(([x])=>x===v))||"";
 const titles={home:"Home",help:"Get Help Now",support:"Support Us"};for(const k in blocks)for(const [x,t] of blocks[k])titles[x]=t;
 const cor=[
@@ -543,7 +559,7 @@ fetch("../tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.coun
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
 <script src="../tracker/four-steps.js?v=1229z" defer></script>
-<script defer src="../assets/chatbot.js?v=1230a"></script>
+<script defer src="../assets/chatbot.js?v=1230b"></script>
 <script src="../assets/share.js?v=1229g" defer></script>
 <script src="../assets/ui.js?v=1228e" defer></script>
 <script src="../assets/design.js"></script><script src="../assets/merge.js"></script>
