@@ -261,6 +261,44 @@
         paras: all.flatMap((d, i) => [(i ? "\f" : "") + d.sub, ...d.p.map(x => x[0]).filter(Boolean)])};
       return {docs, batch, after: [...(soon ? [[L("预告：1 月 6 日以后", "Coming after January 6"), L("纽约州议会 1 月 6 日开新会期，给你州议员的信要等那时候寄。交给 AI 助手的，它会记下来，到时候自动寄。自己寄的，1 月 6 日以后再来这一页。", "The New York Legislature opens a new session on January 6, and the letter to your state legislators goes out after that. If you use an AI assistant, it will schedule the letter and send it then. If you send letters yourself, come back to this page after January 6.")]] : []), [L("寄出去以后", "After you send them"), L("两周没有回信，就打电话去问。再把这一页发给一个人，请他也签。", "No reply in two weeks? Call and ask. Then send this page to one more person.")], ...(now.some(o => o[0] === "gov") ? [[L("签名之前", "Before you sign"), `<a href="${page("academy/m09/")}${zh ? "#反方最有力的论据和我们的回应" : ""}">${L("给州长的信有争议，先看反对的人怎么说", "The letter to the Governor is debated. Read the strongest arguments on the other side")}</a>`]] : [])]};
     }};
+  /* ---------- 学院发起的请愿：市议会 165 号法案 ---------- */
+  // 出处，2026-12-30 核对。结案数字：市防止仇恨犯罪办公室 2025 年度报告第 41 页。233、91、41、7：纽约亚裔律师协会《Endless Tide》。
+  // 法案进度：https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=7861543&GUID=98E8EAD5-FD0C-49D5-9115-4DEF63AE2E88 。警察局的说法：2026-02-25 听证记录第 44、45 页。
+  // 改了这里的正文，petition/ 和 en/petition/ 两页、签名表 PDF 也要一起改。
+  const PET = [
+    ["PETITION: AFTER THE ARREST, THEN WHAT?\nMake the outcome of every hate crime case public.", "请愿：抓到人以后呢？\n仇恨犯罪的结果，必须公开。"],
+    ["When someone in this city is attacked for being Asian, the police publish how many reports they took and how many arrests they made. What happens after the arrest is hard to find out.", "有人因为是亚裔被打，警察局会公布接到多少报案、抓了多少人。抓到人以后怎么样了，很难查到。"],
+    ["The City releases one citywide total a year. In 2025, 200 hate crime cases were resolved in court. In 83 of them, the top charge was no longer a hate crime by the end. Of the other 117, 45 ended in a conviction or a conditional dismissal, and 72 ended in a dismissal or an acquittal. How many of the victims were Asian? How many were attacked on the subway? The report does not say.", "市政府一年公布一次全市总数。2025 年，法院结了 200 起仇恨犯罪案件。其中 83 起，到结案时最重的罪名已经不是仇恨犯罪。剩下的 117 起里，45 起定罪或有条件撤案，72 起撤案或无罪。里面有几起针对亚裔？几起发生在地铁？报告没有写。"],
+    ["The best count we have found for Asian victims came from a bar association, not the government. It followed 233 incidents from the first nine months of 2021. Police made an arrest in 91. Prosecutors charged 41 as hate crimes. By May 2022, 7 had ended in a hate crime conviction and 20 were still open.", "我们能找到的、专门数亚裔案件的数字，是一个律师协会数出来的，不是政府。2021 年前九个月有 233 起事件，91 起有人被捕，41 起按仇恨犯罪起诉。到 2022 年 5 月，7 起按仇恨犯罪定罪，20 起还没结案。"],
+    ["On December 29, 2026, Asians Stand Up filed a public records request with New York State for these numbers. A request brings one answer, once. A law brings one every quarter.", "2026 年 12 月 29 日，亚裔挺身学院向纽约州递了公开记录申请，要这些数字。申请一次，只能拿到一次。写进法律，每个季度都会有。"],
+    ["We ask the City Council to:\n1. Bring Intro 165-2026 to a vote by May 31, 2027. It would require a public report every quarter on each hate crime case with an arrest: whether charges were filed, whether the case was dismissed, whether the person was released on bail, and whether it ended in a conviction or an acquittal. The bill had a hearing on February 25, 2026, and is still in committee.\n2. Show the results by type of bias, and list subway cases separately.\n3. Bring the District Attorneys and the courts into the plan. The NYPD told the Council that they hold this data.", "我们请市议会做三件事：\n1. 2027 年 5 月 31 日以前，表决 165 号法案（Int 0165-2026）。它要求每个季度公布，每起抓到人的仇恨犯罪案件后来怎么样了：有没有起诉，有没有撤案，有没有保释，定罪还是无罪。这份法案 2026 年 2 月 25 日开过听证，现在还停在委员会。\n2. 结果按偏见类型分开写，地铁里的案子单独列出。\n3. 让检察官和法院一起交数据。警察局在听证会上说，这些数据在他们手里。"],
+    ["We want totals, not names. Cases that were dismissed and people who were found not guilty belong in the count too.", "我们要的是总数，不要名字。撤案的、判无罪的，也要算进去。"],
+    ["No record, no accountability.", "没有记录，就没有追责。"]
+  ];
+  T.petition = {
+    go: L("签名", "Sign the petition"), h: L("签好了，还差一步：寄给市议会", "Signed. One more step: send it to the Council"),
+    parts: [
+      [L("你住在哪里", "Where you live"), [
+        ["g", "radio", "", "", {need: 1, blank: 1, o: [["nyc", "纽约市", "New York City", ""], ["us", "纽约市以外", "Outside New York City", ""]]}]]],
+      [L("签上你的名字", "Sign your name"), [
+        ["me", "text", "英文名字", "Your name", {need: 1, en: 1}],
+        ["town", "text", "住在哪个区或城市", "Your neighborhood or city", {need: 1, en: 1, ph: ["例如 Flushing, Queens", "For example, Flushing, Queens"]}],
+        ["cm", "select", "你的市议员（不知道就不用选）", "Your council member (skip this if you don’t know)", {show: v => v.g === "nyc", o: [["", "不知道", "I don’t know"], ...CM.map((m, i) => [String(i + 1), `第 ${i + 1} 选区 ${m.n}`, `District ${i + 1}: ${m.n}`])]}],
+        ["org", "text", "代表团体签？写团体的英文名（团体同意了才写）", "Signing for a group? Add its name, if the group has agreed", {en: 1}],
+        ["own", "text", "想加一句自己的话，用英文写（可以不填）", "A line of your own (optional)", {en: 1, ph: ["例如 My parents ride the 7 train every day.", "For example, My parents ride the 7 train every day."]}]]]],
+    build(v) {
+      const me = v.me || "[your name]", town = v.town || "[your city]", nyc = v.g === "nyc", cm = nyc && v.cm ? CM[v.cm - 1] : null, to = CM[4], by = CM[10], cc = [by, cm].filter((m, i, a) => m && m !== to && a.indexOf(m) === i);
+      const P = [["Dear Speaker Menin and Members of the New York City Council:", "Menin 议长、各位市议员，您好："],
+        [`My name is ${me}. I live in ${town}.${nyc || !v.g ? "" : " I do not live in New York City, but I stand with the families who do."}${v.org ? ` I am signing for ${v.org}.` : ""} Please add my name to this petition.`, `我住在${town}。${nyc || !v.g ? "" : "我不住在纽约市，我和住在那里、每天坐地铁的家庭站在一起。"}${v.org ? "我代表一个团体签名。" : ""}请把我的名字加进这份请愿。`],
+        ...(v.own ? [[cut(v.own) + ".", "（你自己写的话）"]] : []), ...PET, [["Signed,", me, v.org, town, enDate(TODAY)].filter(Boolean).join("\n"), ""]];
+      const sub = "Petition: pass Intro 165 and publish what happens after a hate crime arrest", ccn = cc.map(m => m.n), find = "https://council.nyc.gov/districts/";
+      const t = zh ? ["请帮我把下面这份请愿信寄出去，我已经签好名了。一步一步来：", [`收件人：${to.mail} 。抄送：${cc.map(m => m.mail).join("、")} 。${nyc && !cm ? `再用我的住址到 ${find} 查出我的市议员，也抄送给他。` : ""}`, "这是大家一起签的请愿，请愿的正文和要求一个字都不要改。方括号里还空着的，问我补上。", "把收件人、标题和正文给我看。我说“发”，你才发，只寄一次。", "从我自己的邮箱寄。遇到密码或验证码，停下来让我做。", "寄完告诉我时间。两周没有回信，提醒我打议长办公室的电话 212-788-7210 去问。"], "如果你不能发邮件，就告诉我怎么贴到我的邮箱里。", "标题：", "正文："]
+        : ["Please help me send the petition letter below. I have already signed it. Work step by step:", [`Send it to ${to.mail} . Copy ${cc.map(m => m.mail).join(" and ")} .${nyc && !cm ? ` Also use my address at ${find} to find my council member, and copy that member.` : ""}`, "This is a shared petition, so do not change its text or its requests. If anything in [brackets] is still blank, ask me.", "Show me the recipients, subject and full text. Send it once, and only after I say “send.”", "Send it from my own email account. If you reach a password or a CAPTCHA, stop and let me do it.", "Tell me when it went out. If there is no reply in two weeks, remind me to call the Speaker’s office at 212-788-7210."], "If you cannot send email, tell me how to paste it into my email.", "Subject: ", "Letter:"];
+      return {docs: [{id: "letter", t: L("签好的请愿信", "Your signed petition"), sub, mail: to.mail, cc: cc.map(m => m.mail).join(","), p: P,
+          how: [L(`寄给市议会议长 ${to.n}，抄送 ${ccn.join("、")}${cm && cm !== by && cm !== to ? "（提案人和你的市议员）" : "（提案人）"}。${nyc && !cm ? `<a href="${find}" target="_blank" rel="noopener">查一下你的市议员</a>，选上以后也会抄送给他。` : ""}`, `This goes to Speaker ${to.n}, with a copy to ${ccn.join(" and ")}${cm && cm !== by && cm !== to ? " (the bill’s sponsor and your council member)" : " (the bill’s sponsor)"}. ${nyc && !cm ? `<a href="${find}" target="_blank" rel="noopener">Look up your council member</a> and select them above to copy them too.` : ""}`)]},
+          {id: "ai", t: L("给 AI 助手", "For your AI assistant"), lang: zh ? "zh-Hans" : "en", plain: 1, p: [[t[0] + "\n" + t[1].map((x, i) => `${i + 1}. ${x}`).join("\n")], [t[2]], [t[3] + sub], [t[4] + "\n" + P.map(x => x[0]).filter(Boolean).join("\n\n")]]}],
+        after: [[L("寄出去以后", "After you send it"), L("把这一页发给三个人。人越多，市议会越难当作没看见。", "Send this page to three people. The more letters arrive, the harder they are to ignore.")], [L("以后遇到了", "If it happens to you"), L("马上报案，要求把原话写进报告，拿到报告编号。这样才有数据。", "Report it right away, have the exact words written down, and get the report number. That is how the data gets made.")], [L("还想多做一点", "Want to do more?"), `<a href="${page("letters/together/")}">${L("给检察官、州长和你的议员写信，信也写好了", "Write to the District Attorney, the Governor and your legislators. Those letters are ready too")}</a>`]]};
+    }};
   // 给 AI 助手的说明：先问、再改成自己的话、给本人看过才寄
   function ai(sub, P, mail, find, more) {
     const body = P.map(x => x[0]).filter(Boolean).join("\n\n"), where = (mail ? L(`收件人：${mail.replace(/,/g, "、")}。`, `Send it to: ${mail.replace(/,/g, " and ")}.`) : L(`用我的住址到这个官方网站查出我的议员：${find} 。只用他官方页面上的邮箱或联系表格。`, `Use my address on this official site to find my legislator: ${find} . Use only the email or contact form on their official page.`)) + more.filter(Boolean).map(x => L(x + "。", " " + x + ".")).join("");
@@ -270,7 +308,7 @@
   }
   // 165 号法案：https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=7861543&GUID=98E8EAD5-FD0C-49D5-9115-4DEF63AE2E88 ，2026-12-30 核对，还在委员会。
   // 地铁仇恨犯罪的件数和偏见类型，警察局已经每月交给捷运局公布，所以这里要的是“抓到人以后怎么样了”。
-  const DATA = ["d1", "通过市议会 165 号法案：仇恨犯罪抓到人以后，起诉没有、定罪没有，都要公开；地铁里的单独列出", "Pass Intro 165, so the public can see what happens after a hate crime arrest", "Pass Intro 165-2026, which would require the NYPD to report what happens in each hate crime case after an arrest: whether charges were filed, dropped, or ended in a conviction or an acquittal. Work with the District Attorneys and the courts to get that data, and list subway cases separately.", "通过 165 号法案，要求警察局公布每起仇恨犯罪抓到人以后的结果：有没有起诉、有没有撤销、定罪还是无罪。请和各区检察官、法院一起把数据拿到，地铁里的案子单独列出。"];
+  const DATA = ["d1", "通过市议会 165 号法案：仇恨犯罪抓到人以后，起诉没有、定罪没有，都要公开；地铁里的单独列出", "Pass Intro 165, so the public can see what happens after a hate crime arrest", "Pass Intro 165-2026, which would require the NYPD to report what happens in each hate crime case after an arrest: whether charges were filed, dropped, or ended in a conviction or an acquittal. Work with the District Attorneys and the courts to get that data, and show the results by type of bias, and list subway cases separately.", "通过 165 号法案，要求警察局公布每起仇恨犯罪抓到人以后的结果：有没有起诉、有没有撤销、定罪还是无罪。请和各区检察官、法院一起把数据拿到。结果按偏见类型分开写，地铁里的案子单独列出。"];
   const ASKS = {
     ny: [
       ["m1", "12 岁涉嫌谋杀，由法官听证后决定能不能进成人法院。只限谋杀，法官可以移回家事法庭", "Let a judge decide whether a 12-year-old charged with murder belongs in adult court", "Support a bill that lets a judge decide, after a hearing, whether a 12-year-old charged with murder belongs in adult court. Limit it to murder, and let the judge send the case back to Family Court.", "支持一条法案：12 岁涉嫌谋杀的，由法官在听证以后决定该不该进成人法院。只限谋杀，法官也可以把案子移回家事法庭。"],
@@ -343,7 +381,7 @@
     const v = read(), M = missing(v), F = foreign(v); made = S.build(v); if (!made.docs.some(d => d.id === cur)) cur = made.docs[0].id;
     const d = made.docs.find(x => x.id === cur), warn = [M.length && L("还没填：", "Still blank: ") + M.map(name).join(L("、", ", ")), F.length && L("这几格要写英文：", "These should be in English: ") + F.map(name).join(L("、", ", "))].filter(Boolean);
     out.hidden = false;
-    out.innerHTML = `<h2 tabindex="-1">${made.batch ? made.batch.h : L("写好了", "Ready")}</h2>${warn.length ? `<p class="lt-warn" role="status">${warn.map(esc).join("<br>")}</p>` : ""}` +
+    out.innerHTML = `<h2 tabindex="-1">${made.batch ? made.batch.h : S.h || L("写好了", "Ready")}</h2>${warn.length ? `<p class="lt-warn" role="status">${warn.map(esc).join("<br>")}</p>` : ""}` +
       (made.batch ? `<div class="lt-batch"><p class="tk-act"><button class="btn gold" type="button" data-a="batch">${made.batch.b}</button>${made.batch.n ? `<button class="btn" type="button" data-a="allword">${L("存成一个 Word 文件", "Save as one Word file")}</button>` : ""}<span role="status" class="lt-say2"></span></p><p>${L("打开你常用的 AI 助手，粘贴，发出去。它会先问你几句，把信都给你看过，你说“发”它才寄。要让它直接寄，它得能用你的邮箱。", "Open the AI assistant you use, paste, and send. It will ask you a few questions and show you every letter. Nothing goes out until you say “send.” To send for you, it needs access to your email.")}</p></div>${made.batch.n ? `<h3>${L("不用 AI，自己寄", "Or send them yourself")}</h3>` : ""}` : "") +
       (made.docs.length > 1 ? `<div class="lt-tabs" role="group">${made.docs.map(x => `<button type="button" data-d="${x.id}" aria-pressed="${x.id === cur}">${x.t}</button>`).join("")}</div>` : "") +
       `<div class="lt-paper"${d.html ? "" : ` lang="${d.lang || "en"}"`}>${d.html || (d.sub ? `<p class="lt-sub"><b>Subject:</b> ${mark(d.sub)}</p>` : "") + d.p.filter(x => x[0]).map(x => `<p>${mark(x[0])}</p>`).join("")}</div>` +
@@ -354,7 +392,7 @@
     f.querySelector('[type=submit]').classList.remove("gold");
     if (jump) { out.scrollIntoView({block: "start"}); out.querySelector("h2").focus({preventScroll: true}); }
   }
-  f.addEventListener("submit", e => { e.preventDefault(); if (tool === "together" && !f.elements.g.value) { const x = f.querySelector(".lt-r"); x.classList.add("ask"); x.scrollIntoView({block: "center"}); x.querySelector("input").focus({preventScroll: true}); return; } draw(true); });
+  f.addEventListener("submit", e => { e.preventDefault(); if ((tool === "together" || tool === "petition") && !f.elements.g.value) { const x = f.querySelector(".lt-r"); x.classList.add("ask"); x.scrollIntoView({block: "center"}); x.querySelector("input").focus({preventScroll: true}); return; } draw(true); });
   f.addEventListener("reset", () => setTimeout(() => { swap(); f.querySelector('[type=submit]').classList.add("gold"); out.hidden = true; out.innerHTML = ""; cur = ""; f.scrollIntoView({block: "start"}); }));
   const swap = () => { live(read()); const n = {legislator: "asks", together: "ls"}[tool]; if (n) f.querySelector(`[data-n="${n}"] .lt-ck`).innerHTML = boxes(n, FIELDS.find(q => q[0] === n)[4]); };
   f.addEventListener("input", e => { if (e.target.name === "to" || e.target.name === "g") swap(); if (!out.hidden) draw(); });
@@ -377,6 +415,6 @@
   });
   fetch(ROOT + "facts/facts.json").then(r => r.json()).then(j => { FACTS = j.facts || []; if (!out.hidden) draw(); }).catch(() => {});
   const w = new URLSearchParams(location.search).get("to"); live(read());
-  const wg = new URLSearchParams(location.search).get("g"), rg = wg && tool === "together" && [...f.elements.g].find(x => x.value === wg); if (rg) { rg.checked = true; swap(); }
+  const wg = new URLSearchParams(location.search).get("g"), rg = wg && (tool === "together" || tool === "petition") && [...f.elements.g].find(x => x.value === wg); if (rg) { rg.checked = true; swap(); }
   if (w && f.elements.to && [...f.elements.to.options].some(o => o.value === w)) { f.elements.to.value = w; swap(); }
 })();
