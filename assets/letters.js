@@ -275,17 +275,22 @@
     ["We want totals, not names. Cases that were dismissed and people who were found not guilty belong in the count too.", "我们要的是总数，不要名字。撤案的、判无罪的，也要算进去。"],
     ["No record, no accountability.", "没有记录，就没有追责。"]
   ];
+  let book = null, signed = "";   // book：签名册的人数，没开就是 null
+  const signErr = {name: ["名字没写对。", "Please check your name."], place: ["住的地方没写对，写到城市就行。", "Please check your city."], org: ["团体名没写对，不要写网址。", "Please check the group name. No web addresses."], email: ["邮箱没写对。", "Please check your email address."], agree: ["请先勾上最后一格。", "Please check the last box."], rate: ["签得太快了，等一分钟再试。", "Too many tries. Please wait a minute."], rate_day: ["这个网络今天签的人太多了，换个网络或者明天再签。", "Too many signatures from this network today. Try another network or come back tomorrow."]};
   T.petition = {
     go: L("签名", "Sign the petition"), h: L("签好了，还差一步：寄给市议会", "Signed. One more step: send it to the Council"),
     parts: [
       [L("你住在哪里", "Where you live"), [
-        ["g", "radio", "", "", {need: 1, blank: 1, o: [["nyc", "纽约市", "New York City", ""], ["us", "纽约市以外", "Outside New York City", ""]]}]]],
+        ["g", "radio", "", "", {need: 1, blank: 1, o: [["nyc", "纽约市", "New York City", ""], ["ny", "纽约州其他地方", "Elsewhere in New York State", ""], ["ca", "加州", "California", ""], ["us", "别的州", "Another state", ""], ["intl", "美国以外", "Outside the U.S.", ""]]}]]],
       [L("签上你的名字", "Sign your name"), [
         ["me", "text", "英文名字", "Your name", {need: 1, en: 1}],
         ["town", "text", "住在哪个区或城市", "Your neighborhood or city", {need: 1, en: 1, ph: ["例如 Flushing, Queens", "For example, Flushing, Queens"]}],
         ["cm", "select", "你的市议员（不知道就不用选）", "Your council member (skip this if you don’t know)", {show: v => v.g === "nyc", o: [["", "不知道", "I don’t know"], ...CM.map((m, i) => [String(i + 1), `第 ${i + 1} 选区 ${m.n}`, `District ${i + 1}: ${m.n}`])]}],
         ["org", "text", "代表团体签？写团体的英文名（团体同意了才写）", "Signing for a group? Add its name, if the group has agreed", {en: 1}],
-        ["own", "text", "想加一句自己的话，用英文写（可以不填）", "A line of your own (optional)", {en: 1, ph: ["例如 My parents ride the 7 train every day.", "For example, My parents ride the 7 train every day."]}]]]],
+        ["own", "text", "想加一句自己的话，用英文写（可以不填）", "A line of your own (optional)", {en: 1, ph: ["例如 My parents ride the 7 train every day.", "For example, My parents ride the 7 train every day."]}],
+        ["email", "email", "邮箱（不公开，只用来去掉重复签名）", "Email (never public; used only to remove duplicates)", {need: 1, show: () => book}],
+        ["news", "checks", "", "", {show: () => book, o: [["1", "有进展发邮件告诉我", "Email me when there is news"]]}],
+        ["agree", "checks", "", "", {need: 1, show: () => book, o: [["1", "是我本人签名，我满 13 岁，同意学院把我的名字和住的地方交给纽约市议会", "This is my own signature, I am 13 or older, and you may give my name and city to the New York City Council"]]}]]]],
     build(v) {
       const me = v.me || "[your name]", town = v.town || "[your city]", nyc = v.g === "nyc", cm = nyc && v.cm ? CM[v.cm - 1] : null, to = CM[4], by = CM[10], cc = [by, cm].filter((m, i, a) => m && m !== to && a.indexOf(m) === i);
       const P = [["Dear Speaker Menin and Members of the New York City Council:", "Menin 议长、各位市议员，您好："],
@@ -297,6 +302,7 @@
       return {docs: [{id: "letter", t: L("签好的请愿信", "Your signed petition"), sub, mail: to.mail, cc: cc.map(m => m.mail).join(","), p: P,
           how: [L(`寄给市议会议长 ${to.n}，抄送 ${ccn.join("、")}${cm && cm !== by && cm !== to ? "（提案人和你的市议员）" : "（提案人）"}。${nyc && !cm ? `<a href="${find}" target="_blank" rel="noopener">查一下你的市议员</a>，选上以后也会抄送给他。` : ""}`, `This goes to Speaker ${to.n}, with a copy to ${ccn.join(" and ")}${cm && cm !== by && cm !== to ? " (the bill’s sponsor and your council member)" : " (the bill’s sponsor)"}. ${nyc && !cm ? `<a href="${find}" target="_blank" rel="noopener">Look up your council member</a> and select them above to copy them too.` : ""}`)]},
           {id: "ai", t: L("给 AI 助手", "For your AI assistant"), lang: zh ? "zh-Hans" : "en", plain: 1, p: [[t[0] + "\n" + t[1].map((x, i) => `${i + 1}. ${x}`).join("\n")], [t[2]], [t[3] + sub], [t[4] + "\n" + P.map(x => x[0]).filter(Boolean).join("\n\n")]]}],
+        h: signed && signed === v.email ? L("签上了。再走一步：寄给市议会", "You’re on the list. One more step: send it to the Council") : "",
         after: [[L("寄出去以后", "After you send it"), L("把这一页发给三个人。人越多，市议会越难当作没看见。", "Send this page to three people. The more letters arrive, the harder they are to ignore.")], [L("以后遇到了", "If it happens to you"), L("马上报案，要求把原话写进报告，拿到报告编号。这样才有数据。", "Report it right away, have the exact words written down, and get the report number. That is how the data gets made.")], [L("还想多做一点", "Want to do more?"), `<a href="${page("letters/together/")}">${L("给检察官、州长和你的议员写信，信也写好了", "Write to the District Attorney, the Governor and your legislators. Those letters are ready too")}</a>`]]};
     }};
   // 给 AI 助手的说明：先问、再改成自己的话、给本人看过才寄
@@ -356,7 +362,7 @@
   const field = ([n, t, a, b, q]) => {
     const lab = L(a, b), ph = q.ph ? ` placeholder="${esc(L(...q.ph))}"` : "";
     if (t === "radio") return `<div class="lt-r" data-n="${n}">${opts(q).map((o, i) => `<label><input type="radio" name="${n}" value="${esc(o[0])}"${i || q.blank ? "" : " checked"}><span><b>${esc(L(o[1], o[2]))}</b>${o[3] ? `<small>${esc(o[3])}</small>` : ""}</span></label>`).join("")}</div>`;
-    if (t === "checks") return `<div class="lt-c" data-n="${n}">${lab ? `<p class="lt-l">${lab}</p>` : ""}<div class="lt-ck${n !== "asks" && n !== "ls" && opts(q).every(o => L(o[1], o[2]).length < (zh ? 12 : 31)) ? " lt2" : ""}">${boxes(n, q)}</div></div>`;
+    if (t === "checks") return `<div class="lt-c" data-n="${n}">${lab ? `<p class="lt-l">${lab}</p>` : ""}<div class="lt-ck${!/^(asks|ls|news|agree)$/.test(n) && opts(q).every(o => L(o[1], o[2]).length < (zh ? 12 : 31)) ? " lt2" : ""}">${boxes(n, q)}</div></div>`;
     if (t === "select") return `<label data-n="${n}">${lab}<select name="${n}">${opts(q).map(o => `<option value="${esc(o[0])}">${esc(L(o[1], o[2]))}</option>`).join("")}</select></label>`;
     if (t === "area") return `<label>${lab}<textarea name="${n}" rows="4" maxlength="1500"${ph}></textarea></label>`;
     return `<label data-n="${n}">${lab}<input type="${t}" name="${n}"${q.num ? ' inputmode="numeric" maxlength="3"' : ' maxlength="200"'}${t === "date" ? ` max="${TODAY}"` : ""} autocomplete="off"${ph}></label>`;
@@ -371,7 +377,7 @@
   };
   const live = v => { for (const [n, , , , q] of FIELDS) if (q.show) f.querySelector(`[data-n="${n}"]`).hidden = !q.show(v); };
   const missing = v => FIELDS.filter(([n, , , , q]) => q.need && (!q.show || q.show(v)) && !(Array.isArray(v[n]) ? v[n].length : v[n])), foreign = v => FIELDS.filter(([n, , , , q]) => q.en && HAN.test(v[n] || ""));
-  const name = x => { const p = S.parts.find(p => p[1].includes(x)); return (L(x[2], x[3]) || p[0]).replace(/[（(].*/, "").split(/[，,。]/)[0]; };
+  const name = x => { const p = S.parts.find(p => p[1].includes(x)); return (L(x[2], x[3]) || p[0]).replace(/[（(].*/, "").split(/[，,。]/)[0].trim(); };
 
   /* ---------- 画信 ---------- */
   let cur = new URLSearchParams(location.search).get("t") || "", made = null;
@@ -381,7 +387,7 @@
     const v = read(), M = missing(v), F = foreign(v); made = S.build(v); if (!made.docs.some(d => d.id === cur)) cur = made.docs[0].id;
     const d = made.docs.find(x => x.id === cur), warn = [M.length && L("还没填：", "Still blank: ") + M.map(name).join(L("、", ", ")), F.length && L("这几格要写英文：", "These should be in English: ") + F.map(name).join(L("、", ", "))].filter(Boolean);
     out.hidden = false;
-    out.innerHTML = `<h2 tabindex="-1">${made.batch ? made.batch.h : S.h || L("写好了", "Ready")}</h2>${warn.length ? `<p class="lt-warn" role="status">${warn.map(esc).join("<br>")}</p>` : ""}` +
+    out.innerHTML = `<h2 tabindex="-1">${made.batch ? made.batch.h : made.h || S.h || L("写好了", "Ready")}</h2>${warn.length ? `<p class="lt-warn" role="status">${warn.map(esc).join("<br>")}</p>` : ""}` +
       (made.batch ? `<div class="lt-batch"><p class="tk-act"><button class="btn gold" type="button" data-a="batch">${made.batch.b}</button>${made.batch.n ? `<button class="btn" type="button" data-a="allword">${L("存成一个 Word 文件", "Save as one Word file")}</button>` : ""}<span role="status" class="lt-say2"></span></p><p>${L("打开你常用的 AI 助手，粘贴，发出去。它会先问你几句，把信都给你看过，你说“发”它才寄。要让它直接寄，它得能用你的邮箱。", "Open the AI assistant you use, paste, and send. It will ask you a few questions and show you every letter. Nothing goes out until you say “send.” To send for you, it needs access to your email.")}</p></div>${made.batch.n ? `<h3>${L("不用 AI，自己寄", "Or send them yourself")}</h3>` : ""}` : "") +
       (made.docs.length > 1 ? `<div class="lt-tabs" role="group">${made.docs.map(x => `<button type="button" data-d="${x.id}" aria-pressed="${x.id === cur}">${x.t}</button>`).join("")}</div>` : "") +
       `<div class="lt-paper"${d.html ? "" : ` lang="${d.lang || "en"}"`}>${d.html || (d.sub ? `<p class="lt-sub"><b>Subject:</b> ${mark(d.sub)}</p>` : "") + d.p.filter(x => x[0]).map(x => `<p>${mark(x[0])}</p>`).join("")}</div>` +
@@ -392,7 +398,20 @@
     f.querySelector('[type=submit]').classList.remove("gold");
     if (jump) { out.scrollIntoView({block: "start"}); out.querySelector("h2").focus({preventScroll: true}); }
   }
-  f.addEventListener("submit", e => { e.preventDefault(); if ((tool === "together" || tool === "petition") && !f.elements.g.value) { const x = f.querySelector(".lt-r"); x.classList.add("ask"); x.scrollIntoView({block: "center"}); x.querySelector("input").focus({preventScroll: true}); return; } draw(true); });
+  f.addEventListener("submit", e => { e.preventDefault(); if ((tool === "together" || tool === "petition") && !f.elements.g.value) { const x = f.querySelector(".lt-r"); x.classList.add("ask"); x.scrollIntoView({block: "center"}); x.querySelector("input").focus({preventScroll: true}); return; } if (tool === "petition" && book) signNow(); else draw(true); });
+  // 先记进学院的签名册，再给他看要寄的信。没记上就直说，不往下走
+  async function signNow() {
+    const v = read(), btn = f.querySelector("[type=submit]"), say = t => { let s = f.querySelector(".lt-sg"); if (!s) { s = document.createElement("p"); s.className = "lt-warn lt-sg"; s.setAttribute("role", "status"); btn.parentNode.before(s); } s.textContent = t; s.hidden = !t; };
+    const M = missing(v), F = foreign(v); if (M.length || F.length) { say([M.length && L("还没填：", "Still blank: ") + M.map(x => x[0] === "agree" ? L("最后一格的同意", "the last box") : name(x)).join(L("、", ", ")), F.length && L("这几格要写英文：", "These should be in English: ") + F.map(name).join(L("、", ", "))].filter(Boolean).join(" ")); return; }
+    if (signed !== v.email) {
+      btn.disabled = true; say(L("正在签名……", "Signing…"));
+      try { await window.Signs.sign({name: v.me, place: v.town, area: v.g, cd: Number(v.cm) || 0, org: v.org, email: v.email, news: !!v.news.length, agree: !!v.agree.length, lang: zh ? "zh" : "en"}); signed = v.email; }
+      catch (e) { say(e.code && signErr[e.code] ? L(...signErr[e.code]) : L("没签上，网络或后台有问题。你写的都还在，过一会儿再按一次。", "That did not go through. What you typed is still here. Please try again in a moment.")); return; }
+      finally { btn.disabled = false; }
+    }
+    say(""); draw(true);
+  }
+  if (tool === "petition") window.Signs?.ready.then(c => { book = c; live(read()); });
   f.addEventListener("reset", () => setTimeout(() => { swap(); f.querySelector('[type=submit]').classList.add("gold"); out.hidden = true; out.innerHTML = ""; cur = ""; f.scrollIntoView({block: "start"}); }));
   const swap = () => { live(read()); const n = {legislator: "asks", together: "ls"}[tool]; if (n) f.querySelector(`[data-n="${n}"] .lt-ck`).innerHTML = boxes(n, FIELDS.find(q => q[0] === n)[4]); };
   f.addEventListener("input", e => { if (e.target.name === "to" || e.target.name === "g") swap(); if (!out.hidden) draw(); });
