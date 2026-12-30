@@ -1,0 +1,10 @@
+# 请愿签名后台。和问助手的 asu-chat-proxy 分开，互不影响。
+name = "asu-petition"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "asu-petition"
+database_id = "00000000-0000-0000-0000-000000000000"

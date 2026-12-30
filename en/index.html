@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../tracker/tracker.css?v=1229a">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="../assets/design.css?v=1228v2"><link rel="stylesheet" href="../assets/merge.css?v=1228v2">
-<link rel="stylesheet" href="../assets/beasts.css?v=1230b">
+<link rel="stylesheet" href="../assets/beasts.css?v=1230c">
 <link rel="stylesheet" href="../assets/zhuang.css"></head>
 <body data-sec="home" data-data-base="../tracker/data/" data-site-root="./" data-media-base="../assets/media/">
 <header class="top"><div class="wrap">
@@ -56,6 +56,7 @@
         <p class="petb-k">Our Petition</p>
         <h2>After the Arrest, Then What?</h2>
         <p class="petb-s">The outcome of every hate crime case must be public. Sign with us and ask the New York City Council to pass Intro 165.</p>
+        <p class="signs" data-signs="10" hidden></p>
         <div class="cta"><a class="petb-go" href="./petition/#sign">Sign the Petition</a><button class="petb-sh" type="button" data-share data-title="After the Arrest, Then What?" data-url="https://asiansstandup.org/en/petition/" data-lead="New York City resolved 200 hate crime cases in 2025. How many victims were Asian? The report does not say. Sign with us.">Share</button></div>
       </div>
       <div><ol class="petb-n"><li><b>200</b><span>hate crime cases resolved in New York City in 2025</span></li><li><b>117</b><span>were still hate crime cases at the end</span></li><li><b>45</b><span>ended in a conviction or a conditional dismissal</span></li><li><b>?</b><span>had Asian victims. The report does not say</span></li></ol>
@@ -399,7 +400,7 @@
     <p class="note" id="covasof"></p>
     <p class="note">The Law Library currently covers New York, California, Texas, and Washington. For other states, check the <a href="./facts/">Deadlines &amp; Hotlines</a> table first—do not apply another state’s deadlines.</p></div></details>
     <details><summary>Corrections Log</summary><div><p>Full bilingual log on the <a href="./corrections/">Corrections page</a>.</p><div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>What changed</th></tr></thead><tbody id="cor"></tbody></table></div></div></details>
-    <details><summary>Privacy</summary><div><p>No analytics trackers, no cookies. The stones you place and drafts you write stay in your own browser. Submissions and discussion posts only reach us when you click Send, and a human reviews them before anything goes public; we do not store your IP address. The AI Assistant searches this site inside your browser first; only if you opt in is your question sent to Cloudflare or Groq AI services, with names, phone numbers, and schools stripped before sending where possible. It can miss some, so please leave them out. Video thumbnails come from YouTube; the video loads only when you press play, in privacy-enhanced mode; from that point on, YouTube handles data under its own rules. Our hosting provider keeps standard server access logs.</p></div></details>
+    <details><summary>Privacy</summary><div><p>No analytics trackers, no cookies. The stones you place and drafts you write stay in your own browser. Submissions and discussion posts only reach us when you click Send, and a human reviews them before anything goes public; we do not store your IP address.<span data-so="1" hidden> If you sign our petition, your name and city go into the petition record we give to the New York City Council, and the website shows only the number of people. We store your email as a code that cannot be turned back into an address, unless you ask for updates.</span> The AI Assistant searches this site inside your browser first; only if you opt in is your question sent to Cloudflare or Groq AI services, with names, phone numbers, and schools stripped before sending where possible. It can miss some, so please leave them out. Video thumbnails come from YouTube; the video loads only when you press play, in privacy-enhanced mode; from that point on, YouTube handles data under its own rules. Our hosting provider keeps standard server access logs.</p></div></details>
     <details><summary>Citations, Downloads, and Copyright</summary><div><p>Every page has a “Copy citation” button at the bottom. We publish redacted CSV and JSON datasets—no usernames, screenshots, or minor info, locations at city level only—for journalism, research, and teaching with attribution and data date; they may not be used to harass anyone or incite hatred against any group. <a href="./tracker/#sources">Download data</a></p><p>All illustrations are original to this site; we do not repost news photos or videos. Cited reports and public filings are linked directly, and copyright remains with their original authors.</p></div></details>
     <details><summary>ID Prefixes and Data Version</summary><div><div class="scroll"><table class="stack">
       <thead><tr><th>Prefix</th><th>Meaning</th><th>Example</th></tr></thead>
@@ -560,6 +561,7 @@ fetch("../tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.coun
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
 <script src="../tracker/four-steps.js?v=1229z" defer></script>
 <script defer src="../assets/chatbot.js?v=1230b"></script>
+<script src="../assets/signs.js?v=1230c" defer></script>
 <script src="../assets/share.js?v=1229g" defer></script>
 <script src="../assets/ui.js?v=1228e" defer></script>
 <script src="../assets/design.js"></script><script src="../assets/merge.js"></script>

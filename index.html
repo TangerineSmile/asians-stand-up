@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="./tracker/tracker.css?v=1229a">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="./assets/design.css?v=1228v2"><link rel="stylesheet" href="./assets/merge.css?v=1228v2">
-<link rel="stylesheet" href="./assets/beasts.css?v=1230b">
+<link rel="stylesheet" href="./assets/beasts.css?v=1230c">
 <link rel="stylesheet" href="./assets/zhuang.css"></head>
 <body data-sec="home" data-data-base="./tracker/data/" data-site-root="./" data-media-base="./assets/media/">
 <header class="top"><div class="wrap">
@@ -57,6 +57,7 @@
         <p class="petb-k">学院发起的请愿</p>
         <h2>抓到人以后呢？</h2>
         <p class="petb-s">仇恨犯罪的结果，必须公开。一起签名，要求纽约市议会通过 165 号法案。</p>
+        <p class="signs" data-signs="10" hidden></p>
         <div class="cta"><a class="petb-go" href="./petition/#sign">签上你的名字</a><button class="petb-sh" type="button" data-share data-title="抓到人以后呢？仇恨犯罪的结果，必须公开" data-url="https://asiansstandup.org/petition/" data-lead="纽约市 2025 年结了 200 起仇恨犯罪案件，有几起针对亚裔？没有写。一起签名，要市议会把结果公开。">发给朋友</button></div>
       </div>
       <div><ol class="petb-n"><li><b>200</b><span>起仇恨犯罪案件，2025 年在纽约市结案</span></li><li><b>117</b><span>起到最后还按仇恨犯罪算</span></li><li><b>45</b><span>起定罪或有条件撤案</span></li><li><b>？</b><span>里面有几起针对亚裔，报告没有写</span></li></ol>
@@ -396,7 +397,7 @@
     <p class="note" id="covasof"></p>
     <p class="note">法律库目前只覆盖纽约、加州、德州、华盛顿州。其他州请先看<a href="./facts/">事实表</a>，不要把这四个州的期限套到别的州。</p></div></details>
     <details><summary>更正记录</summary><div><p>完整的中英文记录在<a href="./corrections/">更正页</a>。</p><div class="scroll"><table class="stack"><thead><tr><th>编号</th><th>改了什么</th></tr></thead><tbody id="cor"></tbody></table></div></div></details>
-    <details><summary>隐私</summary><div><p>不放分析统计，不用 cookie。你落过的子、写到一半的草稿只存在你自己的浏览器里。只有你点了“发出去”，讨论和投稿才会到我们这里，先由人看过再公开；我们不存你的 IP。“问助手”先在你的浏览器里查本站；只有你点了同意，问题才会发给 Cloudflare 或 Groq 的 AI 服务，发之前会尽量抹掉姓名、电话和学校。视频库的封面图来自 YouTube，点了播放才会载入视频，用的是隐私增强模式；从那时起，YouTube 按它自己的规则处理。托管平台会记录访问日志。</p></div></details>
+    <details><summary>隐私</summary><div><p>不放分析统计，不用 cookie。你落过的子、写到一半的草稿只存在你自己的浏览器里。只有你点了“发出去”，讨论和投稿才会到我们这里，先由人看过再公开；我们不存你的 IP。<span data-so="1" hidden>你签了学院的请愿，名字和住的地方会记进签名册，交给纽约市议会，网站上只显示人数；邮箱只存一个还原不出来的编号，你要收进展才会存邮箱。</span>“问助手”先在你的浏览器里查本站；只有你点了同意，问题才会发给 Cloudflare 或 Groq 的 AI 服务，发之前会尽量抹掉姓名、电话和学校。视频库的封面图来自 YouTube，点了播放才会载入视频，用的是隐私增强模式；从那时起，YouTube 按它自己的规则处理。托管平台会记录访问日志。</p></div></details>
     <details><summary>引用、下载和版权</summary><div><p>每一页底部有“复制引用”。正式站提供脱敏的 CSV 和 JSON：不含账号、截图、未成年人信息，地点只到城市。可以用于报道、研究和教学，要注明出处和数据版本；不得用来骚扰任何人，或煽动对任何群体的仇恨。<a href="./tracker/#data">去下载数据</a></p><p>本站的图都是自己画的，没有转载新闻图片或视频。引用的报道和公开文件都给出来源链接，原文版权属于原作者。</p></div></details>
     <details><summary>编号与版本</summary><div><div class="scroll"><table class="stack">
       <thead><tr><th>前缀</th><th>指什么</th><th>例子</th></tr></thead>
@@ -532,6 +533,7 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.count
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
 <script src="./tracker/four-steps.js?v=1229z" defer></script>
 <script defer src="./assets/chatbot.js?v=1230b"></script>
+<script src="./assets/signs.js?v=1230c" defer></script>
 <script src="./assets/share.js?v=1229g" defer></script>
 <script src="./assets/ui.js?v=1226n" defer></script>
 <script src="./assets/design.js"></script><script src="./assets/merge.js"></script>
