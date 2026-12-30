@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../tracker/tracker.css?v=1229a">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="../assets/design.css?v=1228v2"><link rel="stylesheet" href="../assets/merge.css?v=1228v2">
-<link rel="stylesheet" href="../assets/beasts.css?v=1229g">
+<link rel="stylesheet" href="../assets/beasts.css?v=1230a">
 <link rel="stylesheet" href="../assets/zhuang.css"></head>
 <body data-sec="home" data-data-base="../tracker/data/" data-site-root="./" data-media-base="../assets/media/">
 <header class="top"><div class="wrap">
@@ -122,7 +122,7 @@
   </div></div>
 
   <div class="band soft fwb ry"><i class="fw fw-ruyi" aria-hidden="true"></i><div class="wrap">
-    <h2>Next Key Date</h2>
+    <h2>Key Dates Ahead</h2>
     <div id="next-one" class="next-one">
       <span class="when">January 6, 2027</span>
       <div><h3>New York’s 2027 legislative session opens; watch whether a new bill gets a number</h3><p>Full timeline, court dates, and hearing details are in the Jacky Liang case timeline on the Tracker page.</p></div>
@@ -393,7 +393,7 @@
         <tr><td>COR- / STORY-</td><td>Correction / Real story</td><td>COR-20261226-01, STORY-0001</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Data updated through 2026-12-26: 519 incidents, 21 similar incidents, 24 rhetoric entries (plus 301 under review), and 18 corrections. Published IDs are never reused; changes are logged as corrections.</p></div></details>
+    <p class="note">Data updated through 2026-12-30: 80 map events, 35 Liang case timeline entries, 295 rhetoric entries, and 42 corrections. Published IDs are never reused; changes are logged as corrections.</p></div></details>
     <details><summary>Relationship to Other Organizations</summary><div><p>We Are Jacky is the Liang family’s official organization; Stand With Jacky is an independent volunteer group not affiliated with the family. Asians Stand Up focuses on research and education—we do not speak for the family and do not collect funds on their behalf.</p></div></details>
   </div></div>
 
@@ -532,7 +532,9 @@ fetch("../tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.coun
   const ev=[["2027-01-06","January 6, 2027","New York’s 2027 legislative session opens; watch whether a new bill gets a number"],["2027-01-11","January 11, 2027","The boy who was 12 at the time of the attack appears in Brooklyn Family Court"],["2027-01-12","January 12, 2027","10 a.m., NYC Council subway-safety hearing at City Hall; the public can testify"],["2027-02-08","February 8, 2027","Next court date for the 17-year-old defendant"]];
   const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   const nxt=ev.find(e=>e[0]>=today)||ev[ev.length-1],el=document.getElementById("next-one");
-  if(el&&nxt){el.querySelector(".when").textContent=nxt[1];el.querySelector("h3").textContent=nxt[2];}
+  if(el&&nxt){el.querySelector(".when").textContent=nxt[1];el.querySelector("h3").textContent=nxt[2];
+    const rest=ev.filter(e=>e[0]>=today&&e!==nxt),left=d=>Math.round((new Date(d)-new Date(today))/864e5),dd=n=>n===1?"1 day away":n+" days away";
+    if(rest.length)el.insertAdjacentHTML("afterend",`<ul class="next-more">${rest.map(e=>`<li><b>${e[1]}</b><span>${e[2]}</span><em>${dd(left(e[0]))}</em></li>`).join("")}</ul>`);}
 })();
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
