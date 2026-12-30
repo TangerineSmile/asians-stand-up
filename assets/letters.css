@@ -18,3 +18,4 @@
 @media(max-width:720px){.lt-cards{grid-template-columns:1fr}.lt-tabs button{flex:1 1 auto;border-radius:4px}.lt-tabs{margin-bottom:8px}.lt-dl li{grid-template-columns:1fr;gap:0}}
 @media print{body.lt-printing>:not(#lt-print){display:none!important}body.lt-printing #lt-print{display:block!important;font:12pt/1.55 Georgia,"Times New Roman",serif;color:#000}#lt-print p{margin:0 0 .9em;white-space:pre-line}}
 #lt-out .tk-act{margin-top:16px}.lt-cards+.note{margin-top:18px}
+.lt-paper p,.lt-paper li,.lt-zh p{text-wrap:wrap}.lt-paper a[href^="tel:"],.lt-paper a[href^="mailto:"]{color:inherit;font-weight:inherit;text-decoration:none}
