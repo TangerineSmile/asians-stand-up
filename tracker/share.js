@@ -12,7 +12,7 @@
     ["bystander", ["学一次旁观者出手", "Practice stepping in as a bystander"], ["分散、记录、陪伴、报警", "Distract, document, stay with them, call for help"], ["学会了怎么帮陌生人", "learned how to help a stranger"], "academy/m03/"],
     ["lesson", ["学完一节学院课程", "Finish one lesson"], ["从“遇到暴力和骚扰时怎么办”开始", "Start with what to do in the first seconds"], ["学完了一节课", "finished a lesson"], "academy/"],
     ["letter", ["给州议员写信", "Write to your state legislator"], ["要求 2027 年会期重提 Jacky's Law", "Ask them to bring back Jacky's Law in the 2027 session"], ["给州议员写了一封信", "wrote to my state legislator"], "academy/m09/"],
-    ["testify", ["1 月 12 日去市议会作证", "Testify at City Council on January 12"], ["现场或书面，报名方式公布后我们会更新", "In person or in writing; we'll post how to sign up"], ["报名去市议会作证", "signed up to testify"], "tracker/#case"],
+    ["testify", ["1 月 12 日去市议会作证", "Testify at City Council on January 12"], ["上午 10 点，市政厅。现场、Zoom、电话或书面都行", "10 a.m. at City Hall: in person, by Zoom or phone, or in writing"], ["报名去市议会作证", "signed up to testify"], "tracker/#case"],
     ["vigil", ["参加一次本地悼念或集会", "Go to a local vigil or rally"], ["带上朋友，和平、不对立", "Bring a friend. Peaceful, no confrontation"], ["参加了本地的悼念", "went to a local vigil"], "tracker/#board"],
     ["report", ["遇到仇恨就报警并记录", "Report hate and keep a record"], ["时间、地点、原话、录像", "Time, place, exact words, video"], ["把遇到的事报了警、留了记录", "reported what happened and kept a record"], "academy/m04/"],
     ["story", ["写下自己的经历", "Write down what happened to you"], ["三句话也可以，会帮到下一个人", "Three sentences is enough. It helps the next person"], ["写下了自己的经历", "wrote down my own story"], "contribute/"]

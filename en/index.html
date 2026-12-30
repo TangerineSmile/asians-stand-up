@@ -117,7 +117,7 @@
 <div class="band fwb" id="today"><i class="fw fw-chan" aria-hidden="true"></i><div class="wrap">
     <h2>What to Know Today</h2><p class="mute" id="td-asof">Loading…</p>
     <div class="tcards three3" id="td-news"></div>
-    <div class="cta"><a class="btn gold" href="./tracker/#today">See all five updates in the Tracker</a></div>
+    <div class="cta"><a class="btn gold" href="./tracker/#today">See all of today’s updates in the Tracker</a></div>
     <div class="card today1"><div><h3 id="td-lt" style="margin-top:0">Today’s Lesson</h3><p id="td-lp"></p><p><b>Practice: </b><span id="td-lq"></span></p></div><a class="btn" id="td-ll" href="./academy/">Take this lesson</a></div>
   </div></div>
 
@@ -314,7 +314,7 @@
         <div class="f"><b>Dec 16</b><span>State Sen. Andrew Lanza announces his version of Jacky’s Law (no bill number yet): anyone age 12+ charged with homicide or specified violent felonies would be prosecuted in adult criminal court and barred from Youthful Offender treatment.</span></div>
         <div><b>Dec 23</b><span>Sen. Stephen Chan’s S9938-A (enhanced transit-crime penalties) is recommitted to committee with its enacting clause stricken.</span></div>
         <div class="f"><b>Dec 31</b><span>The current legislative session ends and all pending bills expire.</span></div>
-        <div class="f"><b>Jan 12, 2027</b><span>NYC Council subway-safety hearing; the Council says it will take public input, with exact time and sign-up details to be announced.</span></div>
+        <div class="f"><b>Jan 12, 2027</b><span>10 a.m., NYC Council subway-safety hearing, Council Chambers, City Hall. You can testify in person, by Zoom or phone, or in writing. <a href="https://council.nyc.gov/testify/">Sign up or submit testimony</a></span></div>
         <div><b>Jan 2027</b><span>New session opens and bills must be refiled. Current sponsors are Republicans; passage will require at least one Democratic Chinese American co-sponsor.</span></div>
       </div>
       <p>Governor Hochul has said she is willing to discuss changes with the legislature; Senate Majority Leader Shelley Mayer has said any change must be approached “carefully”—she is the key gatekeeper.</p>
@@ -327,6 +327,7 @@
   <div class="band fwb"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
     <div class="gtop"><div><h1>This Game <span class="nb">Takes Many Hands</span></h1>
     <p class="lede">Start by sending this site to three people so more families see it.</p>
+    <p class="note"><b>The headlines will move on. We should not.</b> It is up to us to keep the record and keep telling it. On December 29 we filed a FOIA request with the FBI and a FOIL request with New York State’s DCJS for the release of related data; our other requests are still under review and have not been sent.</p>
     <p class="note">The most useful support is putting this in front of one more person. Next is writing down what you know or lending a skill. Money comes last.</p></div><figure class="scn"><img src="../assets/scenes/langqiao.svg" width="1600" height="520" alt="Timber-arch covered bridge of Fujian and Zhejiang" loading="lazy" decoding="async"><figcaption>Timber-arch covered bridge of Fujian and Zhejiang—each beam braces the next to hold the span</figcaption></figure></div>
   <div class="give3">
       <div class="paper gbig"><h2>Send It to Three People</h2><p>A family member, a coworker, and a friend from another community. Every share card includes a QR code.</p>
@@ -398,14 +399,14 @@
 </section></main>
 
 <footer class="band"><div class="wrap">
-  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2026-12-28.2.</p>
+  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2026-12-29.1.</p>
   <p>Legal information, not legal advice. Legal content has not been reviewed by a licensed attorney; rely on official statutes and agency pages. Community characterization and legal status are kept separate. We never publish identifying information of minors or private individuals. Chinese people do not represent any views of the Chinese government, and this site represents no government.</p>
   <p><a href="./corrections/" style="color:inherit">Corrections</a>　<a href="../" lang="zh-Hans" style="color:inherit">中文</a></p>
   <div class="cite"><span>Cite this page: </span><code id="citetxt"></code><button type="button" id="citebtn">Copy citation</button><span id="citenote" role="status"></span></div>
 </div></footer>
 
 <script src="../assets/tiles.js?v=1226n"></script>
-<script src="../assets/pic.js?v=1226n"></script>
+<script src="../assets/pic.js?v=1229z"></script>
 <script src="../assets/lang.js?v=1226n" defer></script>
 <script src="../assets/help.js?v=1226n" defer></script>
 <script>
@@ -425,7 +426,7 @@
  ];
  const $=id=>document.getElementById(id),d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=L[day%L.length];
  $("td-lt").textContent="Today’s Lesson: "+x.t;$("td-lp").textContent=x.p;$("td-lq").textContent=x.q;{$("td-ll").href="./academy/"+x.s+"/";$("td-ll").textContent="Take this lesson";}
- fetch("../tracker/data/daily.json").then(r=>r.json()).then(j=>{$("td-asof").textContent="Updated "+j.as_of;const e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));$("td-news").innerHTML=(j.cards_en||j.cards||[]).slice(0,3).map(c=>`<a class="tc" href="./tracker/${c.go&&c.go[0]==="#"?c.go:"#step1"}">${Pic.fig(c)}<div class="tb">${c.big?`<div class="num">${e(c.big)}</div>`:""}<h3>${e(c.ti)}</h3><p>${e(c.tx)}</p></div></a>`).join("")}).catch(()=>{$("td-asof").textContent="Could not load today’s updates—open the Tracker directly."});
+ fetch("../tracker/data/daily.json").then(r=>r.json()).then(j=>{$("td-asof").textContent="Updated "+j.as_of;const e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));$("td-news").innerHTML=(j.cards_en||j.cards||[]).slice(0,3).map(c=>`<a class="tc" href="${/^https/.test(c.go)?e(c.go):/^\.\.\//.test(c.go)?e("./"+c.go.slice(3)):"./tracker/"+(c.go&&c.go[0]==="#"?c.go:"#step1")}">${Pic.fig(c)}<div class="tb">${c.big?`<div class="num">${e(c.big)}</div>`:""}<h3>${e(c.ti)}</h3><p>${e(c.tx)}</p></div></a>`).join("")}).catch(()=>{$("td-asof").textContent="Could not load today’s updates—open the Tracker directly."});
  document.querySelectorAll("[data-cal]").forEach(a=>a.insertAdjacentHTML("afterbegin",Pic.fig({cal:a.dataset.cal,ic:a.dataset.ic,side:"n"})));
  new IntersectionObserver(e=>document.body.classList.toggle("atop",e[0].isIntersecting),{threshold:.35}).observe(document.querySelector(".fs"));
  Tiles.build($("hb"),"span");if($("gb"))Tiles.build($("gb"),"span");const G=Object.fromEntries([...document.querySelectorAll("#gb [data-c]")].map(e=>[e.dataset.c,e]));$("hb").querySelector(".gap").textContent="Canada above · United States below";
@@ -514,7 +515,7 @@ function route(){
   document.body.dataset.sec={help:'help',support:'give'}[v]||b||'home';
   for(const a of document.querySelectorAll("#nav a"))a.dataset.b===(b||{support:"give"}[v]||v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
   $("sub").innerHTML=b?`<div class="wrap">${blocks[b].map(([x,t])=>`<a href="${x.startsWith(".")?x:"#"+x}"${x===v?" aria-current=\"page\"":""}>${esc(t)}</a>`).join("")}</div>`:"";
-  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2026-12-28.2, updated 2026-12-28. ${location.origin+location.pathname}#${v}`;
+  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2026-12-29.1, updated 2026-12-29. ${location.origin+location.pathname}#${v}`;
   if(h&&views.includes(h))window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
@@ -527,15 +528,15 @@ fetch("../tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.coun
 <script>for(const s of document.querySelectorAll(".si[data-ic],.fig2>[data-ic]"))s.innerHTML=Pic.icon(s.dataset.ic);</script>
 <script>
 (()=>{
-  const ev=[["2027-01-06","January 6, 2027","New York’s 2027 legislative session opens; watch whether a new bill gets a number"],["2027-01-11","January 11, 2027","The boy who was 12 at the time of the attack appears in Brooklyn Family Court"],["2027-01-12","January 12, 2027","NYC Council subway-safety hearing; open for public input"],["2027-02-08","February 8, 2027","Next court date for the 17-year-old defendant"]];
+  const ev=[["2027-01-06","January 6, 2027","New York’s 2027 legislative session opens; watch whether a new bill gets a number"],["2027-01-11","January 11, 2027","The boy who was 12 at the time of the attack appears in Brooklyn Family Court"],["2027-01-12","January 12, 2027","10 a.m., NYC Council subway-safety hearing at City Hall; the public can testify"],["2027-02-08","February 8, 2027","Next court date for the 17-year-old defendant"]];
   const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   const nxt=ev.find(e=>e[0]>=today)||ev[ev.length-1],el=document.getElementById("next-one");
   if(el&&nxt){el.querySelector(".when").textContent=nxt[1];el.querySelector("h3").textContent=nxt[2];}
 })();
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
-<script src="../tracker/four-steps.js?v=1229a" defer></script>
-<script defer src="../assets/chatbot.js?v=1229b"></script>
+<script src="../tracker/four-steps.js?v=1229z" defer></script>
+<script defer src="../assets/chatbot.js?v=1229z"></script>
 <script src="../assets/share.js?v=1229g" defer></script>
 <script src="../assets/ui.js?v=1228e" defer></script>
 <script src="../assets/design.js"></script><script src="../assets/merge.js"></script>

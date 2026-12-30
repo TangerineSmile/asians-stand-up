@@ -100,7 +100,7 @@
 
   // 手机上一次只看一步：棋盘和局势、今天、接下来、落子、档案。电脑上整页铺开。
   var phone = window.matchMedia("(max-width:720px)"), STEPS = ZH ? [["map", "棋盘"], ["today", "今天"], ["soonb", "接下来"], ["join", "落子"], ["cases", "档案"]] : [["map", "Board"], ["today", "Today"], ["soonb", "Next"], ["join", "Act"], ["cases", "Record"]];
-  var NEXT = ZH ? ["棋盘看完了，看今天的五件事", "今天的事懂了，看接下来的日子", "记住日子了，轮到我落子", "落好子了，翻翻事件档案", "回到棋盘"] : ["Next: five things to know today", "Next: dates coming up", "Next: what I can do", "Next: the full record", "Back to the board"];
+  var NEXT = ZH ? ["棋盘看完了，看今天的事", "今天的事懂了，看接下来的日子", "记住日子了，轮到我落子", "落好子了，翻翻事件档案", "回到棋盘"] : ["Next: what to know today", "Next: dates coming up", "Next: what I can do", "Next: the full record", "Back to the board"];
   var DONE = {};
   function phoneStep(el) {
     var nav = $("#pstep"); if (!nav) return;
