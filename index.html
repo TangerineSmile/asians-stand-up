@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="./tracker/tracker.css?v=1229a">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="./assets/design.css?v=1228v2"><link rel="stylesheet" href="./assets/merge.css?v=1228v2">
-<link rel="stylesheet" href="./assets/beasts.css?v=1229g">
+<link rel="stylesheet" href="./assets/beasts.css?v=1230a">
 <link rel="stylesheet" href="./assets/zhuang.css"></head>
 <body data-sec="home" data-data-base="./tracker/data/" data-site-root="./" data-media-base="./assets/media/">
 <header class="top"><div class="wrap">
@@ -122,7 +122,7 @@
   </div></div>
 
   <div class="band soft fwb ry"><i class="fw fw-ruyi" aria-hidden="true"></i><div class="wrap">
-    <h2>最近一个日子</h2>
+    <h2>接下来的日子</h2>
     <div id="next-one" class="next-one">
       <span class="when">2027 年 1 月 6 日</span>
       <div><h3>纽约州议会新会期开幕，看新法案有没有编号</h3><p>完整时间线、庭期与听证会安排都在追踪页的梁案时间线里。</p></div>
@@ -394,7 +394,7 @@
         <tr><td>COR- / STORY-</td><td>更正 / 亲历案例</td><td>COR-20261226-01、STORY-0001</td></tr>
       </tbody>
     </table></div>
-    <p class="note">数据更新到 2026-12-26：事件 519 条、同类事件 21 条、言论记录 24 条（另有 301 条还在核对）、更正记录 18 条。编号一经发布不再改，内容变了就记一条更正。</p></div></details>
+    <p class="note">数据更新到 2026-12-30：地图事件 80 条、梁案时间线 35 条、言论记录 295 条、更正记录 42 条。编号一经发布不再改，内容变了就记一条更正。</p></div></details>
     <details><summary>和其他组织的关系</summary><div><p>梁家的 We Are Jacky 是家属的官方组织；Stand With Jacky 是独立志愿者组织，和家属没有隶属关系。学院做研究和教育，不代表家属发言，也不代收任何款项。</p></div></details>
   </div></div>
 
@@ -508,7 +508,9 @@ fetch("./tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.count
   const ev=[["2027-01-06","2027 年 1 月 6 日","纽约州议会新会期开幕，看新法案有没有编号"],["2027-01-11","2027 年 1 月 11 日","案发时 12 岁的男孩在家事法庭到庭"],["2027-01-12","2027 年 1 月 12 日","上午 10 点，纽约市议会地铁安全听证，公众可以发言"],["2027-02-08","2027 年 2 月 8 日","17 岁被告下次出庭"]];
   const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   const nxt=ev.find(e=>e[0]>=today)||ev[ev.length-1],el=document.getElementById("next-one");
-  if(el&&nxt){el.querySelector(".when").textContent=nxt[1];el.querySelector("h3").textContent=nxt[2];}
+  if(el&&nxt){el.querySelector(".when").textContent=nxt[1];el.querySelector("h3").textContent=nxt[2];
+    const rest=ev.filter(e=>e[0]>=today&&e!==nxt),left=d=>Math.round((new Date(d)-new Date(today))/864e5);
+    if(rest.length)el.insertAdjacentHTML("afterend",`<ul class="next-more">${rest.map(e=>`<li><b>${e[1]}</b><span>${e[2]}</span><em>还有 ${left(e[0])} 天</em></li>`).join("")}</ul>`);}
 })();
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
