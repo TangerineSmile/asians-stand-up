@@ -140,10 +140,11 @@
     [/枪|武器|防身|甩棍|电击|电棍|胡椒喷|辣椒(喷|水)|防狼|\b(guns?|firearms?|weapons?|tasers?|pepper spray|self.?defen[cs]e)\b/i, [['academy/m03/', '遇到暴力和骚扰时怎么办', 'What to do during violence or harassment'], ['scenarios/followed/', '话术：被跟随、被逼近', 'What to say when someone follows you']]],
     [/威胁|恐吓|threat/i, [['academy/m04/', '取证和报警', 'Evidence and reporting to police'], ['scenarios/police/', '话术：向警察报案', 'What to say when you report'], ['academy/m03/', '遇到暴力和骚扰时怎么办', 'What to do during violence or harassment']]],
     [/警察|盘问|搜查|逮捕|被捕|拘留|被?指控|先动手|反咬|诬告|移民局|\bICE\b|\bpolice\b.{0,20}(question|interview|talk|want|ask)|arrest|accus|interrogat/i, [['academy/m04q/', '我或孩子被警察盘问时', 'When police question you or your child'], ['scenarios/police-questions-you/', '话术：警察开始问你', 'What to say when police question you'], ['scenarios/parent-calls-police-first/', '话术：对方抢先报警', 'When the other side calls police first']]],
-    [/学校|同学|老师|校长|校园|霸凌|欺凌|班上|school|classmate|teacher|principal|bull(y|ie)/i, [['academy/m07/', '孩子在学校被欺负，家长怎么做', 'What parents can do about bullying'], ['scenarios/school-parent/', '话术：家长为孩子出面', 'Speaking up for your child'], ['scenarios/child-self/', '话术：孩子自己面对欺负', 'For kids facing a bully']]],
+    [/议员|写信|签名|联名|倡议|作证|修法|legislator|senator|assembly ?member|council ?member|lobby/i, [['letters/together/', '一起写信：签名寄给议员', 'Sign and send a letter to your legislator'], ['letters/legislator/', '写信工具：给议员的信', 'Write a letter to your legislator'], ['academy/m09/', '社区组织和倡导', 'Organizing and advocacy']]],
+    [/学校|同学|老师|校长|校园|霸凌|欺凌|班上|school|classmate|teacher|principal|bull(y|ie)/i, [['academy/m07/', '孩子在学校被欺负，家长怎么做', 'What parents can do about bullying'], ['letters/school/', '写信工具：给学校的英文信', 'Write a letter to the school'], ['scenarios/school-parent/', '话术：家长为孩子出面', 'Speaking up for your child'], ['scenarios/child-self/', '话术：孩子自己面对欺负', 'For kids facing a bully']]],
     [/补偿|赔偿|医药费|误工|compensat|medical bill|lost wages/i, [['academy/m05/', '报警之外，你还能做什么', 'Compensation and civil options'], ['academy/m06/', '心理咨询费怎么报销', 'Support after trauma, and paying for it']]],
     [/打了|被打|打我|打人|动手|推了|推我|踢|受伤|\b(hit|punch|push|shov|kick|attack|assault|beat|hurt)/i, [['academy/m03/', '遇到暴力和骚扰时怎么办', 'What to do during violence or harassment'], ['academy/m04/', '取证和报警', 'Evidence and reporting to police'], ['academy/m05/', '报警之外，你还能做什么', 'Compensation and civil options']]],
-    [/报警|报案|仇恨犯罪|举报|\bFBI\b|report|hate crime|police/i, [['academy/m04/', '取证和报警', 'Evidence and reporting to police'], ['scenarios/police/', '话术：向警察报案', 'What to say when you report'], ['academy/m01/', '歧视、偏见事件、仇恨犯罪怎么分', 'Bias incident or hate crime?']]],
+    [/证据|录像|监控|报警|报案|仇恨犯罪|举报|\bFBI\b|report|hate crime|police|evidence|footage/i, [['academy/m04/', '取证和报警', 'Evidence and reporting to police'], ['letters/evidence/', '证据清单：今天先做什么', 'Evidence checklist'], ['scenarios/police/', '话术：向警察报案', 'What to say when you report'], ['academy/m01/', '歧视、偏见事件、仇恨犯罪怎么分', 'Bias incident or hate crime?']]],
     [/跟踪|跟着|尾随|follow|stalk/i, [['scenarios/followed/', '话术：被跟随、被逼近', 'Followed or crowded'], ['academy/m03/', '遇到暴力和骚扰时怎么办', 'What to do during violence or harassment']]],
     [/公司|老板|同事|上司|职场|升职|\bwork\b|\bjob\b|boss|cowork|manager/i, [['scenarios/workplace/', '话术：职场', 'At work'], ['scenarios/excluded/', '话术：被排除在外', 'Left out at work'], ['academy/m05/', '报警之外，你还能做什么', 'Compensation and civil options']]],
     [/投诉|申诉|complain/i, [['academy/m05/', '报警之外，你还能做什么', 'Compensation and civil options']]],
@@ -156,7 +157,7 @@
   ];
   const topic = q => TOPICS.filter(x => x[0].test(q)).flatMap(x => x[1]).filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i).slice(0, 5);
   const THIN = /下一步|练一练|自测|你会学到|配套|来源|资料等级|常见误区|你可以做什么/;
-  const SKIP = /^(corrections|contribute|verify|videos|stories|tracker|weekly|ask|discuss|academy\/practice)\b/;
+  const SKIP = /^(corrections|contribute|verify|videos|stories|tracker|weekly|ask|discuss|letters|academy\/practice)\b/;
   let loading = null;
   const load = zh => (loading = loading || {})[zh] || (loading[zh] = build(zh).catch(e => { loading[zh] = null; throw e; }));
   async function build(zh) {
