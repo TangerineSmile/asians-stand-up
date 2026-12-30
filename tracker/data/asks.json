@@ -1,0 +1,66 @@
+{
+ "checked": "2026-12-30",
+ "rows": [
+  {
+   "id": "dcjs",
+   "date": "2026-12-29",
+   "state": "wait",
+   "zh": [
+    "纽约州刑事司法服务处",
+    "2020 年以来，每年有多少仇恨犯罪案件、抓了多少人、后来怎么判，按偏见类型和年龄段分开写。只要总数，不要名字。",
+    "已递交，等答复"
+   ],
+   "en": [
+    "New York State Division of Criminal Justice Services",
+    "Hate crime incidents, arrests and outcomes for each year since 2020, by type of bias and age group. Totals only, no names.",
+    "Filed, waiting for an answer"
+   ]
+  },
+  {
+   "id": "fbi",
+   "date": "2026-12-29",
+   "state": "wait",
+   "zh": [
+    "联邦调查局（FBI）",
+    "2026 年的仇恨犯罪数据，哪些数据缺了，FBI 自己开了多少件调查。",
+    "已递交，等答复"
+   ],
+   "en": [
+    "FBI",
+    "Hate crime data for 2026, what is missing from the data, and how many investigations the FBI opened.",
+    "Filed, waiting for an answer"
+   ]
+  },
+  {
+   "id": "more",
+   "date": "",
+   "state": "draft",
+   "zh": [
+    "警察局、检察官、法院和少年机构",
+    "同样的问题，分别问他们手里的那一段。",
+    "还在审核，没有发出"
+   ],
+   "en": [
+    "The NYPD, prosecutors, the courts and juvenile agencies",
+    "The same questions, each for the part they hold.",
+    "Under review, not sent yet"
+   ]
+  },
+  {
+   "id": "int165",
+   "date": "2026-02-25",
+   "state": "push",
+   "url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=7861543&GUID=98E8EAD5-FD0C-49D5-9115-4DEF63AE2E88",
+   "zh": [
+    "纽约市议会 165 号法案",
+    "抓到人以后的结果，每个季度公布一次。2 月 25 日开过听证，之后没有动。",
+    "停在委员会，请愿要求表决"
+   ],
+   "en": [
+    "New York City Council, Intro 165",
+    "Publish what happens after an arrest, every quarter. It had a hearing on February 25 and has not moved since.",
+    "In committee. Our petition asks for a vote"
+   ]
+  }
+ ]
+}
