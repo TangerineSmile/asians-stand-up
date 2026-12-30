@@ -67,7 +67,38 @@
    "url": "https://www.ed.gov/laws-and-policy/civil-rights-laws/file-complaint/how-file-discrimination-complaint-ocr",
    "checked": "2026-12-26",
    "next_check": "2027-03-26",
-   "risk": "高"
+   "risk": "高",
+   "lim": "180d",
+   "lz": "向联邦教育部民权办公室投诉学校",
+   "le": "Complaint about a school to the U.S. Department of Education"
+  },
+  {
+   "id": "NY-CLAIM-90",
+   "jurisdiction": "纽约州",
+   "zh": "受伤或财物损坏，想告市政府、公立学校、地铁公交要赔偿：一般 90 天内先送索赔通知（notice of claim），1 年零 90 天内起诉。",
+   "en": "Compensation claims against a city, public school, or NYC subway and buses: serve a notice of claim within 90 days; sue within 1 year and 90 days.",
+   "source": "一般市政法 §50-e、§50-i",
+   "url": "https://www.nysenate.gov/legislation/laws/GMU/50-E",
+   "checked": "2026-12-30",
+   "next_check": "2027-03-30",
+   "risk": "高",
+   "lim": "90d",
+   "lz": "告市政府、公立学校、地铁公交要赔偿：先送索赔通知",
+   "le": "Notice of claim, if you want compensation from the city, a public school or transit"
+  },
+  {
+   "id": "NY-SUE-1Y",
+   "jurisdiction": "纽约州",
+   "zh": "自己去法院告打你的人要赔偿（殴打类民事诉讼）：一般 1 年。同一件事有刑事案的，刑事案结束后至少还有 1 年。",
+   "en": "Suing the person who assaulted you for damages: generally 1 year. If there is a criminal case over the same event, at least 1 year from the end of that case.",
+   "source": "民事诉讼法 CPLR §215",
+   "url": "https://www.nysenate.gov/legislation/laws/CVP/215",
+   "checked": "2026-12-30",
+   "next_check": "2027-03-30",
+   "risk": "高",
+   "lim": "1y",
+   "lz": "自己去法院告打你的人要赔偿",
+   "le": "Lawsuit for damages against the person who assaulted you"
   },
   {
    "id": "NY-DHR",
@@ -78,7 +109,10 @@
    "url": "https://dhr.ny.gov/report",
    "checked": "2026-12-26",
    "next_check": "2027-03-26",
-   "risk": "高"
+   "risk": "高",
+   "lim": "3y",
+   "lz": "向纽约州人权局投诉",
+   "le": "Complaint to the NY State Division of Human Rights"
   },
   {
    "id": "NYC-CCHR",
@@ -89,7 +123,10 @@
    "url": "https://www.nyc.gov/site/cchr/enforcement/complaint-process.page",
    "checked": "2026-12-26",
    "next_check": "2027-03-26",
-   "risk": "高"
+   "risk": "高",
+   "lim": "1y",
+   "lz": "向纽约市人权委员会投诉",
+   "le": "Complaint to the NYC Commission on Human Rights"
   },
   {
    "id": "NY-OVS",
@@ -100,7 +137,10 @@
    "url": "https://ovs.ny.gov/news/new-law-expands-access-compensation-effective-dec-31-2025",
    "checked": "2026-12-26",
    "next_check": "2027-03-26",
-   "risk": "高"
+   "risk": "高",
+   "lim": "3y",
+   "lz": "申请纽约受害人补偿（OVS）",
+   "le": "NY victim compensation (OVS)"
   },
   {
    "id": "NY-JUV-12",
@@ -125,6 +165,20 @@
    "risk": "高"
   },
   {
+   "id": "CA-CLAIM-6M",
+   "jurisdiction": "加州",
+   "zh": "受伤或财物损坏，想告政府机构、公立学校要赔偿：一般 6 个月内先递交索赔。",
+   "en": "Injury or property claims against a California public agency or school: present a claim within 6 months.",
+   "source": "加州政府法典 §911.2",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=911.2",
+   "checked": "2026-12-30",
+   "next_check": "2027-03-30",
+   "risk": "高",
+   "lim": "6m",
+   "lz": "告政府机构、公立学校要赔偿：先递交索赔",
+   "le": "Claim against a government agency or public school for compensation"
+  },
+  {
    "id": "CA-CRD",
    "jurisdiction": "加州",
    "zh": "加州民权厅：800-884-1684；仇恨暴力、商家和住房歧视投诉一般 1 年内，就业歧视 3 年内。",
@@ -133,7 +187,10 @@
    "url": "https://calcivilrights.ca.gov/HateViolence/",
    "checked": "2026-12-26",
    "next_check": "2027-03-26",
-   "risk": "高"
+   "risk": "高",
+   "lim": "1y",
+   "lz": "向加州民权厅投诉（就业歧视是 3 年）",
+   "le": "Complaint to the California Civil Rights Department (3 years for employment)"
   },
   {
    "id": "CA-CAVSHATE",
@@ -155,7 +212,10 @@
    "url": "https://victims.ca.gov/for-victims/frequently-asked-questions",
    "checked": "2026-12-26",
    "next_check": "2027-03-26",
-   "risk": "高"
+   "risk": "高",
+   "lim": "7y",
+   "lz": "申请加州受害人补偿（CalVCB）",
+   "le": "California victim compensation (CalVCB)"
   },
   {
    "id": "CA-1714",
@@ -188,7 +248,10 @@
    "url": "https://www.texasattorneygeneral.gov/crime-victims/crime-victims-compensation-program/crime-victims-compensation-eligibility-find-out-if-you-qualify",
    "checked": "2026-12-26",
    "next_check": "2027-03-26",
-   "risk": "高"
+   "risk": "高",
+   "lim": "3y",
+   "lz": "申请德州受害人补偿",
+   "le": "Texas victim compensation"
   },
   {
    "id": "TX-SB17",
@@ -210,7 +273,10 @@
    "url": "https://www.hum.wa.gov/sites/default/files/public/publications/GeneralPABrochure/PA%20Brochure_English_Current.pdf",
    "checked": "2026-12-26",
    "next_check": "2027-03-26",
-   "risk": "高"
+   "risk": "高",
+   "lim": "6m",
+   "lz": "向华盛顿州人权委员会投诉（公共场所歧视）",
+   "le": "Complaint to the WA Human Rights Commission (public places)"
   },
   {
    "id": "WA-CVC",
@@ -221,7 +287,10 @@
    "url": "https://lni.wa.gov/claims/crime-victim-claims/who-can-file-and-what-is-covered",
    "checked": "2026-12-26",
    "next_check": "2027-03-26",
-   "risk": "高"
+   "risk": "高",
+   "lim": "1y",
+   "lz": "向警察报案，之后才能申请华盛顿州受害人补偿",
+   "le": "Report to police, needed before Washington victim compensation"
   }
  ]
 }
