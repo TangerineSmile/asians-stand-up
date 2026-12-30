@@ -421,7 +421,7 @@
 </section></main>
 
 <footer class="band"><div class="wrap">
-  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2026-12-30.1.</p>
+  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2026-12-30.2.</p>
   <p>Legal information, not legal advice. Legal content has not been reviewed by a licensed attorney; rely on official statutes and agency pages. Community characterization and legal status are kept separate. We never publish identifying information of minors or private individuals. Chinese people do not represent any views of the Chinese government, and this site represents no government.</p>
   <p><a href="./corrections/" style="color:inherit">Corrections</a>　<a href="../" lang="zh-Hans" style="color:inherit">中文</a></p>
   <div class="cite"><span>Cite this page: </span><code id="citetxt"></code><button type="button" id="citebtn">Copy citation</button><span id="citenote" role="status"></span></div>
@@ -537,7 +537,7 @@ function route(){
   document.body.dataset.sec={help:'help',support:'give'}[v]||b||'home';
   for(const a of document.querySelectorAll("#nav a"))a.dataset.b===(b||{support:"give"}[v]||v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
   $("sub").innerHTML=b?`<div class="wrap">${blocks[b].map(([x,t])=>`<a href="${x.startsWith(".")?x:"#"+x}"${x===v?" aria-current=\"page\"":""}>${esc(t)}</a>`).join("")}</div>`:"";
-  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2026-12-30.1, updated 2026-12-30. ${location.origin+location.pathname}#${v}`;
+  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2026-12-30.2, updated 2026-12-30. ${location.origin+location.pathname}#${v}`;
   if(h&&views.includes(h))window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();

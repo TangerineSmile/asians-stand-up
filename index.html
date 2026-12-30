@@ -418,7 +418,7 @@
 </section></main>
 
 <footer class="band"><div class="wrap">
-  <p><b>亚裔挺身学院</b>，2026 年 12 月 28 日正式上线。数据版本 2026-12-30.1。</p>
+  <p><b>亚裔挺身学院</b>，2026 年 12 月 28 日正式上线。数据版本 2026-12-30.2。</p>
   <p>本站提供法律常识，不构成法律意见。社区定性和法律状态分开写。不公开任何未成年人和私人的身份信息。中国人不代表中国政府的任何观点，本站也不代表任何政府。</p>
   <p><a href="./corrections/" style="color:inherit">更正记录</a>　<a href="./en/" lang="en" style="color:inherit">English</a></p>
   <div class="cite"><span>引用本页：</span><code id="citetxt"></code><button type="button" id="citebtn">复制引用</button><span id="citenote" role="status"></span></div>
@@ -509,7 +509,7 @@ function route(){
   document.body.dataset.sec={help:'help',support:'give'}[v]||b||'home';
   for(const a of document.querySelectorAll("#nav a"))a.dataset.b===(b||{support:"give"}[v]||v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
   $("sub").innerHTML=b?`<div class="wrap">${blocks[b].map(([x,t])=>`<a href="${x.startsWith(".")?x:"#"+x}"${x===v?" aria-current=\"page\"":""}>${esc(t)}</a>`).join("")}</div>`:"";
-  $("citetxt").textContent=`亚裔挺身学院.《${titles[v]||"首页"}》. 数据版本 2026-12-30.1, 更新于 2026-12-30. ${location.origin+location.pathname}#${v}`;
+  $("citetxt").textContent=`亚裔挺身学院.《${titles[v]||"首页"}》. 数据版本 2026-12-30.2, 更新于 2026-12-30. ${location.origin+location.pathname}#${v}`;
   if(h&&views.includes(h))window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
