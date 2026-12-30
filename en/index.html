@@ -327,7 +327,8 @@
   <div class="band fwb"><i class="fw fw-suo" aria-hidden="true"></i><div class="wrap">
     <div class="gtop"><div><h1>This Game <span class="nb">Takes Many Hands</span></h1>
     <p class="lede">Start by sending this site to three people so more families see it.</p>
-    <p class="note"><b>The headlines will move on. We should not.</b> It is up to us to keep the record and keep telling it. On December 29 we filed a FOIA request with the FBI and a FOIL request with New York State’s DCJS for the release of related data; our other requests are still under review and have not been sent.</p>
+    <p class="note"><b>Social media has gone quieter. The case has not ended.</b> We checked the new posts from December 28 and 29 one by one: they were old news repackaged or had errors, and none added new facts. Next come Family Court on January 11 and the City Council hearing on January 12. The fewer people talk about it, the more it is up to us to keep the record and keep telling it.</p>
+    <p class="note">On December 29 we filed a FOIA request with the FBI and a FOIL request with New York State’s DCJS for the release of related data; our other requests are still under review and have not been sent.</p>
     <p class="note">The most useful support is putting this in front of one more person. Next is writing down what you know or lending a skill. Money comes last.</p></div><figure class="scn"><img src="../assets/scenes/langqiao.svg" width="1600" height="520" alt="Timber-arch covered bridge of Fujian and Zhejiang" loading="lazy" decoding="async"><figcaption>Timber-arch covered bridge of Fujian and Zhejiang—each beam braces the next to hold the span</figcaption></figure></div>
   <div class="give3">
       <div class="paper gbig"><h2>Send It to Three People</h2><p>A family member, a coworker, and a friend from another community. Every share card includes a QR code.</p>
@@ -399,7 +400,7 @@
 </section></main>
 
 <footer class="band"><div class="wrap">
-  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2026-12-29.1.</p>
+  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2026-12-29.2.</p>
   <p>Legal information, not legal advice. Legal content has not been reviewed by a licensed attorney; rely on official statutes and agency pages. Community characterization and legal status are kept separate. We never publish identifying information of minors or private individuals. Chinese people do not represent any views of the Chinese government, and this site represents no government.</p>
   <p><a href="./corrections/" style="color:inherit">Corrections</a>　<a href="../" lang="zh-Hans" style="color:inherit">中文</a></p>
   <div class="cite"><span>Cite this page: </span><code id="citetxt"></code><button type="button" id="citebtn">Copy citation</button><span id="citenote" role="status"></span></div>
@@ -501,8 +502,8 @@ const cor=[
 ["COR-20261226-25","Yu Jin case: Dec 9 grand jury indictment was for first-degree murder (previously listed as second-degree)."],
 ["COR-20261226-26","Vicha Ratanapakdee case sentence added: March 26, 2026, 8 years suspended with probation supervision."],
 ["COR-20261226-27","Standardized S9938A wording on Tracker to “recommitted to committee with enacting clause stricken.”"],
-["COR-20261226-28","Homepage “Minors” six figures refined: 2,800 waivers = 1% of formally petitioned cases; 65% probation among adjudicated cases; 9.0% Asian student bullying from a separate school-only survey; 411,350 FBI victims covers homicide, kidnapping, and aggravated assault."]
-];
+["COR-20261226-28","Homepage “Minors” six figures refined: 2,800 waivers = 1% of formally petitioned cases; 65% probation among adjudicated cases; 9.0% Asian student bullying from a separate school-only survey; 411,350 FBI victims covers homicide, kidnapping, and aggravated assault."],
+["COR-20261229-01","The Jan 12 hearing is set: 10 a.m., Council Chambers, City Hall. Testify in person, by Zoom or phone, or in writing."]];
 document.getElementById("cor").innerHTML=cor.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");
 document.getElementById("citebtn").addEventListener("click",()=>{navigator.clipboard.writeText(document.getElementById("citetxt").textContent).then(()=>{document.getElementById("citenote").textContent="Copied"}).catch(()=>{document.getElementById("citenote").textContent="Could not copy—please select and copy manually"})});
 const $=id=>document.getElementById(id);
@@ -515,7 +516,7 @@ function route(){
   document.body.dataset.sec={help:'help',support:'give'}[v]||b||'home';
   for(const a of document.querySelectorAll("#nav a"))a.dataset.b===(b||{support:"give"}[v]||v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
   $("sub").innerHTML=b?`<div class="wrap">${blocks[b].map(([x,t])=>`<a href="${x.startsWith(".")?x:"#"+x}"${x===v?" aria-current=\"page\"":""}>${esc(t)}</a>`).join("")}</div>`:"";
-  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2026-12-29.1, updated 2026-12-29. ${location.origin+location.pathname}#${v}`;
+  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2026-12-29.2, updated 2026-12-29. ${location.origin+location.pathname}#${v}`;
   if(h&&views.includes(h))window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
