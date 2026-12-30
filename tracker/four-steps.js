@@ -12,7 +12,7 @@
     { date: "2026-12-23", text: "州参议院 S9938A 法案发回委员会，并删除施行条款" },
     { date: "2027-01-06", text: "纽约州议会新会期开幕，看新法案有没有编号" },
     { date: "2027-01-11", text: "案发时 12 岁的男孩在家事法庭到庭" },
-    { date: "2027-01-12", text: "纽约市议会听证，公众可以发言" },
+    { date: "2027-01-12", text: "上午 10 点，纽约市议会地铁安全听证，公众可以发言" },
     { date: "2027-02-08", text: "17 岁被告下次出庭" }
   ] : [
     { date: "2026-11-25", text: "Jacky Liang is attacked by three minors on a Brooklyn subway while heading home from work" },
@@ -21,7 +21,7 @@
     { date: "2026-12-23", text: "New York Senate bill S9938A is recommitted to committee with its enacting clause stricken" },
     { date: "2027-01-06", text: "New York’s 2027 legislative session opens; watch whether a new bill gets a number" },
     { date: "2027-01-11", text: "The boy who was 12 at the time of the attack appears in Brooklyn Family Court" },
-    { date: "2027-01-12", text: "NYC Council hearing on subway safety; open for public input" },
+    { date: "2027-01-12", text: "10 a.m., NYC Council hearing on subway safety at City Hall; the public can testify" },
     { date: "2027-02-08", text: "Next court date for the 17-year-old defendant" }
   ];
 

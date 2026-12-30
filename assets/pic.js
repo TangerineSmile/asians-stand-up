@@ -38,7 +38,7 @@ window.Pic = (() => {
   const stone = (x, y, r, on, side) => on ? `<circle cx="${x}" cy="${y + 3}" r="${r}" fill="#000" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#pf${side})"/>` : `<circle cx="${x}" cy="${y}" r="${r - 1.5}" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity=".75"/>`;
   const defs = `<defs><radialGradient id="pfa" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#f0d48d"/><stop offset=".55" stop-color="#d4ac5a"/><stop offset="1" stop-color="#9c7630"/></radialGradient><radialGradient id="pfh" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#dc7f86"/><stop offset=".55" stop-color="#b23a45"/><stop offset="1" stop-color="#6d1f28"/></radialGradient></defs>`;
   const fig = c => {
-    const wrap = s => `<div class="pic fig2 ${c.side || "n"}"><span class="pn">${(NAME[c.ic] || NAME.day)[zh ? 0 : 1]}</span>${s}</div>`;
+    const wrap = s => `<div class="pic fig2 ${c.side || "n"}"><span class="pn">${c.nm || (NAME[c.ic] || NAME.day)[zh ? 0 : 1]}</span>${s}</div>`;
     if (c.cal) {
       const d = new Date(c.cal + "T12:00:00Z"), m = d.getUTCMonth(), day = d.getUTCDate();
       return wrap(`<div class="cal"><b>${zh ? m + 1 + " 月" : MON[m]}</b><i>${day}</i><small>${WK[d.getUTCDay()]}</small></div>${icon(c.ic)}`);
