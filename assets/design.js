@@ -49,9 +49,9 @@
     pat(map, 'pat-bg pat-board'); const ctl = $('.ctl', map); ctl.before(el('<div class="pat pat-edge" aria-hidden="true"></div>'));
     if (V === 2) (async () => {
       const ev = (await (await fetch(me + 'tracker/data/map-events.json')).json()).events.filter(e => e.date >= '2026-11-25').sort((a, b) => a.date < b.date ? 1 : -1), K = {hate: '仇恨事件', action: '有人站出来'};
-      const side = e => e.side === 'hate' ? 'hate' : 'action', src = e => (e.sources || []).slice(0, 2).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('');
+      const side = e => e.side === 'hate' ? 'hate' : 'action', src = e => (e.sources || []).slice(0, 2).map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : `<span>${esc(s.title)}</span>`).join('');
       const row = e => `<article class="ev"><span class="g${e.verification}">${e.verification}</span><div><small>${esc(e.date)}，${esc(e.city)}，${K[side(e)]}</small><p>${esc(e.title_zh)}</p><nav>${src(e)}</nav></div></article>`;
-      const sec = el(`<div class="band evb"><div class="wrap"><p class="evs"><b>${ev.length}</b> 件收录<b>${ev.filter(e => e.verification === 'A').length}</b> 件 A 级<b>${esc(ev[0].date.slice(5))}</b> 最近更新</p>
+      const sec = el(`<div class="band evb"><div class="wrap"><p class="evs"><b>${ev.length}</b> 件收录<b>${ev.filter(e => e.verification === 'A').length}</b> 件 A 级<b>${esc((ev.find(e => e.date <= new Date().toISOString().slice(0, 10)) || ev[0]).date.slice(5))}</b> 最近更新</p>
         <div class="evg"><div class="go19" role="group" aria-label="事件棋盘，点一子看详情"></div><div class="evd" aria-live="polite"></div></div><p class="note">A = 多源交叉核实。朱砂小印是 A 级，墨点是 B 级。</p>
         <button type="button" class="btn evf">筛选</button><div class="evl"></div><button type="button" class="btn evm">再看 10 件</button></div></div>`);
       const g = $('.go19', sec), d = $('.evd', sec), old = ev.slice().reverse();

@@ -15,7 +15,7 @@
   const enTitles=()=>Promise.all(EN.ready.map(n=>enFetch('t',n).then(o=>{for(const id in o){const it=byId[id],x=o[id];if(!it)continue;it.zhTitle=it.title;[it.title,it.desc]=Array.isArray(x)?[x[0],x[1]||it.desc]:[x,it.desc];it.en=1}})));
   const enDetail=(it,x)=>{if(!x)return;for(const k of ['locator','scope','falsifier','context','src_private','quote_en'])if(x[k])it[k]=x[k];if(x.sources)(it.sources||[]).forEach((s,i)=>{if(x.sources[i])s.title=x.sources[i]})};
   let D,byId={},TZ={};const CH={};let ALL=null,ALLdone=false;
-  function loadChunk(n){if(!CH[n])CH[n]=Promise.all([fetch(BASE+'kb-detail-'+n+'.json?v=1228l').then(r=>r.json()),enFetch('d',n)]).then(([o,e])=>{for(const id in o){const it=byId[id];if(it){Object.assign(it,o[id]);enDetail(it,e[id]);it._d=1}}});return CH[n]}
+  function loadChunk(n){if(!CH[n])CH[n]=Promise.all([fetch(BASE+'kb-detail-'+n+'.json?v=1229z').then(r=>r.json()),enFetch('d',n)]).then(([o,e])=>{for(const id in o){const it=byId[id];if(it){Object.assign(it,o[id]);enDetail(it,e[id]);it._d=1}}});return CH[n]}
   function loadAll(){if(!ALL)ALL=Promise.all([...Array(D.chunks).keys()].map(loadChunk)).then(()=>{ALLdone=true});return ALL}
   const ready=it=>it.c===undefined||it._d;
   const href=u=>u?('..'+u):'';
@@ -85,7 +85,7 @@
     st.limit=9999;draw();const el=document.getElementById(id);if(el){el.scrollIntoView({block:'start'});const d=el.querySelector('details');if(d)d.open=true}});
   document.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||d.dataset.c===undefined)return;const id=d.dataset.id;
     loadChunk(+d.dataset.c).then(()=>{const sec=document.getElementById(id);if(!sec)return;sec.outerHTML=card(byId[id]);const n=document.getElementById(id);const nd=n&&n.querySelector('details');if(nd)nd.open=true})},true);
-  Promise.all([fetch(BASE+'kb-index.json?v=1229a').then(r=>r.json()),zh?null:fetch(BASE+'en/manifest.json').then(r=>r.json()).catch(()=>null)]).then(async([d,m])=>{
+  Promise.all([fetch(BASE+'kb-index.json?v=1229z').then(r=>r.json()),zh?null:fetch(BASE+'en/manifest.json').then(r=>r.json()).catch(()=>null)]).then(async([d,m])=>{
     D=d; d.items.forEach(i=>{byId[i.id]=i;if(!zh&&i.te)i.title=i.te}); if(m)EN=m; if(!zh&&EN.ready.length){await enTitles();const n=$('#kb-lang');if(n){if(EN.ready.length>=EN.all.length)n.remove();else n.textContent='We are translating every entry into English. Translated entries come first; the rest are still in Chinese.'}} d.topics.forEach(t=>TZ[t.id]=zh?t.zh:(TOPIC_EN[t.id]||t.zh));
     chips($('#f-topic'),d.topics.map(t=>[t.id,TZ[t.id]]),'topic');
     chips($('#f-type'),TYPES.filter(t=>d.items.some(i=>i.type===t)).map(t=>[t,tr(TYPE_EN,t)]),'type');
