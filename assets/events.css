@@ -1,0 +1,7 @@
+/* 活动汇总：提示用回纹细框，列表用细金线，字号跟首页“接下来的日子”一样 */
+.ev-tip{margin:22px 0 6px;padding:30px 46px 26px;border:1px solid transparent;border-image:url(patterns/kuang-huigou.svg) 48 fill/48px stretch}.ev-tip p{margin:0;max-width:none;line-height:1.8}
+#ev{min-height:420px}#ev section{margin-top:34px}#ev h2{margin:0 0 10px}
+.ev-l{list-style:none;margin:0;padding:0;max-width:none;border-top:1px solid #dcc998}
+.ev-l li{display:grid;grid-template-columns:11.5em minmax(0,1fr) auto;gap:6px 24px;align-items:center;margin:0;padding:16px 2px;border-bottom:1px solid #e9dfc6}
+.ev-l p{margin:0;max-width:none;line-height:1.65}.ev-l .ev-w{font:600 17px/1.55 var(--serif);color:#8a6420}#ev .ev-w span{display:inline-block;white-space:nowrap}.ev-l h3{margin:0 0 2px;font-size:19px;line-height:1.5}
+@media(max-width:720px){.ev-tip{margin-inline:-8px;padding:26px 20px 20px;border-image-width:36px}.ev-l li{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0 16px}.ev-l .btn{justify-self:start;margin-top:6px}}

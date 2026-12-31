@@ -1,0 +1,96 @@
+{
+ "note": "社区活动链接。只放主办方或参加的人自己发的公开帖子，学院没有逐一核实。end 是结束时间（UTC），过了会自动移到“已经办过的”。kind：event 活动，media 视频和留言。",
+ "items": [
+  {
+   "id": "EV-20261231-nyc",
+   "kind": "event",
+   "when_zh": "2026 年 12 月 31 日|下午 3:30",
+   "when_en": "December 31, 2026|3:30 p.m.",
+   "end": "2027-01-01T05:00:00Z",
+   "place_zh": "纽约皇后区 Elmhurst，Moore Homestead Playground",
+   "place_en": "Moore Homestead Playground, Elmhurst, Queens, New York",
+   "title_zh": "纪念装置、折纸钱和聚会，日落时烧纸",
+   "title_en": "Memorial Installation and Gathering, With Paper Money Burned at Sunset",
+   "url": "https://www.instagram.com/p/DhlLpc5EYA3/",
+   "host": "Instagram"
+  },
+  {
+   "id": "EV-20270103-london",
+   "kind": "event",
+   "when_zh": "2027 年 1 月 3 日|下午 3:00 到 3:30",
+   "when_en": "January 3, 2027|3:00–3:30 p.m.",
+   "end": "2027-01-03T15:30:00Z",
+   "place_zh": "英国伦敦，伦敦大火纪念碑",
+   "place_en": "The Monument to the Great Fire of London, London, UK",
+   "title_zh": "伦敦守夜，可以带鲜花和梁杰财的照片",
+   "title_en": "London Vigil. Bring Flowers and Photos of Jacky Liang",
+   "url": "https://www.instagram.com/p/Dhg4A2UsFuT/",
+   "host": "Instagram"
+  },
+  {
+   "id": "EV-20270103-chicago",
+   "kind": "event",
+   "when_zh": "2027 年 1 月 3 日|下午 3:30",
+   "when_en": "January 3, 2027|3:30 p.m.",
+   "end": "2027-01-04T06:00:00Z",
+   "place_zh": "芝加哥唐人街，具体地点等主办方公布",
+   "place_en": "Chinatown, Chicago. Exact location to be announced",
+   "title_zh": "纪念装置、折纸钱和聚会，日落时烧纸",
+   "title_en": "Memorial Installation and Gathering, With Paper Money Burned at Sunset",
+   "url": "https://www.instagram.com/p/DhlLpc5EYA3/",
+   "host": "Instagram"
+  },
+  {
+   "id": "EV-20270104-torrance",
+   "kind": "event",
+   "when_zh": "2027 年 1 月 4 日|晚上 6:30 到 7:30",
+   "when_en": "January 4, 2027|6:30–7:30 p.m.",
+   "end": "2027-01-05T03:30:00Z",
+   "place_zh": "加州 Torrance 市政厅喷泉旁，3031 Torrance Blvd",
+   "place_en": "Torrance City Hall, fountain area, 3031 Torrance Blvd, Torrance, California",
+   "title_zh": "为反亚裔暴力的受害者守夜",
+   "title_en": "Community Vigil for the Victims of Anti-Asian Violence",
+   "url": "https://www.instagram.com/reel/Dhg_Rz4OkAr/",
+   "host": "Instagram"
+  },
+  {
+   "id": "EV-20261228-elmhurst",
+   "kind": "event",
+   "when_zh": "2026 年 12 月 28 日发布",
+   "when_en": "Posted December 28, 2026",
+   "end": "2026-12-29T05:00:00Z",
+   "place_zh": "纽约皇后区 Elmhurst",
+   "place_en": "Elmhurst, Queens, New York",
+   "title_zh": "烛光守夜现场图，州众议员 Steven Raga 发布",
+   "title_en": "Photos From a Candlelight Vigil, Posted by Assemblymember Steven Raga",
+   "url": "https://www.instagram.com/p/DhhH7WQjdEv/",
+   "host": "Instagram"
+  },
+  {
+   "id": "EV-20261229-beverlyhills",
+   "kind": "event",
+   "when_zh": "2026 年 12 月 29 日发布",
+   "when_en": "Posted December 29, 2026",
+   "end": "2026-12-30T08:00:00Z",
+   "place_zh": "加州 Beverly Hills",
+   "place_en": "Beverly Hills, California",
+   "title_zh": "“We Are Jacky”守夜现场图",
+   "title_en": "Photos From the “We Are Jacky” Vigil",
+   "url": "https://www.instagram.com/p/Dhj-_shyGx7/",
+   "host": "Instagram"
+  },
+  {
+   "id": "EV-20261231-newyear",
+   "kind": "media",
+   "when_zh": "2026 年 12 月 31 日发布",
+   "when_en": "Posted December 31, 2026",
+   "end": "",
+   "place_zh": "",
+   "place_en": "",
+   "title_zh": "新年纪念视频“Happy New Year, Jacky.”，@we.are.jacky.nyc 发布",
+   "title_en": "“Happy New Year, Jacky.” A Memorial Video From @we.are.jacky.nyc",
+   "url": "https://www.instagram.com/reel/DhoQQV7O_0H/",
+   "host": "Instagram"
+  }
+ ]
+}
