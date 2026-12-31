@@ -1314,7 +1314,7 @@ html[lang^=en] .bl.sm .bl-lb{font-size:14px;letter-spacing:.01em}
 .petb-k{margin:0 0 4px;font:600 18px/1.6 var(--serif);letter-spacing:.08em;color:#8a6420}
 .petb .petb-l h2{margin:0 0 10px;font-size:32px;line-height:1.35;color:#1e2a26}
 .petb-s{margin:0 0 18px;line-height:1.8;max-width:30em}.petb .cta{display:flex;flex-wrap:wrap;gap:12px;margin:0}
-.petb-n{list-style:none;max-width:none;margin:0;padding:0;border-top:1px solid #dcc998}
+.petb-co{margin:12px 0 0;font-size:16px;line-height:1.6}.petb-n{list-style:none;max-width:none;margin:0;padding:0;border-top:1px solid #dcc998}
 .petb-n li{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:baseline;gap:0 14px;margin:0;padding:7px 2px;border-bottom:1px solid #e9dfc6}
 .petb-n b{font:600 26px/1.3 var(--serif);color:#8a6420;letter-spacing:.02em}.petb-n li:last-child b{color:#9a4038}
 .petb-n span{font-size:17px;line-height:1.55}.petb-c{margin:8px 0 0;font-size:16px;line-height:1.6;color:#4d5a53;max-width:none}
