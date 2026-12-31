@@ -37,3 +37,9 @@
 .pet-doc .pet-end{font:600 21px/1.5 var(--serif);letter-spacing:.04em;color:#8e2f37}.pet-doc details p,.pet-doc details li{font-size:17px}
 .letterwrap #sign{margin-top:44px;scroll-margin-top:80px}.letterwrap>section{margin-top:44px}.then.pet-n{border-top:1px solid #d9c48f}.then.pet-n li{padding-block:14px 12px}.then.pet-n b{font:600 34px/1.2 var(--serif);color:#8a6420}.then.pet-n li:last-child b{color:#9a4038}.then.pet-n span{font-size:17px;font-weight:600;line-height:1.5}@media(max-width:700px){.then.pet-n b{font-size:26px}.then.pet-n span{font-size:16px}}
 .rec{scroll-margin-top:80px}.rec .steps b{display:block}.rec-say{display:block;margin:10px 0 6px;padding:12px 16px;background:#f4f7f5;border-left:4px solid #2F6B5B;font-weight:600;line-height:1.6}.rec .note{display:block}
+/* 两个地方都能签：上面两栏，下面合成一条 */
+.both{margin:18px 0 26px;border-block:1px solid #dcc998;scroll-margin-top:80px}.both h3{margin:0;padding:16px 0 12px;font-family:var(--serif);font-size:22px;line-height:1.45;color:#1e2a26}
+.both-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #e9dfc6}.both-g>div{display:flex;flex-direction:column;align-items:flex-start;padding:16px 28px 18px 0}.both-g>div+div{padding:16px 0 18px 28px;border-left:1px solid #e9dfc6}
+.both b{font:600 19px/1.5 var(--serif);color:#8a6420}.both p{margin:4px 0 14px;font-size:17px;line-height:1.75;max-width:none}.both-g .btn{margin-top:auto}
+.both-e{padding:14px 0 16px;border-top:1px solid #dcc998}.both-e b{color:#9a4038}.both-e p{margin:4px 0 0}
+@media(max-width:700px){.both-g{grid-template-columns:minmax(0,1fr)}.both-g>div,.both-g>div+div{padding:14px 0 16px;border-left:0}.both-g>div+div{border-top:1px solid #e9dfc6}}
