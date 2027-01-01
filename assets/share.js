@@ -41,13 +41,12 @@
   function drawQR(g, m, x, y, size) { const q = m.length + 8, s = size / q; g.fillStyle = "#fff"; g.fillRect(x, y, size, size); g.fillStyle = "#1d1713"; m.forEach((r, j) => r.forEach((d, i) => { if (d) g.fillRect(Math.floor(x + (i + 4) * s), Math.floor(y + (j + 4) * s), Math.ceil(s), Math.ceil(s)); })); }
 
   /* 图片：木框、象牙纸、朱红印章，右下角二维码 */
-  const SERIF = '"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif', SANS = '"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
+  const SERIF = (zh ? "" : 'Georgia,"Times New Roman",') + '"Songti SC","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","STSong",Georgia,serif', SANS = '"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
   function lines(g, t, w, max) { const out = []; let s = ""; const parts = zh ? [...t] : t.split(/(?<= )/); for (const c of parts) { if (g.measureText(s + c).width > w && s) { if (/^[，。、；：？！”）》]/.test(c)) { s += c; continue; } out.push(s); s = c.trimStart(); if (out.length === max) break; } else s += c; } if (out.length < max && s) out.push(s); else if (out.length === max && s) out[max - 1] = out[max - 1].replace(/.$/, "…"); return out; }
   /* 反亚裔案件逐年图：数据由追踪页读进来，放在 window.FBI_YEARS */
   function hateCard(o, ys) {
     const c = el("canvas"), W = c.width = 1080, H = c.height = 1440, g = c.getContext("2d"), last = ys[ys.length - 1], top = Math.max(...ys.map(r => r.incidents));
-    g.fillStyle = "#16382c"; g.fillRect(0, 0, W, H); g.strokeStyle = "#d4ac5a"; g.lineWidth = 3; g.strokeRect(30, 30, W - 60, H - 60); g.lineWidth = 1; g.strokeRect(40, 40, W - 80, H - 80);
-    g.fillStyle = "#fbf7ec"; g.fillRect(58, 58, W - 116, H - 116);
+    g.fillStyle = "#fbf8ef"; g.fillRect(0, 0, W, H); if (bgImg && bgImg.kuang) drawFrame(g, bgImg.kuang, 24, 24, W - 48, H - 48, 78);
     g.fillStyle = "#a4372c"; g.fillRect(110, 106, 56, 92); g.strokeStyle = "rgba(246,234,210,.7)"; g.lineWidth = 2; g.strokeRect(114, 110, 48, 84);
     g.fillStyle = "#f6ead2"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `700 34px ${SERIF}`; g.fillText("挺", 138, 133); g.fillText("身", 138, 172);
     g.textAlign = "left"; g.fillStyle = "#1e2a26"; g.font = `700 36px ${SERIF}`; g.fillText(L("亚裔挺身学院", "Asians Stand Up"), 190, 134); g.fillStyle = "#55645c"; g.font = `400 26px ${SANS}`; g.fillText("asiansstandup.org", 190, 176);
@@ -64,16 +63,14 @@
     return c;
   }
   const SCRIPT_SRC = document.currentScript && document.currentScript.src;
-  const BG_URL = SCRIPT_SRC ? new URL("share-bg.jpg", SCRIPT_SRC).href : "/assets/share-bg.jpg";
-  let bgImg = null;
-  /* 打开分享框时才下载底图，平时看页面不多费流量 */
-  let bgP = null;
-  const bgReady = () => bgP || (bgP = new Promise(resolve => {
-    const im = new Image();
-    im.onload = () => { bgImg = im; resolve(im); };
-    im.onerror = () => { bgP = null; resolve(null); };
-    im.src = BG_URL;
-  }));
+  /* 丝绸按钮和分享框的样式。页面自己没带的，这里补上 */
+  if (!document.querySelector('link[href*="silk.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = SCRIPT_SRC ? new URL("silk.css" + new URL(SCRIPT_SRC).search, SCRIPT_SRC).href : "/assets/silk.css"; document.head.append(l); }
+  /* 卡片用的细框、团花和一小份书法字。打开分享框时才下载，平时看页面不多费流量 */
+  const asset = f => SCRIPT_SRC ? new URL(f, SCRIPT_SRC).href : "/assets/" + f;
+  let bgImg = null, bgP = null;
+  const pic = f => new Promise(z => { const im = new Image(); im.onload = () => z(im); im.onerror = () => z(null); im.src = asset(f); });
+  const bgReady = () => bgP || (bgP = Promise.all([pic("patterns/kuang-huiwen.svg"), pic("patterns/m-tuanfeng.svg"), window.FontFace ? new FontFace("ASU Brush", `url(${asset("fonts-card.woff2")})`).load().then(f => document.fonts.add(f)).catch(() => null) : null])
+    .then(([kuang, tuan]) => { if (!kuang) bgP = null; bgImg = {kuang, tuan}; return bgImg; }));
 
   function drawSeal(g, x, y, w, h) {
     g.save();
@@ -120,134 +117,55 @@
     }
   }
 
-  function drawJadeTitle(g, text, x, y, size) {
-    g.save();
-    g.font = `700 ${size}px ${SERIF}`;
-    g.textAlign = "left"; g.textBaseline = "alphabetic";
-    const gap = zh ? size * 0.04 : 0;
-    // 温润立体浮雕影
-    g.shadowColor = "rgba(8,30,22,.22)"; g.shadowBlur = 6; g.shadowOffsetX = 0; g.shadowOffsetY = 3;
-    const gr = g.createLinearGradient(x, y - size * 0.88, x, y + size * 0.14);
-    gr.addColorStop(0.00, "#246e54");
-    gr.addColorStop(0.26, "#114634");
-    gr.addColorStop(0.55, "#082d20");
-    gr.addColorStop(0.84, "#154f3b");
-    gr.addColorStop(1.00, "#062117");
-    g.fillStyle = gr;
-    drawSpacedText(g, text, x, y, gap);
-    // 极细玉石高光刃，透出油润宝石感而不发糊
-    g.shadowColor = "transparent";
-    g.strokeStyle = "rgba(220,248,236,.30)"; g.lineWidth = 1.0;
-    if (!gap) g.strokeText(text, x, y - 0.7);
-    else { let cx = x; for (const ch of [...text]) { g.strokeText(ch, cx, y - 0.7); cx += g.measureText(ch).width + gap; } }
-    g.restore();
+  /* 细框：四角照原样，四边拉长。矢量画，多大都清楚 */
+  function drawFrame(g, im, x, y, w, h, c) {
+    const A = 48, B = 60, V = 108, k = c / A, xs = [[x, 0, A, k], [x + c, A, B, (w - 2 * c) / (B - A)], [x + w - c, B, V, k]], ys = [[y, 0, A, k], [y + c, A, B, (h - 2 * c) / (B - A)], [y + h - c, B, V, k]];
+    for (const [dx, u0, u1, kx] of xs) for (const [dy, v0, v1, ky] of ys) { g.save(); g.beginPath(); g.rect(dx, dy, (u1 - u0) * kx, (v1 - v0) * ky); g.clip(); g.drawImage(im, dx - u0 * kx, dy - v0 * ky, V * kx, V * ky); g.restore(); }
   }
-
+  /* 分享卡：宣纸底、细回纹框、朱印、团花。没有黑框，没有大色块 */
+  const BRUSH = `"ASU Brush",${SERIF}`;
   function card(o) {
     if (o.chart === "hate" && window.FBI_YEARS) return hateCard(o, window.FBI_YEARS);
-    const c = el("canvas"), W = c.width = 1080, H = c.height = 1472, g = c.getContext("2d");
-    if (bgImg) {
-      g.drawImage(bgImg, 0, 0, W, H);
+    const c = el("canvas"), W = c.width = 1080, H = c.height = 1440, g = c.getContext("2d"), mid = W / 2, im = bgImg || {};
+    const lin = (x0, y0, x1, y1, ...st) => { const q = g.createLinearGradient(x0, y0, x1, y1); st.forEach(([p, v]) => q.addColorStop(p, v)); return q; };
+    const center = (t, y, gap = 0) => { const w = g.measureText(t).width + gap * ([...t].length - 1); g.textAlign = "left"; drawSpacedText(g, t, mid - w / 2, y, gap); return w; };
+    const rule = (y, half, col = "201,163,92") => { g.strokeStyle = lin(mid - half, 0, mid + half, 0, [0, `rgba(${col},0)`], [.25, `rgba(${col},.9)`], [.75, `rgba(${col},.9)`], [1, `rgba(${col},0)`]); g.lineWidth = 2; g.beginPath(); g.moveTo(mid - half, y); g.lineTo(mid + half, y); g.stroke(); };
+    g.fillStyle = lin(0, 0, W, H, [0, "#fbf8ef"], [.5, "#f6f0df"], [1, "#f9f4e7"]); g.fillRect(0, 0, W, H);
+    g.fillStyle = "#fffdf7"; g.fillRect(37, 37, W - 74, H - 74); if (im.kuang) drawFrame(g, im.kuang, 34, 34, W - 68, H - 68, 128);
+    { const q = g.createRadialGradient(mid, 560, 60, mid, 560, 470); q.addColorStop(0, "rgba(250,238,205,.85)"); q.addColorStop(1, "rgba(250,238,205,0)"); g.fillStyle = q; g.beginPath(); g.arc(mid, 560, 470, 0, 7); g.fill(); }
+    if (im.tuan) { g.save(); g.globalAlpha = .13; g.drawImage(im.tuan, mid - 390, 180, 780, 780); g.restore(); }
+    drawSeal(g, mid - 39, 104, 78, 120);
+    g.textBaseline = "alphabetic"; g.fillStyle = "#1e2a26"; g.font = `700 ${zh ? 36 : 34}px ${SERIF}`; center(L("亚裔挺身学院", "Asians Stand Up"), 282, zh ? 10 : 1); rule(312, 250);
+    let y;
+    if (o.did) {
+      const n = o.did.filter(x => x[0] !== "sign").length, cn = ["", "一", "两", "三", "四", "五", "六"][n];
+      const [a, b] = n ? [L("我寄出了", "I Sent"), zh ? `${n === 2 ? "二" : cn}封信` : n === 1 ? "a Letter" : `${n} Letters`] : [L("我在请愿书上", "I Signed"), L("签了名", "the Petition")];
+      g.fillStyle = "#1e2a26"; g.font = zh ? `400 84px ${BRUSH}` : `600 68px ${SERIF}`; center(a, 424, zh ? 8 : 0);
+      const S = zh ? 200 : 128, by = zh ? 618 : 572; g.font = zh ? `400 ${S}px ${BRUSH}` : `700 ${S}px ${SERIF}`;
+      g.save(); g.shadowColor = "rgba(110,76,14,.26)"; g.shadowBlur = 12; g.shadowOffsetY = 6; g.fillStyle = lin(180, by - S, 900, by, [0, "#8a6420"], [.22, "#c9973c"], [.4, "#8f6a22"], [.62, "#d6ab54"], [.8, "#9a7226"], [1, "#7a5716"]); center(b, by, zh ? 10 : 0); g.restore();
+      // 一封信，一颗玉子
+      const k = Math.max(1, n), step = 78; for (let i = 0; i < k; i++) { const cx = mid + (i - (k - 1) / 2) * step, cy = zh ? 696 : 656, q = g.createRadialGradient(cx - 9, cy - 11, 2, cx, cy, 28); q.addColorStop(0, "#eef8ee"); q.addColorStop(.34, "#9fcbb4"); q.addColorStop(.78, "#3f8a73"); q.addColorStop(1, "#276153"); g.save(); g.shadowColor = "rgba(30,70,56,.34)"; g.shadowBlur = 10; g.shadowOffsetY = 5; g.fillStyle = q; g.beginPath(); g.arc(cx, cy, 26, 0, 7); g.fill(); g.restore(); g.strokeStyle = "rgba(212,172,90,.85)"; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, 31, 0, 7); g.stroke(); }
+      const it = o.did.map(x => L(x[1], x[2])); let fs = 36; for (; fs > 26; fs--) { g.font = `600 ${fs}px ${SERIF}`; if (Math.max(...it.map(t => g.measureText(t).width)) <= 690) break; }
+      const row = it.length > 4 ? 58 : 64, wmax = Math.max(...it.map(t => g.measureText(t).width)), x0 = mid - (wmax + 54) / 2; y = (zh ? 796 : 764) + (5 - it.length) * 14;
+      for (const t of it) { g.strokeStyle = "#b0852f"; g.lineWidth = 5; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(x0, y - 13); g.lineTo(x0 + 10, y - 3); g.lineTo(x0 + 29, y - 26); g.stroke(); g.fillStyle = "#1e2a26"; g.textAlign = "left"; g.fillText(t, x0 + 54, y); y += row; }
+      const m = mine(o); g.fillStyle = "#1f5547"; g.font = `700 ${zh ? 37 : 33}px ${SERIF}`; y = Math.max(y + 14, 1076); for (const t of lines(g, L(...m.b), 800, 2)) { center(t, y, zh ? 1 : 0); y += 48; }
     } else {
-      const wall = getComputedStyle(document.body).getPropertyValue("--bg").trim() || "#16382c";
-      g.fillStyle = wall; g.fillRect(0, 0, W, H); g.fillStyle = "#3a2417"; g.fillRect(48, 48, W - 96, H - 96); g.fillStyle = "#f4ecd8"; g.fillRect(66, 66, W - 132, H - 132);
+      const fit = (t, w) => zh && t.includes("：") ? (([a, b]) => [...lines(g, a + "：", w, 2), ...lines(g, b, w, 3)])(t.split(/：(.*)/s)) : lines(g, t, w, 4);
+      let size = zh ? 76 : 64, ls; for (; size > 46; size -= 3) { g.font = `700 ${size}px ${SERIF}`; ls = fit(o.title, 760); if (ls.length <= (zh ? 3 : 4)) break; }
+      y = 430; g.save(); g.shadowColor = "rgba(20,60,46,.16)"; g.shadowBlur = 6; g.shadowOffsetY = 3; for (const t of ls.slice(0, 4)) { g.fillStyle = lin(0, y - size, 0, y + 8, [0, "#2f7a64"], [.5, "#17493a"], [1, "#1f5a48"]); center(t, y, zh ? 2 : 0); y += size * 1.36; } g.restore();
+      const f2 = zh ? 40 : 36, lh = zh ? 66 : 54, top = y + 18; g.font = `500 ${f2}px ${SERIF}`; g.fillStyle = "#2d3833";
+      const max = Math.max(2, Math.min(7, Math.floor((1120 - top) / lh))); let say = lines(g, o.lead, 730, max);
+      // 放不下时停在一句话的末尾，不把话说一半
+      if (/(…|\.\.\.)$/.test(say[say.length - 1] || "")) { const parts = o.lead.match(/[^。！？.!?]+[。！？.!?]+[”"）)]*\s*/g) || []; for (let k = parts.length - 1; k > 0; k--) { const q = lines(g, parts.slice(0, k).join("").trim(), 730, max + 1); if (q.length <= max) { say = q; break; } } }
+      y = top; if (say.length === 1) center(say[0], y); else { const w = Math.max(...say.map(t => g.measureText(t).width)); g.textAlign = "left"; for (const t of say) { g.fillText(t, mid - w / 2, y); y += lh; } }
+      if (im.tuan && 1130 - y > 190) { const d = Math.min(250, 1130 - y - 30); g.drawImage(im.tuan, mid - d / 2, y + (1130 - y - d) / 2 - 16, d, d); }
     }
-
-    // 1. 左上角：大幅内收避开木框与青龙雕花，复刻首页朱砂鎏金印章 + 加粗大号端庄「亚裔挺身学院」
-    const padX = 186;
-    drawSeal(g, padX, 194, 78, 120);
-    g.save();
-    g.textAlign = "left"; g.textBaseline = "alphabetic";
-    const bx = padX + 102, by = 250;
-    const bSize = zh ? 58 : 48;
-    g.font = `900 ${bSize}px ${SERIF}`;
-    const bGr = g.createLinearGradient(bx, by - bSize, bx, by + 6);
-    bGr.addColorStop(0.0, "#1d5b45"); bGr.addColorStop(0.52, "#0b3022"); bGr.addColorStop(1.0, "#072017");
-    g.shadowColor = "rgba(10,28,20,.22)"; g.shadowBlur = 5; g.shadowOffsetY = 2;
-    g.fillStyle = bGr;
-    drawSpacedText(g, L("亚裔挺身学院", "Asians Stand Up"), bx, by, zh ? 6 : 1.0);
-    // 加厚笔锋，让院名端庄厚重不单薄
-    g.shadowColor = "transparent";
-    g.strokeStyle = "#0b3022"; g.lineWidth = zh ? 1.4 : 0.8;
-    { const gap = zh ? 6 : 1.0; let cx = bx; for (const ch of [...L("亚裔挺身学院", "Asians Stand Up")]) { g.strokeText(ch, cx, by); cx += g.measureText(ch).width + gap; } }
-    g.fillStyle = "#3f382b";
-    g.font = `600 ${zh ? 28 : 25}px ${SERIF}`;
-    drawSpacedText(g, L("免费，不用登录 · asiansstandup.org", "Free, no sign-up · asiansstandup.org"), bx + 2, 298, zh ? 1.5 : 0);
-    // 细雅古金分隔骨线
-    const lg = g.createLinearGradient(padX, 0, W - padX, 0);
-    lg.addColorStop(0, "rgba(176,138,66,.65)"); lg.addColorStop(0.7, "rgba(176,138,66,.32)"); lg.addColorStop(1, "rgba(176,138,66,0)");
-    g.strokeStyle = lg; g.lineWidth = 1.8;
-    g.beginPath(); g.moveTo(padX, 344); g.lineTo(W - padX, 344); g.stroke();
-    g.restore();
-
-    // 2. 主标题：居中偏稳位置，字号更大更大气，墨绿宝石油光润泽字体；带冒号时优先在冒号后自然断行
-    const titleMaxW = W - padX * 2;
-    const titleLines = (t, w) => {
-      if (zh && t.includes("：")) {
-        const [a, b] = t.split(/：(.*)/s);
-        return [...lines(g, a + "：", w, 2), ...lines(g, b, w, 3)];
-      }
-      return lines(g, t, w, 4);
-    };
-    let size = zh ? 72 : 58, ls;
-    for (; size > 46; size -= 3) {
-      g.font = `700 ${size}px ${SERIF}`;
-      ls = titleLines(o.title, zh ? titleMaxW * 0.94 : titleMaxW);
-      if (ls.length <= (zh ? 3 : 4)) break;
-    }
-    let y = 466;
-    for (const t of ls.slice(0, 4)) {
-      drawJadeTitle(g, t, padX, y, size);
-      y += size * 1.44;
-    }
-
-    // 3. 正文小字：加大字号、端庄宋体纯墨黑字（零白边），宽舒行距，优雅避开右下角玉石棋子
-    y += 32;
-    const leadSize = zh ? 43 : 36, leadLh = zh ? 70 : 56;
-    g.save();
-    g.font = `600 ${leadSize}px ${SERIF}`;
-    g.textAlign = "left"; g.textBaseline = "alphabetic";
-    g.fillStyle = "#111110";
-    const leadMaxW = 580; // 留足右边距并避让玉石棋子
-    const maxLines = Math.max(2, Math.min(6, Math.floor((1190 - y) / leadLh)));
-    // 放不下时停在一句话的末尾，不把话说一半
-    let say = lines(g, o.lead, leadMaxW, maxLines);
-    if (/(…|\.\.\.)$/.test(say[say.length - 1] || "")) {
-      const parts = o.lead.match(/[^。！？.!?]+[。！？.!?]+[”"）)]*\s*/g) || [];
-      for (let k = parts.length - 1; k > 0; k--) {
-        const q = lines(g, parts.slice(0, k).join("").trim(), leadMaxW, maxLines + 1);
-        if (q.length <= maxLines) { say = q; break; }
-      }
-    }
-    for (const t of say) {
-      drawSpacedText(g, t, padX, y, zh ? 1.2 : 0);
-      y += leadLh;
-    }
-    g.restore();
-
-    // 4. 底部古法螺钿雕刻书签牌匾：左侧雕琢分享文案 + 右侧动态更新二维码
-    const m = qr(o.url);
-    if (m) {
-      const qx = 648, qy = 1283, qs = 128;
-      g.save();
-      g.shadowColor = "rgba(28,20,12,.16)"; g.shadowBlur = 6; g.shadowOffsetY = 2;
-      g.fillStyle = "#fffdf8";
-      g.fillRect(qx - 4, qy - 4, qs + 8, qs + 8);
-      g.shadowColor = "transparent";
-      drawQR(g, m, qx, qy, qs);
-      g.strokeStyle = "rgba(18,52,40,.42)"; g.lineWidth = 1.6;
-      g.strokeRect(qx - 4, qy - 4, qs + 8, qs + 8);
-      g.restore();
-    }
-    g.save();
-    g.textAlign = "left"; g.textBaseline = "alphabetic";
-    g.fillStyle = "#0f3528"; g.font = `700 ${zh ? 31 : 28}px ${SERIF}`;
-    drawSpacedText(g, L("发给一个用得上的人", "Pass this on"), 312, 1326, zh ? 1.5 : 0);
-    g.fillStyle = "#2b2822"; g.font = `500 ${zh ? 22 : 20}px ${SERIF}`;
-    g.fillText(L("长按或扫一扫，打开这一页", "Scan to open this page"), 312, 1365);
-    g.fillStyle = "#164d3a"; g.font = `700 23px ${SERIF}`;
-    g.fillText("#WeAreJacky", 312, 1403);
-    g.restore();
+    rule(1170, 400);
+    const m = qr(o.url); if (m) { g.fillStyle = "#fff"; g.fillRect(744, 1192, 160, 160); g.strokeStyle = "#c9a35c"; g.lineWidth = 2; g.strokeRect(740, 1188, 168, 168); drawQR(g, m, 744, 1192, 160); }
+    g.textAlign = "left"; g.fillStyle = "#8a6420";
+    if (o.did && zh) { g.font = `400 62px ${BRUSH}`; drawSpacedText(g, "下一个，就是你", 176, 1262, 1); } else { g.font = `700 ${zh ? 42 : 40}px ${SERIF}`; g.fillText(o.did ? "Your Turn" : L("发给一个用得上的人", "Pass This On"), 176, 1256); }
+    g.fillStyle = "#3d4a43"; g.font = `500 ${zh ? 27 : 25}px ${SERIF}`; g.fillText(o.did ? L("长按或扫一扫，签名、寄信", "Scan to sign and send") : L("长按或扫一扫，打开这一页", "Scan to open this page"), 178, 1310);
+    g.fillStyle = "#5d6a62"; g.font = `500 24px ${SERIF}`; g.fillText("asiansstandup.org　#WeAreJacky", 178, 1349);
     return c;
   }
 
@@ -275,6 +193,20 @@
     o => L(petZh(o, "各位家长，请全家一起做两件事，各签自己的名字："), petEn(o, "Parents, here are two things our families can do together, each in our own name:")),
     o => L(`抓到人以后呢？\n${CASE[0]}\n签请愿书，再把写好的信寄出去，两件事都在这一页。做完，再转给一个人。\n#亚裔挺身学院 #WeAreJacky\n${PZ(o.url)}`, `After the arrest, then what?\n${CASE[1]}\nSign the petition, then send the letters. Both are on this page.\n#AsiansStandUp #WeAreJacky\n${PE(o.url)}`),
     o => L(petEn(o, "Will you do two things with me?"), petZh(o, "请你和我一起做两件事："))
+  ];
+  /* 晒自己做的事：签了名、寄了哪几封信。只写做了什么，不带住址和信的内容 */
+  const LAW = /^(council|testimony|gov|sen|asm|leg|sign)$/;
+  const mine = o => { const n = o.did.filter(x => x[0] !== "sign").length, law = o.did.some(x => LAW.test(x[0]));
+    return {t: n ? [`我寄出了 ${n} 封信`, n === 1 ? "I Sent a Letter" : `I Sent ${n} Letters`] : ["我在请愿书上签了名", "I Signed the Petition"],
+      b: law ? ["我参与了推动立法，也替社区开了口。", "I pushed for new law and spoke up for my community."] : ["我为查清真相出了力，也替社区开了口。", "I pushed for the truth and spoke up for my community."],
+      l: [o.did.map(x => "✓ " + x[1]).join("\n"), o.did.map(x => "✓ " + x[2]).join("\n")]}; };
+  const mZ = (o, a) => { const m = mine(o); return `${a || m.t[0] + "，为梁杰财，也为每个坐地铁回家的人。"}\n${m.l[0]}\n${m.b[0]}\n签名和信都准备好了，不住在纽约也能做。\n下一个就是你：\n${PZ(o.url)}`; };
+  const mE = (o, a) => { const m = mine(o); return `${a || m.t[1].replace(/^(.)(.*)$/, (x, c, d) => c + d.toLowerCase()) + ", for Jacky Liang and for everyone riding home tonight."}\n${m.l[1]}\n${m.b[1]}\nThe petition and the letters are ready, and you can do both from any state.\nYou’re next:\n${PE(o.url)}`; };
+  const MINE = [
+    o => L(mZ(o), mE(o)),
+    o => L(mZ(o, `各位家长，为了孩子和老人平安回家，${mine(o).t[0]}。`), mE(o, `Parents, I did something for the safety of our kids and elders. ${mine(o).t[1].replace(/^(.)(.*)$/, (x, c, d) => c + d.toLowerCase())}.`)),
+    o => L(`今天，我真的行动了。\n${mine(o).t[0]}：\n${mine(o).l[0]}\n${mine(o).b[0]}落子有声，下一个是你。\n#亚裔挺身学院 #WeAreJacky\n${PZ(o.url)}`, `Today I took action.\n${mine(o).l[1]}\n${mine(o).b[1]}\nYou’re next.\n#AsiansStandUp #WeAreJacky\n${PE(o.url)}`),
+    o => L(mE(o), mZ(o))
   ];
   /* 分享反亚裔案件逐年图时用的话 */
   const HATE = [
@@ -334,8 +266,8 @@
         el("div", {}, tones, ta, el("div", {className: "sh2-a"}, sendLink, send, gifB, copyB, saveB),
           el("p", {className: "sh2-w"}, L("也可以打开：", "Or open: "), link("WhatsApp", t => "https://wa.me/?text=" + t), link("X", t => "https://x.com/intent/post?text=" + t), link("Facebook", (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + u), link(L("邮件", "Email"), (t, u, n) => "mailto:?subject=" + n + "&body=" + t)), say)));
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = (cur.chart === "days" ? DAYS[tone] : cur.chart === "years" ? YEARS[tone] : cur.chart === "hate" ? HATE[tone] : /\/(petition|letters\/together)\/$/.test(cur.url) ? PET[tone] : TONES[tone][1])(cur); };
-    dlg.fill = t => { say.textContent = ""; dlg.querySelector("h2").textContent = cur.video ? L("把这段动画发出去", "Share this animation") : cur.chart ? L("把这张图发出去", "Share this chart") : L("发给一个用得上的人", "Pass this on to one person"); tone = +t || 0; fill();
+    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = (cur.did ? MINE[tone] : cur.chart === "days" ? DAYS[tone] : cur.chart === "years" ? YEARS[tone] : cur.chart === "hate" ? HATE[tone] : /\/(petition|letters\/together)\/$/.test(cur.url) ? PET[tone] : TONES[tone][1])(cur); };
+    dlg.fill = t => { say.textContent = ""; dlg.querySelector("h2").textContent = cur.video ? L("把这段动画发出去", "Share this animation") : cur.chart ? L("把这张图发出去", "Share this chart") : cur.did ? L("晒一下你做的事", "Share what you did") : L("发给一个用得上的人", "Pass this on to one person"); tone = +t || 0; fill();
       img.hidden = !!cur.video; vid.hidden = gifB.hidden = sendLink.hidden = !cur.video;
       send.className = cur.video ? "btn" : "btn gold";
       send.textContent = cur.video ? L("发视频", "Send video") : L("直接发出去", "Share now");
@@ -345,7 +277,7 @@
     dlg.addEventListener("close", () => vid.pause());
     document.body.append(dlg);
   }
-  function open(o = {}) { cur = {...here(), ...Object.fromEntries(Object.entries(o).filter(([, v]) => v))}; cur.url = clean(cur.url); if (!dlg) build(); dlg.fill(o.tone); dlg.showModal(); }
-  document.addEventListener("click", e => { const b = e.target.closest("[data-share]"); if (!b) return; e.preventDefault(); open({title: b.dataset.title, url: b.dataset.url, lead: b.dataset.lead, tone: b.dataset.tone, chart: b.dataset.chart, video: b.dataset.video}); });
+  function open(o = {}) { cur = {...here(), ...Object.fromEntries(Object.entries(o).filter(([, v]) => v))}; cur.url = clean(cur.url); if (cur.did) { const m = mine(cur); cur.title = L(...m.t); cur.lead = L(`为梁杰财，也为每个坐地铁回家的人。${m.b[0]}下一个，就是你。`, `For Jacky Liang, and for everyone riding home tonight. ${m.b[1]} You’re next.`); } if (!dlg) build(); dlg.fill(o.tone); dlg.showModal(); }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-share]"); if (!b) return; e.preventDefault(); open({title: b.dataset.title, url: b.dataset.url, lead: b.dataset.lead, tone: b.dataset.tone, chart: b.dataset.chart, video: b.dataset.video, did: b.dataset.did && JSON.parse(b.dataset.did)}); });
   window.Share = {open, qr, card, here};
 })();
