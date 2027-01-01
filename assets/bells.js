@@ -31,9 +31,12 @@
 
   function ring(el) {
     if (reduced()) return;
-    el.classList.remove("go");
+    // 名字要独立：以前叫 go，和全站另一种排版重名，钟一敲就被撑高、往下掉
+    el.classList.remove("bell-hit");
     void el.offsetWidth;
-    el.classList.add("go");
+    el.classList.add("bell-hit");
+    clearTimeout(el._hit);
+    el._hit = setTimeout(() => el.classList.remove("bell-hit"), 1500);
   }
 
   document.addEventListener("click", e => {
