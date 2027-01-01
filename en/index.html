@@ -337,7 +337,7 @@
         <div><b>Dec 10</b><span>White House Executive Order 14443 (published in the Federal Register Dec 16): directs the DOJ to produce model state legislation by January 24, 2027, including adult prosecution of minors for serious violent crimes.</span></div>
         <div class="f"><b>Dec 16</b><span>State Sen. Andrew Lanza announces his version of Jacky’s Law (no bill number yet): anyone age 12+ charged with homicide or specified violent felonies would be prosecuted in adult criminal court and barred from Youthful Offender treatment.</span></div>
         <div><b>Dec 23</b><span>Sen. Stephen Chan’s S9938-A (enhanced transit-crime penalties) is recommitted to committee with its enacting clause stricken.</span></div>
-        <div class="f"><b>Dec 31</b><span>The current legislative session ends and all pending bills expire.</span></div>
+        <div class="f"><b>Dec 31</b><span>The 2025–26 legislative session ends, and every bill that did not pass expires, including S9938-A.</span></div>
         <div class="f"><b>Jan 12, 2027</b><span>10 a.m., NYC Council subway-safety hearing, Council Chambers, City Hall. You can testify in person, by Zoom or phone, or in writing. <a href="https://council.nyc.gov/testify/">Sign up or submit testimony</a>, or <a href="./letters/together/?l=testimony">sign a statement that is already written</a>, no need to be there</span></div>
         <div><b>Jan 2027</b><span>New session opens and bills must be refiled. Current sponsors are Republicans; passage will require at least one Democratic Chinese American co-sponsor.</span></div>
       </div>
@@ -417,14 +417,14 @@
         <tr><td>COR- / STORY-</td><td>Correction / Real story</td><td>COR-20261226-01, STORY-0001</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Data updated through 2026-12-30: 80 map events, 35 Liang case timeline entries, 295 rhetoric entries, and 42 corrections. Published IDs are never reused; changes are logged as corrections.</p></div></details>
+    <p class="note">Data updated through 2026-12-31: 80 map events, 36 Liang case timeline entries, 295 rhetoric entries, and 43 corrections. Published IDs are never reused; changes are logged as corrections.</p></div></details>
     <details><summary>Relationship to Other Organizations</summary><div><p>We Are Jacky is the Liang family’s official organization; Stand With Jacky is an independent volunteer group not affiliated with the family. Asians Stand Up focuses on research and education—we do not speak for the family and do not collect funds on their behalf.</p></div></details>
   </div></div>
 
 </section></main>
 
 <footer class="band"><div class="wrap">
-  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2026-12-30.2.</p>
+  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2026-12-31.1.</p>
   <p>Legal information, not legal advice. Legal content has not been reviewed by a licensed attorney; rely on official statutes and agency pages. Community characterization and legal status are kept separate. We never publish identifying information of minors or private individuals. Chinese people do not represent any views of the Chinese government, and this site represents no government.</p>
   <p><a href="./corrections/" style="color:inherit">Corrections</a>　<a href="../" lang="zh-Hans" style="color:inherit">中文</a></p>
   <div class="cite"><span>Cite this page: </span><code id="citetxt"></code><button type="button" id="citebtn">Copy citation</button><span id="citenote" role="status"></span></div>
@@ -540,7 +540,7 @@ function route(){
   document.body.dataset.sec={help:'help',support:'give'}[v]||b||'home';
   for(const a of document.querySelectorAll("#nav a"))a.dataset.b===(b||{support:"give"}[v]||v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
   $("sub").innerHTML=b?`<div class="wrap">${blocks[b].map(([x,t])=>`<a href="${x.startsWith(".")?x:"#"+x}"${x===v?" aria-current=\"page\"":""}>${esc(t)}</a>`).join("")}</div>`:"";
-  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2026-12-30.2, updated 2026-12-30. ${location.origin+location.pathname}#${v}`;
+  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2026-12-31.1, updated 2026-12-31. ${location.origin+location.pathname}#${v}`;
   if(h&&views.includes(h))window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
@@ -562,7 +562,7 @@ fetch("../tracker/data/manifest.json").then(r=>r.json()).then(m=>{const c=m.coun
 })();
 </script>
 <script>for(const el of document.querySelectorAll("[data-date]")){const t=new Date(el.dataset.date+"T12:00:00-05:00"),n=new Date(),d=Math.ceil((t-n)/864e5);const zh=document.documentElement.lang.startsWith("zh");el.textContent=d>1?(zh?`还有 ${d} 天`:`In ${d} days`):d>=0?(zh?"今明两天":"Today or tomorrow"):(zh?"已过，等待结果":"Passed, awaiting outcome")}</script>
-<script src="../tracker/four-steps.js?v=1229z" defer></script>
+<script src="../tracker/four-steps.js?v=1231a" defer></script>
 <script defer src="../assets/chatbot.js?v=1230b"></script>
 <script src="../assets/signs.js?v=1230c" defer></script>
 <script src="../assets/share.js?v=1229g" defer></script>
