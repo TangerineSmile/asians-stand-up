@@ -32,10 +32,10 @@ if (!navigator.clipboard) Object.defineProperty(navigator, 'clipboard', {value: 
     : [['track', me + 'en/tracker/', 'Tracker'], ['learn', me + 'en/academy/', 'Academy'], ['ask', me + 'en/ask/', 'Ask AI'], ['write', me + 'en/contribute/', 'Write']];
   bar.innerHTML = tabs.map(([k, u, s]) => `<a href="${u}" data-k="${k}">${svg(k)}<span>${s}</span></a>`).join('') + `<button type="button" data-k="more" aria-haspopup="dialog">${svg('more')}<span>${zh ? '更多' : 'More'}</span></button>`;
   const G = zh ? [['学着用', [['#playbook', '应对话术'], ['scenarios/', '情景话术库'], ['academy/practice/', '情境小练习'], ['videos/', '视频库'], ['research/', '研究'], ['#resources', '资源目录']]],
-    ['法律', [['law/', '各州法律'], ['facts/', '期限和电话'], ['#reform', '修法追踪']]], ['大家', [['events/', '活动汇总'], ['stories/', '亲历案例'], ['discuss/', '大家讨论'], ['weekly/', '周报']]], ['我们', [['#support', '支持'], ['#about', '关于'], ['en/', 'English']]]]
+    ['法律', [['law/', '各州法律'], ['facts/', '期限和电话'], ['#reform', '修法追踪']]], ['大家', [['events/', '活动汇总'], ['book/', '平安回家'], ['stories/', '亲历案例'], ['discuss/', '大家讨论'], ['weekly/', '周报']]], ['我们', [['#support', '支持'], ['#about', '关于'], ['en/', 'English']]]]
     : [['Learn & Practice', [['en/', 'Home'], ['en/academy/', 'Academy'], ['en/scenarios/', 'What to Say'], ['en/academy/practice/', 'Practice Scenarios'], ['en/videos/', 'Videos'], ['en/research/', 'Research'], ['en/kb/', 'Knowledge Base'], ['en/#resources', 'Resource Directory']]],
       ['Law', [['en/law/', 'State Laws'], ['en/facts/', 'Deadlines & Hotlines'], ['en/#reform', 'Law Reform Tracker']]],
-      ['Community', [['en/tracker/', 'Tracker'], ['en/events/', 'Events'], ['en/stories/', 'Real Stories'], ['en/discuss/', 'Discussion'], ['en/weekly/', 'Weekly Briefing']]],
+      ['Community', [['en/tracker/', 'Tracker'], ['en/events/', 'Events'], ['en/book/', 'The Book'], ['en/stories/', 'Real Stories'], ['en/discuss/', 'Discussion'], ['en/weekly/', 'Weekly Briefing']]],
       ['About', [['en/#support', 'Support'], ['en/#about', 'About'], ['', '中文网站']]]];
   sheet.innerHTML = `<div class="shh"><b>${zh ? '更多栏目' : 'More'}</b><button type="button" class="shx">${zh ? '关上' : 'Close'}</button></div>` + G.map(([h, a]) => `<h2>${h}</h2><div class="shg">${a.map(([u, s]) => `<a href="${me || './'}${u}"${s === 'English' ? ' lang="en"' : s === '中文网站' ? ' lang="zh-Hans"' : ''}>${s}</a>`).join('')}</div>`).join('');
   document.body.append(bar, sheet);

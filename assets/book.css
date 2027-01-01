@@ -1,0 +1,14 @@
+/* 《平安回家》介绍页：封面靠左，旁边是书的资料；下面三栏用细金线分开，和活动汇总页同一种样子 */
+.bk-top{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px 44px;align-items:start;margin:26px 0 8px}
+.bk-top figure{margin:0;padding:9px;background:#fffdf7;border:1px solid #c9a35c;box-shadow:0 14px 34px rgba(60,48,20,.2)}.bk-top figure img{display:block;width:100%;height:auto}
+.bk-top dl{margin:0;border-top:1px solid #dcc998}.bk-top dl div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 18px;padding:13px 2px;border-bottom:1px solid #e9dfc6}
+.bk-top dt{font:600 17px/1.7 var(--serif);color:#8a6420}.bk-top dd{margin:0;font-size:17px;line-height:1.7}.bk-top dd small{display:block;font-size:16px;line-height:1.6;color:#55645c}
+.bk-b{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+.zhi section.bk-s{margin-top:44px;padding-top:30px;border-top:1px solid #dcc998}.bk-s h2{margin:0 0 12px}.bk-s p{max-width:44em;line-height:1.9}
+.bk-l{list-style:none;margin:20px 0 0;padding:0;max-width:none;border-top:1px solid #dcc998;counter-reset:b}
+.bk-l li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:6px 18px;align-items:center;margin:0;padding:18px 2px;border-bottom:1px solid #e9dfc6;counter-increment:b}
+.bk-l li::before{content:counter(b,cjk-decimal);font:600 26px/1.2 var(--serif);color:#a87d2c;align-self:start;padding-top:3px}html[lang=en] .bk-l li::before{content:counter(b)}
+.bk-l h3{margin:0 0 4px;font-size:20px;line-height:1.5}.bk-l p{margin:0;max-width:40em;line-height:1.75}.bk-l .bk-b{margin:0;flex-direction:column;align-items:stretch}
+.bk-l.plain li{grid-template-columns:2.2em minmax(0,1fr)}
+.bk-q{margin:0;padding:34px 46px 28px;border:1px solid transparent;border-image:url(patterns/kuang-huigou.svg) 48 fill/48px stretch;max-width:none}.bk-q p{margin:0 0 14px;font-size:18.5px;line-height:1.95}.bk-q .bk-by{margin:18px 0 6px;color:#8a6420;font:600 17px/1.6 var(--serif)}
+@media(max-width:720px){.bk-top{grid-template-columns:minmax(0,1fr);gap:24px}.bk-top figure{max-width:236px;margin-inline:auto}.bk-l li{grid-template-columns:2em minmax(0,1fr);gap:6px 10px}.bk-l .bk-b{grid-column:2;margin-top:10px;flex-direction:row}.bk-q{margin-inline:-8px;padding:28px 20px 18px;border-image-width:36px}.bk-q p{font-size:18px}}
