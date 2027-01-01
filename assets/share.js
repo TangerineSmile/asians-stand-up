@@ -69,7 +69,7 @@
   const asset = f => SCRIPT_SRC ? new URL(f, SCRIPT_SRC).href : "/assets/" + f;
   let bgImg = null, bgP = null;
   const pic = f => new Promise(z => { const im = new Image(); im.onload = () => z(im); im.onerror = () => z(null); im.src = asset(f); });
-  const bgReady = () => bgP || (bgP = Promise.all([pic("patterns/kuang-huiwen.svg"), pic("patterns/m-tuanfeng.svg"), window.FontFace ? new FontFace("ASU Brush", `url(${asset("fonts-card.woff2")})`).load().then(f => document.fonts.add(f)).catch(() => null) : null])
+  const bgReady = () => bgP || (bgP = Promise.all([pic("patterns/kuang-huiwen.svg"), pic("patterns/m-tuanfeng.svg"), window.FontFace ? new FontFace("ASU Brush", `url(${asset("fonts-card.woff2?v=2")})`).load().then(f => document.fonts.add(f)).catch(() => null) : null])
     .then(([kuang, tuan]) => { if (!kuang) bgP = null; bgImg = {kuang, tuan}; return bgImg; }));
 
   function drawSeal(g, x, y, w, h) {
@@ -139,7 +139,7 @@
     let y;
     if (o.did) {
       const n = o.did.filter(x => x[0] !== "sign").length, cn = ["", "一", "两", "三", "四", "五", "六"][n];
-      const [a, b] = n ? [L("我寄出了", "I Sent"), zh ? `${n === 2 ? "二" : cn}封信` : n === 1 ? "a Letter" : `${n} Letters`] : [L("我在请愿书上", "I Signed"), L("签了名", "the Petition")];
+      const [a, b] = n ? [L("我寄出了", "I Sent"), zh ? `${cn}封信` : n === 1 ? "a Letter" : `${n} Letters`] : [L("我在请愿书上", "I Signed"), L("签了名", "the Petition")];
       g.fillStyle = "#1e2a26"; g.font = zh ? `400 84px ${BRUSH}` : `600 68px ${SERIF}`; center(a, 424, zh ? 8 : 0);
       const S = zh ? 200 : 128, by = zh ? 618 : 572; g.font = zh ? `400 ${S}px ${BRUSH}` : `700 ${S}px ${SERIF}`;
       g.save(); g.shadowColor = "rgba(110,76,14,.26)"; g.shadowBlur = 12; g.shadowOffsetY = 6; g.fillStyle = lin(180, by - S, 900, by, [0, "#8a6420"], [.22, "#c9973c"], [.4, "#8f6a22"], [.62, "#d6ab54"], [.8, "#9a7226"], [1, "#7a5716"]); center(b, by, zh ? 10 : 0); g.restore();
