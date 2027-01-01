@@ -265,6 +265,17 @@
     [L("发朋友圈、小红书", "To post publicly"), o => L(`一个人的力气很小，但每一子都看得见。\n今天我转一页：《${o.title}》\n遇到了，别一个人扛。也请你转给一个人。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`, `One person can only do so much, but it adds up when people can see it.\nToday I'm passing on: ${o.title}\nIf it happens to you, you don't have to carry it alone.\n${o.url}\n#AsiansStandUp #WeAreJacky`)],
     [L("英文版", "In Chinese"), o => L(`Asians Stand Up is a free site on what to say, how to report and how to look out for each other when Asians are targeted.\n${o.url}\n#AsiansStandUp #WeAreJacky`, `亚裔挺身学院：遇到歧视和暴力时怎么说、怎么取证、怎么求助。免费，不用登录。\n${o.url}\n#亚裔挺身学院 #WeAreJacky`)]
   ];
+  /* 分享请愿页和寄信页时用的话：签名、寄信两件事一起说。网址单独一行 */
+  const PZ = u => u.replace("/en/", "/"), PE = u => PZ(u).replace(/\/(petition|letters)\//, "/en/$1/");
+  const CASE = ["纽约市 2025 年结了 200 起仇恨犯罪案件，有几起针对亚裔？报告没有写。", "New York City resolved 200 hate crime cases in 2025. How many victims were Asian? The report does not say."];
+  const petZh = (o, who) => `${who}\n1. 签请愿书《抓到人以后呢？》，要求公开仇恨犯罪案件的结果。${CASE[0]}\n2. 把写好的信寄给检察官、市议会、州长和你的议员。选住的地方，填上名字就能寄。\n不住在纽约也能做。\n打开这一页：\n${PZ(o.url)}`;
+  const petEn = (o, who) => `${who}\n1. Sign the petition “After the Arrest, Then What?” It asks for the outcome of hate crime cases to be made public. ${CASE[1]}\n2. Send the letters to the District Attorney, the City Council, the Governor and your own legislators. They are already written. Choose where you live, add your name, and send.\nYou can do both from any state.\nOpen this page:\n${PE(o.url)}`;
+  const PET = [
+    o => L(petZh(o, "请你和我一起做两件事："), petEn(o, "Will you do two things with me?")),
+    o => L(petZh(o, "各位家长，请全家一起做两件事，各签自己的名字："), petEn(o, "Parents, here are two things our families can do together, each in our own name:")),
+    o => L(`抓到人以后呢？\n${CASE[0]}\n签请愿书，再把写好的信寄出去，两件事都在这一页。做完，再转给一个人。\n#亚裔挺身学院 #WeAreJacky\n${PZ(o.url)}`, `After the arrest, then what?\n${CASE[1]}\nSign the petition, then send the letters. Both are on this page.\n#AsiansStandUp #WeAreJacky\n${PE(o.url)}`),
+    o => L(petEn(o, "Will you do two things with me?"), petZh(o, "请你和我一起做两件事："))
+  ];
   /* 分享反亚裔案件逐年图时用的话 */
   const HATE = [
     o => L(`你看看这张图：${o.title}，${o.lead}\n图里是 FBI 从 2019 到 2025 年的数字，来源都在这一页。\n${o.url}`, `Take a look at this chart. ${o.title}. ${o.lead}\nThese are FBI numbers from 2019 to 2025, with sources on the page.\n${o.url}`),
@@ -323,7 +334,7 @@
         el("div", {}, tones, ta, el("div", {className: "sh2-a"}, sendLink, send, gifB, copyB, saveB),
           el("p", {className: "sh2-w"}, L("也可以打开：", "Or open: "), link("WhatsApp", t => "https://wa.me/?text=" + t), link("X", t => "https://x.com/intent/post?text=" + t), link("Facebook", (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + u), link(L("邮件", "Email"), (t, u, n) => "mailto:?subject=" + n + "&body=" + t)), say)));
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = (cur.chart === "days" ? DAYS[tone] : cur.chart === "years" ? YEARS[tone] : cur.chart === "hate" ? HATE[tone] : TONES[tone][1])(cur); };
+    const fill = () => { [...tones.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === tone))); ta.value = (cur.chart === "days" ? DAYS[tone] : cur.chart === "years" ? YEARS[tone] : cur.chart === "hate" ? HATE[tone] : /\/(petition|letters\/together)\/$/.test(cur.url) ? PET[tone] : TONES[tone][1])(cur); };
     dlg.fill = t => { say.textContent = ""; dlg.querySelector("h2").textContent = cur.video ? L("把这段动画发出去", "Share this animation") : cur.chart ? L("把这张图发出去", "Share this chart") : L("发给一个用得上的人", "Pass this on to one person"); tone = +t || 0; fill();
       img.hidden = !!cur.video; vid.hidden = gifB.hidden = sendLink.hidden = !cur.video;
       send.className = cur.video ? "btn" : "btn gold";
