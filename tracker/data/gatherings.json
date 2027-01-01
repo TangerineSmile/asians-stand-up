@@ -1,5 +1,5 @@
 {
- "note": "社区活动链接。只放主办方或参加的人自己发的公开帖子，学院没有逐一核实。end 是结束时间（UTC），过了会自动移到“已经办过的”。kind：event 活动，media 视频和留言。",
+ "note": "社区活动链接。只放主办方或参加的人自己发的公开帖子，学院没有逐一核实。end 是结束时间（UTC），过了会自动移到“已经办过的”。kind：event 活动，media 视频和留言，world 美国以外的声援（单独一栏，一直留着，不随“已经办过的”删掉；可以放当地报道，url_en 是英文页面用的链接）。",
  "items": [
   {
    "id": "EV-20261231-nyc",
@@ -104,6 +104,115 @@
    "title_en": "“Happy New Year, Jacky.” A Memorial Video From @we.are.jacky.nyc",
    "url": "https://www.instagram.com/reel/DhoQQV7O_0H/",
    "host": "Instagram"
+  },
+  {
+   "id": "WD-london",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 13 日",
+   "when_en": "December 13, 2026",
+   "end": "",
+   "place_zh": "英国伦敦，从美国大使馆走到市中心",
+   "place_en": "London, UK, from the U.S. Embassy to central London",
+   "title_zh": "数千人游行，悼念梁杰财，要求重视亚裔的安全",
+   "title_en": "Thousands March for Jacky Liang and for the Safety of Asian Communities",
+   "url": "https://international.caixin.com/2026-12-14/102515010.html",
+   "url_en": "https://gsmglobalnews.com/article/d20261213-sub12348-lianglondon1.html"
+  },
+  {
+   "id": "WD-manchester",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 13 日",
+   "when_en": "December 13, 2026",
+   "end": "",
+   "place_zh": "英国曼彻斯特，圣彼得广场。活动公告",
+   "place_en": "St Peter’s Square, Manchester, UK. Event notice",
+   "title_zh": "悼念集会",
+   "title_en": "Memorial Gathering",
+   "url": "https://www.culturalnews.com/?p=52325"
+  },
+  {
+   "id": "WD-berlin",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 13 日",
+   "when_en": "December 13, 2026",
+   "end": "",
+   "place_zh": "德国柏林，勃兰登堡门前。德文报道",
+   "place_en": "Brandenburg Gate, Berlin, Germany. Report in German",
+   "title_zh": "约 150 人集会，反对针对亚裔的种族歧视",
+   "title_en": "About 150 People Rally Against Anti-Asian Racism",
+   "url": "https://taz.de/Antiasiatischer-Rassismus/!6237768/"
+  },
+  {
+   "id": "WD-dach",
+   "kind": "world",
+   "when_zh": "2026 年 12 月",
+   "when_en": "December 2026",
+   "end": "",
+   "place_zh": "德国杜塞尔多夫、法兰克福、海德堡，奥地利维也纳。德文报道",
+   "place_en": "Düsseldorf, Frankfurt and Heidelberg, Germany; Vienna, Austria. Report in German",
+   "title_zh": "另外四个城市也有集会",
+   "title_en": "Rallies in Four More Cities",
+   "url": "https://taz.de/Antiasiatischer-Rassismus/!6237768/"
+  },
+  {
+   "id": "WD-amsterdam",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 12 日",
+   "when_en": "December 12, 2026",
+   "end": "",
+   "place_zh": "荷兰阿姆斯特丹，博物馆广场。荷兰文报道",
+   "place_en": "Museumplein, Amsterdam, Netherlands. Report in Dutch",
+   "title_zh": "约 200 人集会，默哀两分钟，在遗像前献花",
+   "title_en": "About 200 People Hold Two Minutes of Silence and Lay Flowers",
+   "url": "https://www.zeelandnet.nl/nieuws/vele-tientallen-in-amsterdam-herdenken-in-new-york-gedode-chinees"
+  },
+  {
+   "id": "WD-paris",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 20 日",
+   "when_en": "December 20, 2026",
+   "end": "",
+   "place_zh": "法国巴黎，从巴士底广场到共和国广场。主办方主页，法文",
+   "place_en": "Paris, France, from Place de la Bastille to Place de la République. Organizer’s page, in French",
+   "title_zh": "游行反对针对亚裔的种族歧视",
+   "title_en": "March Against Anti-Asian Racism",
+   "url": "https://www.threads.com/@asian_en_lutte"
+  },
+  {
+   "id": "WD-milan",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 13 日",
+   "when_en": "December 13, 2026",
+   "end": "",
+   "place_zh": "意大利米兰，和平门。活动公告",
+   "place_en": "Arco della Pace, Milan, Italy. Event notice",
+   "title_zh": "悼念集会",
+   "title_en": "Memorial Gathering",
+   "url": "https://www.culturalnews.com/?p=52325"
+  },
+  {
+   "id": "WD-canada",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 12 日",
+   "when_en": "December 12, 2026",
+   "end": "",
+   "place_zh": "加拿大多伦多、蒙特利尔、温哥华、卡尔加里等地。英文报道",
+   "place_en": "Toronto, Montreal, Vancouver, Calgary and other Canadian cities",
+   "title_zh": "数千人在各地悼念",
+   "title_en": "Thousands Gather Across Canada",
+   "url": "https://globalnews.ca/news/12190474/jacky-liang-death-canada-vigils/"
+  },
+  {
+   "id": "WD-taipei",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 20 日",
+   "when_en": "December 20, 2026",
+   "end": "",
+   "place_zh": "台北，自由广场前",
+   "place_en": "Liberty Square, Taipei. Report in Chinese",
+   "title_zh": "民众自己办的追思会，献花，留言",
+   "title_en": "Residents Hold Their Own Memorial, With Flowers and Written Messages",
+   "url": "https://udn.com/news/story/7314/9951599"
   }
  ]
 }
