@@ -1,7 +1,9 @@
 /* ===== 丝绸暗纹按钮和分享框 =====
    由 share.js 在每一页带进来。全站的分享按钮、分享框、写信和请愿页的按钮都用这一套。
    三种料子：金缎（分享，深色字）、玉缎（主要动作，白字）、象牙缎（其他动作，深色字）。
-   暗纹要细、要淡，近看才见，绝不能影响读字：统一用 patterns/anwen.svg，10 像素一格，浓度不超过 .09。 */
+   暗纹照 June 的悟空龙纹丝绸来（2026-12-31）：织进绸里，和底色同一个色系，若隐若现，不抢镜。
+   统一用 patterns/anwen.svg，10 像素一格，只在两边隐约出现，字的后面没有花纹。
+   全站都守这一条：除非是为了突出图案本身，凡是垫在文字后面的图和花纹，一律低调。 */
 .silk,[data-share]:not(.shr):not(.txtlink):not(.bl),:is(.letterwrap,.petb,.pass) .btn,#lt-out .btn,dialog.sh2 .btn,dialog.sh2 .sh2-t button,.lt-tabs button,dialog.sh2 .sh2-x{
   position:relative!important;overflow:hidden!important;isolation:isolate;
   display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px!important;
@@ -10,26 +12,26 @@
 [hidden].silk,[data-share][hidden],dialog.sh2 .btn[hidden]{display:none!important}
 .silk::before,[data-share]:not(.shr):not(.txtlink):not(.bl)::before,:is(.letterwrap,.petb,.pass) .btn::before,#lt-out .btn::before,dialog.sh2 .btn::before,dialog.sh2 .sh2-t button::before,.lt-tabs button::before,dialog.sh2 .sh2-x::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;z-index:-2;pointer-events:none;-webkit-mask:none;mask:none}
 .silk::after,[data-share]:not(.shr):not(.txtlink):not(.bl)::after,:is(.letterwrap,.petb,.pass) .btn::after,#lt-out .btn::after,dialog.sh2 .btn::after,dialog.sh2 .sh2-t button::after,.lt-tabs button::after,dialog.sh2 .sh2-x::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;border:0!important;opacity:1!important;z-index:-1;pointer-events:none;
-  background:linear-gradient(100deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.07) 50%,rgba(255,255,255,0) 72%)!important}
+  background:none!important}
 :is(.silk,[data-share]:not(.shr):not(.txtlink):not(.bl),:is(.letterwrap,.petb,.pass) .btn,#lt-out .btn,dialog.sh2 .btn,dialog.sh2 .sh2-t button,dialog.sh2 .sh2-x):is(:hover,:focus-visible){filter:brightness(1.06);transform:translateY(-1px)}
 
 /* 象牙缎：其他动作 */
 :is(.letterwrap,.petb,.pass) .btn,#lt-out .btn,dialog.sh2 .btn,dialog.sh2 .sh2-t button,.lt-tabs button,dialog.sh2 .sh2-x{
-  background:linear-gradient(180deg,#fffdf4 0%,#f8f0da 48%,#efe3c2 100%)!important;color:#2a1c06!important;border:1px solid #c9a35c!important;text-shadow:none!important;
+  background:linear-gradient(118deg,#f8f2e3 0%,#fdfaf1 26%,#f4ecd9 52%,#fbf6ea 76%,#efe5cf 100%)!important;color:#2a1c06!important;border:1px solid #c9a35c!important;text-shadow:none!important;
   box-shadow:0 2px 6px rgba(92,68,20,.14),inset 0 1px 0 rgba(255,255,255,.9)!important}
-:is(.letterwrap,.petb,.pass) .btn::before,#lt-out .btn::before,dialog.sh2 .btn::before,dialog.sh2 .sh2-t button::before,.lt-tabs button::before,dialog.sh2 .sh2-x::before{background:#8a6420!important;-webkit-mask:url(patterns/anwen.svg) 0 0/10px 10px repeat;mask:url(patterns/anwen.svg) 0 0/10px 10px repeat;opacity:.08!important}
+:is(.letterwrap,.petb,.pass) .btn::before,#lt-out .btn::before,dialog.sh2 .btn::before,dialog.sh2 .sh2-t button::before,.lt-tabs button::before,dialog.sh2 .sh2-x::before{background:#8a6420!important;-webkit-mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 12%,transparent 30%,transparent 72%,rgba(0,0,0,.45) 90%,#000 100%);-webkit-mask-composite:source-in;mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 12%,transparent 30%,transparent 72%,rgba(0,0,0,.45) 90%,#000 100%);mask-composite:intersect;opacity:.08!important}
 
 /* 玉缎：主要动作 */
 :is(.letterwrap,.petb,.pass) .btn.gold.gold,#lt-out .btn.gold.gold,dialog.sh2 .btn.gold.gold,dialog.sh2 .sh2-t button[aria-pressed=true],.lt-tabs button[aria-pressed=true]{
-  background:linear-gradient(180deg,#2f6f5e 0%,#255c4d 48%,#1d4c3f 100%)!important;color:#fff!important;border:1px solid #c9a35c!important;text-shadow:none!important;
+  background:linear-gradient(118deg,#235a4b 0%,#2d6a59 27%,#215547 54%,#296253 78%,#1e4e41 100%)!important;color:#fff!important;border:1px solid #c9a35c!important;text-shadow:none!important;
   box-shadow:0 2px 7px rgba(24,66,54,.24),inset 0 1px 0 rgba(255,255,255,.22)!important}
-:is(.letterwrap,.petb,.pass) .btn.gold.gold::before,#lt-out .btn.gold.gold::before,dialog.sh2 .btn.gold.gold::before,dialog.sh2 .sh2-t button[aria-pressed=true]::before,.lt-tabs button[aria-pressed=true]::before{background:#dff0e6!important;-webkit-mask:url(patterns/anwen.svg) 0 0/10px 10px repeat;mask:url(patterns/anwen.svg) 0 0/10px 10px repeat;opacity:.07!important}
+:is(.letterwrap,.petb,.pass) .btn.gold.gold::before,#lt-out .btn.gold.gold::before,dialog.sh2 .btn.gold.gold::before,dialog.sh2 .sh2-t button[aria-pressed=true]::before,.lt-tabs button[aria-pressed=true]::before{background:#dff0e6!important;-webkit-mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 12%,transparent 30%,transparent 72%,rgba(0,0,0,.45) 90%,#000 100%);-webkit-mask-composite:source-in;mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 12%,transparent 30%,transparent 72%,rgba(0,0,0,.45) 90%,#000 100%);mask-composite:intersect;opacity:.07!important}
 
 /* 金缎：全站分享 */
 [data-share]:not(.shr):not(.txtlink):not(.bl),:is(.letterwrap,.petb,.pass) .btn[data-share][data-share][data-share],#lt-out .btn[data-share][data-share][data-share]{
-  background:linear-gradient(180deg,#ecd08a 0%,#dcb964 48%,#cda44a 100%)!important;color:#2a1c06!important;border:1px solid #b88a33!important;text-shadow:none!important;
+  background:linear-gradient(118deg,#dfc07a 0%,#ecd59c 27%,#d9b768 54%,#e5c988 78%,#d3ae5c 100%)!important;color:#2a1c06!important;border:1px solid #b88a33!important;text-shadow:none!important;
   box-shadow:0 2px 7px rgba(96,68,14,.22),inset 0 1px 0 rgba(255,255,255,.5)!important}
-[data-share]:not(.shr):not(.txtlink):not(.bl)::before,:is(.letterwrap,.petb,.pass) .btn[data-share][data-share][data-share]::before,#lt-out .btn[data-share][data-share][data-share]::before{background:#6d4a0c!important;-webkit-mask:url(patterns/anwen.svg) 0 0/10px 10px repeat;mask:url(patterns/anwen.svg) 0 0/10px 10px repeat;opacity:.08!important}
+[data-share]:not(.shr):not(.txtlink):not(.bl)::before,:is(.letterwrap,.petb,.pass) .btn[data-share][data-share][data-share]::before,#lt-out .btn[data-share][data-share][data-share]::before{background:#6d4a0c!important;-webkit-mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 12%,transparent 30%,transparent 72%,rgba(0,0,0,.45) 90%,#000 100%);-webkit-mask-composite:source-in;mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 12%,transparent 30%,transparent 72%,rgba(0,0,0,.45) 90%,#000 100%);mask-composite:intersect;opacity:.08!important}
 
 /* 分享框：宣纸底，细金回纹框 */
 dialog.sh2{width:min(920px,calc(100vw - 20px));padding:0;border:20px solid transparent!important;border-image:url(patterns/kuang-huiwen.svg) 48 fill/46px stretch!important;border-radius:0!important;background:none!important;color:#1e2a26;box-shadow:0 24px 70px rgba(60,44,14,.34)}
@@ -55,7 +57,14 @@ dialog.sh2 .sh2-a{gap:10px;margin:14px 0}
 .lt-tabs{gap:8px!important;margin-bottom:10px!important}
 /* 打赏区五枚：花纹也改成细暗纹，不压数字；金底一律深色字 */
 .donate-row a{text-shadow:none!important}
-.donate-row a::before{background:#fff!important;-webkit-mask:url(patterns/anwen.svg) 0 0/10px 10px repeat;mask:url(patterns/anwen.svg) 0 0/10px 10px repeat;opacity:.06!important;mix-blend-mode:normal!important}
+.donate-row a::before{background:#fff!important;-webkit-mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 12%,transparent 30%,transparent 72%,rgba(0,0,0,.45) 90%,#000 100%);-webkit-mask-composite:source-in;mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 12%,transparent 30%,transparent 72%,rgba(0,0,0,.45) 90%,#000 100%);mask-composite:intersect;opacity:.06!important;mix-blend-mode:normal!important}
 .donate-row a::after{background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.1) 100%)!important}
-.donate-row a.custom-amt{background:linear-gradient(180deg,#ecd08a 0%,#dcb964 48%,#cda44a 100%)!important;color:#2a1c06!important;border-color:#b88a33!important}
+.donate-row a.custom-amt{background:linear-gradient(118deg,#dfc07a 0%,#ecd59c 27%,#d9b768 54%,#e5c988 78%,#d3ae5c 100%)!important;color:#2a1c06!important;border-color:#b88a33!important}
 .donate-row a.custom-amt::before{background:#6d4a0c!important;opacity:.08!important}
+/* 垫在文字后面的花纹，一律压到若隐若现 */
+.fw-ruyi{opacity:.045!important}
+.band.bells::before,.band.herd::before{opacity:.032!important}
+.donate-strip::before{-webkit-mask-size:34px auto!important;mask-size:34px auto!important;opacity:.035!important}
+.donate-strip::after{opacity:.07!important}
+.fact-v2 .btn-bone::before{-webkit-mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,transparent 30%,transparent 70%,#000 100%)!important;-webkit-mask-composite:source-in!important;mask:url(patterns/anwen.svg) 0 0/10px 10px repeat,linear-gradient(90deg,#000 0,transparent 30%,transparent 70%,#000 100%)!important;mask-composite:intersect!important;opacity:.1!important}
+.top a.lang-btn::before{-webkit-mask:url(patterns/anwen.svg) 0 0/9px 9px repeat!important;mask:url(patterns/anwen.svg) 0 0/9px 9px repeat!important;opacity:.05!important}

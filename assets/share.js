@@ -65,12 +65,12 @@
   const SCRIPT_SRC = document.currentScript && document.currentScript.src;
   /* 丝绸按钮和分享框的样式。页面自己没带的，这里补上 */
   if (!document.querySelector('link[href*="silk.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = SCRIPT_SRC ? new URL("silk.css" + new URL(SCRIPT_SRC).search, SCRIPT_SRC).href : "/assets/silk.css"; document.head.append(l); }
-  /* 卡片用的细框、团花和一小份书法字。打开分享框时才下载，平时看页面不多费流量 */
+  /* 卡片用的细框、丝绸底和一小份书法字。打开分享框时才下载，平时看页面不多费流量 */
   const asset = f => SCRIPT_SRC ? new URL(f, SCRIPT_SRC).href : "/assets/" + f;
   let bgImg = null, bgP = null;
   const pic = f => new Promise(z => { const im = new Image(); im.onload = () => z(im); im.onerror = () => z(null); im.src = asset(f); });
-  const bgReady = () => bgP || (bgP = Promise.all([pic("patterns/kuang-huiwen.svg"), pic("patterns/m-tuanfeng.svg"), window.FontFace ? new FontFace("ASU Brush", `url(${asset("fonts-card.woff2?v=2")})`).load().then(f => document.fonts.add(f)).catch(() => null) : null])
-    .then(([kuang, tuan]) => { if (!kuang) bgP = null; bgImg = {kuang, tuan}; return bgImg; }));
+  const bgReady = () => bgP || (bgP = Promise.all([pic("patterns/kuang-huiwen-xian.svg"), pic("share-silk.jpg"), window.FontFace ? new FontFace("ASU Brush", `url(${asset("fonts-card.woff2?v=2")})`).load().then(f => document.fonts.add(f)).catch(() => null) : null])
+    .then(([kuang, silk]) => { if (!kuang || !silk) bgP = null; bgImg = {kuang, silk}; return bgImg; }));
 
   function drawSeal(g, x, y, w, h) {
     g.save();
@@ -122,7 +122,7 @@
     const A = 48, B = 60, V = 108, k = c / A, xs = [[x, 0, A, k], [x + c, A, B, (w - 2 * c) / (B - A)], [x + w - c, B, V, k]], ys = [[y, 0, A, k], [y + c, A, B, (h - 2 * c) / (B - A)], [y + h - c, B, V, k]];
     for (const [dx, u0, u1, kx] of xs) for (const [dy, v0, v1, ky] of ys) { g.save(); g.beginPath(); g.rect(dx, dy, (u1 - u0) * kx, (v1 - v0) * ky); g.clip(); g.drawImage(im, dx - u0 * kx, dy - v0 * ky, V * kx, V * ky); g.restore(); }
   }
-  /* 分享卡：宣纸底、细回纹框、朱印、团花。没有黑框，没有大色块 */
+  /* 分享卡：June 的悟空龙纹丝绸做底，暗纹织在绸里，若隐若现；中间罩一层很薄的亮光，字读得清。细回纹框，没有黑框 */
   const BRUSH = `"ASU Brush",${SERIF}`;
   function card(o) {
     if (o.chart === "hate" && window.FBI_YEARS) return hateCard(o, window.FBI_YEARS);
@@ -130,10 +130,9 @@
     const lin = (x0, y0, x1, y1, ...st) => { const q = g.createLinearGradient(x0, y0, x1, y1); st.forEach(([p, v]) => q.addColorStop(p, v)); return q; };
     const center = (t, y, gap = 0) => { const w = g.measureText(t).width + gap * ([...t].length - 1); g.textAlign = "left"; drawSpacedText(g, t, mid - w / 2, y, gap); return w; };
     const rule = (y, half, col = "201,163,92") => { g.strokeStyle = lin(mid - half, 0, mid + half, 0, [0, `rgba(${col},0)`], [.25, `rgba(${col},.9)`], [.75, `rgba(${col},.9)`], [1, `rgba(${col},0)`]); g.lineWidth = 2; g.beginPath(); g.moveTo(mid - half, y); g.lineTo(mid + half, y); g.stroke(); };
-    g.fillStyle = lin(0, 0, W, H, [0, "#fbf8ef"], [.5, "#f6f0df"], [1, "#f9f4e7"]); g.fillRect(0, 0, W, H);
-    g.fillStyle = "#fffdf7"; g.fillRect(37, 37, W - 74, H - 74); if (im.kuang) drawFrame(g, im.kuang, 34, 34, W - 68, H - 68, 128);
-    { const q = g.createRadialGradient(mid, 560, 60, mid, 560, 470); q.addColorStop(0, "rgba(250,238,205,.85)"); q.addColorStop(1, "rgba(250,238,205,0)"); g.fillStyle = q; g.beginPath(); g.arc(mid, 560, 470, 0, 7); g.fill(); }
-    if (im.tuan) { g.save(); g.globalAlpha = .13; g.drawImage(im.tuan, mid - 390, 180, 780, 780); g.restore(); }
+    g.fillStyle = "#f3ede2"; g.fillRect(0, 0, W, H);
+    if (im.silk) { g.drawImage(im.silk, 0, 0, W, H); const v = o.did ? 1 : .5; g.fillStyle = `rgba(255,251,242,${.26 * v})`; g.fillRect(0, 0, W, H); const q = g.createRadialGradient(mid, 690, 120, mid, 690, 760); q.addColorStop(0, `rgba(255,252,245,${.42 * v})`); q.addColorStop(.7, `rgba(255,252,245,${.26 * v})`); q.addColorStop(1, "rgba(255,252,245,0)"); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+    if (im.kuang) drawFrame(g, im.kuang, 34, 34, W - 68, H - 68, 128);
     drawSeal(g, mid - 39, 104, 78, 120);
     g.textBaseline = "alphabetic"; g.fillStyle = "#1e2a26"; g.font = `700 ${zh ? 36 : 34}px ${SERIF}`; center(L("亚裔挺身学院", "Asians Stand Up"), 282, zh ? 10 : 1); rule(312, 250);
     let y;
@@ -158,7 +157,6 @@
       // 放不下时停在一句话的末尾，不把话说一半
       if (/(…|\.\.\.)$/.test(say[say.length - 1] || "")) { const parts = o.lead.match(/[^。！？.!?]+[。！？.!?]+[”"）)]*\s*/g) || []; for (let k = parts.length - 1; k > 0; k--) { const q = lines(g, parts.slice(0, k).join("").trim(), 730, max + 1); if (q.length <= max) { say = q; break; } } }
       y = top; if (say.length === 1) center(say[0], y); else { const w = Math.max(...say.map(t => g.measureText(t).width)); g.textAlign = "left"; for (const t of say) { g.fillText(t, mid - w / 2, y); y += lh; } }
-      if (im.tuan && 1130 - y > 190) { const d = Math.min(250, 1130 - y - 30); g.drawImage(im.tuan, mid - d / 2, y + (1130 - y - d) / 2 - 16, d, d); }
     }
     rule(1170, 400);
     const m = qr(o.url); if (m) { g.fillStyle = "#fff"; g.fillRect(744, 1192, 160, 160); g.strokeStyle = "#c9a35c"; g.lineWidth = 2; g.strokeRect(740, 1188, 168, 168); drawQR(g, m, 744, 1192, 160); }
