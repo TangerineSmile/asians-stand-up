@@ -43,3 +43,4 @@
 .both b{font:600 19px/1.5 var(--serif);color:#8a6420}.both p{margin:4px 0 14px;font-size:17px;line-height:1.75;max-width:none}.both-g .btn{margin-top:auto}
 .both-e{padding:14px 0 16px;border-top:1px solid #dcc998}.both-e b{color:#9a4038}.both-e p{margin:4px 0 0}
 @media(max-width:700px){.both-g{grid-template-columns:minmax(0,1fr)}.both-g>div,.both-g>div+div{padding:14px 0 16px;border-left:0}.both-g>div+div{border-top:1px solid #e9dfc6}}
+.lt-pet h2 span,.lt-pet .note span{display:inline;font:inherit;color:inherit}
