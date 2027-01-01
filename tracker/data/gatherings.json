@@ -67,6 +67,32 @@
    "host": "X"
   },
   {
+   "id": "EV-20270109-berlin",
+   "kind": "event",
+   "when_zh": "2027 年 1 月 9 日起|到 2 月 20 日，共六场",
+   "when_en": "From January 9, 2027|Six sessions, through February 20",
+   "end": "2027-02-20T23:00:00Z",
+   "place_zh": "德国柏林，钟点和地点写信问主办方",
+   "place_en": "Berlin, Germany. Email the organizer for times and venue",
+   "title_zh": "亚裔社区圆桌会，谈怎么互相支援",
+   "title_en": "Asian Community Roundtables",
+   "url": "https://letasianslive.github.io/en/events/",
+   "host": "Let Asians Live"
+  },
+  {
+   "id": "EV-20270228-berlin",
+   "kind": "event",
+   "when_zh": "2027 年 2 月 28 日|日期暂定",
+   "when_en": "February 28, 2027|Date not final",
+   "end": "2027-02-28T23:00:00Z",
+   "place_zh": "德国柏林，集合地点等主办方公布",
+   "place_en": "Berlin, Germany. Meeting point to be announced",
+   "title_zh": "柏林游行，反对针对亚裔的种族歧视",
+   "title_en": "Berlin March Against Anti-Asian Racism",
+   "url": "https://letasianslive.github.io/en/demonstrations/",
+   "host": "Let Asians Live"
+  },
+  {
    "id": "EV-20261228-elmhurst",
    "kind": "event",
    "when_zh": "2026 年 12 月 28 日发布",
@@ -143,16 +169,40 @@
    "url": "https://taz.de/Antiasiatischer-Rassismus/!6237768/"
   },
   {
+   "id": "WD-berlin-photos",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 13 日",
+   "when_en": "December 13, 2026",
+   "end": "",
+   "place_zh": "德国柏林，勃兰登堡门前。发起方 PiliPata 的帖子",
+   "place_en": "Brandenburg Gate, Berlin, Germany. Post by PiliPata, which called the rally",
+   "title_zh": "柏林集会的现场照片，大家冒雨举牌",
+   "title_en": "Photos From the Berlin Rally, With Signs Held Up in the Rain",
+   "url": "https://www.instagram.com/pilipata.berlin/p/Dg6FNW2gHnj/"
+  },
+  {
    "id": "WD-dach",
    "kind": "world",
    "when_zh": "2026 年 12 月",
    "when_en": "December 2026",
    "end": "",
-   "place_zh": "德国杜塞尔多夫、法兰克福、海德堡，奥地利维也纳。德文报道",
-   "place_en": "Düsseldorf, Frankfurt and Heidelberg, Germany; Vienna, Austria. Report in German",
-   "title_zh": "另外四个城市也有集会",
-   "title_en": "Rallies in Four More Cities",
+   "place_zh": "德国杜塞尔多夫、法兰克福、海德堡。德文报道",
+   "place_en": "Düsseldorf, Frankfurt and Heidelberg, Germany. Report in German",
+   "title_zh": "另外三个城市也有集会",
+   "title_en": "Rallies in Three More Cities",
    "url": "https://taz.de/Antiasiatischer-Rassismus/!6237768/"
+  },
+  {
+   "id": "WD-vienna",
+   "kind": "world",
+   "when_zh": "2026 年 12 月 12 日",
+   "when_en": "December 12, 2026",
+   "end": "",
+   "place_zh": "奥地利维也纳，新市场广场。主办方页面，多种语言",
+   "place_en": "Neuer Markt, Vienna, Austria. Organizer’s page, in several languages",
+   "title_zh": "守夜，悼念梁杰财和所有死于种族仇恨的人",
+   "title_en": "Vigil for Jacky Liang and Everyone Lost to Racism and Hate",
+   "url": "https://stopasianhate.at/"
   },
   {
    "id": "WD-amsterdam",
