@@ -420,14 +420,14 @@
         <tr><td>COR- / STORY-</td><td>Correction / Real story</td><td>COR-20261226-01, STORY-0001</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Data updated through 2026-12-31: 80 map events, 36 Liang case timeline entries, 295 rhetoric entries, and 43 corrections. Published IDs are never reused; changes are logged as corrections.</p></div></details>
+    <p class="note">Data updated through 2027-01-01: 80 map events, 37 Liang case timeline entries, 295 rhetoric entries, and 44 corrections. Published IDs are never reused; changes are logged as corrections.</p></div></details>
     <details><summary>Relationship to Other Organizations</summary><div><p>We Are Jacky is the Liang family’s official organization; Stand With Jacky is an independent volunteer group not affiliated with the family. Asians Stand Up focuses on research and education—we do not speak for the family and do not collect funds on their behalf.</p></div></details>
   </div></div>
 
 </section></main>
 
 <footer class="band"><div class="wrap">
-  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2026-12-31.1.</p>
+  <p><b>Asians Stand Up</b>, launched December 28, 2026. Data version 2027-01-01.1.</p>
   <p>Legal information, not legal advice. Legal content has not been reviewed by a licensed attorney; rely on official statutes and agency pages. Community characterization and legal status are kept separate. We never publish identifying information of minors or private individuals. Chinese people do not represent any views of the Chinese government, and this site represents no government.</p>
   <p><a href="./corrections/" style="color:inherit">Corrections</a>　<a href="../" lang="zh-Hans" style="color:inherit">中文</a></p>
   <div class="cite"><span>Cite this page: </span><code id="citetxt"></code><button type="button" id="citebtn">Copy citation</button><span id="citenote" role="status"></span></div>
@@ -543,7 +543,7 @@ function route(){
   document.body.dataset.sec={help:'help',support:'give'}[v]||b||'home';
   for(const a of document.querySelectorAll("#nav a"))a.dataset.b===(b||{support:"give"}[v]||v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
   $("sub").innerHTML=b?`<div class="wrap">${blocks[b].map(([x,t])=>`<a href="${x.startsWith(".")?x:"#"+x}"${x===v?" aria-current=\"page\"":""}>${esc(t)}</a>`).join("")}</div>`:"";
-  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2026-12-31.1, updated 2026-12-31. ${location.origin+location.pathname}#${v}`;
+  $("citetxt").textContent=`Asians Stand Up. "${titles[v]||"Home"}." Data version 2027-01-01.1, updated 2027-01-01. ${location.origin+location.pathname}#${v}`;
   if(h&&views.includes(h))window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
